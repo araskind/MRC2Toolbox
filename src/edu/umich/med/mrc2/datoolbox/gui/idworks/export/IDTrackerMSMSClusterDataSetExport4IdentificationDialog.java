@@ -36,6 +36,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.prefs.Preferences;
@@ -49,6 +50,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JList;
@@ -62,6 +64,7 @@ import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.EtchedBorder;
 import javax.swing.border.TitledBorder;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -75,7 +78,9 @@ import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.FormUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
+import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
+import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 
 public class IDTrackerMSMSClusterDataSetExport4IdentificationDialog extends JDialog 
@@ -318,7 +323,7 @@ public class IDTrackerMSMSClusterDataSetExport4IdentificationDialog extends JDia
 		populateExportPropertyLists();
 		loadPreferences();
 		
-		String timestamp = MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date());
+		String timestamp = DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());
 		String fileName = activeMSMSClusterDataSet.getName().replaceAll("\\W+", "-") 
 				+ "MSMSClusterExport_" + timestamp + ".txt";		
 		String filePath = Paths.get(baseDirectory.getAbsolutePath(), fileName).toString();
@@ -370,22 +375,26 @@ public class IDTrackerMSMSClusterDataSetExport4IdentificationDialog extends JDia
 	}
 	
 	private void selectOutputFile() {
-				
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Text files", "txt", "TXT");
-		fc.setTitle("Export data for \"" + activeMSMSClusterDataSet.getName() 
-			+ "\" data set to text file:");
-		fc.setMultiSelectionEnabled(false);
-		fc.setSaveButtonText("Set output file");
+		
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Export data for \"" + activeMSMSClusterDataSet.getName() 
+					+ "\" data set to text file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT")),
+				false);
 		String defaultFileName = 
 				activeMSMSClusterDataSet.getName().replaceAll("\\W+", "-") 
 				+ "MSMSClusterExport_"  + 
-				MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date()) + ".txt";
-		fc.setDefaultFileName(defaultFileName);	
-		if (fc.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".txt";
+		fileChooser.setInitialFileName(defaultFileName);
+		if(fileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			File exportFile  = fc.getSelectedFile();
+			File exportFile  = fileChooser.getSelectedFile();
 			outputFilleTextField.setText(exportFile.getAbsolutePath());
 			baseDirectory = exportFile.getParentFile();
 		}

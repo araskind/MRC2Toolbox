@@ -31,6 +31,8 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.io.File;
 import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.prefs.Preferences;
 
 import javax.swing.Icon;
@@ -39,6 +41,7 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -49,12 +52,14 @@ import javax.swing.SpinnerNumberModel;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
+import javax.swing.filechooser.FileFilter;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import edu.umich.med.mrc2.datoolbox.data.LibraryMsFeature;
 import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
@@ -240,16 +245,22 @@ public class MsMsChooserFilterDialog extends JDialog
 	
 	private void importFilteredMSMSData() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Agilent XML MSMS export files", "xml", "XML");
-		fc.addFilter("NIST MSP MSMS files", "msp", "MSP");
-		fc.setTitle("Select MSMS input file");
-		fc.setMultiSelectionEnabled(false);
-		fc.setSaveButtonText("Import MSMS");
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
-						
-			File msmsFile = fc.getSelectedFile();
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		List<FileFilter>fileFilters = new ArrayList<>();
+		fileFilters.add(new FileNameExtensionFilter("Agilent XML MSMS export files", "xml", "XML"));
+		fileFilters.add(new FileNameExtensionFilter("NIST MSP MSMS files", "msp", "MSP"));
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select MSMS input file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				fileFilters,
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
+			
+			File msmsFile = fileChooser.getSelectedFile();
 			baseDirectory = msmsFile.getParentFile();
 			savePreferences();
 			MSMSImportTask mit = new MSMSImportTask(

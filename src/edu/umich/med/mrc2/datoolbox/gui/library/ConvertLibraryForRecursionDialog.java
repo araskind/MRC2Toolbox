@@ -34,6 +34,7 @@ import java.io.File;
 import java.nio.file.Paths;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.util.Collections;
 import java.util.prefs.Preferences;
 
 import javax.swing.Icon;
@@ -42,6 +43,7 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRootPane;
@@ -50,6 +52,7 @@ import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import org.apache.commons.io.FilenameUtils;
 
@@ -58,7 +61,7 @@ import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.library.ConvertCefLibraryForRecursionTask;
 import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
@@ -74,7 +77,9 @@ public class ConvertLibraryForRecursionDialog  extends JDialog implements Action
 	private Preferences preferences;
 	public static final String PREFS_NODE = ConvertLibraryForRecursionDialog.class.getName();
 	public static final String BASE_LIBRARY_DIRECTORY = "BASE_DIRECTORY";
-	private File baseLibraryDirectory;
+	private File baseDirectory;
+	private File inputCef;
+	private File outputFolder;
 	private JTextField sourceLibraryTextField;
 	private JTextField outputFolderTextField;
 	private JCheckBox combineAdductsCheckBox;
@@ -208,92 +213,69 @@ public class ConvertLibraryForRecursionDialog  extends JDialog implements Action
 		if(command.equals(MainActionCommands.CONVERT_LIBRARY_FOR_RECURSION_COMMAND.getName()))
 			convertLibraryForRecursion();
 	}
-	
-	private File getInputFile() {
-		
-		String filePath = sourceLibraryTextField.getText().trim();
-		if(filePath.isEmpty())
-			return null;
-		
-		File inputCef = new File(filePath);
-		if(!inputCef.exists() || !inputCef.canRead())	
-			return null;
-		else
-			return inputCef;
-	}
-	
-	private File getOutputFolder() {
-		
-		String filePath = outputFolderTextField.getText().trim();
-		if(filePath.isEmpty())
-			return null;
-		
-		File outputFolder = new File(filePath);
-		if(!outputFolder.exists() || !outputFolder.canWrite())
-			return null;
-		else
-			return outputFolder;
-	}
-	
+
 	private void selectInputLibraryFile() {
 
-		JnaFileChooser fc = new JnaFileChooser(baseLibraryDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("CEF files", "cef", "CEF");
-		fc.setTitle("Select library file");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(this)) {
-			
-			File inputFile = fc.getSelectedFile();
-			if (inputFile.exists() && inputFile.canRead()) {
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
 
-				sourceLibraryTextField.setText(inputFile.getAbsolutePath());
-				if(getOutputFolder() == null)
-					outputFolderTextField.setText(inputFile.getParentFile().getAbsolutePath());
-				
-				baseLibraryDirectory = inputFile.getParentFile();
-				savePreferences();
-			}
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select library file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("CEF files", "cef", "CEF")),
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
+			
+			inputCef = fileChooser.getSelectedFile();
+			sourceLibraryTextField.setText(inputCef.getAbsolutePath());
+			if(outputFolder == null)
+				outputFolderTextField.setText(inputCef.getParentFile().getAbsolutePath());
+			
+			baseDirectory = inputCef.getParentFile();
+			savePreferences();		
 		}
 	}
 	
 	private void selectOutputFolder() {
 
-		JnaFileChooser fc = new JnaFileChooser(baseLibraryDirectory);
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setTitle("Select output folder for converted library file");
-		fc.setMultiSelectionEnabled(false);
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
 		
-		File inputCef =  getInputFile();
+		File currentDir = baseDirectory;
 		if(inputCef != null)
-			fc.setCurrentDirectory(inputCef.getParentFile().getAbsolutePath());
-		else
-			fc.setCurrentDirectory(baseLibraryDirectory.getAbsolutePath());
-		
-		if (fc.showOpenDialog(this)) {
+			currentDir = inputCef.getParentFile();
+				
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				currentDir, 
+				"Select output folder for converted library file", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				false,
+				null,
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			File outputFolder = fc.getSelectedFile();			
+			outputFolder = fileChooser.getSelectedFile();			
 			if (outputFolder.exists() && outputFolder.canWrite()) {
 				outputFolderTextField.setText(outputFolder.getAbsolutePath());
-				baseLibraryDirectory = outputFolder;
+				baseDirectory = outputFolder;
 			}
 		}
 	}
 
 	private void convertLibraryForRecursion() {
-		
-		File inputCef = getInputFile();
-		File outputDir = getOutputFolder();
+
 		if(inputCef == null) {
 			MessageDialog.showErrorMsg("Input file not specified.", this);
 			return;
 		}
-		if(outputDir == null) {
+		if(outputFolder == null) {
 			MessageDialog.showErrorMsg("Output folder not specified.", this);
 			return;
 		}		
 		MsLibraryFormat libraryFormat = MsLibraryFormat.CEF;	
-		File outputFile  = Paths.get(outputDir.getAbsolutePath(), 
+		File outputFile  = Paths.get(outputFolder.getAbsolutePath(), 
 				FilenameUtils.getBaseName(inputCef.getName()) + "_" + FIOUtils.getTimestamp() 
 				+ "." + libraryFormat.getFileExtension()).toFile();
 		
@@ -308,7 +290,7 @@ public class ConvertLibraryForRecursionDialog  extends JDialog implements Action
 	public void loadPreferences(Preferences prefs) {
 
 		preferences = prefs;
-		baseLibraryDirectory =  new File(preferences.get(BASE_LIBRARY_DIRECTORY, MRC2ToolBoxCore.libraryDir));
+		baseDirectory =  new File(preferences.get(BASE_LIBRARY_DIRECTORY, MRC2ToolBoxCore.libraryDir));
 	}
 
 	@Override
@@ -319,7 +301,7 @@ public class ConvertLibraryForRecursionDialog  extends JDialog implements Action
 	@Override
 	public void savePreferences() {
 		preferences = Preferences.userRoot().node(PREFS_NODE);
-		preferences.put(BASE_LIBRARY_DIRECTORY, baseLibraryDirectory.getAbsolutePath());
+		preferences.put(BASE_LIBRARY_DIRECTORY, baseDirectory.getAbsolutePath());
 	}
 }
 

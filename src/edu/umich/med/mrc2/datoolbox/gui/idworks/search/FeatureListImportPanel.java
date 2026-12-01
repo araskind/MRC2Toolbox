@@ -33,6 +33,7 @@ import java.io.File;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
@@ -42,16 +43,18 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.EtchedBorder;
 import javax.swing.border.TitledBorder;
+import javax.swing.filechooser.FileFilter;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import org.apache.commons.io.FilenameUtils;
 
@@ -69,7 +72,7 @@ import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.utils.IndeterminateProgressDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.LongUpdateTask;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
@@ -244,17 +247,25 @@ public class FeatureListImportPanel extends JPanel implements ActionListener, Ta
 	
 	private void importLookupFeatureListFromFile() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Text files (TAB-separated)", "txt", "TXT", "tsv", "TSV");
-		fc.addFilter("Comma-separated text files", "csv", "CSV");
-		fc.addFilter("CEF files", "cef", "CEF");
-		fc.setTitle("Read MZ/RT feature list from file");
-		fc.setOpenButtonText("Import feature list from file");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this))) {
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		List<FileFilter>fileFilters = new ArrayList<>();
+		fileFilters.add(new FileNameExtensionFilter("Text files (TAB-separated)", "txt", "TXT", "tsv", "TSV"));
+		fileFilters.add(new FileNameExtensionFilter("Comma-separated text files", "csv", "CSV"));
+		fileFilters.add(new FileNameExtensionFilter("CEF files", "cef", "CEF"));
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Read MZ/RT feature list from file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				fileFilters,
+				false);
+		
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			File inputFile = fc.getSelectedFile();
+			File inputFile = fileChooser.getSelectedFile();
 			baseDirectory = inputFile.getParentFile();
 			importFromFile(inputFile);
 		}

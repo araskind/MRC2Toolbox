@@ -42,6 +42,7 @@ import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
@@ -65,8 +66,9 @@ import edu.umich.med.mrc2.datoolbox.gui.idtlims.dextr.SoftwareSelectorDialog;
 import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.gui.utils.SortedComboBoxModel;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 
 public class DockableAcquisitionMethodDataPanel extends DefaultSingleCDockable 
@@ -467,13 +469,19 @@ public class DockableAcquisitionMethodDataPanel extends DefaultSingleCDockable
 	
 	private void selectMethodFile() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.FilesAndDirectories);
-		fc.setTitle("Select acquisition method file");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select acquisition method file", 
+				JFileChooser.FILES_AND_DIRECTORIES, 
+				false,
+				null,
+				true);
+		if(fileChooser.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			
-			File methodFile = fc.getSelectedFile();
+			File methodFile = fileChooser.getSelectedFile();
 			baseDirectory = methodFile.getParentFile();
 			methodFileTextField.setText(methodFile.getAbsolutePath());
 			if(method == null) {

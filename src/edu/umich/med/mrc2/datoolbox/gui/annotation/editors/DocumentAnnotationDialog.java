@@ -33,6 +33,8 @@ import java.awt.event.KeyEvent;
 import java.io.File;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.prefs.Preferences;
 
 import javax.swing.Icon;
@@ -40,6 +42,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRootPane;
@@ -48,6 +51,8 @@ import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
+import javax.swing.filechooser.FileFilter;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import org.apache.commons.io.FilenameUtils;
 
@@ -57,7 +62,8 @@ import edu.umich.med.mrc2.datoolbox.data.lims.ObjectAnnotation;
 import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
+import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 
 public class DocumentAnnotationDialog extends JDialog implements ActionListener, BackedByPreferences{
@@ -215,22 +221,30 @@ public class DocumentAnnotationDialog extends JDialog implements ActionListener,
 	
 	private void selectLinkedFile() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Word files", "doc", "docx");
-		fc.addFilter("PowerPoint files", "ppt", "pptx");
-		fc.addFilter("Excel files", "xls", "xlsx");
-		fc.addFilter("PDF files", "pdf");
-		fc.addFilter("Image files", "png", "jpg", "jpeg", "tiff", "gif", "bmp");
-		fc.addFilter("SDF structure files", "sdf");
-		fc.addFilter("MOL files", "mol");
-		fc.setTitle("Attach document");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(this)) {
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		Collection<FileFilter>fileFilters = new ArrayList<>();
+		fileFilters.add(new FileNameExtensionFilter("Word files", "doc", "docx"));
+		fileFilters.add(new FileNameExtensionFilter("PowerPoint files", "ppt", "pptx"));
+		fileFilters.add(new FileNameExtensionFilter("Excel files", "xls", "xlsx"));
+		fileFilters.add(new FileNameExtensionFilter("PDF files", "pdf"));
+		fileFilters.add(new FileNameExtensionFilter("Image files", "png", "jpg", "jpeg", "tiff", "gif", "bmp"));
+		fileFilters.add(new FileNameExtensionFilter("SDF structure files", "sdf"));
+		fileFilters.add(new FileNameExtensionFilter("MOL files", "mol"));
+				
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Attach document", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				fileFilters,
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			File inputFile = fc.getSelectedFile();
+			File inputFile = fileChooser.getSelectedFile();
 			baseDirectory = inputFile.getParentFile();
-			sourceFileTextField.setText(fc.getSelectedFile().getAbsolutePath());
+			sourceFileTextField.setText(fileChooser.getSelectedFile().getAbsolutePath());
 			documentTitleTextField.setText(FilenameUtils.getBaseName(inputFile.getName()));
 			
 			Icon ftIcon = GuiUtils.getDocumentFormatIcon(

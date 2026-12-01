@@ -34,6 +34,7 @@ import java.io.File;
 import java.nio.file.Paths;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.prefs.Preferences;
 import java.util.regex.Pattern;
 
@@ -45,6 +46,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -56,6 +58,7 @@ import javax.swing.ListSelectionModel;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -69,7 +72,7 @@ import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskListener;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.io.ReferenceMSMSLibraryExportTask;
@@ -480,45 +483,61 @@ public class ReferenceMSMSLibraryExportDialog extends JDialog implements ActionL
 	
 	private void selectOutputFolder() {
 
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setOpenButtonText("Select");
-		fc.setTitle("Select output directory");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(this)) {
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select output directory", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				false,
+				null,
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			baseDirectory = fc.getSelectedFile();
+			baseDirectory = fileChooser.getSelectedFile();
 			outputFolderTextField.setText(baseDirectory.getAbsolutePath());
 			savePreferences();	
-		}		
+		}	
 	}
 	
 	private void selectOldLogFile() {
 
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Log files", "log", "LOG");
-		fc.setTitle("Select log file");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(this)) {
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select log file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("Log files", "log", "LOG")),
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			File logFile = fc.getSelectedFile();
+			File logFile = fileChooser.getSelectedFile();
 			oldLogFileTextField.setText(logFile.getAbsolutePath());
 			baseDirectory = logFile.getParentFile();
-			savePreferences();	
+			savePreferences();
 		}
 	}
 	
 	private void selectPreviousMspOutputFile() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter(MsLibraryFormat.MSP.getName(), MsLibraryFormat.MSP.getFileExtension());
-		fc.setTitle("Select previous MSP output file");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(this)) {
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select previous MSP output file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter(
+						MsLibraryFormat.MSP.getName(), MsLibraryFormat.MSP.getFileExtension())),
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			File mspFile = fc.getSelectedFile();
+			File mspFile = fileChooser.getSelectedFile();
 			mspTextField.setText(mspFile.getAbsolutePath());
 			baseDirectory = mspFile.getParentFile();
 			savePreferences();	

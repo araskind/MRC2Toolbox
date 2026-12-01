@@ -68,7 +68,7 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.FeatureCollectionManager;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
+import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.project.DataAnalysisProject;
 
 public class MzFrequencyAnalysisResultsDialog extends JFrame implements BackedByPreferences, ActionListener{
@@ -213,7 +213,7 @@ public class MzFrequencyAnalysisResultsDialog extends JFrame implements BackedBy
 		fc.setTitle("Save M/Z Frequency Analysis Results");
 		fc.setMultiSelectionEnabled(false);
 		String defaultFileName = "MzFrequencyAnalysisResults_" + 
-				MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date()) + ".TXT";
+				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".TXT";
 		fc.setDefaultFileName(defaultFileName);	
 		if (fc.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
 			

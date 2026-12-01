@@ -31,10 +31,10 @@ import java.util.Objects;
 import java.util.prefs.Preferences;
 import java.util.stream.Collectors;
 
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.SwingUtilities;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -55,7 +55,7 @@ import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.main.MainWindow;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
@@ -263,16 +263,19 @@ public class WizardWorklistPanel extends IDTrackerDataLoadWizardPanel
 	
 	private File selectRawFilesDirectory() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setTitle("Select folder containing raw data files:");
-		fc.setMultiSelectionEnabled(false);
-		fc.setAllowOverwrite(true);
-		fc.setOpenButtonText("Select folder");
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
 		
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this))) {
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select folder containing raw data files", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				false,
+				null,
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			File rawDataDir = fc.getSelectedFile();
+			File rawDataDir = fileChooser.getSelectedFile();
 			if (rawDataDir.exists()) {
 				baseDirectory = rawDataDir.getParentFile();
 				savePreferences();

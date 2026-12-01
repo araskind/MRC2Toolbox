@@ -600,13 +600,5 @@ public final class BuildInformation {
 		    <artifactId>JSAT</artifactId>
 		    <version>0.1.0-SNAPSHOT</version>
 		</dependency>
-		<!-- https://mvnrepository.com/artifact/org.apache.spark/spark-mllib 
-		<dependency>
-		    <groupId>org.apache.spark</groupId>
-		    <artifactId>spark-mllib_2.13</artifactId>
-		    <version>4.0.0</version>
-		    <scope>provided</scope>
-		</dependency>
-		-->
 	</dependencies>
 </project>

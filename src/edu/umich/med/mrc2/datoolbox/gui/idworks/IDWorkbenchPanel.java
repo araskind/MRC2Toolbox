@@ -199,12 +199,13 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.IndeterminateProgressDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.LongUpdateTask;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MSFeatureBundleDataUpdater;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.FeatureCollectionManager;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.MSMSClusterDataSetManager;
 import edu.umich.med.mrc2.datoolbox.main.RawDataManager;
 import edu.umich.med.mrc2.datoolbox.main.RecentDataManager;
+import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.msmsscore.MSMSSearchParameterSet;
 import edu.umich.med.mrc2.datoolbox.project.DataAnalysisProject;
@@ -3638,27 +3639,27 @@ public class IDWorkbenchPanel extends DockableMRC2ToolboxPanel
 		else
 			toExport = selectedFeatures;
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter(MsLibraryFormat.MSP.getName(), MsLibraryFormat.MSP.getFileExtension());
-		fc.setTitle("Export MSMS features to MSP file:");
-		fc.setMultiSelectionEnabled(false);
-		fc.setSaveButtonText("Export");
-		String defaultFileName = "MSMS_feature_export_" + 
-				MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date()) 
-				+ "." + MsLibraryFormat.MSP.getFileExtension();
-		fc.setDefaultFileName(defaultFileName);
-		
-		if (fc.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
-			
-			File exportFile = fc.getSelectedFile();
-			if(exportFile != null) {
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
 
-				ExtendedMSPExportTask task = 
-						new ExtendedMSPExportTask(toExport, exportFile);
-				task.addTaskListener(this);
-				MRC2ToolBoxCore.getTaskController().addTask(task);
-			}
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Export MSMS features to MSP file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter(
+						MsLibraryFormat.MSP.getName(), MsLibraryFormat.MSP.getFileExtension())),
+				false);
+		String defaultFileName = "MSMS_feature_export_" + 
+				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) 
+				+ "." + MsLibraryFormat.MSP.getFileExtension();
+		fileChooser.setInitialFileName(defaultFileName);
+		if(fileChooser.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
+
+			ExtendedMSPExportTask task = 
+					new ExtendedMSPExportTask(toExport, fileChooser.getSelectedFile());
+			task.addTaskListener(this);
+			MRC2ToolBoxCore.getTaskController().addTask(task);			
 		}
 	}
 	
@@ -3705,20 +3706,24 @@ public class IDWorkbenchPanel extends DockableMRC2ToolboxPanel
 		if(activeMSMSClusterDataSet == null || activeMSMSClusterDataSet.getClusters().isEmpty())
 			return;		
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter(MsLibraryFormat.SIRIUS_MS.getName(), MsLibraryFormat.SIRIUS_MS.getFileExtension());
-		fc.setTitle("Export MSMS features to MSP file:");
-		fc.setMultiSelectionEnabled(false);
-		fc.setSaveButtonText("Export");
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Export MSMS features to SIRIUS MS file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter(
+						MsLibraryFormat.SIRIUS_MS.getName(), MsLibraryFormat.SIRIUS_MS.getFileExtension())),
+				false);
 		String defaultFileName = "MSMS_cluster_export_4SIRIUS_" + 
-				MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date()) 
+				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) 
 				+ "." + MsLibraryFormat.SIRIUS_MS.getFileExtension();
-		fc.setDefaultFileName(defaultFileName);
-		
-		if (fc.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+		fileChooser.setInitialFileName(defaultFileName);
+		if(fileChooser.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			
-			File exportFile = fc.getSelectedFile();
+			File exportFile = fileChooser.getSelectedFile();
 			if(exportFile != null) {
 
 				IDTrackerSiriusMsClusterExportTask task = 

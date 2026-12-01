@@ -32,6 +32,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.io.File;
 import java.nio.file.Paths;
+import java.util.Collections;
 import java.util.Date;
 import java.util.prefs.Preferences;
 
@@ -42,6 +43,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -51,6 +53,7 @@ import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import edu.umich.med.mrc2.datoolbox.data.enums.FeatureSubsetByIdentification;
 import edu.umich.med.mrc2.datoolbox.data.enums.MsLibraryFormat;
@@ -58,8 +61,9 @@ import edu.umich.med.mrc2.datoolbox.data.enums.TableRowSubset;
 import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
+import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 
 public class SiriusDataExportDialog extends JDialog implements ActionListener, BackedByPreferences{
@@ -82,7 +86,7 @@ public class SiriusDataExportDialog extends JDialog implements ActionListener, B
 	public static final String TABLE_ROW_SUBSET = "TABLE_ROW_SUBSET";
 	public static final String FEATURE_SUBSET_BY_ID = "FEATURE_SUBSET_BY_ID";
 	
-	private File outputDir;
+	private File baseDirectory;
 	private JFormattedTextField mzErrorTextField;
 	private JFormattedTextField rtErrorTextField;
 
@@ -264,22 +268,27 @@ public class SiriusDataExportDialog extends JDialog implements ActionListener, B
 	
 	private void selectOutputFile() {
 		
-		JnaFileChooser fc = new JnaFileChooser(outputDir);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter(MsLibraryFormat.SIRIUS_MS.getName(), 
-				MsLibraryFormat.SIRIUS_MS.getFileExtension());
-		fc.setTitle("Export IDTracker data to text file:");
-		fc.setMultiSelectionEnabled(false);
-		fc.setSaveButtonText("Set output file");
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Export IDTracker data to SIRIUS MS file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter(
+						MsLibraryFormat.SIRIUS_MS.getName(), 
+						MsLibraryFormat.SIRIUS_MS.getFileExtension())),
+				false);
 		String defaultFileName = "MSMS_FEATURES_FOR_SIRIUS_INTERPRETATION_" + 
-				MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date()) 
+				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) 
 				+ "." + MsLibraryFormat.SIRIUS_MS.getFileExtension();
-		fc.setDefaultFileName(defaultFileName);	
-		if (fc.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+		fileChooser.setInitialFileName(defaultFileName);
+		if(fileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			File exportFile  = fc.getSelectedFile();
+			File exportFile  = fileChooser.getSelectedFile();
 			outputFilleTextField.setText(exportFile.getAbsolutePath());
-			outputDir = exportFile.getParentFile();
+			baseDirectory = exportFile.getParentFile();
 			savePreferences();
 		}
 	}
@@ -332,7 +341,7 @@ public class SiriusDataExportDialog extends JDialog implements ActionListener, B
 						FeatureSubsetByIdentification.ALL.name()));		
 		idFilterComboBox.setSelectedItem(idSubset);
 		
-		outputDir = Paths.get(preferences.get(OUTPUT_DIR, MRC2ToolBoxCore.dataDir + File.separator + "Sirius")).toFile();
+		baseDirectory = Paths.get(preferences.get(OUTPUT_DIR, MRC2ToolBoxCore.dataDir + File.separator + "Sirius")).toFile();
 	}
 
 	@Override
@@ -354,7 +363,7 @@ public class SiriusDataExportDialog extends JDialog implements ActionListener, B
 				(FeatureSubsetByIdentification)idFilterComboBox.getSelectedItem();
 		preferences.put(FEATURE_SUBSET_BY_ID, idSubset.name());
 		
-		if(outputDir != null)
-			preferences.put(OUTPUT_DIR, outputDir.getAbsolutePath());
+		if(baseDirectory != null)
+			preferences.put(OUTPUT_DIR, baseDirectory.getAbsolutePath());
 	}
 }

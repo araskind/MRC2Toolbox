@@ -31,6 +31,7 @@ import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 import java.io.File;
 import java.io.IOException;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -44,12 +45,13 @@ import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import org.apache.commons.lang.StringUtils;
 import org.openscience.cdk.exception.CDKException;
@@ -63,7 +65,9 @@ import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.IndeterminateProgressDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.LongUpdateTask;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
+import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
+import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.utils.ChemInfoUtils;
 import edu.umich.med.mrc2.datoolbox.utils.DelimitedTextParser;
@@ -112,7 +116,7 @@ public class CompoundIdFilterDefinitionPanel extends JPanel
 		controlsPanel.add(lblNewLabel_2, gbc_lblNewLabel_2);
 		
 		String newFilterName = "New compound filter " + 
-		MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date());;
+		DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());;
 		filterNameTextField = new JTextField(newFilterName);
 		GridBagConstraints gbc_filterNameTextField = new GridBagConstraints();
 		gbc_filterNameTextField.gridwidth = 2;
@@ -269,17 +273,20 @@ public class CompoundIdFilterDefinitionPanel extends JPanel
 	}
 	
 	private void selectInputFile() {
-		// TODO Auto-generated method stub
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Text files", "txt", "TXT");
-		fc.setTitle("Import filter components from text file:");
-		fc.setMultiSelectionEnabled(false);
-		fc.setSaveButtonText("Set output file");
 
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this))) {
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Import filter components from text file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT")),
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			File inputFile  = fc.getSelectedFile();
+			File inputFile  = fileChooser.getSelectedFile();
 			inputFileTextField.setText(inputFile.getAbsolutePath());
 			baseDirectory = inputFile.getParentFile();
 			processInputFile(inputFile);

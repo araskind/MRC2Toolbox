@@ -33,12 +33,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Date;
+import java.util.List;
 import java.util.Vector;
 import java.util.prefs.Preferences;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JFileChooser;
 import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -46,6 +48,8 @@ import javax.swing.JTextField;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
+import javax.swing.filechooser.FileFilter;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import org.apache.commons.lang3.math.NumberUtils;
 
@@ -54,7 +58,7 @@ import edu.umich.med.mrc2.datoolbox.data.enums.MassErrorType;
 import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.utils.BasicDialogWithPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.FormUtils;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
@@ -267,15 +271,23 @@ public class FilterFeaturesByMzRtListDialog extends BasicDialogWithPreferences {
 	
 	private void selectMZRTListFile() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setTitle("Select targeted data file (plain text)");
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Text files (TAB-separated)", "txt", "TXT", "tsv", "TSV");
-		fc.addFilter("CSV files (Comma-separated)", "csv", "CSV");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(this)) {
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		List<FileFilter>fileFilters = new ArrayList<>();
+		fileFilters.add(new FileNameExtensionFilter("Text files", "txt", "TXT", "tsv", "TSV"));
+		fileFilters.add(new FileNameExtensionFilter("CSV files (Comma-separated)", "csv", "CSV"));
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Export metabolomics experiment data to text file:", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				fileFilters,
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			inputFile = fc.getSelectedFile();
+			inputFile = fileChooser.getSelectedFile();
 			inputFileTextField.setText(inputFile.getAbsolutePath());
 			populateColumnSelector();
 		}

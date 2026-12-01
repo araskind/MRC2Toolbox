@@ -25,9 +25,12 @@ import java.io.File;
 import java.io.IOException;
 import java.lang.ProcessBuilder.Redirect;
 import java.nio.file.Paths;
+import java.util.List;
 
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.FilenameUtils;
+import org.jdom2.Document;
+import org.jdom2.Element;
 
 import edu.umich.med.mrc2.datoolbox.gui.automator.AutomatorPanel;
 import edu.umich.med.mrc2.datoolbox.gui.main.PanelList;
@@ -35,6 +38,7 @@ import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.Task;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskStatus;
+import edu.umich.med.mrc2.datoolbox.utils.XmlUtils;
 
 public class QualAutomationDataProcessingTask extends AbstractTask {
 
@@ -115,6 +119,8 @@ public class QualAutomationDataProcessingTask extends AbstractTask {
 				File cefOut = new File(FilenameUtils.removeExtension(dataFile.getAbsolutePath()) + ".cef");
 				if (cefOut.exists()) {
 					
+					removeFullSpectraElements(cefOut);
+					
 					if(logFile.exists())
 						logFile.delete();
 					
@@ -128,13 +134,32 @@ public class QualAutomationDataProcessingTask extends AbstractTask {
 			} else {
 				automatorPanel.addTaskToRerunQueue(this.cloneTask());
 				setStatus(TaskStatus.ERROR);
-return;
-
 			}
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
+	}
+	
+	private void removeFullSpectraElements(File cefOut) {
+
+		taskDescription = "Removing complete MS1 scans from " + cefOut.getName();
+		Document cefDocument = XmlUtils.readXmlFile(cefOut);
+		List<Element>compoundNodes = 
+				cefDocument.getRootElement().getChild("CompoundList").getChildren("Compound");
+		total = compoundNodes.size();
+		processed = 0;
+		for(Element compoundNode : compoundNodes) {
+			
+			List<Element>spectra = compoundNode.getChildren("Spectrum");
+			for(Element spectrum : spectra) {
+				if(spectrum.getAttributeValue("type").equals("TOF-MS1"))
+					compoundNode.removeContent(spectrum);
+				
+				processed++;
+			}
+		}
+		XmlUtils.writePrettyPrintXMLtoFile(cefDocument, cefOut);
 	}
 	
 	private void cleanResultsDirectory() {

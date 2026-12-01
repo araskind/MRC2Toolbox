@@ -40,6 +40,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.prefs.Preferences;
@@ -50,6 +51,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -57,7 +59,6 @@ import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.filechooser.FileFilter;
@@ -77,11 +78,12 @@ import edu.umich.med.mrc2.datoolbox.gui.main.MainWindow;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.gui.utils.TableClipboardKeyAdapter;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
 import edu.umich.med.mrc2.datoolbox.gui.worklist.WorklistTable;
 import edu.umich.med.mrc2.datoolbox.gui.worklist.WorklistTableModel;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
+import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskEvent;
@@ -405,15 +407,19 @@ public class FileToolsDialog extends JDialog
 	
 	private void selectRawDataDirectory() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setTitle("Select directory containing raw data files to compress:");
-		fc.setOpenButtonText("Select folder");
-		fc.setMultiSelectionEnabled(false);
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
 		
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select directory containing raw data files to compress", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				false,
+				null,
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			File inputFile = fc.getSelectedFile();
+			File inputFile = fileChooser.getSelectedFile();
 			baseDirectory = inputFile.getParentFile();
 			rawDataDirTextField.setText(inputFile.getAbsolutePath());
 			savePreferences();
@@ -422,15 +428,19 @@ public class FileToolsDialog extends JDialog
 	
 	private void selectZIPDestinationDirectory() {
 		
-		JnaFileChooser fc = new JnaFileChooser(zipBaseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setTitle("Select detination directory for compressed raw data files:");
-		fc.setOpenButtonText("Select folder");
-		fc.setMultiSelectionEnabled(false);
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
 		
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select detination directory for compressed raw data files", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				false,
+				null,
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			File inputFile = fc.getSelectedFile();
+			File inputFile = fileChooser.getSelectedFile();
 			zipBaseDirectory = inputFile.getParentFile();
 			zipDirTextField.setText(inputFile.getAbsolutePath());
 			savePreferences();
@@ -485,18 +495,22 @@ public class FileToolsDialog extends JDialog
 		if(worklistString == null || worklistString.isEmpty())
 			return;
 
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Text files", "txt", "TXT");
-		fc.setTitle("Save assay worklist to file:");
-		fc.setMultiSelectionEnabled(false);
-		String defaultFileName = "EXTRACTED_WORKLIST_" + 
-				MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date()) + ".txt";
-		fc.setDefaultFileName(defaultFileName);
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
 		
-		if (fc.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Save assay worklist to file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT")),
+				false);
+		String defaultFileName = "EXTRACTED_WORKLIST_" + 
+				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".txt";
+		fileChooser.setInitialFileName(defaultFileName);
+		if(fileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			File outputFile = fc.getSelectedFile();
+			File outputFile = fileChooser.getSelectedFile();
 			baseDirectory = outputFile.getParentFile();
 			outputFile = FIOUtils.changeExtension(outputFile, "txt") ;
 			Path outputPath = Paths.get(outputFile.getAbsolutePath());
@@ -514,13 +528,18 @@ public class FileToolsDialog extends JDialog
 
 	private File selectRawFilesDirectory() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setTitle("Select directory containing raw data files:");
-		fc.setOpenButtonText("Select folder");
-		fc.setMultiSelectionEnabled(false);		
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane())))	{	
-			baseDirectory = fc.getSelectedFile();
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select directory containing raw data files", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				false,
+				null,
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
+			baseDirectory = fileChooser.getSelectedFile();
 			savePreferences();
 			return baseDirectory;
 		}
@@ -550,15 +569,19 @@ public class FileToolsDialog extends JDialog
 	
 	private void selectRawDataFolderForCleanup() {
 	
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setTitle("Select directory containing raw data files:");
-		fc.setOpenButtonText("Select folder");
-		fc.setMultiSelectionEnabled(false);
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
 		
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select directory containing raw data files", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				false,
+				null,
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			File inputFile = fc.getSelectedFile();
+			File inputFile = fileChooser.getSelectedFile();
 			baseDirectory = inputFile.getParentFile();
 			rawDataFolderForCleanupTextField.setText(inputFile.getAbsolutePath());
 			savePreferences();

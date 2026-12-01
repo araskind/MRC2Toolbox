@@ -37,6 +37,7 @@ import java.util.stream.Collectors;
 
 import javax.swing.Icon;
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
@@ -45,7 +46,7 @@ import bibliothek.gui.dock.common.DefaultSingleCDockable;
 import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 import edu.umich.med.mrc2.datoolbox.utils.TextUtils;
@@ -271,19 +272,23 @@ public class DockableInputFilesPanel extends DefaultSingleCDockable
 	
 	private void selectRawDataFolder(String command) {
 		
-		JnaFileChooser fc = new JnaFileChooser();
+		File currentDir = null;
 		if (command.equals(MainActionCommands.BROWSE_FOR_POSITIVE_MODE_RAW_DATA_FOLDER.getName()))
-			fc.setCurrentDirectory(positiveModeBaseDirectory.getAbsolutePath());
+			currentDir  = positiveModeBaseDirectory;
 		
 		if (command.equals(MainActionCommands.BROWSE_FOR_NEGATIVE_MODE_RAW_DATA_FOLDER.getName()))
-			fc.setCurrentDirectory(negativeModeBaseDirectory.getAbsolutePath());
+			currentDir  = negativeModeBaseDirectory;
 		
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setTitle("Select folder containing data files:");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				currentDir, 
+				"Select folder containing data files", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				false,
+				null,
+				false);
+		if(fileChooser.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			
-			File dataFolder = fc.getSelectedFile();
+			File dataFolder = fileChooser.getSelectedFile();
 			if (command.equals(MainActionCommands.BROWSE_FOR_POSITIVE_MODE_RAW_DATA_FOLDER.getName())) {
 				positiveModeFolderTextField.setText(dataFolder.getAbsolutePath());
 				positiveModeBaseDirectory = dataFolder.getParentFile();

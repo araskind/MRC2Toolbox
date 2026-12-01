@@ -41,10 +41,12 @@ import java.util.stream.Collectors;
 
 import javax.swing.DefaultListSelectionModel;
 import javax.swing.Icon;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import org.apache.commons.lang.math.NumberUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -126,7 +128,7 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.InfoDialogType;
 import edu.umich.med.mrc2.datoolbox.gui.utils.InformationDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.LongUpdateTask;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
@@ -1426,27 +1428,21 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 			if(res != JOptionPane.YES_OPTION) 
 				return;
 		}
-
-		JnaFileChooser fc = new JnaFileChooser(currentExperiment.getDataDirectory());
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.setMultiSelectionEnabled(false);
-		fc.addFilter("Excel files", "xlsx", "XLSX");
-		fc.setTitle("Import binner annotations from file:");
-		fc.setMultiSelectionEnabled(false);
-		fc.setOpenButtonText("Select Binner output file");
-
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
-
-			File binnerResultsFile = fc.getSelectedFile();
-			if(binnerResultsFile!= null) {
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				currentExperiment.getDataDirectory(), 
+				"Import binner annotations from file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("Excel files", "xlsx", "XLSX")),
+				false);
+		if(fileChooser.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 				
-				ImportBinnerAnnotationsForUntargetedDataTask task = 
-						new ImportBinnerAnnotationsForUntargetedDataTask(
-								binnerResultsFile, currentExperiment, activeDataPipeline);
+			ImportBinnerAnnotationsForUntargetedDataTask task = 
+					new ImportBinnerAnnotationsForUntargetedDataTask(
+							fileChooser.getSelectedFile(), currentExperiment, activeDataPipeline);
 
-				task.addTaskListener(this);
-				MRC2ToolBoxCore.getTaskController().addTask(task);
-			}
+			task.addTaskListener(this);
+			MRC2ToolBoxCore.getTaskController().addTask(task);		
 		}	
 	}
 	
@@ -1459,7 +1455,7 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 			if(res == JOptionPane.YES_OPTION) {
 				
 				currentExperiment.getMsFeaturesForDataPipeline(activeDataPipeline).
-					stream().forEach(f -> f.setBinnerAnnotation(null));
+					forEach(f -> f.setBinnerAnnotation(null));
 				resetFeatureTable();
 			}
 		}
@@ -2477,42 +2473,36 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 		if(activeMsFeatureSet == null || activeMsFeatureSet.getFeatures().isEmpty() 
 				|| activeDataPipeline == null)
 			return;
-		
-		currentExperiment.getExportsDirectory();
-		
-		File exportFile = null;
-		JnaFileChooser fc = new JnaFileChooser(currentExperiment.getExportsDirectory());
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Text files", "txt", "TXT");
-		fc.setTitle("Export metabolomics experiment data to text file:");
-		fc.setMultiSelectionEnabled(false);
-		fc.setSaveButtonText("Export data");
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				currentExperiment.getExportsDirectory(), 
+				"Export statistics for active feature set", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT")),
+				false);
 		String defaultFileName = FIOUtils.createFileNameForDataExportType(
 				MainActionCommands.EXPORT_FEATURE_STATISTICS_COMMAND);
-		fc.setDefaultFileName(defaultFileName);	
-		if (fc.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
-						
-			exportFile = fc.getSelectedFile();
-		}	
-		if(exportFile == null)
-			return;
+		fileChooser.setInitialFileName(defaultFileName);
+		if(fileChooser.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			
-		DataExportTask det = new DataExportTask(
-				currentExperiment,
-				activeDataPipeline,
-				exportFile,
-				MainActionCommands.EXPORT_FEATURE_STATISTICS_COMMAND,
-				MissingExportType.AS_MISSING,
-				false,
-				1000.0d,
-				0.0d,
-				DataExportFields.DATA_FILE,
-				false,
-				true,
-				false);
-		det.setMsFeatureSet4export(activeMsFeatureSet.getFeatures());
-		det.addTaskListener(this);
-		MRC2ToolBoxCore.getTaskController().addTask(det);		
+			DataExportTask det = new DataExportTask(
+					currentExperiment,
+					activeDataPipeline,
+					fileChooser.getSelectedFile(),
+					MainActionCommands.EXPORT_FEATURE_STATISTICS_COMMAND,
+					MissingExportType.AS_MISSING,
+					false,
+					1000.0d,
+					0.0d,
+					DataExportFields.DATA_FILE,
+					false,
+					true,
+					false);
+			det.setMsFeatureSet4export(activeMsFeatureSet.getFeatures());
+			det.addTaskListener(this);
+			MRC2ToolBoxCore.getTaskController().addTask(det);	
+		}	
 	}
 	
 	public void loadCompleteDataSetForActivedataPipeline() {

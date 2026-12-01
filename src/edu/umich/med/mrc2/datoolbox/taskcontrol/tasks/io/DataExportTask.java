@@ -701,8 +701,9 @@ public class DataExportTask extends AbstractTask {
 				else {
 					System.out.println(df.getName());
 				}
-				String valueString = Double.toString(value).replaceAll(doubleValueCleanupString, " ");
-
+				
+				//String valueString = Double.toString(value).replaceAll(doubleValueCleanupString, " ");
+				String valueString = peakAreaFormat.format(value); 
 				if (Precision.equals(value, 0.0d, Precision.EPSILON)) {
 
 					valueString = "0.0";
@@ -809,14 +810,16 @@ public class DataExportTask extends AbstractTask {
 			header[columnCount] = val.getName();
 			columnCount++;
 		}
-		metadataColumnCount = QCANVASInputField.values().length;			
+		metadataColumnCount = QCANVASInputField.values().length - 1;			
 		for(String columnName : columnList) {
 			
 			if(replaceSpecialCharacters)
-				header[++columnCount] = 
+				header[columnCount] = 
 					columnName.replaceAll(FIOUtils.punctuationReplacementPattern, "-");
 			else
-				header[++columnCount] = columnName;
+				header[columnCount] = columnName;
+			
+			columnCount++;
 		}
 		return header;
 	}

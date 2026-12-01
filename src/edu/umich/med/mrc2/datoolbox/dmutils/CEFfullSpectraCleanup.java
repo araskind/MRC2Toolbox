@@ -35,7 +35,7 @@ public class CEFfullSpectraCleanup {
 
 	public static void main(String[] args) {
 
-		File ceFolder = new File("Y:\\_QUALTMP\\EX01617\\IONP-NEG\\BATCH01");
+		File ceFolder = new File("\\\\UHMETBRESPR3.umhs.med.umich.edu\\Data\\_QUALTMP\\EX01617\\IONP-NEG\\BATCH02");
 		cleanCefFiles(ceFolder);
 	}
 	

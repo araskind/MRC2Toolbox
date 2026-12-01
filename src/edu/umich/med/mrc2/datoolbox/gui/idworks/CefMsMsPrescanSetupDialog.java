@@ -31,6 +31,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.io.File;
 import java.nio.file.Paths;
+import java.util.Collections;
 import java.util.Date;
 import java.util.prefs.Preferences;
 
@@ -39,6 +40,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRootPane;
@@ -47,13 +49,14 @@ import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
+import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 
 public class CefMsMsPrescanSetupDialog extends JDialog
 	implements ActionListener, BackedByPreferences{
@@ -196,33 +199,41 @@ public class CefMsMsPrescanSetupDialog extends JDialog
 
 	private void selectCPDoutFile() {
 
-		JnaFileChooser fc = new JnaFileChooser(cpdFileParentDir);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Text files", "txt", "TXT");
-		fc.setTitle("Set log file:");
-		fc.setSaveButtonText("Set log file");
-		fc.setMultiSelectionEnabled(false);
+		if(cpdFileParentDir == null || !cpdFileParentDir.exists())
+			cpdFileParentDir = new File(MRC2ToolBoxCore.tmpDir);
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				cpdFileParentDir, 
+				"Set log file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT")),
+				false);
 		String defaultFileName = "missingCompounds_" + 
-				MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date()) + ".txt";
-		fc.setDefaultFileName(defaultFileName);		
-		if (fc.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {			
-			missingCompoundsFileTextField.setText(fc.getSelectedFile().getAbsolutePath());
+				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".txt";
+		fileChooser.setInitialFileName(defaultFileName);
+		if(fileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
+			
+			missingCompoundsFileTextField.setText(fileChooser.getSelectedFile().getAbsolutePath());
 			savePreferences();
 		}
 	}
 
 	private void selectCEFDir() {
 		
-		JnaFileChooser fc = new JnaFileChooser(cefParentDir);
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setTitle("Select folder containing CEF files:");
-		fc.setMultiSelectionEnabled(false);
-		fc.setAllowOverwrite(true);
-		fc.setOpenButtonText("Select folder");
+		if(cefParentDir == null || !cefParentDir.exists())
+			cefParentDir = new File(MRC2ToolBoxCore.tmpDir);
 		
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this))) {
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				cefParentDir, 
+				"Select folder containing CEF files", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				false,
+				null,
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			cefFolderTextField.setText(fc.getSelectedFile().getAbsolutePath());
+			cefFolderTextField.setText(fileChooser.getSelectedFile().getAbsolutePath());
 			missingCompoundsFileTextField.setText(cefFolderTextField.getText() + File.separator + "missingCompounds.txt");
 			savePreferences();
 		}

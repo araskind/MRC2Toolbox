@@ -39,6 +39,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -47,7 +48,6 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.prefs.Preferences;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
@@ -55,6 +55,7 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -67,6 +68,7 @@ import javax.swing.WindowConstants;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.FilenameUtils;
@@ -108,7 +110,7 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.InfoDialogType;
 import edu.umich.med.mrc2.datoolbox.gui.utils.InformationDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.LongUpdateTask;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.project.DataAnalysisProject;
@@ -875,8 +877,7 @@ public class MultiFileDataImportDialog extends JDialog
 		List<String> unmatched = 
 				objectsToImport.stream().
 				filter(o -> Objects.isNull(o.getSample())).
-				map(o -> o.getDataFile().getName()).
-				collect(Collectors.toList());
+				map(o -> o.getDataFile().getName()).toList();
 
 		if(!unmatched.isEmpty())
 			dataValidationErrors.add("Not all files matched to samples:\n" +
@@ -895,15 +896,20 @@ public class MultiFileDataImportDialog extends JDialog
 					+ "Adding individual CEF files to this data analysis pipeline is not supported.", 
 					this);
 			return;
-		}		
-		JnaFileChooser fc = new JnaFileChooser(dataFileDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("CEF files", "cef", "CEF");
-		fc.setTitle("Select CEF files for the samples");
-		fc.setMultiSelectionEnabled(true);
-		if (fc.showOpenDialog(this)) {
+		}
+		if(dataFileDirectory == null || !dataFileDirectory.exists())
+			dataFileDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				dataFileDirectory, 
+				"Select CEF files for the samples", 
+				JFileChooser.FILES_ONLY, 
+				true,
+				Collections.singleton(new FileNameExtensionFilter("CEF files", "cef", "CEF")),
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			File[] dataFiles = fc.getSelectedFiles();
+			File[] dataFiles = fileChooser.getSelectedFiles();
 			if(dataFiles.length == 0)
 				return;			
 		
@@ -921,7 +927,7 @@ public class MultiFileDataImportDialog extends JDialog
 					return;
 				else
 					addResultsToNewPipeline(newDataPipeline, dataFiles);					
-			}				
+			}
 		}
 	}
 	
@@ -956,14 +962,19 @@ public class MultiFileDataImportDialog extends JDialog
 		if(!getNewDataPipeline())
 			return;
 		
-		JnaFileChooser fc = new JnaFileChooser(dataFileDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("ProFinder archive files", "pfa", "PFA");
-		fc.setTitle("Select ProFinder archive file");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(this)) {
+		if(dataFileDirectory == null || !dataFileDirectory.exists())
+			dataFileDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				dataFileDirectory, 
+				"Select ProFinder archive file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("ProFinder archive files", "pfa", "PFA")),
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			File pfaFile = fc.getSelectedFile();
+			File pfaFile = fileChooser.getSelectedFile();
 			dataFileDirectory = pfaFile.getParentFile();
 			savePreferences();	
 
@@ -981,17 +992,22 @@ public class MultiFileDataImportDialog extends JDialog
 		if(existingDataPipeline != null)
 			return;
 		
-		JnaFileChooser fc = new JnaFileChooser(baseLibraryDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("CEF files", "cef", "CEF");
-		fc.setTitle("Select library CEF file");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(this)) {
+		if(baseLibraryDirectory == null || !baseLibraryDirectory.exists())
+			baseLibraryDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseLibraryDirectory, 
+				"Select library CEF file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("CEF files", "cef", "CEF")),
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			libraryFile = fc.getSelectedFile();
+			libraryFile = fileChooser.getSelectedFile();
 			libraryTextField.setText(libraryFile.getPath());
 			baseLibraryDirectory = libraryFile.getParentFile();
-			savePreferences();	
+			savePreferences();
 		}
 	}
 	
@@ -1006,24 +1022,29 @@ public class MultiFileDataImportDialog extends JDialog
 		if(!getNewDataPipeline())
 			return;
 		
-		JnaFileChooser fc = new JnaFileChooser(baseLibraryDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("CSV files", "csv", "CSV");
+		if(baseLibraryDirectory == null || !baseLibraryDirectory.exists())
+			baseLibraryDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		String title = "Select simple ProFinder CSV export file";
 		if(detailed)
-			fc.setTitle("Select detailed ProFinder CSV export file");
-		else
-			fc.setTitle("Select simple ProFinder CSV export file");
+			title = "Select detailed ProFinder CSV export file";
 		
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(this)) {
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseLibraryDirectory, 
+				title, 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("CSV files", "csv", "CSV")),
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
 			if(detailed) {
-				detailedProFinderFile = fc.getSelectedFile();
+				detailedProFinderFile = fileChooser.getSelectedFile();
 				detailedProFinderFileTextField.setText(detailedProFinderFile.getPath());
 				baseLibraryDirectory = detailedProFinderFile.getParentFile();
 			}
 			else {
-				libraryFile = fc.getSelectedFile();
+				libraryFile = fileChooser.getSelectedFile();
 				libraryTextField.setText(libraryFile.getPath());
 				baseLibraryDirectory = libraryFile.getParentFile();
 			}
@@ -1097,16 +1118,21 @@ public class MultiFileDataImportDialog extends JDialog
 		
 	public void selectDesignFile() {
 
-		JnaFileChooser fc = new JnaFileChooser(baseDesignDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Text files", "txt", "TXT", "tsv", "TSV");
-		fc.setTitle("Select experiment design file");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(this)) {
+		if(baseDesignDirectory == null || !baseDesignDirectory.exists())
+			baseDesignDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDesignDirectory, 
+				"Select experiment design file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT", "tsv", "TSV")),
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			File designFile = fc.getSelectedFile();
+			File designFile = fileChooser.getSelectedFile();
 			baseDesignDirectory = designFile.getParentFile();
-			savePreferences();	
+			savePreferences();
 			
 			//	TODO read design
 		}

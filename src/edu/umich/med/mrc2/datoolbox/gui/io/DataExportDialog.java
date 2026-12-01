@@ -33,10 +33,10 @@ import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 import java.awt.event.KeyEvent;
 import java.io.File;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.prefs.Preferences;
 import java.util.stream.Collectors;
 
@@ -48,6 +48,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRootPane;
@@ -70,9 +71,8 @@ import edu.umich.med.mrc2.datoolbox.gui.main.MainWindow;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.project.DataAnalysisProject;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskEvent;
@@ -118,7 +118,6 @@ public class DataExportDialog extends JDialog
 	private JComboBox<MainActionCommands> exportTypeComboBox;
 	private JComboBox<MissingExportType> missingTypeComboBox;
 	private JComboBox<DataExportFields> namingComboBox;
-	private FileNameExtensionFilter txtFilter;
 	private JCheckBox exportManifestCheckBox;	
 	private JCheckBox replaceSpecCharsCheckBox;
 	private JCheckBox useBinnerAnnotationsCheckBox;
@@ -134,13 +133,12 @@ public class DataExportDialog extends JDialog
 	}
 	
 	public DataExportDialog(MainActionCommands exportType) {
-
-		super();
 		
 		if(!Arrays.asList(exportTypes).contains(exportType)) {
 			throw new InvalidArgumentException(
 					"Invalid export type \"" + exportType.getName() +"\"");
 		}
+		super();
 		setPreferredSize(new Dimension(500, 250));
 		setIconImage(((ImageIcon) exportIcon).getImage());
 		DataAnalysisProject currentProject = 
@@ -284,30 +282,9 @@ public class DataExportDialog extends JDialog
 
 	@Override
 	public void actionPerformed(ActionEvent event) {
-
-		String command = event.getActionCommand();
-		if(command.equals(MainActionCommands.SELECT_DATA_EXPORT_FILE_COMMAND.getName())) 
-			selectExportFile();
 		
-		if(command.equals(MainActionCommands.EXPORT_RESULTS_COMMAND.getName())) 
+		if(event.getActionCommand().equals(MainActionCommands.EXPORT_RESULTS_COMMAND.getName())) 
 			exportData();
-	}
-	
-	private void selectExportFile() {
-		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Text files", "txt", "TXT");
-		fc.setTitle("Export IDTracker data to text file:");
-		fc.setMultiSelectionEnabled(false);
-		fc.setSaveButtonText("Write export file");
-		String defaultFileName = FIOUtils.createFileNameForDataExportType(getExportType());
-		fc.setDefaultFileName(defaultFileName);	
-		if (fc.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
-						
-			File exportFile  = fc.getSelectedFile();
-			baseDirectory = exportFile.getParentFile();
-		}
 	}
 	
 	public boolean useBinnerAnnotations() {
@@ -329,26 +306,22 @@ public class DataExportDialog extends JDialog
 	private void exportData() {
 		
 		exportFile = null;
-		File currentDir = baseDirectory;		
-		try {
-			currentDir = baseDirectory.getCanonicalFile();
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		JnaFileChooser fc = new JnaFileChooser(currentDir);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Text files", "txt", "TXT");
-		fc.setTitle("Export metabolomics experiment data to text file:");
-		fc.setMultiSelectionEnabled(false);
-		fc.setSaveButtonText("Export data");
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);	
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+	    		"Export metabolomics experiment data to text file:", 
+	    		JFileChooser.FILES_ONLY, 
+	    		false,
+	    		Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT")),
+	    		false);
 		String defaultFileName = FIOUtils.createFileNameForDataExportType(getExportType());
-		fc.setDefaultFileName(defaultFileName);	
-		if (fc.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
-						
-			exportFile = fc.getSelectedFile();
+		fileChooser.setInitialFileName(defaultFileName);			
+		if(fileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
+			exportFile = fileChooser.getSelectedFile();
 			baseDirectory = exportFile.getParentFile();
-		}	
+		}
 		if(exportFile == null)
 			return;
 		

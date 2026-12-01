@@ -33,6 +33,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -44,9 +45,12 @@ import java.util.stream.Collectors;
 
 import javax.swing.Icon;
 import javax.swing.JCheckBoxMenuItem;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ListSelectionEvent;
+import javax.swing.filechooser.FileFilter;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import org.apache.commons.lang3.StringUtils;
 import org.openscience.cdk.DefaultChemObjectBuilder;
@@ -84,7 +88,7 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.InfoDialogType;
 import edu.umich.med.mrc2.datoolbox.gui.utils.InformationDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.LongUpdateTask;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
@@ -260,16 +264,24 @@ public class MsLibraryPanel extends DockableMRC2ToolboxPanel implements ItemList
 
 	private void prescanLibraryForImportAgainstCompoundDatabase() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("CEF files", "cef", "CEF");
-		fc.addFilter("Library Editor files", "xml", "XML");	
-		fc.addFilter("TAB-separated text files", "txt", "TXT", "tsv", "TSV");
-		fc.setTitle("Select library file to scan");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {		
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
 
-			File inputFile = fc.getSelectedFile();
+		List<FileFilter>fileFilters = new ArrayList<>();		
+		fileFilters.add(new FileNameExtensionFilter("CEF files", "cef", "CEF"));
+		fileFilters.add(new FileNameExtensionFilter("Library Editor files", "xml", "XML"));
+		fileFilters.add(new FileNameExtensionFilter("TAB-separated text files", "txt", "TXT", "tsv", "TSV"));
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select library file to scan", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				fileFilters,
+				false);
+		if(fileChooser.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
+			
+			File inputFile = fileChooser.getSelectedFile();
 			baseDirectory = inputFile.getParentFile();
 			
 			//	TODO Agilent Library Editor files
@@ -916,13 +928,20 @@ public class MsLibraryPanel extends DockableMRC2ToolboxPanel implements ItemList
 	
 	private void importIDTrackerLibrary() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter(MsLibraryFormat.IDTRACKER.getName(), MsLibraryFormat.IDTRACKER.getFileExtension());
-		fc.setTitle("Select library file to import");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane())))			
-			importIdTrackerLibraryFromFile(fc.getSelectedFile());	
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select library file to import", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter(
+						MsLibraryFormat.IDTRACKER.getName(), MsLibraryFormat.IDTRACKER.getFileExtension())),
+				false);
+		if(fileChooser.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
+			importIdTrackerLibraryFromFile(fileChooser.getSelectedFile());	
+		}
 	}
 
 	private void importIdTrackerLibraryFromFile(File selectedFile) {

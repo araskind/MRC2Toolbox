@@ -91,6 +91,7 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.ReferenceSamplesManager;
+import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.project.DataAnalysisProject;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
@@ -230,7 +231,7 @@ public class ManifestGenerationDialog extends JDialog
 		fc.setTitle("Save namifest to file:");
 		fc.setMultiSelectionEnabled(false);
 		String defaultFileName = currentExperiment.getName() + "_" + getMsMode() + "_MANIFEST_"
-				+ MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date()) + ".txt";
+				+ DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".txt";
 		fc.setDefaultFileName(defaultFileName);
 		
 		if (fc.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {

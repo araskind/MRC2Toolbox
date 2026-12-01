@@ -31,6 +31,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.io.File;
+import java.util.Collections;
 import java.util.prefs.Preferences;
 
 import javax.swing.Icon;
@@ -38,6 +39,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -51,6 +53,7 @@ import javax.swing.WindowConstants;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import edu.umich.med.mrc2.datoolbox.data.lims.DataPipeline;
 import edu.umich.med.mrc2.datoolbox.gui.expsetup.dpl.DataPipelineDefinitionPanel;
@@ -58,7 +61,7 @@ import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 
@@ -74,7 +77,7 @@ public class TextDataImportDialog extends JDialog
 
 	private Preferences preferences;
 	private File baseLibraryDirectory;
-	private File dataFileDirectory;
+	private File baseDirectory;
 	private JTextField libraryTextField;
 	private JButton importDataButton;
 
@@ -224,30 +227,40 @@ public class TextDataImportDialog extends JDialog
 					+ "please delete them first and then re-upload.", 
 					this);
 			return;
-		}			
-		JnaFileChooser fc = new JnaFileChooser(dataFileDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Text files", "txt", "tsv", "TXT", "TSV");
-		fc.setTitle("Select data file");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(this)) {
+		}	
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select data file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "tsv", "TXT", "TSV")),
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			dataFile = fc.getSelectedFile();
-			dataFileDirectory = dataFile.getParentFile();
+			dataFile = fileChooser.getSelectedFile();
+			baseDirectory = dataFile.getParentFile();
 			savePreferences();
 		}
 	}
 
 	private void selectLibraryFile() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseLibraryDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("CEF files", "cef", "CEF");
-		fc.setTitle("Select library file");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(this)) {
+		if(baseLibraryDirectory == null || !baseLibraryDirectory.exists())
+			baseLibraryDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseLibraryDirectory, 
+				"Select library file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("CEF files", "cef", "CEF")),
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			libraryFile = fc.getSelectedFile();
+			libraryFile = fileChooser.getSelectedFile();
 			libraryTextField.setText(libraryFile.getPath());
 			baseLibraryDirectory = libraryFile.getParentFile();
 			savePreferences();
@@ -270,7 +283,7 @@ public class TextDataImportDialog extends JDialog
 		baseLibraryDirectory =  
 				new File(preferences.get(BASE_LIBRARY_DIRECTORY, 
 						MRC2ToolBoxConfiguration.getDefaultDataDirectory()));
-		dataFileDirectory =  
+		baseDirectory =  
 				new File(preferences.get(BASE_DATA_FILES_DIRECTORY, 
 						MRC2ToolBoxConfiguration.getDefaultDataDirectory()));
 	}
@@ -286,6 +299,6 @@ public class TextDataImportDialog extends JDialog
 		preferences.put(BASE_LIBRARY_DIRECTORY, 
 				baseLibraryDirectory.getAbsolutePath());
 		preferences.put(BASE_DATA_FILES_DIRECTORY, 
-				dataFileDirectory.getAbsolutePath());
+				baseDirectory.getAbsolutePath());
 	}
 }

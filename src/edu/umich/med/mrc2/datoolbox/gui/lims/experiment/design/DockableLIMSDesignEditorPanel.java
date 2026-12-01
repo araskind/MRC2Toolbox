@@ -31,9 +31,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
+import java.util.Collections;
 import java.util.Date;
 
 import javax.swing.Icon;
+import javax.swing.JFileChooser;
 import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
 import javax.swing.filechooser.FileFilter;
@@ -46,9 +48,9 @@ import edu.umich.med.mrc2.datoolbox.gui.expdesign.editor.ExperimentDesignTable;
 import edu.umich.med.mrc2.datoolbox.gui.lims.experiment.LIMSTablePopupMenu;
 import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
+import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 
 public class DockableLIMSDesignEditorPanel  extends DefaultSingleCDockable implements ActionListener, ExperimentDesignDisplay {
@@ -147,18 +149,27 @@ public class DockableLIMSDesignEditorPanel  extends DefaultSingleCDockable imple
 		if(experimentDesign == null)
 			return;
 
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Text files", "txt", "TXT");
-		fc.setTitle("Save experiment design to file:");
-		fc.setMultiSelectionEnabled(false);
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Save experiment design to file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT")),
+				false);
 		String defaultFileName = "Experiment_design_" + 
-				MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date()) + ".TXT";
-		fc.setDefaultFileName(defaultFileName);
-		
-		if (fc.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".TXT";
+		String prefix = "";
+		if(MRC2ToolBoxCore.getActiveMetabolomicsExperiment() != null
+				&& MRC2ToolBoxCore.getActiveMetabolomicsExperiment().getLimsExperiment() != null) {
+			prefix = MRC2ToolBoxCore.getActiveMetabolomicsExperiment().getLimsExperiment().getId() +"_";
+		}
+		fileChooser.setInitialFileName(prefix + defaultFileName);
+		if(fileChooser.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			
-			File outputFile = fc.getSelectedFile();
+			File outputFile = fileChooser.getSelectedFile();
 			baseDirectory = outputFile.getParentFile();
 			outputFile = FIOUtils.changeExtension(outputFile, "txt") ;
 			String designString = expDesignTable.getDesignDataAsString();
@@ -173,27 +184,6 @@ public class DockableLIMSDesignEditorPanel  extends DefaultSingleCDockable imple
 				e.printStackTrace();
 			}
 		}
-//		JFileChooser chooser = new ImprovedFileChooser();
-//		chooser.setAcceptAllFileFilterUsed(false);
-//		chooser.setMultiSelectionEnabled(false);
-//		chooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
-//		chooser.setDialogTitle("Save experiment design to file:");
-//		chooser.setApproveButtonText("Save design");
-//		chooser.setCurrentDirectory(baseDirectory);
-//		chooser.setFileFilter(txtFilter);
-//
-//		if (chooser.showSaveDialog(this.getContentPane()) == JFileChooser.APPROVE_OPTION) {
-//
-//			File outputFile = FIOUtils.changeExtension(chooser.getSelectedFile(), "txt") ;
-//			baseDirectory = chooser.getSelectedFile().getParentFile();
-//			String designString = expDesignTable.getDesignDataAsString();
-//			try {
-//				FileUtils.writeStringToFile(outputFile, designString);
-//			} catch (IOException e) {
-//				// TODO Auto-generated catch block
-//				e.printStackTrace();
-//			}
-//		}
 	}
 
 	public void showExperimentDesign(ExperimentDesign newDesign) {

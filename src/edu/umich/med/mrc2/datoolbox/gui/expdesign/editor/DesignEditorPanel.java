@@ -31,9 +31,11 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Date;
 
 import javax.swing.Icon;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
@@ -54,9 +56,10 @@ import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.IndeterminateProgressDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.io.ExperimentDesignParser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
+import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.project.DataAnalysisProject;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskEvent;
@@ -322,26 +325,28 @@ public class DesignEditorPanel extends DockableMRC2ToolboxPanel {
 
 		if(experimentDesign == null)
 			return;
+		
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
 
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
 		String namePrefix = "";
 		if(MRC2ToolBoxCore.getActiveMetabolomicsExperiment() != null) {
-			fc.setCurrentDirectory(
-				MRC2ToolBoxCore.getActiveMetabolomicsExperiment().getExportsDirectory().getAbsolutePath());
+			baseDirectory = MRC2ToolBoxCore.getActiveMetabolomicsExperiment().getExportsDirectory();
 			namePrefix = MRC2ToolBoxCore.getActiveMetabolomicsExperiment().getName() + "_";
 		}
-			
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Text files", "txt", "TXT");
-		fc.setTitle("Save experiment design to file:");
-		fc.setMultiSelectionEnabled(false);
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Save experiment design to file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT")),
+				false);
 		String defaultFileName = namePrefix + "Experiment_design_" + 
-				MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date()) + ".txt";
-		fc.setDefaultFileName(defaultFileName);
-		
-		if (fc.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".txt";
+		fileChooser.setInitialFileName(defaultFileName);
+		if(fileChooser.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			
-			File outputFile = fc.getSelectedFile();
+			File outputFile = fileChooser.getSelectedFile();
 			baseDirectory = outputFile.getParentFile();
 			outputFile = FIOUtils.changeExtension(outputFile, "txt") ;
 			String designString = expDesignTable.getDesignDataAsString();
@@ -396,13 +401,19 @@ public class DesignEditorPanel extends DockableMRC2ToolboxPanel {
 		if (MRC2ToolBoxCore.getActiveMetabolomicsExperiment() == null)
 			return null;
 
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Text files", "txt", "TXT", "tsv", "TSV");
-		fc.setTitle("Select experiment design file");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
-			File designFile = fc.getSelectedFile();
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select experiment design file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT")),
+				false);
+		if(fileChooser.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
+			
+			File designFile = fileChooser.getSelectedFile();
 			baseDirectory = designFile.getParentFile();
 			return designFile;
 		}

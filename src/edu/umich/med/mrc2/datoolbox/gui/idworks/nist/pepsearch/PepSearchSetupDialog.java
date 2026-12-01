@@ -58,6 +58,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -76,6 +77,8 @@ import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.EtchedBorder;
 import javax.swing.border.TitledBorder;
+import javax.swing.filechooser.FileFilter;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -88,8 +91,9 @@ import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
+import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.msmsfdr.NISTPepSearchResultManipulator;
 import edu.umich.med.mrc2.datoolbox.utils.Range;
@@ -981,18 +985,25 @@ public class PepSearchSetupDialog extends JDialog implements ActionListener, Ite
 	
 	private void selectPepSearchInputFile() {
 		
-		JnaFileChooser fc = new JnaFileChooser(inputFileDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("CEF files", "cef", "CEF");
-		fc.addFilter("Agilent XML MSMS export files", "xml", "XML");	
-		fc.addFilter("NIST MSP MSMS files", "msp", "MSP");
-		fc.addFilter("MGF files", "mgf", "MGF");		
-		fc.setTitle("Select PepSearch input file");
-		fc.setOpenButtonText("Select file");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(this)) {
+		if(inputFileDirectory == null || !inputFileDirectory.exists())
+			inputFileDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		List<FileFilter>fileFilters = new ArrayList<>();
+		fileFilters.add(new FileNameExtensionFilter("CEF files", "cef", "CEF"));
+		fileFilters.add(new FileNameExtensionFilter("Agilent XML MSMS export files", "xml", "XML"));
+		fileFilters.add(new FileNameExtensionFilter("NIST MSP MSMS files", "msp", "MSP"));
+		fileFilters.add(new FileNameExtensionFilter("MGF files", "mgf", "MGF"));
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				inputFileDirectory, 
+				"Select PepSearch input file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				fileFilters,
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			inputFile = fc.getSelectedFile();
+			inputFile = fileChooser.getSelectedFile();
 			inputFileTextField.setText(inputFile.getAbsolutePath());
 			inputFileDirectory = inputFile.getParentFile();			
 			savePreferences();	
@@ -1023,16 +1034,21 @@ public class PepSearchSetupDialog extends JDialog implements ActionListener, Ite
 
 	protected void addNistLibrary() {
 		
+		if(libraryDirectory == null || !libraryDirectory.exists())
+			libraryDirectory = new File(MRC2ToolBoxCore.tmpDir);
+		
 		Collection<File> presentLibs = libraryTable.getLibraryFiles();
-		JnaFileChooser fc = new JnaFileChooser(libraryDirectory);
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setTitle("Select NIST format libraries");
-		fc.setOpenButtonText("Add selected libraries");
-		fc.setMultiSelectionEnabled(true);
-		if (fc.showOpenDialog(this)) {
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				libraryDirectory, 
+				"Select NIST format libraries", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				true,
+				null,
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
 			ArrayList<String>errors = new ArrayList<String>();
-			for(File libFile : fc.getSelectedFiles()) {
+			for(File libFile : fileChooser.getSelectedFiles()) {
 
 				if(libFile.exists() && !presentLibs.contains(libFile)) {
 					
@@ -1049,7 +1065,7 @@ public class PepSearchSetupDialog extends JDialog implements ActionListener, Ite
 			if(!errors.isEmpty()) {
 				MessageDialog.showErrorMsg(StringUtils.join(errors, "\n"), this);
 			}
-			savePreferences();	
+			savePreferences();
 		}
 	}
 
@@ -1160,7 +1176,7 @@ public class PepSearchSetupDialog extends JDialog implements ActionListener, Ite
 		createPepSearchParameterObject();
 		
 		//	Results file
-		String timestamp = MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date());
+		String timestamp = DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());
 		resultsFile = Paths.get(System.getProperty("user.dir"), "data", "mssearch",
 				"NIST_MSMS_PEPSEARCH_RESULTS_" + timestamp + ".TXT").toFile();
 		
@@ -1291,7 +1307,7 @@ public class PepSearchSetupDialog extends JDialog implements ActionListener, Ite
 		if(fileSource.isSelected())
 			commandParts.add("/INP \"" + getInputFile().getAbsolutePath() + "\"");
 		
-		String timestamp = MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date());
+		String timestamp = DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());
 		//	Generate input file name on the fly if using database as source of features to search
 		if(internalSource.isSelected()) {
 

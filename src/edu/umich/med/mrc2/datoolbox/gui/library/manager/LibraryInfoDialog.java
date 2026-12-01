@@ -66,7 +66,7 @@ import edu.umich.med.mrc2.datoolbox.database.idt.IDTDataCache;
 import edu.umich.med.mrc2.datoolbox.gui.adducts.adduct.AdductSelectorPanel;
 import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
-import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
+import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 
 public class LibraryInfoDialog extends JDialog implements ItemListener{
 
@@ -335,9 +335,9 @@ public class LibraryInfoDialog extends JDialog implements ItemListener{
 		setIconImage(((ImageIcon) duplicateLibraryIcon).getImage());
 		
 		nameTextField.setText(currentLibrary.getLibraryName() + 
-				" Copy-" + MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date()));
+				" Copy-" + DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()));
 		libraryDescriptionTextArea.setText(currentLibrary.getLibraryDescription() + 
-				"\nCopy-" + MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date()));
+				"\nCopy-" + DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()));
 		adductSelectorPanel.setPolarity(currentLibrary.getPolarity());
 		
 		boolean isNeutral = currentLibrary.getPolarity().equals(Polarity.Neutral);

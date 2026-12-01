@@ -38,6 +38,7 @@ import java.io.File;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 import java.util.prefs.Preferences;
 
 import javax.swing.DefaultComboBoxModel;
@@ -47,6 +48,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRootPane;
@@ -56,6 +58,8 @@ import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
+import javax.swing.filechooser.FileFilter;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import edu.umich.med.mrc2.datoolbox.data.Adduct;
 import edu.umich.med.mrc2.datoolbox.data.CompoundLibrary;
@@ -68,7 +72,8 @@ import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
+import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 
 public class ExternalLibraryVerificationAndUploadDialog extends JDialog implements ActionListener, BackedByPreferences, ItemListener{
@@ -275,20 +280,27 @@ public class ExternalLibraryVerificationAndUploadDialog extends JDialog implemen
 	}
 	
 	private void selectLibraryFile() {
+		
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+	
+		List<FileFilter>fileFilters = new ArrayList<>();
+		fileFilters.add(new FileNameExtensionFilter("TAB-separated text files", "txt", "TXT", "tsv", "TSV"));
+		fileFilters.add(new FileNameExtensionFilter("CEF files", "cef", "CEF"));
+		fileFilters.add(new FileNameExtensionFilter("Library Editor files", "xml", "XML"));
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select library file to scan", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				fileFilters,
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-//		fc.addFilter("CEF files", "cef", "CEF");
-//		fc.addFilter("Library Editor files", "xml", "XML");	
-		fc.addFilter("TAB-separated text files", "txt", "TXT", "tsv", "TSV");
-		fc.setTitle("Select library file to scan");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {		
-
-			inputLibraryFile = fc.getSelectedFile();
+			inputLibraryFile = fileChooser.getSelectedFile();
 			if (inputLibraryFile.getName().toLowerCase().endsWith(".txt")
 					|| inputLibraryFile.getName().toLowerCase().endsWith(".tsv")) {
-				inputLibraryFile = fc.getSelectedFile();
+				inputLibraryFile = fileChooser.getSelectedFile();
 				baseDirectory = inputLibraryFile.getParentFile();
 				libFileTextField.setText(inputLibraryFile.getAbsolutePath());
 				savePreferences();
@@ -303,7 +315,7 @@ public class ExternalLibraryVerificationAndUploadDialog extends JDialog implemen
 			if (inputLibraryFile.getName().toLowerCase().endsWith(".cef")) {
 				MessageDialog.showWarningMsg(
 						"CEF library validation under development.", this);
-			}
+			}	
 		}					
 	}
 

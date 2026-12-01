@@ -25,11 +25,12 @@ import java.awt.Component;
 import java.io.File;
 import java.util.prefs.Preferences;
 
+import javax.swing.JFileChooser;
 import javax.swing.SwingUtilities;
 
 import edu.umich.med.mrc2.datoolbox.data.lims.ObjectAnnotation;
 import edu.umich.med.mrc2.datoolbox.database.idt.DocumentUtils;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 
 public class AnnotationDocumentDownloader {
@@ -46,19 +47,20 @@ public class AnnotationDocumentDownloader {
 			return;
 		
 		loadPreferences();
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.setTitle("Save document \"" + 
-				annotation.getLinkedDocumentName() + "\" to local drive");
-		fc.setMultiSelectionEnabled(false);
-		fc.setAllowOverwrite(false);
-		fc.setDefaultFileName(annotation.getLinkedDocumentName() + 
-				"." + annotation.getLinkedDocumentFormat().name());
-		//	fc.setSaveButtonText("Select destination folder");
-
-		if (fc.showSaveDialog(SwingUtilities.getWindowAncestor(parent))) {
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Save document \"" + 
+						annotation.getLinkedDocumentName() + "\" to local drive", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				null,
+				true);
+		String defaultFileName = annotation.getLinkedDocumentName() + 
+				"." + annotation.getLinkedDocumentFormat().name();
+		fileChooser.setInitialFileName(defaultFileName);
+		if(fileChooser.showSaveDialog(SwingUtilities.getWindowAncestor(parent)) == JFileChooser.APPROVE_OPTION) {
 			
-			File destination = fc.getSelectedFile().getParentFile();
+			File destination = fileChooser.getSelectedFile().getParentFile();
 			baseDirectory = destination;
 			try {
 				DocumentUtils.saveDocumentToFile(
@@ -82,5 +84,4 @@ public class AnnotationDocumentDownloader {
 		preferences = Preferences.userRoot().node(PREFS_NODE);
 		preferences.put(BASE_DIRECTORY, baseDirectory.getAbsolutePath());
 	}
-
 }

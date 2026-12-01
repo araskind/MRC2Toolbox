@@ -59,6 +59,7 @@ import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 
 public class RawDataConversionSetupDialog extends JDialog implements ActionListener, BackedByPreferences {
@@ -281,7 +282,7 @@ public class RawDataConversionSetupDialog extends JDialog implements ActionListe
 
 	private void selectOutputDirectory() {
 
-		String timestamp = MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date());
+		String timestamp = DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());
 		String fileName = "RAW_DATA_" + timestamp;
 		File outDir = new File(MRC2ToolBoxConfiguration.getRawDataRepository());
 		if(outputDirectory != null && outputDirectory.exists())

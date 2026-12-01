@@ -58,6 +58,7 @@ import edu.umich.med.mrc2.datoolbox.database.idt.IDTDataCache;
 import edu.umich.med.mrc2.datoolbox.database.idt.MSMSLibraryUtils;
 import edu.umich.med.mrc2.datoolbox.gui.idworks.nist.pepsearch.HiResSearchOption;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
+import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.msmsfdr.MergeType;
 import edu.umich.med.mrc2.datoolbox.msmsfdr.NISTPepSearchResultManipulator;
@@ -113,7 +114,7 @@ public class PercolatorFDREstimationTask extends NISTMsPepSearchTask implements 
 		
 		//	Results file
 		String timestamp = 
-				MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date());
+				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());
 		decoySearchResultFile = 
 				Paths.get(System.getProperty("user.dir"), "data", "mssearch",
 					"NIST_MSMS_PEPSEARCH_RESULTS_" + timestamp + ".TXT").toFile();

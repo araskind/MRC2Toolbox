@@ -32,14 +32,17 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Date;
 
 import javax.swing.DefaultListSelectionModel;
 import javax.swing.Icon;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import edu.umich.med.mrc2.datoolbox.data.CompoundIdentity;
 import edu.umich.med.mrc2.datoolbox.data.cpdcoll.CompoundCollection;
@@ -64,9 +67,9 @@ import edu.umich.med.mrc2.datoolbox.gui.main.PanelList;
 import edu.umich.med.mrc2.datoolbox.gui.structure.DockableMolStructurePanel;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
+import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskEvent;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskStatus;
@@ -184,20 +187,20 @@ public class CompoundCollectionsPanel extends DockableMRC2ToolboxPanel {
 		if(baseExportDirectory == null)
 			baseExportDirectory = new File(MRC2ToolBoxCore.libraryDir);
 		
-		JnaFileChooser fc = new JnaFileChooser(baseExportDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("CSV files", "csv", "CSV");
-		fc.setTitle("Export Multiplex data formatted for Find by Formula search:");
-		fc.setMultiSelectionEnabled(false);
-//		fc.setSaveButtonText("Set output file");
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseExportDirectory, 
+				"Export Multiplex data formatted for Find by Formula search", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("CSV files", "csv", "CSV")),
+				false);
 		String defaultFileName = plex.getName() + "_4FBF_" + 
-				MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date()) + ".csv";
-		fc.setDefaultFileName(defaultFileName);	
-		if (fc.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".csv";
+		fileChooser.setInitialFileName(defaultFileName);
+		if(fileChooser.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			
-			File outputFile  = fc.getSelectedFile();
-			baseExportDirectory = outputFile.getParentFile();
-			
+			File outputFile  = fileChooser.getSelectedFile();
+			baseExportDirectory = outputFile.getParentFile();			
 			Path outputPath = Paths.get(outputFile.getAbsolutePath());
 			try {
 				Files.writeString(outputPath, 
@@ -208,7 +211,7 @@ public class CompoundCollectionsPanel extends DockableMRC2ToolboxPanel {
 			} catch (IOException e) {
 				e.printStackTrace();
 			}
-		}		
+		}	
 	}
 
 	private void exportSelectedMultiplexForPCDLImport() {
@@ -228,20 +231,20 @@ public class CompoundCollectionsPanel extends DockableMRC2ToolboxPanel {
 		if(baseExportDirectory == null)
 			baseExportDirectory = new File(MRC2ToolBoxCore.libraryDir);
 		
-		JnaFileChooser fc = new JnaFileChooser(baseExportDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("CSV files", "csv", "CSV");
-		fc.setTitle("Export Multiplex data formatted for PCDL import:");
-		fc.setMultiSelectionEnabled(false);
-//		fc.setSaveButtonText("Set output file");
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseExportDirectory, 
+				"Export Multiplex data formatted for PCDL import", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("CSV files", "csv", "CSV")),
+				false);
 		String defaultFileName = plex.getName() + "_4PCDL_" + 
-				MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date()) + ".csv";
-		fc.setDefaultFileName(defaultFileName);	
-		if (fc.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".csv";
+		fileChooser.setInitialFileName(defaultFileName);
+		if(fileChooser.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			
-			File outputFile  = fc.getSelectedFile();
-			baseExportDirectory = outputFile.getParentFile();
-			
+			File outputFile  = fileChooser.getSelectedFile();
+			baseExportDirectory = outputFile.getParentFile();		
 			Path outputPath = Paths.get(outputFile.getAbsolutePath());
 			try {
 				Files.writeString(outputPath, 

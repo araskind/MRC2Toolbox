@@ -37,11 +37,13 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.sql.Connection;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Map;
 import java.util.prefs.Preferences;
 
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -75,7 +77,7 @@ import edu.umich.med.mrc2.datoolbox.dbparse.load.refmet.RefMetParser;
 import edu.umich.med.mrc2.datoolbox.gui.automator.TextAreaOutputStream;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 
 public class DatabaseParserLoader extends JFrame 
@@ -242,19 +244,23 @@ public class DatabaseParserLoader extends JFrame
 	
 	private void selectInputFile() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("SDF files", "SDF", "sdf");
-		fc.addFilter("XML files", "xml", "XML");
-		fc.addFilter("Text files", "txt", "TXT", "TSV", "CSV", "data");
-		fc.addFilter("MSP files", "msp", "MSP");
-		fc.setTitle("Select input file");
-		fc.setMultiSelectionEnabled(true);
-		if (fc.showOpenDialog(this)) {
+		Collection<FileFilter>fileFilters = new ArrayList<>();
+		fileFilters.add(new FileNameExtensionFilter("SDF files", "SDF", "sdf"));
+		fileFilters.add(new FileNameExtensionFilter("XML files", "xml", "XML"));
+		fileFilters.add(new FileNameExtensionFilter("Text files", "txt", "TXT", "TSV", "CSV", "data"));
+		fileFilters.add(new FileNameExtensionFilter("MSP files", "msp", "MSP"));
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Export metabolomics experiment data to text file:", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				fileFilters,
+				false);
+		if (fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			inputFile = fc.getSelectedFile();
+			inputFile = fileChooser.getSelectedFile();
 			baseDirectory = inputFile.getParentFile();
-			textField.setText(fc.getSelectedFile().getAbsolutePath());
+			textField.setText(fileChooser.getSelectedFile().getAbsolutePath());
 			savePreferences();
 		}
 	}

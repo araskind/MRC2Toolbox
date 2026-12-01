@@ -39,6 +39,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Set;
@@ -53,6 +54,7 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRootPane;
@@ -63,6 +65,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import edu.umich.med.mrc2.datoolbox.data.MSFeatureInfoBundle;
 import edu.umich.med.mrc2.datoolbox.data.MsFeatureInfoBundleCollection;
@@ -74,7 +77,7 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.IndeterminateProgressDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.LongUpdateTask;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.FeatureCollectionManager;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
@@ -407,47 +410,27 @@ public class FeatureCollectionEditorDialog extends JDialog
 	
 	private void selectAndValidateFeatureListFile() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Text files", "txt", "tsv", "csv");
-		fc.setTitle("Select feature list file");
-		fc.setMultiSelectionEnabled(true);
-		if (fc.showOpenDialog(this)) {
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select feature list file", 
+				JFileChooser.FILES_ONLY, 
+				true,
+				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "tsv", "csv")),
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			File inputFile = fc.getSelectedFile();
+			File inputFile = fileChooser.getSelectedFile();
 			if(inputFile.exists() && inputFile.canRead()) {
-//				
-//				List<String>lines = null;
-//				try {
-//					lines = Files.readAllLines(Paths.get(inputFile.getAbsolutePath()));
-//				} catch (IOException e) {
-//					// TODO Auto-generated catch block
-//					e.printStackTrace();
-//				}
-//				if(lines != null && !lines.isEmpty()) {
-//					
-//					for(String line : lines) {
-//						
-//						String trimmed = line.trim();
-//						if(trimmed.startsWith(DataPrefix.MSMS_SPECTRUM.getName()) && trimmed.length() == 16)
-//							msmsFeatureIdsToAdd.add(trimmed);				
-//					}
-//				}
-//				if(!msmsFeatureIdsToAdd.isEmpty()) {
 					
-					ValidateMSMSIDlistTask task = new ValidateMSMSIDlistTask(inputFile);
-					IndeterminateProgressDialog idp = 
-							new IndeterminateProgressDialog(
-									"Validating MSMS feature IDs ...", this, task);
-					idp.setLocationRelativeTo(this);
-					idp.setVisible(true);
-//				}
-//				else {
-//					String message = "No valid MSMS feature IDs found in " + inputFile.getName() + "\n"
-//							+ "Correct MSMS feature ID format is " + DataPrefix.MSMS_SPECTRUM.getName() + " followed by 12 digits.";
-//					MessageDialog.showWarningMsg(message, this);
-//					return;
-//				}
+				ValidateMSMSIDlistTask task = new ValidateMSMSIDlistTask(inputFile);
+				IndeterminateProgressDialog idp = 
+						new IndeterminateProgressDialog(
+								"Validating MSMS feature IDs ...", this, task);
+				idp.setLocationRelativeTo(this);
+				idp.setVisible(true);
 			}
 			else {
 				MessageDialog.showErrorMsg("Can not read input file", this);

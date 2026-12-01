@@ -35,7 +35,6 @@ import java.util.stream.Collectors;
 import javax.swing.DefaultListSelectionModel;
 import javax.swing.Icon;
 import javax.swing.JOptionPane;
-import javax.swing.SwingUtilities;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.event.TreeSelectionEvent;
@@ -72,7 +71,6 @@ import edu.umich.med.mrc2.datoolbox.gui.tables.BasicFeatureTable;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.InformationDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.project.DataAnalysisProject;
@@ -877,20 +875,6 @@ public class CorrelationResultsPanel extends ClusterDisplayPanel implements Char
 		clusters.forEach(MsFeatureCluster::enableAllFeatures);
 		clearPanel();
 		loadFeatureClusters(clusters);
-	}
-
-	private File selectBinnerDataFile() {
-		
-		JnaFileChooser fc = new JnaFileChooser(
-				MRC2ToolBoxConfiguration.getDefaultExperimentsDirectory());
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Excel files", "xlsx", "XLSX");
-		fc.setTitle("Select Binner results file");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane())))			
-			return fc.getSelectedFile();
-		else
-			return null;
 	}
 
 	@Override

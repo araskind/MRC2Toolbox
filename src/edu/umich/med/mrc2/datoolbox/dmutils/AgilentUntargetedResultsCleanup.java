@@ -37,11 +37,13 @@ import java.io.PrintStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
+import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -59,7 +61,8 @@ import org.apache.commons.io.FileUtils;
 
 import edu.umich.med.mrc2.datoolbox.gui.automator.TextAreaOutputStream;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
+import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 
 public class AgilentUntargetedResultsCleanup extends JFrame implements ActionListener, WindowListener{
 
@@ -207,14 +210,25 @@ public class AgilentUntargetedResultsCleanup extends JFrame implements ActionLis
 	
 	private void selectRawDataFolder() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setTitle("Select directory containing raw data files:");
-		fc.setOpenButtonText("Select folder");
-		fc.setMultiSelectionEnabled(false);		
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane())))	{	
-			
-			inputFile = fc.getSelectedFile();
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select directory containing raw data files:", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				false,
+				new ArrayList<>(),
+				false);
+		
+//		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
+//		fc.setMode(JnaFileChooser.Mode.Directories);
+//		fc.setTitle("Select directory containing raw data files:");
+//		fc.setOpenButtonText("Select folder");
+//		fc.setMultiSelectionEnabled(false);		
+		if (fileChooser.showOpenDialog(
+				SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION){				
+			inputFile = fileChooser.getSelectedFile();
 			baseDirectory = inputFile.getParentFile();
 			textField.setText(inputFile.getAbsolutePath());
 		}

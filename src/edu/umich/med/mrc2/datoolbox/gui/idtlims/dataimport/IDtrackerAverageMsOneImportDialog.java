@@ -40,6 +40,7 @@ import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Date;
 import java.util.prefs.Preferences;
 
@@ -49,6 +50,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRootPane;
@@ -57,6 +59,7 @@ import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -70,9 +73,10 @@ import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.gui.utils.SortedComboBoxModel;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
+import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskEvent;
@@ -300,15 +304,16 @@ public class IDtrackerAverageMsOneImportDialog extends JDialog
 	
 	private void selectMS1DataFile() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("CEF files", "cef", "CEF");
-		fc.setTitle("Select reference MS1 CEF file");
-		fc.setMultiSelectionEnabled(false);
-		fc.setOpenButtonText("Select");
-		if (fc.showOpenDialog(this)) {
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select reference MS1 CEF file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("CEF files", "cef", "CEF")),
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			inputDataFile = fc.getSelectedFile();
+			inputDataFile = fileChooser.getSelectedFile();
 			inputFileTextField.setText(inputDataFile.getAbsolutePath());
 			baseDirectory = inputDataFile.getParentFile();
 			savePreferences();
@@ -376,7 +381,7 @@ public class IDtrackerAverageMsOneImportDialog extends JDialog
 	private synchronized void finalizeReferenceMS1ImportTask(ReferenceMS1ImportTask task) {
 		
 		//	Write error log
-		String timestamp = MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date());
+		String timestamp = DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());
 		Path outputPath = Paths.get(baseDirectory.getAbsolutePath(),
 						"REFERENCE_MS1DATA_IMPORT_LOG_" + timestamp + ".TXT");
 		

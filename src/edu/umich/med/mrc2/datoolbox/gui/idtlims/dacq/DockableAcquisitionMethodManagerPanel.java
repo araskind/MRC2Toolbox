@@ -34,6 +34,7 @@ import java.util.Date;
 import java.util.prefs.Preferences;
 
 import javax.swing.Icon;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
@@ -50,7 +51,7 @@ import edu.umich.med.mrc2.datoolbox.gui.idtlims.IDTrackerLimsManagerPanel;
 import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 
@@ -300,16 +301,19 @@ public class DockableAcquisitionMethodManagerPanel extends AbstractIDTrackerLims
 		if(selectedMethod == null)
 			return;
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setTitle("Save method \"" + selectedMethod.getName() + "\" to local drive");
-		fc.setMultiSelectionEnabled(false);
-		fc.setAllowOverwrite(true);
-		fc.setSaveButtonText("Select destination folder");
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
 		
-		if (fc.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Save method \"" + selectedMethod.getName() + "\" to local drive", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				false,
+				null,
+				true);
+		if(fileChooser.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			
-			File destination = fc.getSelectedFile();
+			File destination = fileChooser.getSelectedFile();
 			baseDirectory = destination;
 			try {
 				AcquisitionMethodUtils.getAcquisitionMethodFile(selectedMethod, destination);

@@ -46,7 +46,7 @@ import edu.umich.med.mrc2.datoolbox.data.enums.GlobalDefaults;
 import edu.umich.med.mrc2.datoolbox.data.lims.DataPipeline;
 import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
+import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.project.DataAnalysisProject;
 
 public class FIOUtils {
@@ -91,7 +91,7 @@ public class FIOUtils {
 	}
 
 	public static String getTimestamp() {
-		return MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date());
+		return DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());
 	}
 
 	public static File getFileForLocation(String location) {
@@ -348,7 +348,7 @@ public class FIOUtils {
 		if (type.equals(MainActionCommands.EXPORT_INTEGRATED_DATA_SET_COMMAND))
 			typeString = "_INTEGRATED_DATA_SET_";
 
-		String timestamp = MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date());
+		String timestamp = DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());
 		DataPipeline dataPipeline = currentProject.getActiveDataPipeline();
 		String fileName = currentProject.getName();
 		if (currentProject.getLimsExperiment() != null)
@@ -363,7 +363,7 @@ public class FIOUtils {
 		}	
 		fileName += typeString + timestamp + ".txt";
 
-		return fileName;
+		return fileName.replaceAll("[\\\\/:*?\"<>|]", "");
 	}
 	
 	public static void replaceFile(File newFile, File oldFile) throws IOException {

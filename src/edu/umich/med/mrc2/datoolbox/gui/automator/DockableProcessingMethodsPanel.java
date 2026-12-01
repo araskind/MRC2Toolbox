@@ -35,6 +35,7 @@ import java.util.stream.Collectors;
 
 import javax.swing.Icon;
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
@@ -44,7 +45,7 @@ import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 import edu.umich.med.mrc2.datoolbox.utils.TextUtils;
@@ -210,13 +211,19 @@ public class DockableProcessingMethodsPanel extends DefaultSingleCDockable
 	
 	private void selectMethodFile(String command) {
 
-		JnaFileChooser fc = new JnaFileChooser(methodsBaseDirectory);		
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setTitle("Select data analysis method:");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+		if(methodsBaseDirectory == null || !methodsBaseDirectory.exists())
+			methodsBaseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				methodsBaseDirectory, 
+				"Select data analysis method", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				false,
+				null,
+				false);
+		if(fileChooser.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			
-			File inputFile = fc.getSelectedFile();
+			File inputFile = fileChooser.getSelectedFile();
 			if(!inputFile.isDirectory() || !inputFile.getName().endsWith(".m")) {
 				MessageDialog.showErrorMsg(inputFile.getName() + 
 						" is not a valid Agilent method!", this.getContentPane());

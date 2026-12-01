@@ -27,11 +27,13 @@ import java.awt.event.ActionListener;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.prefs.Preferences;
 import java.util.stream.Collectors;
 
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -57,7 +59,7 @@ import edu.umich.med.mrc2.datoolbox.gui.main.MainWindow;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.InformationDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
@@ -148,23 +150,27 @@ public class WizardMsDataVerifierPanel extends IDTrackerDataLoadWizardPanel
 	
 	private void addDataFiles() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("CEF files", "cef", "CEF");
-		fc.setTitle("Select MSMS CEF files");
-		fc.setOpenButtonText("Select files");
-		fc.setMultiSelectionEnabled(true);
-		if (fc.showOpenDialog(this)) {
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select MSMS CEF files", 
+				JFileChooser.FILES_ONLY, 
+				true,
+				Collections.singleton(new FileNameExtensionFilter("CEF files", "cef", "CEF")),
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
 			int originalFileCount = dataFileSampleMatchTable.getDataFiles().size();
-			File[] dataFiles = fc.getSelectedFiles();
+			File[] dataFiles = fileChooser.getSelectedFiles();
 			dataFileSampleMatchTable.addDataFilesUsingWorklist(dataFiles, wizard.getWorklist());
 			baseDirectory = dataFiles[0].getParentFile();
 			savePreferences();
 			
 			if(dataFileSampleMatchTable.getDataFiles().size() > originalFileCount)
 				dataVerified = false;
-		}	
+		}
 	}
 	
 	private void runCefMsMsPrescan() {

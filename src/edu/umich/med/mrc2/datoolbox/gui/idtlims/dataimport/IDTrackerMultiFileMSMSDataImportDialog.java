@@ -38,8 +38,10 @@ import java.nio.file.StandardOpenOption;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Date;
+import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.TreeMap;
@@ -51,6 +53,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRootPane;
@@ -58,6 +61,8 @@ import javax.swing.JScrollPane;
 import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
+import javax.swing.filechooser.FileFilter;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import edu.umich.med.mrc2.datoolbox.data.DataFile;
 import edu.umich.med.mrc2.datoolbox.data.lims.DataExtractionMethod;
@@ -67,8 +72,9 @@ import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
+import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskEvent;
@@ -197,17 +203,22 @@ public class IDTrackerMultiFileMSMSDataImportDialog extends JDialog
 	
 	private void addDataFiles() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("CEF files", "cef", "CEF");
-		fc.addFilter("MGF files", "mgf", "MGF");
-		fc.setTitle("Select MSMS files");
-		fc.setMultiSelectionEnabled(true);
-		fc.setOpenButtonText("Select files");
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
 		
-		if (fc.showOpenDialog(this)) {
+		List<FileFilter>fileFilters = new ArrayList<>();
+		fileFilters.add(new FileNameExtensionFilter("CEF files", "cef", "CEF"));
+		fileFilters.add(new FileNameExtensionFilter("MGF files", "mgf", "MGF"));
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select MSMS files", 
+				JFileChooser.FILES_ONLY, 
+				true,
+				fileFilters,
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			File[] dataFiles = fc.getSelectedFiles();
+			File[] dataFiles = fileChooser.getSelectedFiles();
 			if(dataFiles.length == 0)
 				return;
 			
@@ -359,7 +370,7 @@ public class IDTrackerMultiFileMSMSDataImportDialog extends JDialog
 		if(processedFiles == fileNumber) {
 
 			//	Write error log
-			String timestamp = MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date());
+			String timestamp = DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());
 			Path outputPath = Paths.get(baseDirectory.getAbsolutePath(),
 							"MSMS_DATA_IMPORT_LOG_" + timestamp + ".TXT");
 			

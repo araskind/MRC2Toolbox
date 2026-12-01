@@ -66,6 +66,8 @@ import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.project.DataAnalysisProject;
 import edu.umich.med.mrc2.datoolbox.project.RawDataAnalysisProject;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.impl.TaskControllerImpl;
+import javafx.application.Platform;
+import javafx.embed.swing.JFXPanel;
 import umich.ms.datatypes.LCMSData;
 
 public final class MRC2ToolBoxCore {
@@ -151,6 +153,8 @@ public final class MRC2ToolBoxCore {
 		activeMsLibraries = new TreeSet<>();
 	    
 		populateDataCashFromDatabase(splash, g);
+	    
+		initJavaFX();
 		
 		mainWindow = new MainWindow();
 		mainWindow.loadPreferences();
@@ -165,6 +169,12 @@ public final class MRC2ToolBoxCore {
         RecentDataManager.readDataFromFile();
         mainWindow.showIdTrackerLogin();
 	}
+	
+	// Initialize the JavaFX toolkit
+    public static void initJavaFX() {
+        new JFXPanel();
+        Platform.setImplicitExit(false);
+    }
 	
 	public static void startClassyFireOntology() {		
 		

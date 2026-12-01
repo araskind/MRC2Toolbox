@@ -38,13 +38,13 @@ public class EX01526andEX01617RQCgenerator {
 //	private static final File rpPosQcDir = new File("");
 //	private static final File ionpNegQcDir = new File("");
 
-	private static final File xlQCfile = new File("Y:\\DataAnalysis\\_Reports\\"
+	private static final File xlQCfile = new File("\\\\UHMETBRESPR3.umhs.med.umich.edu\\Data\\DataAnalysis\\_Reports\\"
 			+ "EX01617 - Human EDTA Tranche 5 plasma W20001945P and K20001964Q\\EX01526-1617-QC-summary-tables.xlsm");
-	private static final File rpNegQcDir = new File("Y:\\DataAnalysis\\_Reports\\"
+	private static final File rpNegQcDir = new File("\\\\UHMETBRESPR3.umhs.med.umich.edu\\Data\\DataAnalysis\\_Reports\\"
 			+ "EX01617 - Human EDTA Tranche 5 plasma W20001945P and K20001964Q\\A003 - Untargeted\\Documents\\NEG\\All\\QC");
-	private static final File rpPosQcDir = new File("Y:\\DataAnalysis\\_Reports\\"
+	private static final File rpPosQcDir = new File("\\\\UHMETBRESPR3.umhs.med.umich.edu\\Data\\DataAnalysis\\_Reports\\"
 			+ "EX01617 - Human EDTA Tranche 5 plasma W20001945P and K20001964Q\\A003 - Untargeted\\Documents\\POS\\All\\QC");
-	private static final File ionpNegQcDir = new File("Y:\\DataAnalysis\\_Reports\\"
+	private static final File ionpNegQcDir = new File("\\\\UHMETBRESPR3.umhs.med.umich.edu\\Data\\DataAnalysis\\_Reports\\"
 			+ "EX01617 - Human EDTA Tranche 5 plasma W20001945P and K20001964Q\\A049 - Central carbon metabolism profiling\\Documents\\All\\QC");
 	
 	public static void main(String[] args) {

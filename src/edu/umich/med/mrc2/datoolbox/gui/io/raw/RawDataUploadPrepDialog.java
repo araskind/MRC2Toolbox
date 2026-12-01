@@ -48,7 +48,7 @@ import edu.umich.med.mrc2.datoolbox.gui.main.MainWindow;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
@@ -211,13 +211,19 @@ public class RawDataUploadPrepDialog extends JDialog
 
 	private void selectRawDataDirectory() {
 
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setTitle("Select directory containing raw data files:");
-		fc.setOpenButtonText("Select folder");
-		fc.setMultiSelectionEnabled(false);		
-		if (fc.showOpenDialog(this)) {	
-			File inputFile = fc.getSelectedFile();
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select directory containing raw data files", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				false,
+				null,
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
+			
+			File inputFile = fileChooser.getSelectedFile();
 			rawDataDirTextField.setText(inputFile.getAbsolutePath());
 			baseDirectory = inputFile.getParentFile();
 			savePreferences();
@@ -226,13 +232,19 @@ public class RawDataUploadPrepDialog extends JDialog
 
 	private void selectZIPDirectory() {
 
-		JnaFileChooser fc = new JnaFileChooser(zipBaseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setTitle("Select directory to save compressed data files:");
-		fc.setOpenButtonText("Select folder");
-		fc.setMultiSelectionEnabled(false);		
-		if (fc.showOpenDialog(this)) {	
-			File inputFile = fc.getSelectedFile();
+		if(zipBaseDirectory == null || !zipBaseDirectory.exists())
+			zipBaseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				zipBaseDirectory, 
+				"Select directory to save compressed data files", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				false,
+				null,
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
+			
+			File inputFile = fileChooser.getSelectedFile();
 			zipDirTextField.setText(inputFile.getAbsolutePath());
 			zipBaseDirectory = inputFile.getParentFile();
 			savePreferences();

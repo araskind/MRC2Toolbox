@@ -32,7 +32,9 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.io.File;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 import java.util.prefs.Preferences;
 
 import javax.swing.Icon;
@@ -41,6 +43,7 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRootPane;
@@ -49,6 +52,8 @@ import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
+import javax.swing.filechooser.FileFilter;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import org.apache.commons.io.FilenameUtils;
 
@@ -60,7 +65,7 @@ import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
@@ -212,29 +217,35 @@ public class LibraryExportDialog extends JDialog implements ActionListener, Back
 
 	private void setExportFile() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		File currentDir = baseDirectory;
 		if(destinationDirectory != null)
-			fc.setCurrentDirectory(destinationDirectory.getAbsolutePath());		
-		
-		fc.setMode(JnaFileChooser.Mode.Files);
-		for(MsLibraryFormat f : MsLibraryFormat.values())
-			fc.addFilter(f.getName(), f.getFileExtension());
+			currentDir = destinationDirectory;
 			
-		fc.setTitle("Export library");
-		fc.setMultiSelectionEnabled(false);
-		fc.setSaveButtonText("Select");		
-		String defaultFileName = currentLibrary.getLibraryName();
-		fc.setDefaultFileName(defaultFileName);	
-		if (fc.showSaveDialog(this)) {
-						
-			exportFile  = fc.getSelectedFile();
-			String[] fileFilter  = fc.getSelectedFilter();
+		List<FileFilter>fileFilters = new ArrayList<>();
+		for(MsLibraryFormat f : MsLibraryFormat.values())
+			fileFilters.add(new FileNameExtensionFilter(f.getName(), f.getFileExtension()));
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				currentDir, 
+				"Export library", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				fileFilters,
+				false);
+		fileChooser.setInitialFileName(currentLibrary.getLibraryName());
+		if(fileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
+			
+			exportFile  = fileChooser.getSelectedFile();
+			FileNameExtensionFilter fileFilter  = fileChooser.getSelectedExtensionFilter();
 			if(fileFilter != null) {
-				MsLibraryFormat libraryFormat = MsLibraryFormat.getFormatByDescription(fileFilter[0]);
+				MsLibraryFormat libraryFormat = MsLibraryFormat.getFormatByDescription(fileFilter.getDescription());
 				exportFile = FIOUtils.changeExtension(exportFile, libraryFormat.getFileExtension());
 				exportFileTextField.setText(exportFile.getAbsolutePath());
 			}
-		}		
+		}	
 	}
 
 	private void exportLibrary() {

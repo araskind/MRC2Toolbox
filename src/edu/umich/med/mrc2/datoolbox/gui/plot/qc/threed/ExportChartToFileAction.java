@@ -39,6 +39,7 @@ import org.jfree.chart3d.graphics3d.swing.Panel3D;
 import edu.umich.med.mrc2.datoolbox.data.enums.ImageExportFormat;
 import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
+import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.utils.ArgumentChecker;
 import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
@@ -84,7 +85,7 @@ public class ExportChartToFileAction extends AbstractAction {
 		if (MRC2ToolBoxCore.getActiveMetabolomicsExperiment() != null)
 			baseDirectory = MRC2ToolBoxCore.getActiveMetabolomicsExperiment().getExportsDirectory();
 		String defaultFileName = "New image-" + 
-			MRC2ToolBoxConfiguration.getFileTimeStampFormat().format(new Date()) + 
+			DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + 
 			"." + format.getExtension();
 		
 		JnaFileChooser fc = new JnaFileChooser(baseDirectory);

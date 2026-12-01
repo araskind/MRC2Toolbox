@@ -46,6 +46,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -55,6 +56,7 @@ import javax.swing.UnsupportedLookAndFeelException;
 import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.filechooser.FileFilter;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import bibliothek.gui.dock.common.CControl;
 import bibliothek.gui.dock.common.CGrid;
@@ -65,7 +67,7 @@ import edu.umich.med.mrc2.datoolbox.gui.main.PersistentLayout;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.Task;
@@ -320,37 +322,49 @@ public class DbParserFrame extends JFrame
 	}
 	
 	private void selectInputFile() {
+		NativeJFileChooser fileChooser = new NativeJFileChooser(baseDirectory);
+		fileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
+		fileChooser.setDialogTitle("Select input file(s)");
+		fileChooser.setMultiSelectionEnabled(false);
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.setTitle("Select input file(s)");
+//		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
+//		fc.setMode(JnaFileChooser.Mode.Files);
+//		fc.setTitle("Select input file(s)");
 		
 		CompoundDatabaseEnum db = getSelectedDatabase();
 		if(db.equals(CompoundDatabaseEnum.HMDB) 
 				|| db.equals(CompoundDatabaseEnum.DRUGBANK)
 				|| db.equals(CompoundDatabaseEnum.T3DB)) {
-			fc.addFilter("XML files", "xml", "XML");
-			fc.setMultiSelectionEnabled(false);
+			
+			fileChooser.addChoosableFileFilter(
+					new FileNameExtensionFilter("XML files", "xml", "XML"));
+//			fc.addFilter("XML files", "xml", "XML");
+//			fc.setMultiSelectionEnabled(false);
 		}
 		if(db.equals(CompoundDatabaseEnum.NATURAL_PRODUCTS_ATLAS) 
 				|| db.equals(CompoundDatabaseEnum.CHEBI)
 				|| db.equals(CompoundDatabaseEnum.LIPIDMAPS)
 				|| db.equals(CompoundDatabaseEnum.COCONUT)) {
-			fc.addFilter("SDF files", "SDF", "sdf");
-			fc.setMultiSelectionEnabled(false);
+			
+			fileChooser.addChoosableFileFilter(
+					new FileNameExtensionFilter("SDF files", "SDF", "sdf"));
+//			fc.addFilter("SDF files", "SDF", "sdf");
+//			fc.setMultiSelectionEnabled(false);
 		}
 		if(db.equals(CompoundDatabaseEnum.FOODB)) {
-			fc.addFilter("Text files", "csv", "CSV");
-			fc.setMultiSelectionEnabled(true);
-		}
-//		fc.addFilter("Text files", "txt", "TXT", "TSV", "CSV", "data");
-//		fc.addFilter("MSP files", "msp", "MSP");
-				
-		if (fc.showOpenDialog(this)) {
 			
-			inputFile = fc.getSelectedFile();
+			fileChooser.addChoosableFileFilter(
+					new FileNameExtensionFilter("Text files", "csv", "CSV"));
+			fileChooser.setMultiSelectionEnabled(true); //	How to handle multiple files?
+//			fc.addFilter("Text files", "csv", "CSV");
+//			fc.setMultiSelectionEnabled(true);
+		}
+				
+		if (fileChooser.showOpenDialog(this) ==  JFileChooser.APPROVE_OPTION) {
+			
+			inputFile = fileChooser.getSelectedFile();
 			baseDirectory = inputFile.getParentFile();
-			inputFileLabel.setText(fc.getSelectedFile().getAbsolutePath());
+			inputFileLabel.setText(fileChooser.getSelectedFile().getAbsolutePath());
 			savePreferences();
 		}
 	}
