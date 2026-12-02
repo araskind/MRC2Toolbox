@@ -32,7 +32,7 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.UUID;
 
-import org.apache.commons.compress.utils.FileNameUtils;
+import org.apache.commons.io.FilenameUtils;
 import org.jdom2.Element;
 
 import edu.umich.med.mrc2.datoolbox.data.enums.DataPrefix;
@@ -145,7 +145,7 @@ public class DataFile implements Comparable<DataFile>, Serializable {
 	}
 	
 	public String getBaseName() {
-		return FileNameUtils.getBaseName(name);
+		return FilenameUtils.removeExtension(name);
 	}
 
 	public String getFullPath() {

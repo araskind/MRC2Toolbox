@@ -41,7 +41,6 @@ import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.Date;
 import java.util.prefs.Preferences;
 
 import javax.swing.Icon;
@@ -76,13 +75,13 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.gui.utils.SortedComboBoxModel;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskEvent;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskListener;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskStatus;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.idt.ReferenceMS1ImportTask;
+import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 
 public class IDtrackerAverageMsOneImportDialog extends JDialog
 		implements ActionListener, BackedByPreferences, TaskListener{
@@ -381,7 +380,7 @@ public class IDtrackerAverageMsOneImportDialog extends JDialog
 	private synchronized void finalizeReferenceMS1ImportTask(ReferenceMS1ImportTask task) {
 		
 		//	Write error log
-		String timestamp = DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());
+		String timestamp = FIOUtils.getTimestamp();
 		Path outputPath = Paths.get(baseDirectory.getAbsolutePath(),
 						"REFERENCE_MS1DATA_IMPORT_LOG_" + timestamp + ".TXT");
 		

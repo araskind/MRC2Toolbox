@@ -25,15 +25,18 @@ import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
 import java.io.File;
 import java.util.Arrays;
+import java.util.Collections;
 
 import javax.swing.DefaultListSelectionModel;
 import javax.swing.Icon;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.event.TreeSelectionEvent;
 import javax.swing.event.TreeSelectionListener;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import edu.umich.med.mrc2.datoolbox.data.MsMsCluster;
 import edu.umich.med.mrc2.datoolbox.data.SimpleMsMs;
@@ -50,7 +53,7 @@ import edu.umich.med.mrc2.datoolbox.gui.mgf.mgftree.DockableMsMsTree;
 import edu.umich.med.mrc2.datoolbox.gui.plot.lcms.spectrum.DockableSpectumPlot;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.project.DataAnalysisProject;
@@ -157,31 +160,29 @@ public class MgfPanel extends DockableMRC2ToolboxPanel implements TreeSelectionL
 		if (MessageDialog.showChoiceWithWarningMsg(yesNoQuestion, this.getContentPane()) == JOptionPane.YES_OPTION) {
 
 			File mgfFile = selectMgfFile();
+			if (mgfFile != null && mgfFile.exists()) {
 
-			if (mgfFile != null) {
-
-				if (mgfFile.exists()) {
-
-					MgfImportTask mip = new MgfImportTask(mgfFile);
-					mip.addTaskListener(this);
-					MRC2ToolBoxCore.getTaskController().addTask(mip);
-				}
+				MgfImportTask mip = new MgfImportTask(mgfFile);
+				mip.addTaskListener(this);
+				MRC2ToolBoxCore.getTaskController().addTask(mip);				
 			}
 		}
-		else
-			return;
 	}
 
 	private File selectMgfFile() {
 
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("CEF files", "cef", "CEF");
-		fc.setTitle("Select library CEF file");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
-			
-			File inputFile = fc.getSelectedFile();
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select MGF file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("MGF files", "mgf", "MGF")),
+				false);
+		if(fileChooser.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
+			File inputFile = fileChooser.getSelectedFile();
 			baseDirectory = inputFile.getParentFile();
 			return inputFile;
 		}

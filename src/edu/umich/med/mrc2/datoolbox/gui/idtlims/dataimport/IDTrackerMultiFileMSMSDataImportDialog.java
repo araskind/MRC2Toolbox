@@ -40,7 +40,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -74,13 +73,13 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskEvent;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskListener;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskStatus;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.idt.IDTCefMSMSPrescanOrImportTask;
+import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 
 public class IDTrackerMultiFileMSMSDataImportDialog extends JDialog
 	implements ActionListener, BackedByPreferences, TaskListener{
@@ -370,7 +369,7 @@ public class IDTrackerMultiFileMSMSDataImportDialog extends JDialog
 		if(processedFiles == fileNumber) {
 
 			//	Write error log
-			String timestamp = DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());
+			String timestamp = FIOUtils.getTimestamp();
 			Path outputPath = Paths.get(baseDirectory.getAbsolutePath(),
 							"MSMS_DATA_IMPORT_LOG_" + timestamp + ".TXT");
 			

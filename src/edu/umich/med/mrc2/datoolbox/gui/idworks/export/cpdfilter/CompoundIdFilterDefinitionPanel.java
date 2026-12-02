@@ -32,7 +32,6 @@ import java.awt.event.ItemListener;
 import java.io.File;
 import java.io.IOException;
 import java.util.Collections;
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -67,10 +66,10 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.LongUpdateTask;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.utils.ChemInfoUtils;
 import edu.umich.med.mrc2.datoolbox.utils.DelimitedTextParser;
+import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 import io.github.dan2097.jnainchi.InchiStatus;
 
 public class CompoundIdFilterDefinitionPanel extends JPanel 
@@ -116,7 +115,7 @@ public class CompoundIdFilterDefinitionPanel extends JPanel
 		controlsPanel.add(lblNewLabel_2, gbc_lblNewLabel_2);
 		
 		String newFilterName = "New compound filter " + 
-		DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());;
+		FIOUtils.getTimestamp();;
 		filterNameTextField = new JTextField(newFilterName);
 		GridBagConstraints gbc_filterNameTextField = new GridBagConstraints();
 		gbc_filterNameTextField.gridwidth = 2;

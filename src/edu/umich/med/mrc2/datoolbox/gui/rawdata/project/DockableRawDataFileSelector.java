@@ -26,14 +26,18 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
 import java.util.Collection;
+import java.util.Collections;
 
 import javax.swing.Icon;
+import javax.swing.JFileChooser;
 import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import bibliothek.gui.dock.common.DefaultSingleCDockable;
 import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
+import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 
 public class DockableRawDataFileSelector extends DefaultSingleCDockable 
 		implements ActionListener {
@@ -82,14 +86,19 @@ public class DockableRawDataFileSelector extends DefaultSingleCDockable
 	
 	private void addRawDataFiles() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Raw MS files", "mzml", "mzML", "mzXML", "mzxml");
-		fc.setTitle("Select raw data files");
-		fc.setMultiSelectionEnabled(true);
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select raw data files", 
+				JFileChooser.FILES_ONLY, 
+				true,
+				Collections.singleton(new FileNameExtensionFilter("Raw MS files", "mzml", "mzML", "mzXML", "mzxml")),
+				false);
+		if(fileChooser.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			
-			File[] selectedFiles = fc.getSelectedFiles();
+			File[] selectedFiles = fileChooser.getSelectedFiles();
 			if(selectedFiles.length == 0)
 				return;
 			

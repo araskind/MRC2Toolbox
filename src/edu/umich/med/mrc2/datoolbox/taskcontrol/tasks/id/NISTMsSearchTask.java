@@ -37,14 +37,13 @@ import java.nio.file.StandardCopyOption;
 import java.nio.file.WatchEvent;
 import java.nio.file.WatchKey;
 import java.nio.file.WatchService;
-import java.util.Date;
 
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.Task;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskStatus;
+import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 
 public class NISTMsSearchTask extends AbstractTask {
 
@@ -103,7 +102,7 @@ public class NISTMsSearchTask extends AbstractTask {
 	                			runtime.exec("taskkill /F /IM nistms.exe");
 
 	                		//	Copy results file
-	    					String timestamp = DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());
+	    					String timestamp = FIOUtils.getTimestamp();
 	    					resultCopy = new File(MRC2ToolBoxCore.msSearchDir + "NIST_MSMS_SEARCH_RESULTS_" + timestamp + ".TXT");
 	    					Files.copy(resultFile.toPath(), resultCopy.toPath(), StandardCopyOption.REPLACE_EXISTING);
 

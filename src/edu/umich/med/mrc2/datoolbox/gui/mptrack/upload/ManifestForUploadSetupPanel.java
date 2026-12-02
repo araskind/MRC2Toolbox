@@ -33,10 +33,10 @@ import java.util.Date;
 
 import javax.swing.JButton;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 
 import com.github.lgooddatepicker.components.DatePicker;
@@ -44,7 +44,8 @@ import com.github.lgooddatepicker.components.DatePicker;
 import edu.umich.med.mrc2.datoolbox.data.motrpac.MoTrPACAssay;
 import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
+import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.mp.CreateUploadManifestTask;
 
@@ -130,14 +131,19 @@ public class ManifestForUploadSetupPanel extends JPanel implements ActionListene
 	
 	private void selectBatchDirectory() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setTitle("Select destination directory for compressed files");
-		fc.setMultiSelectionEnabled(false);
-		fc.setOpenButtonText("Select BATCH directory");
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(parent))) {
-				
-			File selected = fc.getSelectedFile();
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select BATCH directory for generating BIC upload manifest", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				false,
+				null,
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
+			
+			File selected = fileChooser.getSelectedFile();
 			String fn = selected.getName();
 			if(!selected.getName().startsWith("BATCH")) {
 				

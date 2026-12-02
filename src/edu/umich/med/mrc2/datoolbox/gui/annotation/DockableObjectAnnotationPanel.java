@@ -28,7 +28,6 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.File;
 import java.util.Collections;
-import java.util.Date;
 import java.util.prefs.Preferences;
 
 import javax.swing.Icon;
@@ -60,7 +59,6 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.MSFeatureBundleDataUpdater;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 import rtf.AdvancedRTFEditorKit;
@@ -289,7 +287,7 @@ public class DockableObjectAnnotationPanel extends DefaultSingleCDockable
 				Collections.singleton(new FileNameExtensionFilter("RTF files", "rtf", "RTF")),
 				false);
 		String defaultFileName = "Annotation_" + annotation.getUniqueId() +
-				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".RTF";
+				FIOUtils.getTimestamp() + ".RTF";
 		fileChooser.setInitialFileName(defaultFileName);
 		
 		if(fileChooser.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {

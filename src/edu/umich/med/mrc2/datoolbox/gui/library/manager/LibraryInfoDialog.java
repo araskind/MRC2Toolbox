@@ -37,7 +37,6 @@ import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.Date;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.Icon;
@@ -66,7 +65,7 @@ import edu.umich.med.mrc2.datoolbox.database.idt.IDTDataCache;
 import edu.umich.med.mrc2.datoolbox.gui.adducts.adduct.AdductSelectorPanel;
 import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
+import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 
 public class LibraryInfoDialog extends JDialog implements ItemListener{
 
@@ -335,9 +334,9 @@ public class LibraryInfoDialog extends JDialog implements ItemListener{
 		setIconImage(((ImageIcon) duplicateLibraryIcon).getImage());
 		
 		nameTextField.setText(currentLibrary.getLibraryName() + 
-				" Copy-" + DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()));
+				" Copy-" + FIOUtils.getTimestamp());
 		libraryDescriptionTextArea.setText(currentLibrary.getLibraryDescription() + 
-				"\nCopy-" + DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()));
+				"\nCopy-" + FIOUtils.getTimestamp());
 		adductSelectorPanel.setPolarity(currentLibrary.getPolarity());
 		
 		boolean isNeutral = currentLibrary.getPolarity().equals(Polarity.Neutral);

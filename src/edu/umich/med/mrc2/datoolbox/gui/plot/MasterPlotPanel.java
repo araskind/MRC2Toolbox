@@ -42,8 +42,10 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.StandardOpenOption;
 import java.util.Collection;
+import java.util.Collections;
 
-import javax.swing.SwingUtilities;
+import javax.swing.JFileChooser;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import org.geotools.brewer.color.ColorBrewer;
 import org.jfree.chart.ChartColor;
@@ -69,7 +71,7 @@ import com.orsonpdf.Page;
 import edu.umich.med.mrc2.datoolbox.data.enums.ImageExportFormat;
 import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.plot.lcms.LCMSPlotPanel;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 
@@ -478,16 +480,17 @@ public abstract class MasterPlotPanel extends ChartPanel{
 		if(defaultFileName == null || defaultFileName.isBlank())
 			defaultFileName = "New plot-" + FIOUtils.getTimestamp() + "." + format.getExtension();
 		
-		JnaFileChooser fc = new JnaFileChooser(parentFolder);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter(format.getName(), format.getExtension());
-		fc.setTitle("Save plot to file:");
-		fc.setMultiSelectionEnabled(false);
-		fc.setDefaultFileName(defaultFileName);
-		
-		if (fc.showSaveDialog(SwingUtilities.getWindowAncestor(this))) {
-			
-			File outputFile = fc.getSelectedFile();
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				parentFolder, 
+				"Save plot to file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter(format.getName(), format.getExtension())),
+				false);
+		fileChooser.setInitialFileName(defaultFileName);
+		if(fileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
+					
+			File outputFile = fileChooser.getSelectedFile();
 			outputFile = FIOUtils.changeExtension(outputFile, format.getExtension());
 			
 			if(format.equals(ImageExportFormat.PNG))
@@ -498,7 +501,7 @@ public abstract class MasterPlotPanel extends ChartPanel{
 			
 			if(format.equals(ImageExportFormat.SVG))
 				saveChartAsSVG(outputFile);
-		}		
+		}	
 	}
 	
 	/**

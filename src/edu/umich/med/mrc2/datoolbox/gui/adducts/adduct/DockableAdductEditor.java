@@ -27,7 +27,6 @@ import java.awt.event.ActionListener;
 import java.io.File;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.Date;
 
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
@@ -52,7 +51,6 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.io.ChemicalModificationsParser;
 import edu.umich.med.mrc2.datoolbox.main.AdductManager;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 
 public class DockableAdductEditor extends DefaultSingleCDockable implements ActionListener {
@@ -251,7 +249,7 @@ public class DockableAdductEditor extends DefaultSingleCDockable implements Acti
 				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT")),
 				false);
 		String defaultFileName = "Chemical_modification_list_" + 
-				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".TXT";
+				FIOUtils.getTimestamp() + ".TXT";
 		fileChooser.setInitialFileName(defaultFileName);	
 		if (fileChooser.showSaveDialog(
 				SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {

@@ -36,10 +36,12 @@ import java.awt.event.WindowListener;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Map;
 import java.util.prefs.Preferences;
 
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
 import javax.swing.JFormattedTextField;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -50,6 +52,7 @@ import javax.swing.SpinnerNumberModel;
 import javax.swing.UIManager;
 import javax.swing.UnsupportedLookAndFeelException;
 import javax.swing.border.EmptyBorder;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -60,7 +63,8 @@ import edu.umich.med.mrc2.datoolbox.data.MsFeature;
 import edu.umich.med.mrc2.datoolbox.gui.plot.stats.CorrelationPlotPanel;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
+import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.utils.filter.MovingAverageFilter;
 
@@ -378,23 +382,28 @@ public class MSAlignTestFrame extends JFrame implements WindowListener, ActionLi
 	}
 
 	private void selectCEFFile(int number) {
-				
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("CEF files", "cef", "CEF");
-		fc.setTitle("Select library CEF file");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(this)) {
+		
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select library CEF file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("CEF files", "cef", "CEF")),
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
 			if(number == 1) {
-				cefFileOne = fc.getSelectedFile();
+				cefFileOne = fileChooser.getSelectedFile();
 				fileOneTextField.setText(cefFileOne.getPath());
 			}
 			if(number == 2) {
-				cefFileTwo = fc.getSelectedFile();
+				cefFileTwo = fileChooser.getSelectedFile();
 				fileTwoTextField.setText(cefFileTwo.getPath());
 			}
-			baseDirectory = fc.getSelectedFile().getParentFile();
+			baseDirectory = fileChooser.getSelectedFile().getParentFile();
 			savePreferences();	
 		}
 	}

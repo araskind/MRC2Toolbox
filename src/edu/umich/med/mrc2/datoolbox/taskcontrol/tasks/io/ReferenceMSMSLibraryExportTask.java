@@ -13,7 +13,6 @@ import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Date;
 import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
@@ -34,11 +33,11 @@ import edu.umich.med.mrc2.datoolbox.database.cpd.CompoundDatabaseUtils;
 import edu.umich.med.mrc2.datoolbox.database.idt.IDTDataCache;
 import edu.umich.med.mrc2.datoolbox.gui.idworks.nist.NISTReferenceLibraries;
 import edu.umich.med.mrc2.datoolbox.main.AdductManager;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.Task;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskStatus;
+import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 import edu.umich.med.mrc2.datoolbox.utils.MsUtils;
 
 public class ReferenceMSMSLibraryExportTask extends AbstractTask {
@@ -256,7 +255,7 @@ public class ReferenceMSMSLibraryExportTask extends AbstractTask {
 		individual.add(MSPField.NUM_PEAKS);
 		individual.add(MSPField.NOTES);	//	TODO Skip notes for now, not required for most tasks
 		
-		String timestamp = DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());
+		String timestamp = FIOUtils.getTimestamp();
 		String fileName = library.getSearchOutputCode() + "." + exportFormat.getFileExtension();
 		int fileCount = 1;
 		if(maxEntriesPerFile > 0) {			
@@ -428,7 +427,7 @@ public class ReferenceMSMSLibraryExportTask extends AbstractTask {
 		total = featuresToExport.size();
 		processed = 0;
 			
-		String timestamp = DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());
+		String timestamp = FIOUtils.getTimestamp();
 		String fileName = library.getName().replaceAll("\\s+", "_") + "_" + polarity.getCode() + "_" 
 				+ timestamp + "." + exportFormat.getFileExtension();
 		int fileCount = 1;
@@ -513,7 +512,7 @@ public class ReferenceMSMSLibraryExportTask extends AbstractTask {
 		total = featuresToExport.size();
 		processed = 0;
 		
-		String timestamp = DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());
+		String timestamp = FIOUtils.getTimestamp();
 		String fileName = library.getName().replaceAll("\\s+", "_") + "_" + polarity.getCode() + "_" 
 				+ timestamp + "." + exportFormat.getFileExtension();
 		int fileCount = 1;
@@ -570,7 +569,7 @@ public class ReferenceMSMSLibraryExportTask extends AbstractTask {
 		total = featuresToExport.size();
 		processed = 0;
 		
-		String timestamp = DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());
+		String timestamp = FIOUtils.getTimestamp();
 		String fileName = library.getName().replaceAll("\\s+", "_") + "_" + polarity.getCode() + "_" 
 				+ timestamp + "." + exportFormat.getFileExtension();
 		int fileCount = 1;

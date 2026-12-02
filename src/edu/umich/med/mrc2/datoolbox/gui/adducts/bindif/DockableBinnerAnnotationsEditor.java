@@ -32,7 +32,6 @@ import java.io.IOException;
 import java.io.Writer;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
@@ -65,7 +64,6 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.AdductManager;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 
@@ -299,7 +297,7 @@ public class DockableBinnerAnnotationsEditor
 				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT")),
 				false);
 		String defaultFileName = "Binner_annotation_list_" + 
-				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".TXT";
+				FIOUtils.getTimestamp() + ".TXT";
 		fileChooser.setInitialFileName(defaultFileName);		
 		if (fileChooser.showSaveDialog(
 				SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {

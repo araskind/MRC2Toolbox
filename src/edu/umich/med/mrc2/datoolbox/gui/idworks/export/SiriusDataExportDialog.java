@@ -33,7 +33,6 @@ import java.awt.event.KeyEvent;
 import java.io.File;
 import java.nio.file.Paths;
 import java.util.Collections;
-import java.util.Date;
 import java.util.prefs.Preferences;
 
 import javax.swing.DefaultComboBoxModel;
@@ -63,8 +62,8 @@ import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
+import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 
 public class SiriusDataExportDialog extends JDialog implements ActionListener, BackedByPreferences{
 
@@ -281,7 +280,7 @@ public class SiriusDataExportDialog extends JDialog implements ActionListener, B
 						MsLibraryFormat.SIRIUS_MS.getFileExtension())),
 				false);
 		String defaultFileName = "MSMS_FEATURES_FOR_SIRIUS_INTERPRETATION_" + 
-				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) 
+				FIOUtils.getTimestamp() 
 				+ "." + MsLibraryFormat.SIRIUS_MS.getFileExtension();
 		fileChooser.setInitialFileName(defaultFileName);
 		if(fileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {

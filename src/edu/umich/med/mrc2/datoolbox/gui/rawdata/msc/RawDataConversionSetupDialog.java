@@ -31,7 +31,6 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.io.File;
 import java.util.Collection;
-import java.util.Date;
 import java.util.TreeSet;
 import java.util.prefs.Preferences;
 
@@ -42,6 +41,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRootPane;
@@ -58,9 +58,10 @@ import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
+import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
+import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 
 public class RawDataConversionSetupDialog extends JDialog implements ActionListener, BackedByPreferences {
 
@@ -224,13 +225,19 @@ public class RawDataConversionSetupDialog extends JDialog implements ActionListe
 
 	private void addDataFiles() {
 		
-		JnaFileChooser fc = new JnaFileChooser(sourceFilesLocation);		
-		fc.setMode(JnaFileChooser.Mode.FilesAndDirectories);
-		fc.setTitle("Select raw data files:");
-		fc.setMultiSelectionEnabled(true);
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+		if(sourceFilesLocation == null || !sourceFilesLocation.exists())
+			sourceFilesLocation = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				sourceFilesLocation, 
+				"Select raw data files", 
+				JFileChooser.FILES_AND_DIRECTORIES, 
+				false,
+				null,
+				true);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			File[] selectedFiles = fc.getSelectedFiles();
+			File[] selectedFiles = fileChooser.getSelectedFiles();
 			Collection<File> allFiles = fileTable.getAllFiles();
 			TreeSet<File> validFiles = new TreeSet<File>();
 			for (File dataFile : selectedFiles) {
@@ -244,7 +251,7 @@ public class RawDataConversionSetupDialog extends JDialog implements ActionListe
 						"No valid source files selected or "
 						+ "all selected files already added to queue", this);
 			}
-			sourceFilesLocation = fc.getCurrentDirectory();
+			sourceFilesLocation = fileChooser.getCurrentDirectory();
 			savePreferences();
 		}
 	}
@@ -281,26 +288,26 @@ public class RawDataConversionSetupDialog extends JDialog implements ActionListe
 	}
 
 	private void selectOutputDirectory() {
-
-		String timestamp = DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());
-		String fileName = "RAW_DATA_" + timestamp;
-		File outDir = new File(MRC2ToolBoxConfiguration.getRawDataRepository());
-		if(outputDirectory != null && outputDirectory.exists())
-			outDir = outputDirectory;
-
-		JnaFileChooser fc = new JnaFileChooser(outDir);		
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setTitle("Select data analysis method:");
-		fc.setMultiSelectionEnabled(false);
-		if (outDir.getAbsolutePath().equals(MRC2ToolBoxConfiguration.getRawDataRepository()))
-			fc.setDefaultFileName(fileName);
-		else
-			fc.setDefaultFileName(outputDirectory.getName());
 		
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+		if(outputDirectory == null || !outputDirectory.exists())
+			outputDirectory = new File(MRC2ToolBoxConfiguration.getRawDataRepository());
+		
+		if(outputDirectory == null || !outputDirectory.exists())
+			outputDirectory = new File(MRC2ToolBoxCore.tmpDir);
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				outputDirectory, 
+				"Select destination folder", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				false,
+				null,
+				false);
+		String defaultFileName = "RAW_DATA_" + FIOUtils.getTimestamp();
+		fileChooser.setInitialFileName(defaultFileName);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			outputDirectoryTextField.setText(fc.getSelectedFile().getAbsolutePath());
-			outputDirectory = fc.getSelectedFile();
+			outputDirectoryTextField.setText(fileChooser.getSelectedFile().getAbsolutePath());
+			outputDirectory = fileChooser.getSelectedFile();
 			savePreferences();
 		}
 	}

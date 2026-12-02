@@ -33,7 +33,6 @@ import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.Date;
 
 import javax.swing.DefaultListSelectionModel;
 import javax.swing.Icon;
@@ -69,13 +68,13 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskEvent;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskStatus;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.cpdcoll.LoadCompoundCollectionTask;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.cpdcoll.LoadCompoundMultiplexesTask;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.cpdcoll.MultiplexDataExportTask;
+import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 
 public class CompoundCollectionsPanel extends DockableMRC2ToolboxPanel {
 
@@ -195,7 +194,7 @@ public class CompoundCollectionsPanel extends DockableMRC2ToolboxPanel {
 				Collections.singleton(new FileNameExtensionFilter("CSV files", "csv", "CSV")),
 				false);
 		String defaultFileName = plex.getName() + "_4FBF_" + 
-				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".csv";
+				FIOUtils.getTimestamp() + ".csv";
 		fileChooser.setInitialFileName(defaultFileName);
 		if(fileChooser.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			
@@ -239,7 +238,7 @@ public class CompoundCollectionsPanel extends DockableMRC2ToolboxPanel {
 				Collections.singleton(new FileNameExtensionFilter("CSV files", "csv", "CSV")),
 				false);
 		String defaultFileName = plex.getName() + "_4PCDL_" + 
-				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".csv";
+				FIOUtils.getTimestamp() + ".csv";
 		fileChooser.setInitialFileName(defaultFileName);
 		if(fileChooser.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			

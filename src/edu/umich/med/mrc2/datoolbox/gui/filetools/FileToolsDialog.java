@@ -41,7 +41,6 @@ import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.Date;
 import java.util.List;
 import java.util.prefs.Preferences;
 import java.util.stream.Collectors;
@@ -83,7 +82,6 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.TableClipboardKeyAdapter;
 import edu.umich.med.mrc2.datoolbox.gui.worklist.WorklistTable;
 import edu.umich.med.mrc2.datoolbox.gui.worklist.WorklistTableModel;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskEvent;
@@ -506,7 +504,7 @@ public class FileToolsDialog extends JDialog
 				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT")),
 				false);
 		String defaultFileName = "EXTRACTED_WORKLIST_" + 
-				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".txt";
+				FIOUtils.getTimestamp() + ".txt";
 		fileChooser.setInitialFileName(defaultFileName);
 		if(fileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
 			

@@ -36,12 +36,14 @@ import java.nio.file.Paths;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.prefs.Preferences;
 
 import javax.swing.Icon;
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
 import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -55,6 +57,7 @@ import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.EtchedBorder;
 import javax.swing.border.TitledBorder;
+import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.text.NumberFormatter;
 
 import org.apache.commons.lang3.StringUtils;
@@ -65,7 +68,7 @@ import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.rgen.mcr.RMultibatchAnalysisInputObject;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.rqc.ModalityAnalysisScriptGenerator;
 import edu.umich.med.mrc2.datoolbox.rqc.RAnalysisUtils;
@@ -336,12 +339,16 @@ public class DockableModalityAnalysisScriptGenerator extends DefaultSingleCDocka
 			workDirectory = 
 				Paths.get(MRC2ToolBoxConfiguration.getDefaultExperimentsDirectory()).toFile();
 		
-		JnaFileChooser fc = new JnaFileChooser(workDirectory.getParentFile());
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				workDirectory, 
+				"Select directory to save Modality Analysis project", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				false,
+				null,
+				false);
+		if(fileChooser.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			
-			workDirectory = fc.getSelectedFile();
+			workDirectory = fileChooser.getSelectedFile();
 			workDirectoryTextField.setText(workDirectory.getPath());
 			savePreferences();	
 		}
@@ -353,13 +360,16 @@ public class DockableModalityAnalysisScriptGenerator extends DefaultSingleCDocka
 			workDirectory = 
 				Paths.get(MRC2ToolBoxConfiguration.getDefaultExperimentsDirectory()).toFile();
 
-		JnaFileChooser fc = new JnaFileChooser(workDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Text files", "txt", "TXT");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				workDirectory, 
+				"Import Modality Analysis Inputs List From File", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT")),
+				false);
+		if(fileChooser.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			
-			File inputListFile = fc.getSelectedFile();
+			File inputListFile = fileChooser.getSelectedFile();
 			parseInputList(inputListFile);
 		}
 	}

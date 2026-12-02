@@ -33,7 +33,6 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.io.File;
 import java.util.Collections;
-import java.util.Date;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.TreeMap;
@@ -69,9 +68,9 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.gui.utils.SortedComboBoxModel;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.project.DataAnalysisProject;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.io.IntegratedExcelReportExportTask;
+import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 
 public class IntegratedReportDialog  extends JDialog implements ActionListener{
 
@@ -276,7 +275,7 @@ public class IntegratedReportDialog  extends JDialog implements ActionListener{
 				Collections.singleton(new FileNameExtensionFilter("Excel files", "xlsx", "XLSX")),
 				false);
 		String defaultFileName = currentProject.getName() + "_INTEGRATED_REPORT_" 
-				+ DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".xlsx";
+				+ FIOUtils.getTimestamp() + ".xlsx";
 		fileChooser.setInitialFileName(defaultFileName);
 		if(fileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
 			

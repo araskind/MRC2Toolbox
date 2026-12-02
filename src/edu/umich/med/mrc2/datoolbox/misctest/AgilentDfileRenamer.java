@@ -41,6 +41,7 @@ import java.util.List;
 import java.util.prefs.Preferences;
 
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -57,7 +58,7 @@ import org.jdom2.output.XMLOutputter;
 
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.FilePreferencesFactory;
 import edu.umich.med.mrc2.datoolbox.utils.XmlUtils;
@@ -205,13 +206,19 @@ public class AgilentDfileRenamer extends JFrame
 	
 	private void selectAgilentRawDataFile() {
 
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setTitle("Select Agilent raw data file");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(this)) {
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select Agilent raw data file", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				false,
+				null,
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			inputFile = fc.getSelectedFile();
+			inputFile = fileChooser.getSelectedFile();
 			baseDirectory = inputFile.getParentFile();
 			originalNameTextField.setText(inputFile.getName());
 			newNameTextField.setText(inputFile.getName());

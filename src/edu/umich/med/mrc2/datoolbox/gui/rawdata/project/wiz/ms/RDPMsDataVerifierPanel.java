@@ -32,9 +32,11 @@ import java.util.Map;
 import java.util.prefs.Preferences;
 import java.util.stream.Collectors;
 
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.filechooser.FileFilter;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
 import org.apache.commons.lang.StringUtils;
@@ -57,7 +59,7 @@ import edu.umich.med.mrc2.datoolbox.gui.rawdata.project.wiz.RDEMetadataWizard;
 import edu.umich.med.mrc2.datoolbox.gui.rawdata.project.wiz.RDPMetadataWizardPanel;
 import edu.umich.med.mrc2.datoolbox.gui.utils.InformationDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
@@ -146,17 +148,25 @@ public class RDPMsDataVerifierPanel extends RDPMetadataWizardPanel
 		
 	private void addDataFiles() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("CEF files", "cef", "CEF");
-		fc.addFilter("Text files", "txt", "TXT", "tsv", "TSV");
-		fc.addFilter("MGF files", "mgf", "MGF");
-		fc.setTitle("Select MS/MSMS files to verify");
-		fc.setMultiSelectionEnabled(true);
-		if (fc.showOpenDialog(this)) {
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		List<FileFilter>fileFilters = new ArrayList<>();
+		fileFilters.add(new FileNameExtensionFilter("CEF files", "cef", "CEF"));
+		fileFilters.add(new FileNameExtensionFilter("Text files", "txt", "TXT", "tsv", "TSV"));
+		fileFilters.add(new FileNameExtensionFilter("MGF files", "mgf", "MGF"));
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select MS/MSMS files to verify", 
+				JFileChooser.FILES_ONLY, 
+				true,
+				fileFilters,
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
 			int originalFileCount = dataFileSampleMatchTable.getDataFiles().size();
-			File[] dataFiles = fc.getSelectedFiles();
+			File[] dataFiles = fileChooser.getSelectedFiles();
 			dataFileSampleMatchTable.addDataFilesUsingWorklist(dataFiles, wizard.getWorklist());
 			baseDirectory = dataFiles[0].getParentFile();
 			savePreferences();

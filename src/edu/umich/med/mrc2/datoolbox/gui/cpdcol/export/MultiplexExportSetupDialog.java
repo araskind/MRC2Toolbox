@@ -34,7 +34,6 @@ import java.io.File;
 import java.nio.file.Paths;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -69,8 +68,8 @@ import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
+import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 
 public class MultiplexExportSetupDialog extends JDialog 
 			implements ActionListener, BackedByPreferences{
@@ -173,7 +172,7 @@ public class MultiplexExportSetupDialog extends JDialog
 		
 		String filePath = Paths.get(baseDirectory.getAbsolutePath(), 
 				"CompoundMultiplex_export_" + 
-				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".txt").
+				FIOUtils.getTimestamp() + ".txt").
 				toString();
 		destinationFileTextField.setText(filePath);
 		
@@ -200,7 +199,7 @@ public class MultiplexExportSetupDialog extends JDialog
 				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT")),
 				false);		
 		String defaultFileName = "CompoundMultiplex_export_" + 
-				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".txt";
+				FIOUtils.getTimestamp() + ".txt";
 		fileChooser.setInitialFileName(defaultFileName);
 		if(fileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
 			

@@ -32,7 +32,6 @@ import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.Date;
 
 import javax.swing.Icon;
 import javax.swing.JFileChooser;
@@ -59,7 +58,6 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.io.ExperimentDesignParser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.project.DataAnalysisProject;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskEvent;
@@ -342,7 +340,7 @@ public class DesignEditorPanel extends DockableMRC2ToolboxPanel {
 				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT")),
 				false);
 		String defaultFileName = namePrefix + "Experiment_design_" + 
-				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".txt";
+				FIOUtils.getTimestamp() + ".txt";
 		fileChooser.setInitialFileName(defaultFileName);
 		if(fileChooser.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			

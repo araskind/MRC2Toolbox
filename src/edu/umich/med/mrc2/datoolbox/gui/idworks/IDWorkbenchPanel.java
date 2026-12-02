@@ -35,7 +35,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -205,7 +204,6 @@ import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.MSMSClusterDataSetManager;
 import edu.umich.med.mrc2.datoolbox.main.RawDataManager;
 import edu.umich.med.mrc2.datoolbox.main.RecentDataManager;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.msmsscore.MSMSSearchParameterSet;
 import edu.umich.med.mrc2.datoolbox.project.DataAnalysisProject;
@@ -243,6 +241,7 @@ import edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.rawdata.RawDataLoadForInje
 import edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.rawdata.RawDataRepositoryIndexingTask;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.stats.MzFrequencyAnalysisTask;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.stats.MzFrequencyType;
+import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 import edu.umich.med.mrc2.datoolbox.utils.MSMSClusteringUtils;
 import edu.umich.med.mrc2.datoolbox.utils.MSMSExportUtils;
 import edu.umich.med.mrc2.datoolbox.utils.MsFeatureStatsUtils;
@@ -3651,7 +3650,7 @@ public class IDWorkbenchPanel extends DockableMRC2ToolboxPanel
 						MsLibraryFormat.MSP.getName(), MsLibraryFormat.MSP.getFileExtension())),
 				false);
 		String defaultFileName = "MSMS_feature_export_" + 
-				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) 
+				FIOUtils.getTimestamp() 
 				+ "." + MsLibraryFormat.MSP.getFileExtension();
 		fileChooser.setInitialFileName(defaultFileName);
 		if(fileChooser.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
@@ -3718,7 +3717,7 @@ public class IDWorkbenchPanel extends DockableMRC2ToolboxPanel
 						MsLibraryFormat.SIRIUS_MS.getName(), MsLibraryFormat.SIRIUS_MS.getFileExtension())),
 				false);
 		String defaultFileName = "MSMS_cluster_export_4SIRIUS_" + 
-				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) 
+				FIOUtils.getTimestamp() 
 				+ "." + MsLibraryFormat.SIRIUS_MS.getFileExtension();
 		fileChooser.setInitialFileName(defaultFileName);
 		if(fileChooser.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {

@@ -348,7 +348,7 @@ public class FIOUtils {
 		if (type.equals(MainActionCommands.EXPORT_INTEGRATED_DATA_SET_COMMAND))
 			typeString = "_INTEGRATED_DATA_SET_";
 
-		String timestamp = DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());
+		String timestamp = FIOUtils.getTimestamp();
 		DataPipeline dataPipeline = currentProject.getActiveDataPipeline();
 		String fileName = currentProject.getName();
 		if (currentProject.getLimsExperiment() != null)

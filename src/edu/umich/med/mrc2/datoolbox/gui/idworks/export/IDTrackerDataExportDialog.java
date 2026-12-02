@@ -38,7 +38,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.Date;
 import java.util.prefs.Preferences;
 import java.util.stream.Collectors;
 
@@ -84,8 +83,8 @@ import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
+import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 
 public class IDTrackerDataExportDialog extends JDialog 
 		implements ActionListener, ItemListener, BackedByPreferences { 
@@ -431,7 +430,7 @@ public class IDTrackerDataExportDialog extends JDialog
 		
 		String filePath = Paths.get(baseDirectory.getAbsolutePath(), 
 				"IDTracker_export_" + 
-				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".txt").
+				FIOUtils.getTimestamp() + ".txt").
 				toString();
 		outputFilleTextField.setText(filePath);
 		pack();
@@ -511,7 +510,7 @@ public class IDTrackerDataExportDialog extends JDialog
 				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT")),
 				false);
 		String defaultFileName = "IDTracker_export_" + 
-				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".txt";
+				FIOUtils.getTimestamp() + ".txt";
 		fileChooser.setInitialFileName(defaultFileName);
 		if(fileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
 			

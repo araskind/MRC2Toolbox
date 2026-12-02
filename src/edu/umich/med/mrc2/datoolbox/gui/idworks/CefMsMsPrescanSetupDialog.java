@@ -32,7 +32,6 @@ import java.awt.event.KeyEvent;
 import java.io.File;
 import java.nio.file.Paths;
 import java.util.Collections;
-import java.util.Date;
 import java.util.prefs.Preferences;
 
 import javax.swing.Icon;
@@ -56,7 +55,7 @@ import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
+import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 
 public class CefMsMsPrescanSetupDialog extends JDialog
 	implements ActionListener, BackedByPreferences{
@@ -210,7 +209,7 @@ public class CefMsMsPrescanSetupDialog extends JDialog
 				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT")),
 				false);
 		String defaultFileName = "missingCompounds_" + 
-				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".txt";
+				FIOUtils.getTimestamp() + ".txt";
 		fileChooser.setInitialFileName(defaultFileName);
 		if(fileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
 			

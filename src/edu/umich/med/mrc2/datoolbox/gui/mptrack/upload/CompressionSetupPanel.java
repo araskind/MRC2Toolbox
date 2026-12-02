@@ -28,21 +28,26 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 
 import javax.swing.JButton;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import edu.umich.med.mrc2.datoolbox.data.motrpac.MoTrPACAssay;
 import edu.umich.med.mrc2.datoolbox.gui.automator.FilesTable;
 import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
+import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.mp.AgilentDataCompressionTask;
 
@@ -178,48 +183,59 @@ public class CompressionSetupPanel extends JPanel implements ActionListener{
 	
 	private void selectInputFileList() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.setTitle("Select inputFileList");
-		fc.setMultiSelectionEnabled(false);
-		fc.setOpenButtonText("Select file");
-		fc.addFilter("Text files", "txt", "TXT", "tsv", "TSV", "csv", "CSV");
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(parent))) {
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT", "tsv", "TSV", "csv", "CSV")),
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			inputFileList = fc.getSelectedFile();			
+			inputFileList = fileChooser.getSelectedFile();			
 			fileListPathField.setText(inputFileList.getAbsolutePath());
-			baseDirectory = inputFileList.getParentFile();		
+			baseDirectory = inputFileList.getParentFile();
 		}
 	}
 	
 	private void selectRawDataDirectories() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setTitle("Select raw data directories");
-		fc.setMultiSelectionEnabled(true);
-		fc.setOpenButtonText("Select directories");
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(parent))) {
-						
-			File[] dirs = fc.getSelectedFiles();
-			Collection<File> currentList = table.getAllFiles();		
-			for(File d : dirs)
-				currentList.add(d);
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select raw data directories", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				true,
+				null,
+				false);
+		if(fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			table.setTableModelFromFileCollection(currentList);
+			File[] dirs = fileChooser.getSelectedFiles();
+			Collection<File> currentList = table.getAllFiles();	
+			currentList.addAll(Arrays.asList(dirs));
 		}
 	}
 	
 	private void selectDestinationDirectory() {
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setTitle("Select destination directory for compressed files");
-		fc.setMultiSelectionEnabled(false);
-		fc.setOpenButtonText("Select directory");
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(parent))) {
-						
-			destinationDir = fc.getSelectedFile();
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select destination directory for compressed files", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				false,
+				null,
+				false);
+		if(fileChooser.showOpenDialog(SwingUtilities.getWindowAncestor(parent)) == JFileChooser.APPROVE_OPTION) {
+			
+			destinationDir = fileChooser.getSelectedFile();
 			baseDirectory = destinationDir.getParentFile();
 			destinationPathTextField.setText(destinationDir.getAbsolutePath());
 		}

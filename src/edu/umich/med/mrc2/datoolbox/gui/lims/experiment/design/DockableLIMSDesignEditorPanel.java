@@ -32,7 +32,6 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.util.Collections;
-import java.util.Date;
 
 import javax.swing.Icon;
 import javax.swing.JFileChooser;
@@ -50,7 +49,6 @@ import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 
 public class DockableLIMSDesignEditorPanel  extends DefaultSingleCDockable implements ActionListener, ExperimentDesignDisplay {
@@ -160,7 +158,7 @@ public class DockableLIMSDesignEditorPanel  extends DefaultSingleCDockable imple
 				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT")),
 				false);
 		String defaultFileName = "Experiment_design_" + 
-				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".TXT";
+				FIOUtils.getTimestamp() + ".TXT";
 		String prefix = "";
 		if(MRC2ToolBoxCore.getActiveMetabolomicsExperiment() != null
 				&& MRC2ToolBoxCore.getActiveMetabolomicsExperiment().getLimsExperiment() != null) {

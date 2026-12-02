@@ -42,7 +42,6 @@ import java.nio.file.Paths;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -93,9 +92,9 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.msmsfdr.NISTPepSearchResultManipulator;
+import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 import edu.umich.med.mrc2.datoolbox.utils.Range;
 
 public class PepSearchSetupDialog extends JDialog implements ActionListener, ItemListener, BackedByPreferences{
@@ -1176,7 +1175,7 @@ public class PepSearchSetupDialog extends JDialog implements ActionListener, Ite
 		createPepSearchParameterObject();
 		
 		//	Results file
-		String timestamp = DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());
+		String timestamp = FIOUtils.getTimestamp();
 		resultsFile = Paths.get(System.getProperty("user.dir"), "data", "mssearch",
 				"NIST_MSMS_PEPSEARCH_RESULTS_" + timestamp + ".TXT").toFile();
 		
@@ -1307,7 +1306,7 @@ public class PepSearchSetupDialog extends JDialog implements ActionListener, Ite
 		if(fileSource.isSelected())
 			commandParts.add("/INP \"" + getInputFile().getAbsolutePath() + "\"");
 		
-		String timestamp = DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());
+		String timestamp = FIOUtils.getTimestamp();
 		//	Generate input file name on the fly if using database as source of features to search
 		if(internalSource.isSelected()) {
 

@@ -34,7 +34,6 @@ import java.io.File;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Date;
 import java.util.prefs.Preferences;
 
 import javax.swing.DefaultComboBoxModel;
@@ -66,10 +65,10 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.gui.utils.SortedComboBoxModel;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.project.DataAnalysisProject;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.io.MWTabReportTask;
+import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 
 public class MWTabExportDialog extends JDialog implements BackedByPreferences, ActionListener{
 
@@ -234,7 +233,7 @@ public class MWTabExportDialog extends JDialog implements BackedByPreferences, A
 				false);
 		String defaultFileName =
 				project.getName() + "_MWTAB_REPORT_" 
-				+ DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) 
+				+ FIOUtils.getTimestamp() 
 				+ "." + MWTabReportTask.MWTAB_EXTENSION;
 		fileChooser.setInitialFileName(defaultFileName);
 		if(fileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {

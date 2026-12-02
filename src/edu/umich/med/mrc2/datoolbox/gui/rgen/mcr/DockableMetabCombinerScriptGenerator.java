@@ -43,6 +43,7 @@ import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -59,6 +60,7 @@ import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
+import javax.swing.JFileChooser;
 import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -72,6 +74,7 @@ import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.EtchedBorder;
 import javax.swing.border.TitledBorder;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.csv.CSVParser;
@@ -90,7 +93,8 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.IndeterminateProgressDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.LongUpdateTask;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
+import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.rqc.MetabCombinerAlignmentScriptGenerator;
 import edu.umich.med.mrc2.datoolbox.rqc.MetabCombinerAlignmentScriptGenerator.McAlignmentProjectSubfolders;
@@ -143,7 +147,7 @@ public class DockableMetabCombinerScriptGenerator extends DefaultSingleCDockable
 	
 	public static final String BROWSE_COMMAND = "Browse";
 	
-	private File workDirectory;	
+	private File baseDirectory;	
 	private File projectDirectory;
 	private MetabCombinerScriptDialogToolbar toolbar;	
 	private MetabCombinerInputFileListingTable fileListingTable;
@@ -1082,20 +1086,26 @@ public class DockableMetabCombinerScriptGenerator extends DefaultSingleCDockable
 	
 	private void importMetabCombinerInputsFromFile() {
 
-		JnaFileChooser fc = new JnaFileChooser(workDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Text files", "txt", "TXT");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select MetabCombiner input file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT")),
+				false);
+		if(fileChooser.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			
-			File inputListFile = fc.getSelectedFile();
+			File inputListFile = fileChooser.getSelectedFile();
 			parseInputList(inputListFile);
 		}
 	}
 
 	private void parseInputList(File inputListFile) {
 
-		if(workDirectory == null || !workDirectory.exists()) {
+		if(baseDirectory == null || !baseDirectory.exists()) {
 			
 			MessageDialog.showErrorMsg(
 					"Work directory containing the input files for alignment must be specified first", 
@@ -1110,7 +1120,7 @@ public class DockableMetabCombinerScriptGenerator extends DefaultSingleCDockable
 				mcInputData, 
 				MetabCombinerAlignmentScriptGenerator.requiredProperties,
 				new ArrayList<>(),
-				workDirectory,
+				baseDirectory,
 				errorList);		
 		
 		if(!errorList.isEmpty()) {
@@ -1125,13 +1135,19 @@ public class DockableMetabCombinerScriptGenerator extends DefaultSingleCDockable
 
 	private void selectDesignFileForDataImputation() {
 
-		JnaFileChooser fc = new JnaFileChooser(workDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Text files", "txt", "TXT");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select Design File For Data Imputation", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT")),
+				false);
+		if(fileChooser.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			
-			designFile = fc.getSelectedFile();
+			designFile = fileChooser.getSelectedFile();
 			designFileTextField.setText(designFile.getAbsolutePath());
 			extractDesignFactors(designFile);
 		}
@@ -1139,7 +1155,7 @@ public class DockableMetabCombinerScriptGenerator extends DefaultSingleCDockable
 
 	private void extractDesignFactors(File designInputFile) {
 		
-		if(workDirectory == null || !workDirectory.exists()) {
+		if(baseDirectory == null || !baseDirectory.exists()) {
 			
 			MessageDialog.showErrorMsg(
 					"Work directory containing the input files for alignment must be specified first", 
@@ -1159,56 +1175,76 @@ public class DockableMetabCombinerScriptGenerator extends DefaultSingleCDockable
 	}
 
 	private void selectExistingMcAlignmentFolder() {
-
-		JnaFileChooser fc = new JnaFileChooser(workDirectory.getParentFile());
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+		
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select existing MetabCombiner alignment project folder", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				false,
+				null,
+				false);
+		if(fileChooser.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			
-			validateExistingProject(projectDirectory);
-			projectDirectory = fc.getSelectedFile();
-			existingAlignmentFolderField.setText(projectDirectory.getPath());
-			
-			workDirectory = projectDirectory.getParentFile();
-			workDirectoryTextField.setText(workDirectory.getPath());
-			
-			savePreferences();	
+			if(validateExistingProject(projectDirectory)) {
+				projectDirectory = fileChooser.getSelectedFile();
+				existingAlignmentFolderField.setText(projectDirectory.getPath());
+				
+				baseDirectory = projectDirectory.getParentFile();
+				workDirectoryTextField.setText(baseDirectory.getPath());
+				
+				savePreferences();
+			}
 		}
 	}
 
-	private void validateExistingProject(File projectDirectory2) {
+	private boolean validateExistingProject(File projectDirectory2) {
 		// TODO Auto-generated method stub
-		
+		return false;
 	}
 
 	private void selectWorkingDirectory() {
 
-		JnaFileChooser fc = new JnaFileChooser(workDirectory.getParentFile());
-		fc.setMode(JnaFileChooser.Mode.Directories);
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select directory to save MetabCombiner alignment project", 
+				JFileChooser.DIRECTORIES_ONLY, 
+				false,
+				null,
+				false);
+		if(fileChooser.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			
-			workDirectory = fc.getSelectedFile();
-			workDirectoryTextField.setText(workDirectory.getPath());
+			baseDirectory = fileChooser.getSelectedFile();
+			workDirectoryTextField.setText(baseDirectory.getPath());
 			savePreferences();	
 		}
 	}
 
 	private void selectMetabCombinerInputFiles() {
 
-		JnaFileChooser fc = new JnaFileChooser(workDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Text files", "txt", "TXT");
-		fc.setTitle("Select Input data files for MetabCombiner");
-		fc.setMultiSelectionEnabled(true);
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select individual data files for MetabCombiner alignment", 
+				JFileChooser.FILES_ONLY, 
+				true,
+				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT")),
+				false);
+		if(fileChooser.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			
-			File[]mcInputFiles = fc.getSelectedFiles();
+			File[]mcInputFiles = fileChooser.getSelectedFiles();
 			if(mcInputFiles.length > 0) {
 				
 				fileListingTable.addDataFiles(
 						Arrays.asList(mcInputFiles), SummaryInputColumns.PEAK_AREAS);
-				workDirectory = mcInputFiles[0].getParentFile();
+				baseDirectory = mcInputFiles[0].getParentFile();
 				savePreferences();	
 			}
 		}
@@ -1227,7 +1263,7 @@ public class DockableMetabCombinerScriptGenerator extends DefaultSingleCDockable
 	}
 	
 	public File getWorkDirectory() {
-		return workDirectory;
+		return baseDirectory;
 	}
 	
 	public File getProjectDirectory() {
@@ -1460,7 +1496,7 @@ public class DockableMetabCombinerScriptGenerator extends DefaultSingleCDockable
 	private void createMetabCombinerProject() {
 		
 		MetabCombinerParametersObject mcpo = new MetabCombinerParametersObject();
-		mcpo.setProjectParentDirectory(workDirectory);		
+		mcpo.setProjectParentDirectory(baseDirectory);		
 		mcpo.setUseExistingAlignment(useExistingAlignment());
 		mcpo.setProjectDirectory(projectDirectory);
 		mcpo.setProjectTitle(getProjectTitle());
@@ -1555,7 +1591,7 @@ public class DockableMetabCombinerScriptGenerator extends DefaultSingleCDockable
 	    
 	    Collection<String>errors = new ArrayList<>();
 		batchDataFileMap = new TreeMap<>();
-	    if(workDirectory == null || !workDirectory.exists())
+	    if(baseDirectory == null || !baseDirectory.exists())
 	    	errors.add("Work directory not specified or not a valid directory");
 	    
 	    if(useExistingAlignment() && (projectDirectory == null || !projectDirectory.exists()))
@@ -1796,11 +1832,11 @@ public class DockableMetabCombinerScriptGenerator extends DefaultSingleCDockable
 		String baseDirPath = preferences.get(WORK_DIRECTORY, 
 						MRC2ToolBoxConfiguration.getDefaultExperimentsDirectory());
 		try {
-			workDirectory = Paths.get(baseDirPath).toFile();
+			baseDirectory = Paths.get(baseDirPath).toFile();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		workDirectoryTextField.setText(workDirectory.getPath());
+		workDirectoryTextField.setText(baseDirectory.getPath());
 		
 //		useExistingAlignmentCheckBox.setSelected(
 //				preferences.getBoolean(USE_EXISTING_ALIGNMENT, Boolean.FALSE));
@@ -1878,7 +1914,7 @@ public class DockableMetabCombinerScriptGenerator extends DefaultSingleCDockable
 	public void savePreferences() {
 
 		preferences = Preferences.userNodeForPackage(this.getClass());
-		preferences.put(WORK_DIRECTORY, workDirectory.getAbsolutePath());
+		preferences.put(WORK_DIRECTORY, baseDirectory.getAbsolutePath());
 		//	preferences.putBoolean(USE_EXISTING_ALIGNMENT, useExistingAlignment());
 		Range rtRange = getAlignmentRTRange();
 		if(rtRange == null)

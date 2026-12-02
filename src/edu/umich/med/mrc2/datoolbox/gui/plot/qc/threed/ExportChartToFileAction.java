@@ -28,18 +28,19 @@ import java.awt.geom.Dimension2D;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-import java.util.Date;
+import java.util.Collections;
 
 import javax.imageio.ImageIO;
 import javax.swing.AbstractAction;
+import javax.swing.JFileChooser;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import org.jfree.chart3d.export.ExportUtils;
 import org.jfree.chart3d.graphics3d.swing.Panel3D;
 
 import edu.umich.med.mrc2.datoolbox.data.enums.ImageExportFormat;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 import edu.umich.med.mrc2.datoolbox.utils.ArgumentChecker;
 import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
@@ -79,25 +80,33 @@ public class ExportChartToFileAction extends AbstractAction {
      */
     @Override
 	public void actionPerformed(ActionEvent e) {
+    	exportChartToFile();
+	}
+    
+    private void exportChartToFile() {  	
 
 		File baseDirectory = new File(
 				MRC2ToolBoxConfiguration.getDefaultExperimentsDirectory()).getAbsoluteFile();
 		if (MRC2ToolBoxCore.getActiveMetabolomicsExperiment() != null)
 			baseDirectory = MRC2ToolBoxCore.getActiveMetabolomicsExperiment().getExportsDirectory();
 		String defaultFileName = "New image-" + 
-			DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + 
+			FIOUtils.getTimestamp() + 
 			"." + format.getExtension();
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter(format.getName(), format.getExtension());
-		fc.setTitle("Export chart to image file:");
-		fc.setMultiSelectionEnabled(false);
-		fc.setSaveButtonText("Export");
-		fc.setDefaultFileName(defaultFileName);	
-		if (fc.showSaveDialog(this.panel)) {
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Export chart to image file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter(format.getName(), format.getExtension())),
+				false);
+		fileChooser.setInitialFileName(defaultFileName);
+		if(fileChooser.showSaveDialog(this.panel) == JFileChooser.APPROVE_OPTION) {		
 			
-			File imageFile = FIOUtils.changeExtension(fc.getSelectedFile(), format.getExtension());
+			File imageFile = FIOUtils.changeExtension(fileChooser.getSelectedFile(), format.getExtension());
 			Dimension2D size = panel.getSize();
 			int w = (int) size.getWidth();
 			int h = (int) size.getHeight();
@@ -120,5 +129,5 @@ public class ExportChartToFileAction extends AbstractAction {
 			if(format.equals(ImageExportFormat.SVG))
 				ExportUtils.writeAsSVG(panel.getDrawable(), w, h, imageFile);
 		}
-	}
+    }
 }

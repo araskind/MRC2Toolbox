@@ -52,7 +52,7 @@ import javax.swing.event.TreeSelectionEvent;
 import javax.swing.event.TreeSelectionListener;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
-import org.apache.commons.compress.utils.FileNameUtils;
+import org.apache.commons.io.file.PathUtils;
 import org.apache.commons.lang3.StringUtils;
 
 import edu.umich.med.mrc2.datoolbox.data.AverageMassSpectrum;
@@ -101,8 +101,8 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.IndeterminateProgressDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.LongUpdateTask;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.gui.utils.fc.ImprovedFileChooser;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.main.RawDataManager;
 import edu.umich.med.mrc2.datoolbox.main.RecentDataManager;
@@ -403,28 +403,32 @@ public class RawDataExaminerPanel extends DockableMRC2ToolboxPanel
 						3.0d + ps.getChromatogramExtractionWindow()),
 				null);
 		
-		JnaFileChooser fc = new JnaFileChooser(baseDirectory);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("CEF files", "cef", "CEF");
-		fc.setTitle("Select library file");
-		fc.setMultiSelectionEnabled(false);
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+		if(baseDirectory == null || !baseDirectory.exists())
+			baseDirectory = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				baseDirectory, 
+				"Select library file", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("CEF files", "cef", "CEF")),
+				false);
+		if(fileChooser.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			
-			File inputFile = fc.getSelectedFile();
+			File inputFile = fileChooser.getSelectedFile();
 			if (inputFile.exists() && inputFile.canRead()) {
 
 				baseDirectory = inputFile.getParentFile();
 				savePreferences();
 				
-				String cefName = FileNameUtils.getBaseName(inputFile.getName());
+				String cefName = PathUtils.getBaseName(inputFile.toPath());
 				DataFile df = activeExperiment.getMSOneDataFiles().stream().
-						filter(f -> FileNameUtils.getBaseName(f.getName()).equals(cefName)).
+						filter(f -> f.getBaseName().equals(cefName)).
 						findFirst().orElse(null);
 				if (df == null) {
 					MessageDialog.showErrorMsg("Data file \"" + cefName + "\" not found in the experiment");
 					return;
-				}	
-				
+				}					
 				ImportMS1DataFromCEFTask task = new ImportMS1DataFromCEFTask(inputFile, df, ccd);
 				task.addTaskListener(this);
 				MRC2ToolBoxCore.getTaskController().addTask(task);
@@ -914,21 +918,6 @@ public class RawDataExaminerPanel extends DockableMRC2ToolboxPanel
 		MRC2ToolBoxCore.getTaskController().addTask(task);		
 		rawDataConversionSetupDialog.dispose();
 	}
-	
-//	private void initChooser() {
-//
-//		chooser = new ImprovedFileChooser();
-//		chooser.setBorder(new EmptyBorder(10, 10, 10, 10));
-//		chooser.setAcceptAllFileFilterUsed(false);
-//		chooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
-//		chooser.setMultiSelectionEnabled(true);
-//		File rawDataRepository = new File(MRC2ToolBoxConfiguration.getRawDataRepository());
-//		if(rawDataRepository.exists() && rawDataRepository.isDirectory())
-//			chooser.setCurrentDirectory(rawDataRepository);
-//
-//		chooser.setFileFilter(
-//				new FileNameExtensionFilter("Raw MS files", "mzml", "mzML", "mzXML", "mzxml"));
-//	}
 
 	private void openRawDataFiles() {
 		
@@ -939,14 +928,21 @@ public class RawDataExaminerPanel extends DockableMRC2ToolboxPanel
 					this.getContentPane());
 			return;
 		}	
-		JnaFileChooser fc = new JnaFileChooser(MRC2ToolBoxConfiguration.getRawDataRepository());
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Raw MS files", "mzml", "mzML", "mzXML", "mzxml");
-		fc.setTitle("Select raw data files");
-		fc.setMultiSelectionEnabled(true);
-		if (fc.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+		
+		File repoDir = new File(MRC2ToolBoxConfiguration.getRawDataRepository());
+		if(!repoDir.exists())
+			repoDir = new File(MRC2ToolBoxCore.tmpDir);
+		
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				repoDir, 
+				"Select raw data files", 
+				JFileChooser.FILES_ONLY, 
+				true,
+				Collections.singleton(new FileNameExtensionFilter("Raw MS files", "mzml", "mzML", "mzXML", "mzxml")),
+				false);
+		if(fileChooser.showOpenDialog(SwingUtilities.getWindowAncestor(this.getContentPane())) == JFileChooser.APPROVE_OPTION) {
 			
-			File[] selectedFiles = fc.getSelectedFiles();
+			File[] selectedFiles = fileChooser.getSelectedFiles();
 			if(selectedFiles.length == 0)
 				return;
 			

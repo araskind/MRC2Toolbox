@@ -33,17 +33,18 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.util.Collection;
-import java.util.Date;
+import java.util.Collections;
 import java.util.prefs.Preferences;
 
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
+import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import edu.umich.med.mrc2.datoolbox.data.MSFeatureIdentificationFollowupStep;
 import edu.umich.med.mrc2.datoolbox.data.MSFeatureIdentificationLevel;
@@ -65,11 +66,11 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.IndeterminateProgressDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.LongUpdateTask;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
-import edu.umich.med.mrc2.datoolbox.gui.utils.jnafilechooser.api.JnaFileChooser;
+import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.FeatureCollectionManager;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.project.DataAnalysisProject;
+import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 
 public class MzFrequencyAnalysisResultsDialog extends JFrame implements BackedByPreferences, ActionListener{
 	
@@ -206,18 +207,23 @@ public class MzFrequencyAnalysisResultsDialog extends JFrame implements BackedBy
 		
 		if(MRC2ToolBoxCore.getActiveOfflineRawDataAnalysisExperiment() != null)
 			outputDir = MRC2ToolBoxCore.getActiveOfflineRawDataAnalysisExperiment().getExportsDirectory();
-			
-		JnaFileChooser fc = new JnaFileChooser(outputDir);
-		fc.setMode(JnaFileChooser.Mode.Files);
-		fc.addFilter("Text files", "TXT", "txt");
-		fc.setTitle("Save M/Z Frequency Analysis Results");
-		fc.setMultiSelectionEnabled(false);
+		
+		if(outputDir == null || !outputDir.exists())
+			outputDir = new File(MRC2ToolBoxCore.tmpDir);
+
+		NativeJFileChooser fileChooser = new NativeJFileChooser(
+				outputDir, 
+				"Save M/Z Frequency Analysis Results", 
+				JFileChooser.FILES_ONLY, 
+				false,
+				Collections.singleton(new FileNameExtensionFilter("Text files", "txt", "TXT")),
+				false);
 		String defaultFileName = "MzFrequencyAnalysisResults_" + 
-				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".TXT";
-		fc.setDefaultFileName(defaultFileName);	
-		if (fc.showSaveDialog(SwingUtilities.getWindowAncestor(this.getContentPane()))) {
+				FIOUtils.getTimestamp() + ".TXT";
+		fileChooser.setInitialFileName(defaultFileName);
+		if(fileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
-			File exportFile  = fc.getSelectedFile();
+			File exportFile  = fileChooser.getSelectedFile();
 			String tableData = table.getTableDataAsString();
 			Path outputPath = Paths.get(exportFile.getAbsolutePath());
 			try {

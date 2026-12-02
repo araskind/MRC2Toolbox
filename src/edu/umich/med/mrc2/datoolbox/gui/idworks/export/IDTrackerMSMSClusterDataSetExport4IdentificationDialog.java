@@ -37,7 +37,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.Date;
 import java.util.List;
 import java.util.prefs.Preferences;
 import java.util.stream.Collectors;
@@ -80,8 +79,8 @@ import edu.umich.med.mrc2.datoolbox.gui.utils.FormUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
 import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
-import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
+import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 
 public class IDTrackerMSMSClusterDataSetExport4IdentificationDialog extends JDialog 
 		implements ActionListener, BackedByPreferences { 
@@ -323,7 +322,7 @@ public class IDTrackerMSMSClusterDataSetExport4IdentificationDialog extends JDia
 		populateExportPropertyLists();
 		loadPreferences();
 		
-		String timestamp = DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date());
+		String timestamp = FIOUtils.getTimestamp();
 		String fileName = activeMSMSClusterDataSet.getName().replaceAll("\\W+", "-") 
 				+ "MSMSClusterExport_" + timestamp + ".txt";		
 		String filePath = Paths.get(baseDirectory.getAbsolutePath(), fileName).toString();
@@ -390,7 +389,7 @@ public class IDTrackerMSMSClusterDataSetExport4IdentificationDialog extends JDia
 		String defaultFileName = 
 				activeMSMSClusterDataSet.getName().replaceAll("\\W+", "-") 
 				+ "MSMSClusterExport_"  + 
-				DefaultFormatStore.getDefaultFileNameTimeStampFormat().format(new Date()) + ".txt";
+				FIOUtils.getTimestamp() + ".txt";
 		fileChooser.setInitialFileName(defaultFileName);
 		if(fileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
 			
