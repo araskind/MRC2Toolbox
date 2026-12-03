@@ -337,7 +337,7 @@ public class AnnotationListEditorDialog extends JDialog implements ActionListene
 		
 		Map<BinnerAdduct, Integer>completeMap = 
 				usedAnnotationsTable.getCompleteBinnerAdductTierMap();
-		toRemove.keySet().stream().forEach(k -> completeMap.remove(k));
+		toRemove.keySet().forEach(k -> completeMap.remove(k));
 		usedAnnotationsTable.setTableModelFromBinnerAdductTierMap(completeMap);
 		
 		Collection<BinnerAdduct>allAvailable = availableAnnotationsTable.getAllBinnerAdducts();

@@ -74,7 +74,7 @@ public class MSMSScoreColorRenderer extends ColorCodedXYLineAndShapeRenderer {
 		if(msmsMatches.isEmpty())
 			return new Range(0.0d);
 		
-		msmsMatches.stream().forEach(m -> data.add(m.getScoreOfType(scoringParameter)));			
+		msmsMatches.forEach(m -> data.add(m.getScoreOfType(scoringParameter)));			
 		Range dataRange = new Range(data.first(), data.last());
 		return dataRange;
 	}

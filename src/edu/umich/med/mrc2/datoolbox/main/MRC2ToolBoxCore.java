@@ -48,8 +48,6 @@ import org.apache.commons.jcs3.access.CacheAccess;
 import org.apache.commons.jcs3.engine.control.CompositeCacheManager;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.renjin.script.RenjinScriptEngine;
-import org.renjin.script.RenjinScriptEngineFactory;
 import org.semanticweb.owlapi.model.OWLOntologyCreationException;
 
 import edu.umich.med.mrc2.datoolbox.data.CompoundLibrary;
@@ -93,7 +91,6 @@ public final class MRC2ToolBoxCore {
 	private static TaskControllerImpl taskController;
 	private static DataAnalysisProject currentExperiment;
 	private static RawDataAnalysisProject activeOfflineRawDataAnalysisExperiment;	
-	private static RenjinScriptEngine rScriptEngine;
 
 	private static LIMSUser idTrackerUser;
 		
@@ -334,19 +331,6 @@ public final class MRC2ToolBoxCore {
 			startClassyFireOntology();
 			
 		return graph;
-	}
-
-	/**
-	 * @return the rScriptEngine
-	 */
-	public static RenjinScriptEngine getrScriptEngine() {
-
-		if(rScriptEngine == null) {
-
-			RenjinScriptEngineFactory factory = new RenjinScriptEngineFactory();
-			rScriptEngine = factory.getScriptEngine();
-		}
-		return rScriptEngine;
 	}
 
 	public static Map<DataFile, LCMSData> getRawDataMap() {

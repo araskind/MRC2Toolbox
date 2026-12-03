@@ -53,7 +53,7 @@ public class QcBoxPlotDataSet extends DefaultBoxAndWhiskerCategoryDataset {
 		 Map<DataFile, DataFileStatisticalSummary> map = dataSetStats.stream()
 			      .collect(Collectors.toMap(DataFileStatisticalSummary::getFile, Function.identity()));
 
-		 files.stream().forEach(f -> add(map.get(f).getBoxplotItem(), f.getName(), ""));
+		 files.forEach(f -> add(map.get(f).getBoxplotItem(), f.getName(), ""));
 	}
 
 	public QcBoxPlotDataSet(TwoDqcPlotParameterObject plotParameters) {

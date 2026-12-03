@@ -630,7 +630,7 @@ public class IDTMSMSFeatureSearchTask extends AbstractTask {
 			return;		
 		
 		injectionFileMap = new TreeMap<String,DataFile>();
-		injections.stream().forEach(i -> injectionFileMap.put(i.getId(), new DataFile(i)));		
+		injections.forEach(i -> injectionFileMap.put(i.getId(), new DataFile(i)));		
 		int fCount = 0;
 		for(DataFile df : injectionFileMap.values()) {			
 			df.setColor(ColorUtils.getColor(fCount));
@@ -1431,7 +1431,7 @@ public class IDTMSMSFeatureSearchTask extends AbstractTask {
 			else
 				fCount = injectionFileMap.size();
 				
-			injections.stream().forEach(i -> injectionFileMap.put(i.getId(), new DataFile(i)));	
+			injections.forEach(i -> injectionFileMap.put(i.getId(), new DataFile(i)));	
 			for(DataFile df : injectionFileMap.values()) {			
 				df.setColor(ColorUtils.getColor(fCount));
 				fCount++;

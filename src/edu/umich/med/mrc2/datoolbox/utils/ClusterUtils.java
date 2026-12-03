@@ -328,7 +328,7 @@ public class ClusterUtils {
 		else {
 			Collection<MsPoint>averaged = 
 					MsUtils.averageMassSpectrum(parentPoints, mzBinWidth,errorType);
-			averaged.stream().forEach(p -> binnedParentMasses.add(p.getMz()));
+			averaged.forEach(p -> binnedParentMasses.add(p.getMz()));
 		}
 		return binnedParentMasses;
 	}

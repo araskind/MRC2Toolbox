@@ -132,7 +132,7 @@ public class NISTParserUtils {
 				FileUtils.listFiles(mspDirectory, new String[] {"msp", "MSP"}, false);
 		
 		try {
-			mspFiles.stream().forEach(f -> {
+			mspFiles.forEach(f -> {
 						try {
 							List<List<String>> mspChunks = MsImportUtils.parseMspInputFile(f);
 							entryCount.put(f.getName(), mspChunks.size());

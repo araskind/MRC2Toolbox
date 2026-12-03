@@ -160,7 +160,7 @@ public class FDRDataSetMatch {
 			
 			Collection<PepSearchOutputObject>libraryHits = parsePepSearchResults(libraryMatchFile);
 			Collection<PepSearchOutputObject>decoyHits = parsePepSearchResults(decoyMatchFile);
-			decoyHits.stream().forEach(p -> p.setDecoy(true));
+			decoyHits.forEach(p -> p.setDecoy(true));
 			
 			Collection<PepSearchOutputObject>mergedData = mergeLibraryAndDecoyHits(
 					libraryHits, decoyHits, MergeType.BEST_OVERALL);		
@@ -250,7 +250,7 @@ public class FDRDataSetMatch {
 			
 			Collection<PepSearchOutputObject>libraryHits = parsePepSearchResults(libraryMatchFile);
 			Collection<PepSearchOutputObject>decoyHits = parsePepSearchResults(decoyMatchFile);
-			decoyHits.stream().forEach(p -> p.setDecoy(true));
+			decoyHits.forEach(p -> p.setDecoy(true));
 			
 			Collection<PepSearchOutputObject>mergedData = mergeLibraryAndDecoyHits(
 					libraryHits, decoyHits, MergeType.BEST_OVERALL);		

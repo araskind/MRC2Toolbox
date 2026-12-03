@@ -32,7 +32,7 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
 
-import org.codehaus.plexus.util.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import edu.umich.med.mrc2.datoolbox.data.DataFile;
 import edu.umich.med.mrc2.datoolbox.data.ExperimentDesignSubset;
@@ -232,7 +232,7 @@ public class DataExportUtils {
 		Map<DataPipeline,Map<DataFile,String>>dataFileColumnNameMap = new TreeMap<>();
 		Set<DataPipeline> pipelineSet = sampleFileMap.values().stream().
 				flatMap(v -> v.keySet().stream()).collect(Collectors.toSet());
-		pipelineSet.stream().forEach(p -> dataFileColumnNameMap.put(p, new TreeMap<>()));
+		pipelineSet.forEach(p -> dataFileColumnNameMap.put(p, new TreeMap<>()));
 		
 		for (Entry<ExperimentalSample, Map<DataPipeline, DataFile[]>> entry : sampleFileMap.entrySet()) {
 

@@ -900,7 +900,7 @@ public class SamplePrepEditorPanel extends JPanel
 		}
 		SamplePrepEvent event = new SamplePrepEvent(
 				prep, status, RDPMetadataDefinitionStage.ADD_SAMPLE_PREPARATION_DATA);
-		eventListeners.stream().forEach(l -> l.samplePrepStatusChanged(event));		
+		eventListeners.forEach(l -> l.samplePrepStatusChanged(event));		
 	}
 
 	@Override

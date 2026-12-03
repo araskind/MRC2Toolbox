@@ -103,7 +103,7 @@ public class MsFeatureClusterSet implements
 	public MsFeatureSet getPrimaryFeatures() {
 
 		MsFeatureSet primaryFeatures  = new MsFeatureSet(clusterSetName);
-		clusters.stream().forEach(c -> primaryFeatures.addFeature(c.getPrimaryFeature()));
+		clusters.forEach(c -> primaryFeatures.addFeature(c.getPrimaryFeature()));
 
 		return primaryFeatures;
 	}
@@ -205,7 +205,7 @@ public class MsFeatureClusterSet implements
 	public Collection<DataPipeline>getNonEmptyDataPipelines(){
 		
 		Collection<DataPipeline>nonEmptyDataPipelines = new TreeSet<>();	
-		clusters.stream().forEach(c -> nonEmptyDataPipelines.addAll(c.getNonEmptyDataPipelines()));
+		clusters.forEach(c -> nonEmptyDataPipelines.addAll(c.getNonEmptyDataPipelines()));
 		return nonEmptyDataPipelines;
 	}
 	

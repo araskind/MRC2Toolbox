@@ -408,7 +408,7 @@ public class PlotDataSetUtils {
 						filter(f -> f.isEnabled()).
 						collect(Collectors.toSet());
 				if(!filesOfType.isEmpty())					
-					filesOfType.stream().forEach(f -> fileTypeMap.put(f, l.getName()));				
+					filesOfType.forEach(f -> fileTypeMap.put(f, l.getName()));				
 			}
 		}		
 		return fileTypeMap;

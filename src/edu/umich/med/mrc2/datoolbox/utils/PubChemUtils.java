@@ -237,7 +237,7 @@ public class PubChemUtils {
 		PubChemCompoundDescriptionBundle bundle = 
 				new PubChemCompoundDescriptionBundle(cid, title);
 		if(!descriptions.isEmpty())
-			descriptions.stream().forEach(d -> bundle.addDescription(d));
+			descriptions.forEach(d -> bundle.addDescription(d));
 		
 		return bundle;
 	}

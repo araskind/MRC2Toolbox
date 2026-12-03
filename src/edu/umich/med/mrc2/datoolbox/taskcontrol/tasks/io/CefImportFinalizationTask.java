@@ -174,7 +174,7 @@ public class CefImportFinalizationTask extends AbstractTask implements TaskListe
 		}
 		processed = 0;
 		
-		library.getFeatures().stream().forEach(f -> {
+		library.getFeatures().forEach(f -> {
 			f.getStatsSummary().setRtStatistics(rtStatsMap.get(f.getId()));
 			f.getStatsSummary().setPeakWidthStatistics(peakWidthStatsMap.get(f.getId()));
 			f.getStatsSummary().setMzStatistics(mzStatsMap.get(f.getId()));

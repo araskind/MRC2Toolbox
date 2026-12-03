@@ -155,7 +155,7 @@ public class LIMSWorklistImportTask extends WorklistTask {
 			lwItems.add(lwItem);
 		}
 		worklist.getWorklistItems().clear();
-		lwItems.stream().forEach(i -> worklist.addItem(i));
+		lwItems.forEach(i -> worklist.addItem(i));
 	}
 
 	@Override

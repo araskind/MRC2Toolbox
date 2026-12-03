@@ -35,8 +35,8 @@ import javax.swing.AbstractAction;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
-import org.jfree.chart3d.export.ExportUtils;
-import org.jfree.chart3d.graphics3d.swing.Panel3D;
+import com.orsoncharts.graphics3d.ExportUtils;
+import com.orsoncharts.graphics3d.swing.Panel3D;
 
 import edu.umich.med.mrc2.datoolbox.data.enums.ImageExportFormat;
 import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;

@@ -1540,7 +1540,7 @@ public class MsUtils {
 				sorted(mzSorter).
 				collect(Collectors.toList());
 		 
-		 //	msBins.stream().forEach(b -> b = null); 		 
+		 //	msBins.forEach(b -> b = null); 		 
 		 return avgSpectrum;
 	}
 	

@@ -248,7 +248,7 @@ return;
 			setStatus(TaskStatus.ERROR);
 			return;
 		}
-		decoyHits.stream().forEach(p -> p.setDecoy(true));
+		decoyHits.forEach(p -> p.setDecoy(true));
 		Collection<PepSearchOutputObject>mergedData = 
 				NISTPepSearchResultManipulator.mergeLibraryAndDecoyHits(
 						libraryHits, 

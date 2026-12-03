@@ -657,7 +657,7 @@ public class CorrelationResultsPanel extends ClusterDisplayPanel implements Char
 
 			MsFeatureCluster newCluster = new MsFeatureCluster();
 			fMap.forEach((dataPipeline,featureCollection) -> {
-				featureCollection.stream().forEach(f -> {
+				featureCollection.forEach(f -> {
 					activeCluster.removeFeature(f);
 					newCluster.addFeature(f, dataPipeline);
 				});

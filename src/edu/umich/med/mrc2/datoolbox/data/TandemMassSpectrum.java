@@ -143,7 +143,7 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 		parent = new MsPoint(source.getParent());
 		polarity = source.getPolarity();
 		spectrum = new TreeSet<MsPoint>(MsUtils.mzSorter);
-		source.getSpectrum().stream().forEach(dp -> spectrum.add(new MsPoint(dp)));
+		source.getSpectrum().forEach(dp -> spectrum.add(new MsPoint(dp)));
 		fragmenterVoltage = source.getFragmenterVoltage();
 		cidLevel = source.getCidLevel();
 		uniqueId = source.getId();
@@ -804,7 +804,7 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 	public Collection<Double>getMSMSScanRtList(){
 		
 		Collection<Double>msmsScanRtList = new TreeSet<Double>();		
-		averagedScanNumbers.keySet().stream().forEach(s -> msmsScanRtList.add(scanRtMap.get(s)));
+		averagedScanNumbers.keySet().forEach(s -> msmsScanRtList.add(scanRtMap.get(s)));
 		return msmsScanRtList;
 	}
 	

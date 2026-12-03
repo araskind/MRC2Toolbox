@@ -275,7 +275,7 @@ public class RDPMsDataVerifierPanel extends RDPMetadataWizardPanel
 		headerChunks.add("Name");
 		headerChunks.add("Formula");
 		headerChunks.add("Mass");
-		dbList.stream().forEach(d -> headerChunks.add(d.name()));
+		dbList.forEach(d -> headerChunks.add(d.name()));
 		errors.add(StringUtils.join(headerChunks, "\t"));		
 		IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
 		

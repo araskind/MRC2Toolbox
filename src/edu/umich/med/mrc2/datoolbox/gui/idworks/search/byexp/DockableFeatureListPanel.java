@@ -78,7 +78,7 @@ public class DockableFeatureListPanel extends DockableParametersPanel implements
 	public void fireFormChangeEvent(ParameterSetStatus newStatus) {
 
 		FormChangeEvent event = new FormChangeEvent(featureListImportPanel, newStatus);
-		changeListeners.stream().forEach(l -> ((FormChangeListener) l).
+		changeListeners.forEach(l -> ((FormChangeListener) l).
 				formDataChanged(event));
 	}
 

@@ -288,7 +288,7 @@ public class IsotopicPatternUtils {
 				
 				Collection<IsotopicPatternReferenceBin>clModel = 
 						readIsotopicPatternModelFromFile(clAdModelFile);
-				clModel.stream().forEach(b -> b.setClAdduct(true));
+				clModel.forEach(b -> b.setClAdduct(true));
 				ipModel.addAll(clModel);
 			}
 		}

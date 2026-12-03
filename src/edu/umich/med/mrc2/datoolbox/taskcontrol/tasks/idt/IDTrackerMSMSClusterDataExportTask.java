@@ -332,10 +332,10 @@ public class IDTrackerMSMSClusterDataExportTask extends IDTrackerFeatureExportTa
 		
 		//	Cluster properties
 		ArrayList<String>header = new ArrayList<>();
-		msmsClusterPropertyList.stream().forEach(v -> header.add(v.getName()));
+		msmsClusterPropertyList.forEach(v -> header.add(v.getName()));
 		
 		//	Feature properties
-		featurePropertyList.stream().forEach(v -> header.add(v.getName()));
+		featurePropertyList.forEach(v -> header.add(v.getName()));
 		
 		// Add Identification fields
 		for(IDTrackerFeatureIdentificationProperties idField : identificationDetailsList) {

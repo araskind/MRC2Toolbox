@@ -303,7 +303,7 @@ public class IdLevelManagerDialog extends JDialog implements ActionListener{
 	public void fireIdentificationLevelEvent() {
 
 		IdentificationLevelEvent event = new IdentificationLevelEvent(this, ParameterSetStatus.CHANGED);
-			eventListeners.stream().forEach(l -> l.identificationLevelDefinitionChanged(event));		
+			eventListeners.forEach(l -> l.identificationLevelDefinitionChanged(event));		
 	}
 }
 

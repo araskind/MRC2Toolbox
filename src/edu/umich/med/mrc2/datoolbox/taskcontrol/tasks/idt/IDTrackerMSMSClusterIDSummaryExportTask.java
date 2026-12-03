@@ -159,7 +159,7 @@ public class IDTrackerMSMSClusterIDSummaryExportTask extends IDTrackerMSMSCluste
 		
 		//	Cluster properties
 		ArrayList<String>header = new ArrayList<>();
-		msmsClusterPropertyList.stream().forEach(v -> header.add(v.getName()));
+		msmsClusterPropertyList.forEach(v -> header.add(v.getName()));
 		
 		// Add Identification fields
 		for(IDTrackerFeatureIdentificationProperties idField : identificationDetailsList) {
@@ -179,7 +179,7 @@ public class IDTrackerMSMSClusterIDSummaryExportTask extends IDTrackerMSMSCluste
 			}		
 		}
 		//	Add summary fields
-		identificationSummaryPropertyList.stream().forEach(v -> header.add(v.name()));
+		identificationSummaryPropertyList.forEach(v -> header.add(v.name()));
 				
 		return StringUtils.join(header, columnSeparator);
 	}

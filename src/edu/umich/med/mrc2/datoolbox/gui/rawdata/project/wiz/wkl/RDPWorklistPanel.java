@@ -308,7 +308,7 @@ public class RDPWorklistPanel extends RDPMetadataWizardPanel
 				"Do you want to delete selected sata files from the worklist?", this);
 		
 		if(res == JOptionPane.YES_OPTION) {
-			selectedFiles.stream().forEach(f -> worklist.removeDataFile(f));
+			selectedFiles.forEach(f -> worklist.removeDataFile(f));
 			instrumentSequenceTable.populateTableFromWorklistExperimentAndSamplePrep(worklist, experiment, samplePrep);
 		}
 	}

@@ -216,7 +216,7 @@ public class CoreDataBackupUtils {
 					if(zipFilePath.toFile().exists()) {
 						
 						System.out.println("Saved  CEFFiles.zip to " + dirEntry.getKey().toString());
-						dirEntry.getValue().stream().forEach(p -> p.toFile().delete());
+						dirEntry.getValue().forEach(p -> p.toFile().delete());
 						System.out.println("Deleted CEF files from " + dirEntry.getKey().toString());
 					}
 					else {

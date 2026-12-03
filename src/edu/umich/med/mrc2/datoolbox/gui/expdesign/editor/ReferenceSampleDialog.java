@@ -343,7 +343,7 @@ public class ReferenceSampleDialog extends JDialog implements ActionListener{
 					stream().flatMap(m -> m.stream()).filter(s -> !projectFiles.contains(s)).
 					collect(Collectors.toList());
 
-			misingFiles.stream().forEach(f -> sample.removeDataFile(f));
+			misingFiles.forEach(f -> sample.removeDataFile(f));
 		}
 		experimentDesign.setSuppressEvents(false);
 		experimentDesign.fireExperimentDesignEvent(ParameterSetStatus.CHANGED);

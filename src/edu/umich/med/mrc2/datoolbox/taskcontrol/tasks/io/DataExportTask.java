@@ -1096,7 +1096,7 @@ public class DataExportTask extends AbstractTask {
 				collect(Collectors.toCollection(TreeSet::new));
 
 		HashMap<MsFeature, Long>matrixFeatureMap = new HashMap<>();
-		msFeatureSet4export.stream().forEach(
+		msFeatureSet4export.forEach(
 				f -> matrixFeatureMap.put(f, dataMatrix.getColumnForLabel(f)));
 
 		//	Create header

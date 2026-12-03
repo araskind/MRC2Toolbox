@@ -232,7 +232,7 @@ public class NISTPepSearchUtils {
 				collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
 		
 		resultSummary.add("Hits count by library:");
-		countsByLibrary.entrySet().stream().forEach(e -> resultSummary.add(e.getKey() + "\t" + Long.toString(e.getValue())));
+		countsByLibrary.entrySet().forEach(e -> resultSummary.add(e.getKey() + "\t" + Long.toString(e.getValue())));
 		
 		//	Check for unknown libraries
 		for(Entry<String, Long> e : countsByLibrary.entrySet()) {

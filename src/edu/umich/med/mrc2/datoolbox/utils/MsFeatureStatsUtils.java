@@ -57,7 +57,7 @@ public class MsFeatureStatsUtils {
 			return features.iterator().next().getRetentionTime();
 		
 		descStats.clear();
-		features.stream().forEach(b -> descStats.addValue(b.getRetentionTime()));
+		features.forEach(b -> descStats.addValue(b.getRetentionTime()));
 		return descStats.getPercentile(50.0d);
 	}
 	

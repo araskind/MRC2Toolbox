@@ -300,7 +300,7 @@ public class DataSetUtils {
 				pipelineFiles = pipelineFiles.stream().
 					filter(f -> f.isEnabled()).collect(Collectors.toSet());
 				
-			pipelineFiles.stream().forEach(f -> commonSamples.add(f.getParentSample()));
+			pipelineFiles.forEach(f -> commonSamples.add(f.getParentSample()));
 		}	
 		return commonSamples;		
 	}

@@ -11,9 +11,8 @@
 			<attribute name="optional" value="true"/>
 		</attributes>
 	</classpathentry>
-	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/jdk-27.0.1.1">
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-25">
 		<attributes>
-			<attribute name="module" value="true"/>
 			<attribute name="maven.pomderived" value="true"/>
 		</attributes>
 	</classpathentry>
@@ -22,14 +21,7 @@
 			<attribute name="maven.pomderived" value="true"/>
 		</attributes>
 	</classpathentry>
-	<classpathentry kind="lib" path="C:/Program Files/Java/javafx-sdk-26.0.1/lib/javafx.base.jar"/>
-	<classpathentry kind="lib" path="C:/Program Files/Java/javafx-sdk-26.0.1/lib/javafx.controls.jar"/>
-	<classpathentry kind="lib" path="C:/Program Files/Java/javafx-sdk-26.0.1/lib/javafx.fxml.jar"/>
-	<classpathentry kind="lib" path="C:/Program Files/Java/javafx-sdk-26.0.1/lib/javafx.graphics.jar" sourcepath="C:/Program Files/Java/javafx-sdk-26.0.1/src.zip"/>
-	<classpathentry kind="lib" path="C:/Program Files/Java/javafx-sdk-26.0.1/lib/javafx.media.jar"/>
-	<classpathentry kind="lib" path="C:/Program Files/Java/javafx-sdk-26.0.1/lib/javafx.swing.jar"/>
-	<classpathentry kind="lib" path="C:/Program Files/Java/javafx-sdk-26.0.1/lib/javafx.web.jar"/>
-	<classpathentry kind="lib" path="C:/Program Files/Java/javafx-sdk-26.0.1/lib/javafx-swt.jar"/>
 	<classpathentry kind="con" path="org.eclipse.jdt.junit.JUNIT_CONTAINER/5"/>
+	<classpathentry kind="con" path="org.eclipse.jdt.USER_LIBRARY/JavaFX"/>
 	<classpathentry kind="output" path="target/classes"/>
 </classpath>

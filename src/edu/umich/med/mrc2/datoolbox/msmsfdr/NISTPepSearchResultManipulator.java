@@ -108,7 +108,7 @@ public class NISTPepSearchResultManipulator {
 		Collection<PepSearchOutputObject>decoyHits = null;
 		try {
 			decoyHits = parsePepSearchResults(decoyMatchFile);
-			decoyHits.stream().forEach(p -> p.setDecoy(true));
+			decoyHits.forEach(p -> p.setDecoy(true));
 		} catch (Exception e1) {
 			// TODO Auto-generated catch block
 			e1.printStackTrace();
@@ -1332,7 +1332,7 @@ public class NISTPepSearchResultManipulator {
 		try {
 			decoyObjects = 
 					NISTPepSearchResultManipulator.parsePepSearchResults(decoyPepSearchOutputFile, false);
-			decoyObjects.stream().forEach(p -> p.setDecoy(true));
+			decoyObjects.forEach(p -> p.setDecoy(true));
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();

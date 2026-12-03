@@ -267,7 +267,7 @@ public class WizardMsDataVerifierPanel extends IDTrackerDataLoadWizardPanel
 		headerChunks.add("Name");
 		headerChunks.add("Formula");
 		headerChunks.add("Mass");
-		dbList.stream().forEach(d -> headerChunks.add(d.name()));
+		dbList.forEach(d -> headerChunks.add(d.name()));
 		errors.add(StringUtils.join(headerChunks, "\t"));		
 		IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
 		

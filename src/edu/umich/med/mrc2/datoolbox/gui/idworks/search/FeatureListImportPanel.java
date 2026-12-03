@@ -584,7 +584,7 @@ public class FeatureListImportPanel extends JPanel implements ActionListener, Ta
 	public void fireFormChangeEvent(ParameterSetStatus newStatus) {
 
 		FormChangeEvent event = new FormChangeEvent(this, newStatus);
-		changeListeners.stream().forEach(l -> ((FormChangeListener) l).
+		changeListeners.forEach(l -> ((FormChangeListener) l).
 				formDataChanged(event));
 	}
 	

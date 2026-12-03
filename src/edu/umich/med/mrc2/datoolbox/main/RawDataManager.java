@@ -206,7 +206,7 @@ public class RawDataManager {
 		idp.setLocationRelativeTo(MRC2ToolBoxCore.getMainWindow().getContentPane());
 		idp.setVisible(true);
 		
-		//	rawDataMap.values().stream().forEach(d -> d.releaseMemory());
+		//	rawDataMap.values().forEach(d -> d.releaseMemory());
 	}
 	
 	public static void clearDataSourcesMap() {

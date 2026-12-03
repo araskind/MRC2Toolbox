@@ -2201,7 +2201,7 @@ public class RegexTest {
 		try {
 			decoyObjects = 
 					NISTPepSearchResultManipulator.parsePepSearchResults(decoyPepSearchOutputFile, false);
-			decoyObjects.stream().forEach(p -> p.setDecoy(true));
+			decoyObjects.forEach(p -> p.setDecoy(true));
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();

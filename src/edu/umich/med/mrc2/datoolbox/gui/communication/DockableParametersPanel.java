@@ -65,7 +65,7 @@ public abstract class DockableParametersPanel extends DefaultSingleCDockable
 	public void fireFormChangeEvent(ParameterSetStatus newStatus) {
 
 		FormChangeEvent event = new FormChangeEvent(this.getContentPane(), newStatus);
-		changeListeners.stream().forEach(l -> ((FormChangeListener) l).
+		changeListeners.forEach(l -> ((FormChangeListener) l).
 				formDataChanged(event));
 	}
 	

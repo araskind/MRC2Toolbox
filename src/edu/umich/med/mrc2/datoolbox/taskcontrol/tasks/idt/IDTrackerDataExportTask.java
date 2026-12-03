@@ -324,7 +324,7 @@ public class IDTrackerDataExportTask extends IDTrackerFeatureExportTask {
 	private String createExportFileHeader(){
 		
 		ArrayList<String>header = new ArrayList<String>();
-		featurePropertyList.stream().forEach(v -> header.add(v.getName()));
+		featurePropertyList.forEach(v -> header.add(v.getName()));
 		
 		// Add Identification fields
 		for(IDTrackerFeatureIdentificationProperties idField : identificationDetailsList) {

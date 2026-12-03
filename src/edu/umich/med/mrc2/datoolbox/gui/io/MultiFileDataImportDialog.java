@@ -48,6 +48,7 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.prefs.Preferences;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
@@ -877,7 +878,7 @@ public class MultiFileDataImportDialog extends JDialog
 		List<String> unmatched = 
 				objectsToImport.stream().
 				filter(o -> Objects.isNull(o.getSample())).
-				map(o -> o.getDataFile().getName()).toList();
+				map(o -> o.getDataFile().getName()).collect(Collectors.toList());
 
 		if(!unmatched.isEmpty())
 			dataValidationErrors.add("Not all files matched to samples:\n" +

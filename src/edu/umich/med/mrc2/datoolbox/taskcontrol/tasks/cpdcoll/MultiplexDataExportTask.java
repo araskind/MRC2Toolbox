@@ -122,7 +122,7 @@ public class MultiplexDataExportTask extends AbstractTask {
 		ArrayList<String>header = new ArrayList<String>();
 		header.add("PlexID");
 		header.add("ComponentID");
-		exportFields.stream().forEach(f -> header.add(f.getName()));
+		exportFields.forEach(f -> header.add(f.getName()));
 		return StringUtils.join(header, 
 				MRC2ToolBoxConfiguration.getTabDelimiter());
 	}

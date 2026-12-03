@@ -333,7 +333,7 @@ public class OpenStoredRawDataAnalysisExperimentTask extends OpenStandaloneProje
 
 		LIMSExperiment limsExperiment = experiment.getLimsExperiment();
 		if(limsExperiment != null)
-			task.getFeatures().stream().forEach(f -> f.setExperiment(limsExperiment));
+			task.getFeatures().forEach(f -> f.setExperiment(limsExperiment));
 		
 		experiment.addMsFeaturesForDataFile(task.getDataFile(), task.getFeatures());
 		if(processedFiles == featureFileCount) {

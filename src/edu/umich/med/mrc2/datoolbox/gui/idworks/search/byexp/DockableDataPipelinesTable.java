@@ -81,7 +81,7 @@ public class DockableDataPipelinesTable extends DockableParametersPanel {
 	public void fireFormChangeEvent(ParameterSetStatus newStatus) {
 
 		FormChangeEvent event = new FormChangeEvent(dataPipelinesTable, newStatus);
-		changeListeners.stream().forEach(l -> ((FormChangeListener) l).
+		changeListeners.forEach(l -> ((FormChangeListener) l).
 				formDataChanged(event));
 	}
 

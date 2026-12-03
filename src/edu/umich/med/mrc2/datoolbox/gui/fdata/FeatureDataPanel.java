@@ -903,7 +903,7 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 			
 		List<MsFeature>selectedFeatures = selectedFeaturesMap.values().
 				stream().flatMap(c -> c.stream()).collect(Collectors.toList());
-		selectedFeatures.stream().forEach(f -> f.clearIdentification());
+		selectedFeatures.forEach(f -> f.clearIdentification());
 
 
 		//	If knowns only shown remove row from view and scroll to nearest selected
@@ -2345,7 +2345,7 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 		List<MsFeature> allSelected = selectedFeaturesMap.values().stream().
 			flatMap(c -> c.stream()).collect(Collectors.toList());
 
-		allSelected.stream().forEach(f -> f.addListener(this));
+		allSelected.forEach(f -> f.addListener(this));
 		MsFeature firstSelected = allSelected.get(0);	
 		dataPlot.loadMultipleFeatureData(selectedFeaturesMap);	
 		featureIntensitiesTable.setTableModelFromFeatureMap(selectedFeaturesMap);

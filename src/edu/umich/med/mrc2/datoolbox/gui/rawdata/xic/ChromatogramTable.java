@@ -147,7 +147,7 @@ public class ChromatogramTable  extends BasicTable {
 	
 	public void removeChromatograms(Collection<ExtractedChromatogram>chromatograms) {	
 		thf.setTable(null);
-		chromatograms.stream().forEach(c -> ((ChromatogramTableModel)model).removeChromatogram(c));	
+		chromatograms.forEach(c -> ((ChromatogramTableModel)model).removeChromatogram(c));	
 		thf.setTable(this);
 		adjustColumns();
 	}

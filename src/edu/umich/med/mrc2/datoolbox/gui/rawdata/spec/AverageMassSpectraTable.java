@@ -140,7 +140,7 @@ public class AverageMassSpectraTable  extends BasicTable {
 	
 	public void removeSpectra(Collection<AverageMassSpectrum>spectra) {	
 		thf.setTable(null);
-		spectra.stream().forEach(c -> ((AverageMassSpectraTableModel)model).removeSpectrum(c));	
+		spectra.forEach(c -> ((AverageMassSpectraTableModel)model).removeSpectrum(c));	
 		thf.setTable(this);
 		adjustColumns();
 	}

@@ -138,7 +138,7 @@ public class MultispectraPlotPanel extends JPanel
 		LCMSPlotPanel singlePlotPanel = objectPlotMap.get(plottedObject);
 		if(singlePlotPanel != null) {
 			
-			objectPlotMap.values().stream().forEach(p -> p.changeSubtitleColor(1, Color.BLACK));
+			objectPlotMap.values().forEach(p -> p.changeSubtitleColor(1, Color.BLACK));
 			singlePlotPanel.changeSubtitleColor(1, Color.RED);
 			plotScroll.getVerticalScrollBar().setValue(singlePlotPanel.getLocation().y-20);
 			singlePlotPanel.requestFocus();

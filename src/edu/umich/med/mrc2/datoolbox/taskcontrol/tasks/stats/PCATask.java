@@ -24,20 +24,13 @@ package edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.stats;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.renjin.primitives.matrix.DeferredMatrixProduct;
-import org.renjin.script.RenjinScriptEngine;
-import org.renjin.sexp.AttributeMap;
-import org.renjin.sexp.DoubleArrayVector;
-import org.renjin.sexp.ListVector;
 import org.ujmp.core.Matrix;
 import org.ujmp.core.calculation.Calculation.Ret;
 
 import edu.umich.med.mrc2.datoolbox.data.ExperimentDesignSubset;
 import edu.umich.med.mrc2.datoolbox.data.MsFeatureSet;
 import edu.umich.med.mrc2.datoolbox.data.lims.DataPipeline;
-import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.project.DataAnalysisProject;
-import edu.umich.med.mrc2.datoolbox.renjin.RenjinUtils;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.Task;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskStatus;
@@ -53,7 +46,6 @@ public class PCATask extends AbstractTask {
 
 	private Matrix projection;
 	private Matrix dataSubset;
-	private RenjinScriptEngine rScriptEngine;
 	private Matrix importanceMatrix;
 
 	public PCATask(
@@ -73,12 +65,13 @@ public class PCATask extends AbstractTask {
 		this.activeFeatures = activeFeatures;
 		this.componentNumber = componentNumber;
 
-		rScriptEngine = MRC2ToolBoxCore.getrScriptEngine();
+
 	}
 
 	@Override
 	public void run() {
 
+		//	TODO implement in a different way
 		total = 100;
 		processed = 20;
 
@@ -91,20 +84,7 @@ public class PCATask extends AbstractTask {
 			dataSubset.replace(Ret.LINK, Double.NaN, 1.0d).replace(Ret.NEW, 0.0d, 1.0d).
 				transpose().allValues().forEach(o -> target.add((Double) o));
 			double[] converted = target.stream().mapToDouble(Double::doubleValue).toArray();
-			AttributeMap map = 
-					AttributeMap.builder().setDim((int)dataSubset.getRowCount(), (int)dataSubset.getColumnCount()).build();
-			DoubleArrayVector testMatrix = new DoubleArrayVector(converted, map);
-			rScriptEngine.put("z", testMatrix);
-			rScriptEngine.eval("pcarr <- prcomp(z[ , which(apply(z, 2, var) != 0)], scale. = TRUE)");
 
-			ListVector summary = (ListVector)rScriptEngine.eval("summary(pcarr)");
-			DoubleArrayVector importance = (DoubleArrayVector)summary.getElementAsSEXP(5);
-			importanceMatrix = RenjinUtils.convertVectorToDoubleMatrix(importance);
-
-			DeferredMatrixProduct scores = (DeferredMatrixProduct)summary.getElementAsSEXP(4);
-			projection = RenjinUtils.convertVectorToDoubleMatrix(scores);
-			projection.setMetaDataDimensionMatrix(1, dataSubset.getMetaDataDimensionMatrix(1));
-			componentNumber = (int) projection.getColumnCount();
 			processed = 100;
 			setStatus(TaskStatus.FINISHED);
 		}

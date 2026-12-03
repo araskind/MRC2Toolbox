@@ -86,7 +86,7 @@ public class BasicTableModel extends DefaultTableModel {
 		
         int rowCount = getRowCount();
         List<Vector<Object>>vRowData = new ArrayList<Vector<Object>>();
-        rowData.stream().forEach(r -> vRowData.add(convertToVector(r)));
+        rowData.forEach(r -> vRowData.add(convertToVector(r)));
 		dataVector.addAll(vRowData);
 		fireTableRowsInserted(rowCount, getRowCount() - 1);
 	}

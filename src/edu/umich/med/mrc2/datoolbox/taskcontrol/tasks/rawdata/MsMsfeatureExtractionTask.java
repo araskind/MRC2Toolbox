@@ -555,7 +555,7 @@ return;
 			filter(c -> c.getFeatures().size() == 1).
 			map(c -> c.getPrimaryFeature()).
 			collect(Collectors.toList());
-		clusters.stream().forEach(c -> c = null);
+		clusters.forEach(c -> c = null);
 		clusters = null;
 
 		taskDescription = "Averaging redundant MSMS features in " + rawDataFile.getName();
@@ -767,8 +767,8 @@ return;
 				precursorGroupingMassError, 
 				precursorGroupingMassErrorType);
 		
-		leftPoints.stream().forEach(p -> p = null);
-		rightPoints.stream().forEach(p -> p = null);
+		leftPoints.forEach(p -> p = null);
+		rightPoints.forEach(p -> p = null);
 		return interpolated;
 	}
 	

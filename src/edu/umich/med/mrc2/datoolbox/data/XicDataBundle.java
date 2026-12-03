@@ -141,14 +141,14 @@ public class XicDataBundle {
 	public Map<Integer,Double>getRawIntensityByScan(){
 		
 		Map<Integer,Double>rawIntensityByScan = new TreeMap<Integer,Double>();
-		rawXic.stream().forEach(p -> rawIntensityByScan.put(p.getScanNum(), p.getIntensity()));		
+		rawXic.forEach(p -> rawIntensityByScan.put(p.getScanNum(), p.getIntensity()));		
 		return rawIntensityByScan;
 	}
 	
 	public Map<Integer,Double>getSmoothedIntensityByScan(){
 		
 		Map<Integer,Double>smoothedIntensityByScan = new TreeMap<Integer,Double>();
-		smoothXic.stream().forEach(p -> smoothedIntensityByScan.put(p.getScanNum(), p.getIntensity()));		
+		smoothXic.forEach(p -> smoothedIntensityByScan.put(p.getScanNum(), p.getIntensity()));		
 		return smoothedIntensityByScan;
 	}
 	
@@ -206,8 +206,8 @@ public class XicDataBundle {
 		
 		Set<Integer>scans = new TreeSet<Integer>();
 		if(scanRtMap.isEmpty()) {
-			rawXic.stream().forEach(p -> scans.add(p.getScanNum()));
-			smoothXic.stream().forEach(p -> scans.add(p.getScanNum()));
+			rawXic.forEach(p -> scans.add(p.getScanNum()));
+			smoothXic.forEach(p -> scans.add(p.getScanNum()));
 		}
 		else
 			scans.addAll(scanRtMap.keySet());

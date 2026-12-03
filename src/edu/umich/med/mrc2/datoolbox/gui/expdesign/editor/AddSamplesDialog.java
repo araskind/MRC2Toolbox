@@ -263,7 +263,7 @@ public class AddSamplesDialog extends JDialog implements BackedByPreferences, Ac
 		}
 		if(errors.isEmpty()) {
 
-			samplesToAdd.stream().forEach(s -> design.addSample(s,false));
+			samplesToAdd.forEach(s -> design.addSample(s,false));
 			design.fireExperimentDesignEvent(ParameterSetStatus.CHANGED);
 		}
 		return errors;

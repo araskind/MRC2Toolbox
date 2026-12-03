@@ -637,7 +637,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 		
 		featureRTStatistics.get(pipeline).clear();
 		featureMZStatistics.get(pipeline).clear();
-		clusterFeatures.get(pipeline).stream().forEach(f -> {
+		clusterFeatures.get(pipeline).forEach(f -> {
 			featureRTStatistics.get(pipeline).addValue(f.getRetentionTime());
 			featureMZStatistics.get(pipeline).addValue(f.getMonoisotopicMz());
 		});
@@ -773,8 +773,8 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 		msms.setSpectrumSource(SpectrumSource.EXPERIMENTAL);
 		msms.setScanNumber(primaryTandemMs.getScanNumber());
 		msms.setParentScanNumber(primaryTandemMs.getParentScanNumber());
-		msmsList.stream().forEach(s -> msms.addAveragedScanNumbers(s.getScanNumber(), s.getParentScanNumber()));
-		msmsList.stream().forEach(s -> s.getScanRtMap().entrySet().stream().forEach(e -> msms.getScanRtMap().put(e.getKey(), e.getValue())));
+		msmsList.forEach(s -> msms.addAveragedScanNumbers(s.getScanNumber(), s.getParentScanNumber()));
+		msmsList.forEach(s -> s.getScanRtMap().entrySet().forEach(e -> msms.getScanRtMap().put(e.getKey(), e.getValue())));
 		msms.setEntropy(MsUtils.calculateCleanedSpectrumEntropyNatLog(msms.getSpectrum()));	
 		
 		Range parentMzRange = 

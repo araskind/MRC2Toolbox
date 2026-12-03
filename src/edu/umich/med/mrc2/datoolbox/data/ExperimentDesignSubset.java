@@ -204,7 +204,7 @@ public class ExperimentDesignSubset implements Comparable<ExperimentDesignSubset
 		if(!suppressEvents) {
 
 			ExperimentDesignSubsetEvent event = new ExperimentDesignSubsetEvent(this, newStatus);
-			eventListeners.stream().forEach(l -> l.designSetStatusChanged(event));
+			eventListeners.forEach(l -> l.designSetStatusChanged(event));
 		}
 	}
 
@@ -217,7 +217,7 @@ public class ExperimentDesignSubset implements Comparable<ExperimentDesignSubset
 		if(!suppressEvents) {
 
 			ExperimentDesignSubsetEvent event = new ExperimentDesignSubsetEvent(this);
-			eventListeners.stream().forEach(l -> l.designSetStatusChanged(event));
+			eventListeners.forEach(l -> l.designSetStatusChanged(event));
 		}
 	}
 

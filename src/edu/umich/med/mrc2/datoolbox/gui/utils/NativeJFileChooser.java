@@ -368,7 +368,7 @@ public class NativeJFileChooser extends JFileChooser {
         if (!FX_AVAILABLE) {
             return;
         }
-        if (mode == DIRECTORIES_ONLY) {
+        if (mode == DIRECTORIES_ONLY || mode == FILES_AND_DIRECTORIES) {
             if (directoryChooser == null) {
                 directoryChooser = new DirectoryChooser();
             }

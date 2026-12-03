@@ -1078,7 +1078,7 @@ public class RawDataExaminerPanel extends DockableMRC2ToolboxPanel
 		}
 		dataFileTreePanel.removeDataFiles(files);
 		chromatogramPanel.removeChromatogramsForFiles(files);
-		files.stream().forEach(f -> RawDataManager.removeDataSource(f));
+		files.forEach(f -> RawDataManager.removeDataSource(f));
 		clearMsData(files);
 		
 		//TODO - remove only data for closed files

@@ -190,7 +190,7 @@ public class MSMSSearchResultsBatchPrescanTask extends AbstractTask implements T
 		headerChunks.add("Name");
 		headerChunks.add("Formula");
 		headerChunks.add("Mass");
-		dbList.stream().forEach(d -> headerChunks.add(d.name()));
+		dbList.forEach(d -> headerChunks.add(d.name()));
 		prescanLog.add(StringUtils.join(headerChunks, "\t"));
 		for(CompoundIdentity id : missingIdentities) {
 
@@ -239,7 +239,7 @@ public class MSMSSearchResultsBatchPrescanTask extends AbstractTask implements T
 		headerChunks.add("Name");
 		headerChunks.add("Formula");
 		headerChunks.add("Mass");
-		dbList.stream().forEach(d -> headerChunks.add(d.name()));
+		dbList.forEach(d -> headerChunks.add(d.name()));
 		writer.append(StringUtils.join(headerChunks, "\t") + "\n");
 
 		for(CompoundIdentity id : missingIdentities) {

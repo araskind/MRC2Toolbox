@@ -242,36 +242,36 @@ return;
 //			HMDBRecord record = (HMDBRecord)DbParserCore.dbUploadCache.get(id);
 			
 			if(!record.getBiolocations().isEmpty())
-				record.getBiolocations().stream().forEach(b -> bioLocations.put(b.hashCode(), b));
+				record.getBiolocations().forEach(b -> bioLocations.put(b.hashCode(), b));
 			
 			if(!record.getPathways().isEmpty())
-				record.getPathways().stream().forEach(p -> pathways.put(p.hashCode(), p));
+				record.getPathways().forEach(p -> pathways.put(p.hashCode(), p));
 			
 			if(!record.getReferences().isEmpty())
-				record.getReferences().stream().forEach(r -> references.put(r.hashCode(), r));
+				record.getReferences().forEach(r -> references.put(r.hashCode(), r));
 							
 			if(!record.getDeseases().isEmpty()) {
 				
-				record.getDeseases().stream().forEach(d -> deseases.put(d.hashCode(), d));
+				record.getDeseases().forEach(d -> deseases.put(d.hashCode(), d));
 				for(HMDBDesease des : record.getDeseases()) {
 					
 					if(!des.getReferences().isEmpty())
-						des.getReferences().stream().forEach(r -> references.put(r.hashCode(), r));
+						des.getReferences().forEach(r -> references.put(r.hashCode(), r));
 				}				
 			}
 			if(!record.getCompoundProperties().isEmpty())
-				record.getCompoundProperties().stream().forEach(p -> compoundProperties.put(p.hashCode(), p));
+				record.getCompoundProperties().forEach(p -> compoundProperties.put(p.hashCode(), p));
 			
 			if(!record.getConcentrations().isEmpty()) {
 
 				for(CompoundConcentration conc : record.getConcentrations()) {
 					
 					if(!conc.getReferences().isEmpty())
-						conc.getReferences().stream().forEach(r -> references.put(r.hashCode(), r));
+						conc.getReferences().forEach(r -> references.put(r.hashCode(), r));
 				}				
 			}
 			if(!record.getProteinAssociations().isEmpty())
-				record.getProteinAssociations().stream().forEach(a -> proteinAssociations.put(a.hashCode(), a));
+				record.getProteinAssociations().forEach(a -> proteinAssociations.put(a.hashCode(), a));
 			
 			System.out.println(record.getName());
 			processed++;

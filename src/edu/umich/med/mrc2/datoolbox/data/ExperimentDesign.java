@@ -95,7 +95,7 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 		//	Create new "All levels" set and unlocked copy
 		ExperimentDesignSubset allLevels = 
 				new ExperimentDesignSubset(GlobalDefaults.ALL_SAMPLES.getName());
-		factorSet.stream().forEach(f -> allLevels.addFactor(f,false));
+		factorSet.forEach(f -> allLevels.addFactor(f,false));
 		allLevels.setLocked(true);
 		allLevels.setActive(false);
 		designSubsets.add(allLevels);
@@ -223,7 +223,7 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 			//	Update design subsets
 			designSubsets.remove(getCompleteDesignSubset());
 			ExperimentDesignSubset allLevels = new ExperimentDesignSubset(GlobalDefaults.ALL_SAMPLES.getName());
-			factorSet.stream().forEach(f -> allLevels.addFactor(f, false));
+			factorSet.forEach(f -> allLevels.addFactor(f, false));
 			allLevels.setLocked(true);
 			allLevels.setActive(false);
 			designSubsets.add(allLevels);
@@ -298,7 +298,7 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 			sample.getDesignCell().remove(factor2remove);
 
 		factorSet.remove(factor2remove);
-		designSubsets.stream().forEach(s -> s.removeFactor(factor2remove, false));
+		designSubsets.forEach(s -> s.removeFactor(factor2remove, false));
 		
 		if(notifyListeners)
 			fireExperimentDesignEvent(ParameterSetStatus.CHANGED);
@@ -309,9 +309,9 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 		if(level2remove.getParentFactor() == null)
 			return;
 
-		sampleSet.stream().forEach(s -> s.getDesignCell().remove(level2remove.getParentFactor()));
+		sampleSet.forEach(s -> s.getDesignCell().remove(level2remove.getParentFactor()));
 		level2remove.getParentFactor().removeLevel(level2remove, false);
-		designSubsets.stream().forEach(s -> s.removeLevel(level2remove, false));
+		designSubsets.forEach(s -> s.removeLevel(level2remove, false));
 		
 		if(notifyListeners)
 			fireExperimentDesignEvent(ParameterSetStatus.CHANGED);
@@ -326,7 +326,7 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 		if(!suppressEvents) {
 
 			ExperimentDesignEvent event = new ExperimentDesignEvent(this);
-			eventListeners.stream().forEach(l -> l.designStatusChanged(event));
+			eventListeners.forEach(l -> l.designStatusChanged(event));
 		}
 	}
 
@@ -339,7 +339,7 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 		if(!suppressEvents) {
 
 			ExperimentDesignEvent event = new ExperimentDesignEvent(this, newStatus);
-			eventListeners.stream().forEach(l -> l.designStatusChanged(event));
+			eventListeners.forEach(l -> l.designStatusChanged(event));
 		}
 	}
 
@@ -491,7 +491,7 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 
 	public void removeDataFiles(Collection<DataFile> selectedFiles) {
 		sampleSet.stream().
-			forEach(s -> selectedFiles.stream().forEach(f -> s.removeDataFile(f)));
+			forEach(s -> selectedFiles.forEach(f -> s.removeDataFile(f)));
 	}
 
 	public TreeSet<ExperimentDesignSubset> getDesignSubsets() {
@@ -545,8 +545,8 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 
 		setSuppressEvents(true);
 		clearDesign();
-		newDesign.getSamples().stream().forEach(s -> s.clearDataFileAssignment());
-		newDesign.getFactors().stream().forEach(f -> addFactor(f, false));
+		newDesign.getSamples().forEach(s -> s.clearDataFileAssignment());
+		newDesign.getFactors().forEach(f -> addFactor(f, false));
 		for(ExperimentalSample sample : newDesign.getSamples()) {
 
 			ExperimentalSample refSample = ReferenceSamplesManager.getReferenceSampleById(sample.getId());
@@ -558,7 +558,7 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 					sampleSet.add(refSample);
 			}
 		}
-		sampleSet.stream().forEach(s -> s.clearDataFileAssignment());
+		sampleSet.forEach(s -> s.clearDataFileAssignment());
 		setSuppressEvents(false);
 		fireExperimentDesignEvent(ParameterSetStatus.CHANGED);
 	}
@@ -761,7 +761,7 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 				
 				ExperimentDesignFactor factor =  new ExperimentDesignFactor(factorElement);
 				if(factor.equals(scFactor) && !factor.getLevels().isEmpty())
-					factor.getLevels().stream().forEach(scFactor::addLevel);	//	TODO check this
+					factor.getLevels().forEach(scFactor::addLevel);	//	TODO check this
 				else	
 					factorSet.add(factor);
 			}

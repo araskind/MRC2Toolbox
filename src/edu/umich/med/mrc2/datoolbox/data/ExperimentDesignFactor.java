@@ -118,7 +118,7 @@ public class ExperimentDesignFactor implements Comparable<ExperimentDesignFactor
 		if(!suppressEvents) {
 
 			ExperimentDesignFactorEvent event = new ExperimentDesignFactorEvent(this, newStatus);
-			eventListeners.stream().forEach(l -> l.factorStatusChanged(event));
+			eventListeners.forEach(l -> l.factorStatusChanged(event));
 		}
 	}
 

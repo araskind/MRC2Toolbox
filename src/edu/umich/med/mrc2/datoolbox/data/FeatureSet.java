@@ -111,7 +111,7 @@ public abstract class FeatureSet implements Serializable, Comparable<FeatureSet>
 			return;
 		}
 		FeatureSetEvent event = new FeatureSetEvent(this, newStatus);
-		eventListeners.stream().forEach(l -> ((FeatureSetListener) l).
+		eventListeners.forEach(l -> ((FeatureSetListener) l).
 				featureSetStatusChanged(event));
 	}
 	

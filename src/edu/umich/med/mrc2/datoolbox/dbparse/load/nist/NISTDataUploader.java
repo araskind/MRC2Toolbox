@@ -458,7 +458,7 @@ public class NISTDataUploader {
 		Pattern searchPattern = Pattern.compile("^([^:\\d]+): ");
 		Pattern numPeaksPattern = Pattern.compile("(?i)^" + MSPField.NUM_PEAKS.getName() + ":?\\s+(\\d+)");
 		try {
-			mspFiles.stream().forEach(f -> {
+			mspFiles.forEach(f -> {
 						try {
 							List<List<String>> mspChunks = MsImportUtils.parseMspInputFile(f);
 							for(List<String> chunk : mspChunks) {

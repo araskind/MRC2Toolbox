@@ -121,7 +121,7 @@ public class RDPExperimentDesignEditorPanel extends IDTrackerExperimentDesignEdi
 		}
 		SamplePrepEvent event = new SamplePrepEvent(
 				prep, status, RDPMetadataDefinitionStage.ADD_SAMPLES);
-		eventListeners.stream().forEach(l -> l.samplePrepStatusChanged(event));		
+		eventListeners.forEach(l -> l.samplePrepStatusChanged(event));		
 	}
 
 	private void selectExistingSamplePrep() {

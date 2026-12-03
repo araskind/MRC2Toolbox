@@ -498,7 +498,7 @@ return;
 				DataExportUtils.createFileColumnMap(sampleFileMap, columnCount);
 
 		HashMap<DataFile, Long>matrixFileMap = new HashMap<>();
-		fileColumnMap.keySet().stream().forEach(f -> matrixFileMap.put(f, dataMatrix.getRowForLabel(f)));
+		fileColumnMap.keySet().forEach(f -> matrixFileMap.put(f, dataMatrix.getRowForLabel(f)));
 
 		for(String columnName : columnList)
 			header[++columnCount] = columnName.replaceAll("\\p{Punct}+", "-");

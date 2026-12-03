@@ -182,7 +182,7 @@ public class MsMsTree extends JTree implements ActionListener {
 		List<MsMsCluster>sortedClusters = Arrays.asList(treeModel.getClusters()).stream().
 				sorted(new MsMsClusterComparator(SortProperty.MZ)).collect(Collectors.toList());
 		treeModel.clearClusters();
-		sortedClusters.stream().forEach(fc -> treeModel.addObject(fc));
+		sortedClusters.forEach(fc -> treeModel.addObject(fc));
 		expandClusterBranch();
 	}
 
@@ -191,7 +191,7 @@ public class MsMsTree extends JTree implements ActionListener {
 		List<MsMsCluster>sortedClusters = Arrays.asList(treeModel.getClusters()).stream().
 				sorted(new MsMsClusterComparator(SortProperty.RT)).collect(Collectors.toList());
 		treeModel.clearClusters();
-		sortedClusters.stream().forEach(fc -> treeModel.addObject(fc));
+		sortedClusters.forEach(fc -> treeModel.addObject(fc));
 		expandClusterBranch();
 	}
 }

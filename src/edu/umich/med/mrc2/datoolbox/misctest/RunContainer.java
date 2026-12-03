@@ -1317,7 +1317,7 @@ public class RunContainer {
 			}
 		}
 //		List<String>dbUrlList = new ArrayList<String>();
-//		dbUrlMap.entrySet().stream().forEach(e -> dbUrlList.add(e.getKey() + "\t" + e.getValue()));
+//		dbUrlMap.entrySet().forEach(e -> dbUrlList.add(e.getKey() + "\t" + e.getValue()));
 //		Path outputPath = Paths.get("E:\\DataAnalysis\\Databases\\_LATEST\\COCONUT-2022-01\\CSV\\dbList.txt");
 //		try {
 //			Files.write(

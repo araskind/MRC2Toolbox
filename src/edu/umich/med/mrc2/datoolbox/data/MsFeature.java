@@ -266,7 +266,7 @@ public class MsFeature implements AnnotatedObject, Serializable, XmlStorable {
 		}
 		if(identifications.size() > 1) {
 
-			identifications.stream().forEach(i -> i.setPrimary(false));
+			identifications.forEach(i -> i.setPrimary(false));
 			MsFeatureIdentity[] ids = 
 					identifications.toArray(new MsFeatureIdentity[identifications.size()]);
 			Arrays.sort(ids, new MsFeatureIdentityComparator(SortProperty.Quality));
@@ -312,7 +312,7 @@ public class MsFeature implements AnnotatedObject, Serializable, XmlStorable {
 	
 	public void disablePrimaryIdentity() {
 
-		identifications.stream().forEach(i -> i.setPrimary(false));
+		identifications.forEach(i -> i.setPrimary(false));
 		primaryIdentity = getDefaultPrimaryIdentity();
 		if(primaryIdentity == null)
 			createDefaultPrimaryIdentity();
@@ -326,7 +326,7 @@ public class MsFeature implements AnnotatedObject, Serializable, XmlStorable {
 			return;
 
 		addIdentity(newIdentity);
-		identifications.stream().forEach(i -> i.setPrimary(false));
+		identifications.forEach(i -> i.setPrimary(false));
 		primaryIdentity = newIdentity;
 		primaryIdentity.setPrimary(true);
 		primaryIdentity.setIdentityName(newIdentity.getCompoundIdName());
@@ -407,7 +407,7 @@ public class MsFeature implements AnnotatedObject, Serializable, XmlStorable {
 			return;
 		}
 		MsFeatureEvent event = new MsFeatureEvent(this);
-		eventListeners.stream().forEach(l -> l.msFeatureStatusChanged(event));
+		eventListeners.forEach(l -> l.msFeatureStatusChanged(event));
 	}
 
 	public void fireFeatureEvent(ParameterSetStatus newStatus) {
@@ -420,7 +420,7 @@ public class MsFeature implements AnnotatedObject, Serializable, XmlStorable {
 			return;
 		}
 		MsFeatureEvent event = new MsFeatureEvent(this, newStatus);
-		eventListeners.stream().forEach(l -> l.msFeatureStatusChanged(event));
+		eventListeners.forEach(l -> l.msFeatureStatusChanged(event));
 	}
 
 	public Set<MsFeatureListener> getFeatureListeners() {

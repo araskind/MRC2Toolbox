@@ -155,7 +155,7 @@ public class AlignmentProcessor {
 						filter(f -> mzRange.contains(f.getMonoisotopicMz())).
 						collect(Collectors.toList());
 				if(!matches.isEmpty())
-					matches.stream().forEach(m -> tmpAnchorMap.put(one,m));
+					matches.forEach(m -> tmpAnchorMap.put(one,m));
 //				if(matches.size() == 1)
 //					anchorMap.put(one, matches.get(0));							
 			}						
@@ -250,7 +250,7 @@ public class AlignmentProcessor {
 				fileFeatures.add(feature);
 
 		}
-		fileFeatures.stream().forEach(MsFeature::setAreaFromMsOneSpectrum);		
+		fileFeatures.forEach(MsFeature::setAreaFromMsOneSpectrum);		
 		return fileFeatures;
 	}
 

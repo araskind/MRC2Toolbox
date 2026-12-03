@@ -236,7 +236,7 @@ public class MultiplexExportSetupDialog extends JDialog
 		String fieldsToExportString = preferences.get(FIELDS_TOEXPORT, "");
 		Map<CpdMetadataField,Boolean>fieldMap = 
 				new HashMap<CpdMetadataField,Boolean>();
-		fields.stream().forEach(f -> fieldMap.put(f, Boolean.FALSE));
+		fields.forEach(f -> fieldMap.put(f, Boolean.FALSE));
 
 		if(!fieldsToExportString.isEmpty()) {
 			

@@ -93,7 +93,7 @@ public class IdProjectTreeModel extends DefaultTreeModel {
 			
 			Collection<LIMSSamplePreparation> expPreps = IDTDataCache.getExperimentSamplePrepMap().get(experiment);
 			if(expPreps != null)
-				expPreps.stream().forEach(p -> experiment.getSamplePreps().add(p));
+				expPreps.forEach(p -> experiment.getSamplePreps().add(p));
 			
 			for(LIMSSamplePreparation prep : experiment.getSamplePreps()) {
 
@@ -121,7 +121,7 @@ public class IdProjectTreeModel extends DefaultTreeModel {
 						}
 					}					
 				}
-//				dataPipelines.stream().forEach(m -> prep.getAssays().add(m));
+//				dataPipelines.forEach(m -> prep.getAssays().add(m));
 //							
 //				for(DataAcquisitionMethod acqMethod : prep.getAssays()) {
 //

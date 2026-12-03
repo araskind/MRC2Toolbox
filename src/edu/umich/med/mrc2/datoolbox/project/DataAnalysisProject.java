@@ -222,7 +222,7 @@ public class DataAnalysisProject extends Project {
 					getDataFilesForAcquisitionMethod(acqMethod);
 			
 			experimentDesign.getSamples().stream().
-				forEach(s -> filesToRemove.stream().forEach(f -> s.removeDataFile(f)));
+				forEach(s -> filesToRemove.forEach(f -> s.removeDataFile(f)));
 
 			worklistMap.remove(acqMethod);
 			dataFileMap.remove(acqMethod);
@@ -712,7 +712,7 @@ public class DataAnalysisProject extends Project {
 			DataAcquisitionMethod newMethod) {
 
 		Set<DataFile> oldMethodFiles = dataFileMap.remove(oldMethod);
-		oldMethodFiles.stream().forEach(f -> f.setDataAcquisitionMethod(newMethod));
+		oldMethodFiles.forEach(f -> f.setDataAcquisitionMethod(newMethod));
 		dataFileMap.computeIfAbsent(newMethod, v -> new TreeSet<>());		
 		dataFileMap.get(newMethod).addAll(oldMethodFiles);
 
@@ -805,7 +805,7 @@ public class DataAnalysisProject extends Project {
 
 	public void setActiveDataPipelineAlignmentResult(DataPipelineAlignmentResults activeSet) {
 
-		getDataPipelineAlignmentResults().stream().forEach(s -> s.setActive(false));
+		getDataPipelineAlignmentResults().forEach(s -> s.setActive(false));
 		activeSet.setActive(true);
 		if(!featureClusterSetCollection.contains(activeSet))
 			featureClusterSetCollection.add(activeSet);
@@ -813,7 +813,7 @@ public class DataAnalysisProject extends Project {
 
 	public void setActiveDataIntegrationSet(MsFeatureClusterSet activeSet) {
 
-		getFeatureClusterSets().stream().forEach(s -> s.setActive(false));
+		getFeatureClusterSets().forEach(s -> s.setActive(false));
 		activeSet.setActive(true);
 		if(!featureClusterSetCollection.contains(activeSet))
 			featureClusterSetCollection.add(activeSet);

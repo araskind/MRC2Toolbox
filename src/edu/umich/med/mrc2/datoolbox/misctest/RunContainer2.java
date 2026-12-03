@@ -561,7 +561,7 @@ public class RunContainer2 {
 		Set<String>tmpIds = new TreeSet<String>();		
 		for(List<ChromatographicGradient>gradList : gradientGroups.values()) {
 			groupedCount += gradList.size();
-			gradList.stream().forEach(g -> tmpIds.add(g.getId()));
+			gradList.forEach(g -> tmpIds.add(g.getId()));
 		}		
 		System.out.println("Count in grouped " + groupedCount);
 		System.out.println("Count unique " + tmpIds.size());
@@ -900,7 +900,7 @@ public class RunContainer2 {
 		Set<String>tmpIds = new TreeSet<String>();		
 		for(List<ChromatographicGradient>gradList : gradientGroups.values()) {
 			groupedCount += gradList.size();
-			gradList.stream().forEach(g -> tmpIds.add(g.getId()));
+			gradList.forEach(g -> tmpIds.add(g.getId()));
 		}		
 		System.out.println("Count in grouped " + groupedCount);
 		System.out.println("Count unique " + tmpIds.size());

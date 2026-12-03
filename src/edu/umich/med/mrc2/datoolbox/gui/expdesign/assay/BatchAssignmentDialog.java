@@ -145,7 +145,7 @@ public class BatchAssignmentDialog extends JDialog implements ActionListener{
 		if(e.getActionCommand().equals(ASSIGN_BATCH_COMMAND)) {
 
 			int batchNumber = (int) batchNumberSpinner.getValue();
-			dataFiles.stream().forEach(f -> f.setBatchNumber(batchNumber));
+			dataFiles.forEach(f -> f.setBatchNumber(batchNumber));
 
 			if(MRC2ToolBoxCore.getActiveMetabolomicsExperiment() != null)
 				MRC2ToolBoxCore.getActiveMetabolomicsExperiment().getExperimentDesign().fireExperimentDesignEvent(ParameterSetStatus.CHANGED);

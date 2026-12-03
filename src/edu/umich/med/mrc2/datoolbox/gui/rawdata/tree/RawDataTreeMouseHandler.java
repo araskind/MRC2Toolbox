@@ -173,7 +173,7 @@ public class RawDataTreeMouseHandler extends MouseAdapter implements ActionListe
 				collect(Collectors.toList());
 		
 		if(fcc.getNewColor() != null)
-			selectedFiles.stream().forEach(df -> df.setColor(fcc.getNewColor()));
+			selectedFiles.forEach(df -> df.setColor(fcc.getNewColor()));
 			
 		fcc.setVisible(false);
 	}

@@ -328,7 +328,7 @@ public class MsDataSet extends AbstractXYDataset implements IntervalXYDataset {
 		
 		//	Library
 		Set<MsPoint> libraryPointsInverted = new TreeSet<MsPoint>(MsUtils.mzSorter);
-		libraryPoints.stream().forEach(
+		libraryPoints.forEach(
 				p -> libraryPointsInverted.add(new MsPoint(p.getMz(), p.getIntensity() * -1.0d)));
 		MsPoint[] libPoints = 
 				libraryPointsInverted.toArray(new MsPoint[libraryPointsInverted.size()]);

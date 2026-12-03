@@ -50,7 +50,7 @@ public class ClearIdentificationsTask  extends AbstractTask {
 
 		total = featureSet.size();
 		processed = 0;
-		featureSet.stream().forEach(f -> {
+		featureSet.forEach(f -> {
 			f.setSuppressEvents(true);
 			f.clearIdentification();
 			f.setSuppressEvents(false);

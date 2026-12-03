@@ -327,7 +327,7 @@ public class EditFactorDialog extends JDialog implements ActionListener, ItemLis
 		}
 		else {
 			//	Add new factor
-			levelsTable.getLevels().stream().forEach(l -> activeFactor.addLevel(l));
+			levelsTable.getLevels().forEach(l -> activeFactor.addLevel(l));
 			experimentDesign.addFactor(activeFactor,false);
 		}
 		experimentDesign.setSuppressEvents(false);

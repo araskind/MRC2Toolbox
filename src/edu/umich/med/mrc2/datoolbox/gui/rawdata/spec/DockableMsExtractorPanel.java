@@ -675,7 +675,7 @@ public class DockableMsExtractorPanel extends DefaultSingleCDockable implements 
 //		if(!append)
 //			fileListModel.clear();
 //
-//		dataFiles.stream().forEach(f -> fileListModel.addElement(f));
+//		dataFiles.forEach(f -> fileListModel.addElement(f));
 //		sampleFileList.revalidate();
 //		sampleFileList.repaint();		
 	}
@@ -743,7 +743,7 @@ public class DockableMsExtractorPanel extends DefaultSingleCDockable implements 
 	}
 	
 	public void removeDataFiles(Collection<DataFile> filesToRemove) {
-		//files.stream().forEach(f -> fileListModel.removeElement(f));
+		//files.forEach(f -> fileListModel.removeElement(f));
 		rawDataFileTable.removeDataFiles(filesToRemove);
 	}
 }

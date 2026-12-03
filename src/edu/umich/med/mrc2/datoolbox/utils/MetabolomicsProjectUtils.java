@@ -42,7 +42,7 @@ public class MetabolomicsProjectUtils {
 		if(selectedSet.isActive())
 			return;
 		
-		currentProject.getMsFeatureSetsForDataPipeline(activeDataPipeline).stream().forEach(s -> {
+		currentProject.getMsFeatureSetsForDataPipeline(activeDataPipeline).forEach(s -> {
 			s.setSuppressEvents(true);
 			s.setActive(false);
 			s.setSuppressEvents(false);

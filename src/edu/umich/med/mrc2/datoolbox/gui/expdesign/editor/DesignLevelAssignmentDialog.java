@@ -191,7 +191,7 @@ public class DesignLevelAssignmentDialog extends JDialog implements ActionListen
 				if(entry.getValue().getSelectedIndex() > -1) {
 
 					ExperimentDesignLevel selectedLevel = (ExperimentDesignLevel) entry.getValue().getSelectedItem();
-					samples.stream().forEach(s -> s.getDesignCell().put(entry.getKey(), selectedLevel));
+					samples.forEach(s -> s.getDesignCell().put(entry.getKey(), selectedLevel));
 				}
 			}
 			MRC2ToolBoxCore.getActiveMetabolomicsExperiment().getExperimentDesign().fireExperimentDesignEvent(ParameterSetStatus.CHANGED);
