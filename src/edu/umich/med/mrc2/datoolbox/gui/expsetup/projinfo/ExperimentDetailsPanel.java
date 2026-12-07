@@ -71,8 +71,7 @@ public class ExperimentDetailsPanel extends DockableMRC2ToolboxPanel {
 	private DataPipelinesTable dataPipelinesTable;
 	private JLabel lastModifiedValueLabel;
 	private JLabel createdOnValueLabel;
-	private JButton deleteAssayButtonButton;
-	private JButton changeAssayButton;
+
 	private DataPipelineDefinitionDialog dataPipelineDefinitionDialog;
 	private JButton nameEditButton;
 	private JButton descEditButton;
@@ -86,7 +85,6 @@ public class ExperimentDetailsPanel extends DockableMRC2ToolboxPanel {
 		super("ProjectDetailsPanel", "Project details", componentIcon);
 		setCloseable(false);
 		initPanelGui();
-		initActions();
 		populatePanelsMenu();
 	}
 
@@ -222,20 +220,15 @@ public class ExperimentDetailsPanel extends DockableMRC2ToolboxPanel {
 		          }
 	        });
 		dataPipelinesTable.addTablePopupMenu(new DataPipelineTablePopupMenu(this));	
-		JScrollPane scrollPane = new JScrollPane(dataPipelinesTable);
-//		scrollPane.add(dataPipelinesTable);
-//		scrollPane.setViewportView(dataPipelinesTable);
-//		scrollPane.setPreferredSize(dataPipelinesTable.getPreferredScrollableViewportSize());
-
 		GridBagConstraints gbc_scrollPane = new GridBagConstraints();
 		gbc_scrollPane.insets = new Insets(0, 0, 5, 0);
 		gbc_scrollPane.gridwidth = 6;
 		gbc_scrollPane.fill = GridBagConstraints.BOTH;
 		gbc_scrollPane.gridx = 0;
 		gbc_scrollPane.gridy = 6;
-		contents.add(scrollPane, gbc_scrollPane);
+		contents.add(new JScrollPane(dataPipelinesTable), gbc_scrollPane);
 
-		changeAssayButton = new JButton(MainActionCommands.EDIT_DATA_PIPELINE_COMMAND.getName());
+		JButton changeAssayButton = new JButton(MainActionCommands.EDIT_DATA_PIPELINE_COMMAND.getName());
 		changeAssayButton.setActionCommand(MainActionCommands.EDIT_DATA_PIPELINE_COMMAND.getName());
 		changeAssayButton.addActionListener(this);
 		GridBagConstraints gbc_changeAssayButton = new GridBagConstraints();
@@ -245,7 +238,7 @@ public class ExperimentDetailsPanel extends DockableMRC2ToolboxPanel {
 		gbc_changeAssayButton.gridy = 7;
 		contents.add(changeAssayButton, gbc_changeAssayButton);
 
-		deleteAssayButtonButton = new JButton(MainActionCommands.DELETE_DATA_PIPELINE_COMMAND.getName());
+		JButton deleteAssayButtonButton = new JButton(MainActionCommands.DELETE_DATA_PIPELINE_COMMAND.getName());
 		deleteAssayButtonButton.setActionCommand(MainActionCommands.DELETE_DATA_PIPELINE_COMMAND.getName());
 		deleteAssayButtonButton.addActionListener(this);
 		GridBagConstraints gbc_deleteAssayButtonButton = new GridBagConstraints();
@@ -619,12 +612,6 @@ public class ExperimentDetailsPanel extends DockableMRC2ToolboxPanel {
 
 	@Override
 	public void reloadDesign() {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	protected void initActions() {
 		// TODO Auto-generated method stub
 		
 	}

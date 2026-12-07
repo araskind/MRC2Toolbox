@@ -768,6 +768,15 @@ public class DataAnalysisProject extends Project {
 				findFirst().orElse(null);
 	}
 	
+	public void setActiveFeatureClusterSet(MsFeatureClusterSet theSet) {
+		
+		if(getFeatureClusterSets().contains(theSet)) {
+			
+			featureClusterSetCollection.forEach(s -> s.setActive(false));
+			theSet.setActive(true);
+		}
+	}
+	
 	public Set<DataPipelineAlignmentResults>getDataPipelineAlignmentResults(){
 		
 		if(featureClusterSetCollection == null)

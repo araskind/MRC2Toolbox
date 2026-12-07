@@ -26,8 +26,10 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -36,9 +38,11 @@ import org.jdom2.Element;
 import org.ujmp.core.Matrix;
 
 import edu.umich.med.mrc2.datoolbox.data.enums.DataPrefix;
+import edu.umich.med.mrc2.datoolbox.data.enums.FeatureSetProperties;
 import edu.umich.med.mrc2.datoolbox.data.enums.ParameterSetStatus;
 import edu.umich.med.mrc2.datoolbox.data.lims.DataPipeline;
 import edu.umich.med.mrc2.datoolbox.project.DataAnalysisProject;
+import edu.umich.med.mrc2.datoolbox.project.FeatureSetPropertiesXmlHandler;
 import edu.umich.med.mrc2.datoolbox.project.store.CommonFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
@@ -56,6 +60,7 @@ public class MsFeatureClusterSet implements
 	protected ParameterSetStatus status;
 	protected boolean nameIsValid;
 	protected Matrix mergedDataMatrix;
+	protected Map<FeatureSetProperties,XmlStorable>properties;
 
 	public MsFeatureClusterSet(String clusterSetName) {
 
@@ -66,6 +71,7 @@ public class MsFeatureClusterSet implements
 		active = false;
 		clusters = new HashSet<>();
 		status = ParameterSetStatus.CREATED;
+		properties = new TreeMap<>();
 	}
 
 	public MsFeatureClusterSet(
@@ -209,6 +215,25 @@ public class MsFeatureClusterSet implements
 		return nonEmptyDataPipelines;
 	}
 	
+	public void setProperty(FeatureSetProperties fsProperty, XmlStorable value) {
+		
+		if(fsProperty != null && value != null 
+				&& value.getClass().equals(fsProperty.getClazz()))
+			properties.put(fsProperty, value);	
+	}
+	
+	public Object getProperty(FeatureSetProperties property) {
+		
+		if(property == null)
+			return null;
+		else
+			return properties.get(property);		
+	}
+
+	public Map<FeatureSetProperties, XmlStorable> getProperties() {
+		return properties;
+	}
+	
     @Override
     public boolean equals(Object obj) {
 
@@ -244,7 +269,10 @@ public class MsFeatureClusterSet implements
 		for(MsFeatureCluster cluster : clusters)
 			clusterListElement.addContent(cluster.getXmlElement());
 		
-		msFeatureClusterSetElement.addContent(clusterListElement);
+		msFeatureClusterSetElement.addContent(clusterListElement);		
+		Element propertiesElement = 
+				FeatureSetPropertiesXmlHandler.createPropertiesXmlElement(properties);
+		msFeatureClusterSetElement.addContent(propertiesElement);
 		return msFeatureClusterSetElement;
 	}
 	
@@ -261,6 +289,10 @@ public class MsFeatureClusterSet implements
 				getChildren(ObjectNames.MsFeatureCluster.name());
 		for(Element clusterElement : clusterElementList)
 			clusters.add(new MsFeatureCluster(clusterElement, project));
+		
+		properties = new TreeMap<>();
+		FeatureSetPropertiesXmlHandler.restorePropertiesFromXml(
+				msFeatureClusterSetElement, properties);
 	}
 }
 

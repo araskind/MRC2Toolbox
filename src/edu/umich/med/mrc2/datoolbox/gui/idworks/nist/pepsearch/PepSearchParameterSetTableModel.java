@@ -105,7 +105,7 @@ public class PepSearchParameterSetTableModel extends BasicTableModel {
 					MRC2ToolBoxConfiguration.getPpmFormat().format(
 							pso.getFragmentMzErrorValue()) + 
 					pso.getFragmentMzErrorType().name();
-			Object[] obj = new Object[] {
+			Object[] obj = {
 					pso,
 					pso.getHiResSearchOption().getDescription(),
 					pso.getHiResSearchType().getDescription(),
@@ -154,7 +154,7 @@ public class PepSearchParameterSetTableModel extends BasicTableModel {
 					MRC2ToolBoxConfiguration.getPpmFormat().format(
 							pso.getFragmentMzErrorValue()) + 
 					pso.getFragmentMzErrorType().name();
-			Object[] obj = new Object[] {
+			Object[] obj = {
 					pso,
 					pso.getHiResSearchOption().getDescription(),
 					pso.getHiResSearchType().getDescription(),

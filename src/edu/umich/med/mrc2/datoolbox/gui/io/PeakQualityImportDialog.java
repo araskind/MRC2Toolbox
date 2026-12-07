@@ -163,7 +163,7 @@ public class PeakQualityImportDialog extends JDialog implements ActionListener, 
 		loadPreferences();
 		pack();
 	}
-
+	
 	@Override
 	public void actionPerformed(ActionEvent e) {
 

@@ -82,13 +82,15 @@ public class CompoundCollectionsPanel extends DockableMRC2ToolboxPanel {
 	private static final File layoutConfigFile = 
 			new File(MRC2ToolBoxCore.configDir + "CompoundCollectionsPanel.layout");
 	
-//	private DockableCompoundCollectionListingTable compoundTable;
-	private DockableMolStructurePanel 
-		sourceMolStructurePanel, primaryMolStructurePanel, msReadyMolStructurePanel;
-	private DockableCompoundCollectionComponentPropertiesTable propertiesTable;
-	private DockableCompoundMultiplexListingTable compoundMultiplexListingTable;
+//	private final DockableCompoundCollectionListingTable compoundTable;
+	private final DockableMolStructurePanel sourceMolStructurePanel;
+	private final DockableMolStructurePanel primaryMolStructurePanel;
+	private final DockableMolStructurePanel msReadyMolStructurePanel;
+	private final DockableCompoundCollectionComponentPropertiesTable propertiesTable;
+	private final DockableCompoundMultiplexListingTable compoundMultiplexListingTable;
+	private final DockableCompoundMultiplexComponentsListingTable multiplexComponentsListingTable;
+	
 	private CompoundCollectionSelectorDialog compoundCollectionSelectorDialog;
-	private DockableCompoundMultiplexComponentsListingTable multiplexComponentsListingTable;
 	private MultiplexExportSetupDialog multiplexExportSetupDialog;
 	private PropertySearchDialog propertySearchDialog;
 	private File baseExportDirectory;
@@ -134,8 +136,7 @@ public class CompoundCollectionsPanel extends DockableMRC2ToolboxPanel {
 		
 		control.getContentArea().deploy(grid);
 		add(control.getContentArea(), BorderLayout.CENTER);
-		
-		initActions();
+
 		loadLayout(layoutConfigFile);
 		populatePanelsMenu();
 	}

@@ -105,42 +105,8 @@ public class LabNoteBookPanel extends DockableMRC2ToolboxPanel {
 		grid.add(0, 0, 100, 100, labNoteSearchForm, labNotesTable, noteViewer, rtfEditor);
 		control.getContentArea().deploy(grid);
 		getContentPane().add(control.getContentArea(), BorderLayout.CENTER);
-		initActions();
 		loadLayout(layoutConfigFile);
 		populatePanelsMenu();
-	}
-
-	@Override
-	protected void initActions() {
-		
-		super.initActions();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.CREATE_NEW_LAB_NOTE_COMMAND.getName(),
-				MainActionCommands.CREATE_NEW_LAB_NOTE_COMMAND.getName(), 
-				newAnnotationIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.EDIT_LAB_NOTE_COMMAND.getName(),
-				MainActionCommands.EDIT_LAB_NOTE_COMMAND.getName(), 
-				editAnnotationIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.DELETE_LAB_NOTE_COMMAND.getName(),
-				MainActionCommands.DELETE_LAB_NOTE_COMMAND.getName(), 
-				deleteAnnotationIcon, this));
-		
-		menuActions.addSeparator();		
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.REFRESH_LIMS_DATA_COMMAND.getName(),
-				MainActionCommands.REFRESH_LIMS_DATA_COMMAND.getName(), 
-				refreshDataIcon, this));
-		
-		menuActions.addSeparator();		
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_MS_INSTRUMENT_SELECTOR_COMMAND.getName(),
-				MainActionCommands.SHOW_MS_INSTRUMENT_SELECTOR_COMMAND.getName(), 
-				instrumentIcon, this));
 	}
 
 	@Override

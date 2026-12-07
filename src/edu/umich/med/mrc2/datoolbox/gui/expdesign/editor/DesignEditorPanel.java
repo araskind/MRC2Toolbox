@@ -53,7 +53,6 @@ import edu.umich.med.mrc2.datoolbox.gui.communication.MsFeatureEvent;
 import edu.umich.med.mrc2.datoolbox.gui.main.DockableMRC2ToolboxPanel;
 import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
-import edu.umich.med.mrc2.datoolbox.gui.utils.IndeterminateProgressDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.io.ExperimentDesignParser;
@@ -80,14 +79,12 @@ public class DesignEditorPanel extends DockableMRC2ToolboxPanel {
 	private static final Icon deleteSampleIcon = GuiUtils.getIcon("deleteSample", 24);
 	private static final Icon editReferenceSamplesIcon = GuiUtils.getIcon("standardSample", 24);
 	
-	private ExperimentDesignTable expDesignTable;
-	private JScrollPane designScrollPane;
+	private final ExperimentDesignTable expDesignTable;
+	private final FileFilter txtFilter;
+
 	private ExperimentDesign experimentDesign;
-	private boolean designIsFromCurrentProject;
-	private FileFilter txtFilter;
 	private ReferenceSampleDialog rsd;
 	private File baseDirectory;
-	private IndeterminateProgressDialog idp;
 
 	public DesignEditorPanel() {
 
@@ -101,77 +98,12 @@ public class DesignEditorPanel extends DockableMRC2ToolboxPanel {
 		expDesignTable = new ExperimentDesignTable();
 		expDesignTable.addTablePopupMenu(new GlobalDesignPopupMenu(this, expDesignTable));
 		expDesignTable.setTablePopupEnabled(false);
-		designScrollPane = new JScrollPane(expDesignTable);
-		designScrollPane.setPreferredSize(expDesignTable.getPreferredScrollableViewportSize());
-		getContentPane().add(designScrollPane, BorderLayout.CENTER);
+		getContentPane().add(new JScrollPane(expDesignTable), BorderLayout.CENTER);
 
-		designIsFromCurrentProject = false;
 		txtFilter = new FileNameExtensionFilter("Text files", "txt", "TXT", "tsv", "TSV");
 		baseDirectory = new File(MRC2ToolBoxConfiguration.getDefaultExperimentsDirectory());
-		
-		initActions();
-		
 		loadLayout(layoutConfigFile);
 		populatePanelsMenu();
-	}
-
-	@Override
-	protected void initActions() {
-		// TODO Auto-generated method stub
-		super.initActions();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.LOAD_DESIGN_COMMAND.getName(),
-				MainActionCommands.LOAD_DESIGN_COMMAND.getName(), 
-				loadDesignIcon, this));		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.APPEND_DESIGN_COMMAND.getName(),
-				MainActionCommands.APPEND_DESIGN_COMMAND.getName(), 
-				appendDesignIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.CLEAR_DESIGN_COMMAND.getName(),
-				MainActionCommands.CLEAR_DESIGN_COMMAND.getName(), 
-				clearDesignIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.EXPORT_DESIGN_COMMAND.getName(),
-				MainActionCommands.EXPORT_DESIGN_COMMAND.getName(), 
-				exportDesignIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.ADD_FACTOR_COMMAND.getName(),
-				MainActionCommands.ADD_FACTOR_COMMAND.getName(), 
-				addFactorIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.EDIT_FACTOR_COMMAND.getName(),
-				MainActionCommands.EDIT_FACTOR_COMMAND.getName(), 
-				editFactorIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.DELETE_FACTOR_COMMAND.getName(),
-				MainActionCommands.DELETE_FACTOR_COMMAND.getName(), 
-				deleteFactorIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.ADD_SAMPLE_DIALOG_COMMAND.getName(),
-				MainActionCommands.ADD_SAMPLE_DIALOG_COMMAND.getName(), 
-				addSampleIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.DELETE_SAMPLE_COMMAND.getName(),
-				MainActionCommands.DELETE_SAMPLE_COMMAND.getName(), 
-				deleteSampleIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_REFERENCE_SAMPLES_EDIT_DIALOG_COMMAND.getName(),
-				MainActionCommands.SHOW_REFERENCE_SAMPLES_EDIT_DIALOG_COMMAND.getName(), 
-				editReferenceSamplesIcon, this));
 	}
 	
 	@Override
@@ -451,7 +383,6 @@ public class DesignEditorPanel extends DockableMRC2ToolboxPanel {
 
 		experimentDesign = currentExperiment.getExperimentDesign();
 		expDesignTable.setModelFromProject(currentExperiment);
-		designIsFromCurrentProject = true;
 	}
 
 	@Override

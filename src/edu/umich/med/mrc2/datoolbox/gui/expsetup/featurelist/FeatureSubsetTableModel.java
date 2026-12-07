@@ -61,7 +61,7 @@ public class FeatureSubsetTableModel extends BasicTableModel {
 		for (MsFeatureSet cfs : currentProject.getMsFeatureSetsForDataPipeline(
 				currentProject.getActiveDataPipeline())) {
 
-			Object[] obj = new Object[] {
+			Object[] obj = {
 				cfs.isActive(),
 				cfs,
 				cfs.getFeatures().size()

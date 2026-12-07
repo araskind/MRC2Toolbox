@@ -57,6 +57,7 @@ public enum ObjectNames {
 	InstrumentPlatform,
 	IonizationType,
 	LibraryMsFeature,
+	LibrarySearchCleanupParameters,
 	LIMSChromatographicColumn,
 	LIMSClient,
 	limsExperiment,

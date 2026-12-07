@@ -111,7 +111,7 @@ public class ScanTableModel extends BasicTableModel {
 					precRange = mzRange.getFormattedString(mzRangeFormat);
 				}
 			}			
-			Object[] obj = new Object[] { 
+			Object[] obj = { 
 					sc, 
 					sc.getRt(), 
 					sc.getMsLevel(),

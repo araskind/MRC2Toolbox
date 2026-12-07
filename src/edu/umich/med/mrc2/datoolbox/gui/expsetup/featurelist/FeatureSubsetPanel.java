@@ -65,14 +65,12 @@ import edu.umich.med.mrc2.datoolbox.utils.DelimitedTextParser;
 
 public class FeatureSubsetPanel extends DockableMRC2ToolboxPanel {
 
-	private FeatureSubsetToolbar toolbar;
-
-	private FeatureSubsetTable featureSetTable;
+	private final FeatureSubsetToolbar toolbar;
+	private final FeatureSubsetTable featureSetTable;
 	private FeatureSubsetDialog featureSubsetDialog;
 
 	private MsFeatureSet activeSet;
-	private static final Icon componentIcon = 
-			GuiUtils.getIcon("editCollection", 16);
+	private static final Icon componentIcon = GuiUtils.getIcon("editCollection", 16);
 	private static final File layoutConfigFile = 
 			new File(MRC2ToolBoxCore.configDir + "FeatureSubsetPanel.layout");
 
@@ -85,8 +83,6 @@ public class FeatureSubsetPanel extends DockableMRC2ToolboxPanel {
 		add(toolbar, BorderLayout.NORTH);
 		featureSetTable = new FeatureSubsetTable();
 		add(new JScrollPane(featureSetTable), BorderLayout.CENTER);
-		
-		initActions();
 		loadLayout(layoutConfigFile);
 		populatePanelsMenu();
 	}
@@ -120,21 +116,6 @@ public class FeatureSubsetPanel extends DockableMRC2ToolboxPanel {
 		
 		if (command.equals(MainActionCommands.EXPORT_FEATURE_SUBSET_COMMAND.getName()))
 			exportSelectedFeatureSet();
-
-//		if (command.equals(MainActionCommands.REMOVE_SELECTED_FEATURES_FROM_SUBSET_COMMAND.getName()))
-//			removeSelectedFeatures();
-
-//		if (command.equals(MainActionCommands.ADD_SELECTED_FEATURES_TO_SUBSET_COMMAND.getName())
-//				|| command
-//						.equals(MainActionCommands.ADD_FILTERED_FEATURES_TO_SUBSET_COMMAND.getName())) {
-//
-//			addFeaturesFromStatsTableToActiveSet(command);
-//		}
-//		if (command.equals(MainActionCommands.LINK_FEATURE_SUBSET_COMMAND.getName()))
-//			linkToFeatureDataPanel();
-//
-//		if (command.equals(MainActionCommands.UNLINK_FEATURE_SUBSET_COMMAND.getName()))
-//			unlinkFromFeatureDataPanel();
 	}
 
 	private void activateDefaultSet() {
@@ -144,55 +125,6 @@ public class FeatureSubsetPanel extends DockableMRC2ToolboxPanel {
 		currentExperiment.setActiveFeatureSetForDataPipeline(
 				allfeatureSet, activeDataPipeline);
 	}
-
-//	private void addFeaturesFromStatsTableToActiveSet(String actionCommand) {
-//
-//		if (activeSet.isLocked()) {
-//
-//			MessageDialog.showWarningMsg(
-//					"Active set is locked and can't be edited!\n" + 
-//					"Please select or create another feature set.");
-//			return;
-//		}
-//		MRC2ToolBoxCore.getMainWindow().showPanel(PanelList.FEATURE_DATA);
-//		MsFeature[] features = new MsFeature[0];
-//
-//		if (actionCommand.equals(MainActionCommands.ADD_SELECTED_FEATURES_TO_SUBSET_COMMAND.getName()))
-//			features = ((FeatureDataPanel) MRC2ToolBoxCore.getMainWindow().getPanel(PanelList.FEATURE_DATA))
-//					.getSelectedFeaturesArray();
-//
-//		if (actionCommand.equals(MainActionCommands.ADD_FILTERED_FEATURES_TO_SUBSET_COMMAND.getName()))
-//			features = ((FeatureDataPanel) MRC2ToolBoxCore.getMainWindow().getPanel(PanelList.FEATURE_DATA))
-//					.getFilteredFeatures();
-//
-//		if (activeSet != null && features.length > 0)
-//			activeSet.addFeatures(Arrays.asList(features));
-//	}
-//
-//	private void addSelectedFeatures(MsFeatureSet editedSet) {
-//
-//		if (editedSet.isLocked()) {
-//
-//			MessageDialog.showWarningMsg(
-//					"Active set is locked and can't be edited!\n" + 
-//					"Please select or create another feature set.");
-//			return;
-//		}
-//
-//		MRC2ToolBoxCore.getMainWindow().showPanel(PanelList.FEATURE_DATA);
-//		MsFeature[] selected = new MsFeature[0];
-//
-//		if (featureSubsetDialog.getFeaturesSelectionToAdd().equals(TableRowSubset.SELECTED))
-//			selected = ((FeatureDataPanel) MRC2ToolBoxCore.getMainWindow().getPanel(PanelList.FEATURE_DATA))
-//					.getSelectedFeaturesArray();
-//
-//		if (featureSubsetDialog.getFeaturesSelectionToAdd().equals(TableRowSubset.FILTERED))
-//			selected = ((FeatureDataPanel) MRC2ToolBoxCore.getMainWindow().getPanel(PanelList.FEATURE_DATA))
-//					.getFilteredFeatures();
-//
-//		if (selected.length > 0)
-//			editedSet.addFeatures(Arrays.asList(selected));
-//	}
 
 	public void addSetListeners(MsFeatureSet newSet) {
 
@@ -270,48 +202,10 @@ public class FeatureSubsetPanel extends DockableMRC2ToolboxPanel {
 		MsFeatureSet editedSet = featureSubsetDialog.getActiveSet();
 		editedSet.setSuppressEvents(true);
 		editedSet.setName(featureSubsetDialog.getSubsetName());
-//		if (featureSubsetDialog.getFeaturesSelectionToAdd() != null)
-//			addSelectedFeatures(editedSet);
-		
 		editedSet.setSuppressEvents(false);
 		editedSet.fireFeatureSetEvent(ParameterSetStatus.CHANGED);
 		featureSubsetDialog.dispose();
 	}
-
-//	private void linkToFeatureDataPanel() {
-//
-//		int column = featureSetTable.getColumnIndex(
-//				FeatureSubsetTableModel.FEATURES_SUBSET_COLUMN);
-//
-//		for (int i = 0; i < featureSetTable.getRowCount(); i++) {
-//
-//			MsFeatureSet set = (MsFeatureSet) featureSetTable.getValueAt(i, column);
-//			addSetListeners(set);
-//		}
-//		activeSet.fireFeatureSetEvent(ParameterSetStatus.CHANGED);
-//	}
-
-//	private void removeSelectedFeatures() {
-//
-//		Collection<MsFeature> selected = 
-//				featureSubsetDialog.getSelectedFeatures();
-//		if (selected.isEmpty())
-//			return;
-//
-//		int approve = MessageDialog.showChoiceMsg(
-//				"Remove selected features from the subset?",
-//				this.getContentPane());
-//
-//		if (approve == JOptionPane.YES_OPTION) {
-//
-//			MsFeatureSet setToEdit = featureSubsetDialog.getActiveSet();
-//			setToEdit.removeFeatures(selected);
-//		}
-//	}
-
-//	private void removeSetListeners(MsFeatureSet newSet) {
-//		newSet.removeAllListeners();
-//	}
 
 	private void showExportDialog() {
 		// TODO Auto-generated method stub
@@ -384,23 +278,14 @@ public class FeatureSubsetPanel extends DockableMRC2ToolboxPanel {
 					"Reading feature list ...", this.getContentPane(), task);
 			idp.setLocationRelativeTo(this.getContentPane());
 			idp.setVisible(true);
-//			
-//			if(listFeatures == null || listFeatures.isEmpty()){
-//				
-//				MessageDialog.showErrorMsg(
-//						"No features matching to provided list found in current data set", 
-//						featureSubsetDialog);
-//				return;
-//			}
-//			newSet.addFeatures(listFeatures);
 		}
 	}
 	
 	class FilterFeaturesByListTask extends LongUpdateTask {
 		
-		private MsFeatureSet newSet;
-		private File featureListFile;
-		private Collection<MsFeature>features;
+		private final MsFeatureSet newSet;
+		private final File featureListFile;
+		private final Collection<MsFeature>features;
 			
 		public FilterFeaturesByListTask(
 				MsFeatureSet newSet,
@@ -598,12 +483,6 @@ public class FeatureSubsetPanel extends DockableMRC2ToolboxPanel {
 	@Override
 	public File getLayoutFile() {
 		return layoutConfigFile;
-	}
-
-	@Override
-	protected void initActions() {
-		// TODO Auto-generated method stub
-		
 	}
 
 	@Override

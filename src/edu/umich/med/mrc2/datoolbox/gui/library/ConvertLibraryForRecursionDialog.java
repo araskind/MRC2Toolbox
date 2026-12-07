@@ -283,6 +283,7 @@ public class ConvertLibraryForRecursionDialog  extends JDialog implements Action
 				inputCef, outputFile, combineAdductsCheckBox.isSelected());
 		MRC2ToolBoxCore.getTaskController().addTask(task);
 		
+		savePreferences();
 		dispose();
 	}
 

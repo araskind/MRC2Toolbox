@@ -69,7 +69,7 @@ public class MsMsTableModel extends BasicTableModel {
 			if(p.equals(trueParent))
 				annotation = "***";
 
-			Object[] obj = new Object[] {
+			Object[] obj = {
 				p.getMz(),
 				p.getIntensity(),
 				annotation

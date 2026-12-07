@@ -48,8 +48,8 @@ public class ExperimentDesignPanel extends DockableMRC2ToolboxPanel {
 	private static final Icon componentIcon = GuiUtils.getIcon("editDesignSubset", 16);
 	private static final File layoutConfigFile = new File(MRC2ToolBoxCore.configDir + "ExperimentDesignPanel.layout");
 
-	private AssayDesignPanel assayDesignPanel;
-	private DesignEditorPanel designEditorPanel;
+	private final AssayDesignPanel assayDesignPanel;
+	private final DesignEditorPanel designEditorPanel;
 
 	public ExperimentDesignPanel() {
 
@@ -62,7 +62,6 @@ public class ExperimentDesignPanel extends DockableMRC2ToolboxPanel {
 		grid.add(0.0d, 0.0d, 100.0d, 100.0d, assayDesignPanel, designEditorPanel);
 		control.getContentArea().deploy(grid);
 		add(control.getContentArea(), BorderLayout.CENTER);
-		initActions();
 		loadLayout(layoutConfigFile);
 		populatePanelsMenu();
 	}
@@ -77,12 +76,6 @@ public class ExperimentDesignPanel extends DockableMRC2ToolboxPanel {
 			return;
 		}
 		super.actionPerformed(event);
-		
-		String command = event.getActionCommand();
-
-//		if (command.equals(MainActionCommands.SHOW_DESIGN_TABLE_EDITOR_COMMAND.getName())) {
-//
-//		}
 	}
 
 	public synchronized void clearPanel() {
@@ -153,12 +146,6 @@ public class ExperimentDesignPanel extends DockableMRC2ToolboxPanel {
 		if(!e.getValueIsAdjusting()) {
 
 		}
-	}
-
-	@Override
-	protected void initActions() {
-		// TODO Auto-generated method stub
-		
 	}
 
 	@Override

@@ -206,6 +206,31 @@ public class LibrarySearchCleanupDialog extends JDialog implements BackedByPrefe
 	public double getMinCorrelationBetweenAdducts() {
 		return (double)minCorrelationBetweenAdductsSpinner.getValue();
 	}
+	
+	public LibrarySearchCleanupParameters getLibrarySearchCleanupParameters() {
+		
+		return new LibrarySearchCleanupParameters(
+				getMaxPercentMissing(),
+				getMaxDistanceBetweenAdducts(),
+				getMinPercentOfMinorAdduct(),
+				getMinCorrelationBetweenAdducts());
+	}
+	
+	public void loadLibrarySearchCleanupParameters(LibrarySearchCleanupParameters params) {
+		
+	    maxPercentMissingSpinner.setValue(params.getMaxPercentMissing());
+	    maxDistanceBetweenAdductsTextField.setText(Double.toString(params.getMaxDistanceBetweenAdducts()));
+	    minPercentOfMinorAdductSpinner.setValue(params.getMinPercentOfMinorAdduct());
+	    minCorrelationBetweenAdductsSpinner.setValue(params.getMinCorrelationBetweenAdducts());
+	}
+	
+	public void toggleEditing(boolean enabled) {
+		
+		maxPercentMissingSpinner.setEnabled(enabled);
+		maxDistanceBetweenAdductsTextField.setEnabled(enabled);
+		minPercentOfMinorAdductSpinner.setEnabled(enabled);
+		minCorrelationBetweenAdductsSpinner.setEnabled(enabled);
+	}
 
 	@Override
 	public void loadPreferences(Preferences prefs) {
@@ -220,7 +245,6 @@ public class LibrarySearchCleanupDialog extends JDialog implements BackedByPrefe
 	@Override
 	public void loadPreferences() {
 	    loadPreferences(Preferences.userNodeForPackage(this.getClass()));
-
 	}
 
 	@Override

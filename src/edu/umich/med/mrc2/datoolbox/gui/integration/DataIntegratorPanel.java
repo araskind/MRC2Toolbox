@@ -79,23 +79,21 @@ import edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.integration.NamedDataInteg
 public class DataIntegratorPanel extends ClusterDisplayPanel {
 
 	private static final Icon componentIcon = GuiUtils.getIcon("createIntegration", 16);
-	private static final Icon collectIDDataIcon = GuiUtils.getIcon("createIntegration", 24);
-	private static final Icon deleteDataSetIcon = GuiUtils.getIcon("deleteIntegration", 24);
-	private static final Icon acceptListIcon = GuiUtils.getIcon("acceptList", 24);
-
 	private static final File layoutConfigFile = 
 			new File(MRC2ToolBoxCore.configDir + "DataIntegratorPanel.layout");
 	
-	private DataIntegrationSetupDialog dataIntegrationSetupDialog;
-	private DataPipelineAlignmentResults alignmentResults;	
-	private DockableDataIntegrationFeatureSelectionTable featureSelectionTable;
-	private DockableAlignedDataSetSummaryPanel alignedDataSetSummaryPanel;
-	private DataSetAlignmentSetupDialog dataSetAlignmentSetupDialog;
-	private DataSetAlignmentManager dataSetAlignmentManager;	
 	public static final String DATA_INTEGRATOR_FEATURE_SET = "DATA_INTEGRATOR_FEATURE_SET";
 	private MsFeatureSet activeMsFeatureSet;
+	
+	private final DockableDataIntegrationFeatureSelectionTable featureSelectionTable;
+	private final DockableAlignedDataSetSummaryPanel alignedDataSetSummaryPanel;
+	
 	private MsFeatureClusterSetManagerDialog msFeatureClusterSetManagerDialog;
-
+	private DataSetAlignmentSetupDialog dataSetAlignmentSetupDialog;
+	private DataSetAlignmentManager dataSetAlignmentManager;
+	private DataIntegrationSetupDialog dataIntegrationSetupDialog;
+	private DataPipelineAlignmentResults alignmentResults;	
+	
 	public DataIntegratorPanel() {
 
 		super("DataIntegratorPanelClusterDisplayPanel", PanelList.INTEGRATION.getName(), componentIcon);
@@ -106,7 +104,6 @@ public class DataIntegratorPanel extends ClusterDisplayPanel {
 
 		createPanelLayout();
 		finalizeLayout();
-		initActions();
 		loadLayout(layoutConfigFile);
 		populatePanelsMenu();
 		activeMsFeatureSet = new MsFeatureSet(DATA_INTEGRATOR_FEATURE_SET);

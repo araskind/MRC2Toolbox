@@ -89,32 +89,28 @@ import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 
 public class MotrpacReportEmptyFileGeneratorDialog extends JDialog implements ActionListener, BackedByPreferences, ItemListener {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 5201210444410166905L;
 	private Preferences preferences;
 	public static final String PREFS_NODE = "edu.umich.med.mrc2.datoolbox.gui.MotrpacReportEmptyFileGeneratorDialog";
 	public static final String BASE_DIRECTORY = "BASE_DIRECTORY";
 	private static final Icon addProtocolIcon = GuiUtils.getIcon("addSop", 32);
-	private static final Icon editProtocolIcon = GuiUtils.getIcon("editSop", 32);
 	private static final String BROWSE_COMMAND = "BROWSE_COMMAND";
 
-	private JComboBox studyComboBox;
-	private JComboBox assayComboBox;
-	private JComboBox tissueComboBox;
-	private JComboBox namingComboBox;
-	private JButton btnSave;
-	private JTextField reportFolderTextField;
-	private JLabel authorInfoLabel;
-	private JLabel dateCreatedValueLabel;
-	private JButton browseButton;
+	private final JComboBox studyComboBox;
+	private final JComboBox assayComboBox;
+	private final JComboBox tissueComboBox;
+	private final JComboBox namingComboBox;
+	private final JTextField reportFolderTextField;
+	private final JLabel authorInfoLabel;
+	private final JLabel dateCreatedValueLabel;
+
+	private final Collection<MotrpacReportCodeSelectorPanel>codeSelectors;
+	private final JTextField expPrefixTextField;
+	
 	private File baseDirectory;
 	private boolean allowDropFile;
-	private Collection<MotrpacReportCodeSelectorPanel>codeSelectors;
-	private JTextField expPrefixTextField;
 	
-	private static final String[]reportFileNames = new String[] {
+	private static final String[]reportFileNames = {
 			"metadata_experimentalDetails",
 			"metadata_metabolites",
 			"metadata_sample",
@@ -332,8 +328,8 @@ public class MotrpacReportEmptyFileGeneratorDialog extends JDialog implements Ac
 		
 		rowCount++;
 		
-		browseButton = new JButton("Select report folder");
-		browseButton.setActionCommand(BROWSE_COMMAND);	//	TODO
+		JButton browseButton = new JButton("Select report folder");
+		browseButton.setActionCommand(BROWSE_COMMAND);
 		browseButton.addActionListener(this);
 		GridBagConstraints gbc_browseButton = new GridBagConstraints();
 		gbc_browseButton.fill = GridBagConstraints.HORIZONTAL;
@@ -351,7 +347,7 @@ public class MotrpacReportEmptyFileGeneratorDialog extends JDialog implements Ac
 		KeyStroke stroke = KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0);
 		btnCancel.addActionListener(e -> dispose());
 
-		btnSave = new JButton(MainActionCommands.CREATE_MOTRPAC_REPORT_FILES_COMMAND.getName());
+		JButton btnSave = new JButton(MainActionCommands.CREATE_MOTRPAC_REPORT_FILES_COMMAND.getName());
 		btnSave.setActionCommand(MainActionCommands.CREATE_MOTRPAC_REPORT_FILES_COMMAND.getName());
 		btnSave.addActionListener(this);
 		panel.add(btnSave);
@@ -361,6 +357,7 @@ public class MotrpacReportEmptyFileGeneratorDialog extends JDialog implements Ac
 
 		allowDropFile = true;
 		setDropTarget(new DropTarget() {
+		    @Override
 		    public synchronized void drop(DropTargetDropEvent evt) {
 		    	
 		    	if(!allowDropFile)
@@ -396,7 +393,7 @@ public class MotrpacReportEmptyFileGeneratorDialog extends JDialog implements Ac
 			 selectOutputFolder();
 			 
 		if(e.getActionCommand().equals(MainActionCommands.CREATE_MOTRPAC_REPORT_FILES_COMMAND.getName())) {
-			generateEmtyReportFiles();
+			generateEmptyReportFiles();
 		}
 	}
 	
@@ -420,7 +417,7 @@ public class MotrpacReportEmptyFileGeneratorDialog extends JDialog implements Ac
 		}
 	}
 	
-	public void generateEmtyReportFiles() {
+	public void generateEmptyReportFiles() {
 		
 		Collection<String>errors = validateReportData();
 		if(!errors.isEmpty()) {

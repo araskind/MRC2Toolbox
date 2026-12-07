@@ -34,9 +34,6 @@ import javax.swing.event.ListSelectionListener;
 
 import bibliothek.gui.DockFrontend;
 import bibliothek.gui.dock.action.DefaultDockActionSource;
-import bibliothek.gui.dock.action.DockAction;
-import bibliothek.gui.dock.action.LocationHint;
-import bibliothek.gui.dock.action.actions.SimpleMenuAction;
 import bibliothek.gui.dock.common.CControl;
 import bibliothek.gui.dock.common.CGrid;
 import bibliothek.gui.dock.common.DefaultSingleCDockable;
@@ -155,20 +152,6 @@ public abstract class DockableMRC2ToolboxPanel extends DefaultSingleCDockable
 	}
 	
 	protected abstract void executeAdminCommand(String command);
-		
-	protected void initActions() {
-		
-		DefaultDockActionSource actions = new DefaultDockActionSource(
-				new LocationHint(LocationHint.DOCKABLE, LocationHint.LEFT));
-		
-        menuActions = new DefaultDockActionSource();		
-
-		SimpleMenuAction actionMenu = new SimpleMenuAction(menuActions);
-		actionMenu.setIcon(actionIcon);
-		actionMenu.setText("Actions");       
-		actions.add((DockAction)actionMenu);
-		intern().setActionOffers(actions);
-	}
 
 	//	Load data for data pipeline
 	public void switchDataPipeline(

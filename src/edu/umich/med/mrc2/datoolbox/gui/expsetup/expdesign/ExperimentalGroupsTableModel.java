@@ -71,7 +71,7 @@ public class ExperimentalGroupsTableModel extends BasicTableModel {
 		}
 		for (Entry<ExperimentDesignFactor, TreeSet<String>> entry : levelFactorMap.entrySet()) {
 
-			Object[] obj = new Object[] {
+			Object[] obj = {
 				entry.getKey(),
 				StringUtils.join(entry.getValue(), ", ")
 			};

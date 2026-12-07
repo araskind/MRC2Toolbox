@@ -34,7 +34,6 @@ import javax.swing.Icon;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.ListSelectionModel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
@@ -69,27 +68,21 @@ import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskEvent;
 
 public class DesignSubsetPanel extends DockableMRC2ToolboxPanel implements TableModelListener, ListSelectionListener {
 
-	/**
-	 *
-	 */
 	private static final long serialVersionUID = 8912035949876480069L;
-
-	private DesignSubsetToolbar toolbar;
-	private DesignSubsetTable designSubsetTable;
-	private JScrollPane scrollPane, groupsScrollPane;
-	private JPanel wrapper;
-	private ListSelectionModel subsetSelectionModel;
-
-	private ExperimentDesignSubset activeSet;
-	private LinkedList<ExperimentDesignSubsetListener> setListeners;
-	private boolean linked;
-	private boolean creatingNewSet;
-
-	private ExpDesignEditorDialog expDesignEditorDialog;
-
-	private ProjectDesignEditorPanel designEditorPanel;
+	
 	private static final Icon componentIcon = GuiUtils.getIcon("editDesignSubset", 16);
 	private static final File layoutConfigFile = new File(MRC2ToolBoxCore.configDir + "DesignSubsetPanel.layout");
+	
+	private ExpDesignEditorDialog expDesignEditorDialog;
+	
+	private final ProjectDesignEditorPanel designEditorPanel;
+	private final DesignSubsetToolbar toolbar;
+	private final DesignSubsetTable designSubsetTable;
+	private final LinkedList<ExperimentDesignSubsetListener> setListeners;
+
+	private ExperimentDesignSubset activeSet;	
+	private boolean linked;
+	private boolean creatingNewSet;
 
 	public DesignSubsetPanel() {
 
@@ -101,28 +94,19 @@ public class DesignSubsetPanel extends DockableMRC2ToolboxPanel implements Table
 		toolbar = new DesignSubsetToolbar(this);
 		add(toolbar, BorderLayout.NORTH);
 
-		wrapper = new JPanel(new BorderLayout(0,0));
+		JPanel wrapper = new JPanel(new BorderLayout(0,0));
 		wrapper.setBorder(new EmptyBorder(10, 10, 10, 10));
 		add(wrapper, BorderLayout.CENTER);
 
 		designSubsetTable = new DesignSubsetTable(this);
 		designSubsetTable.setBorder(new EmptyBorder(10, 0, 20, 0));
-
-		subsetSelectionModel = designSubsetTable.getSelectionModel();
-		subsetSelectionModel.addListSelectionListener(this);
-		
-		scrollPane = new JScrollPane(designSubsetTable);
-		scrollPane.setBorder(new EmptyBorder(0, 0, 20, 0));
-
-		scrollPane.add(designSubsetTable);
-		scrollPane.setViewportView(designSubsetTable);
-		wrapper.add(scrollPane, BorderLayout.CENTER);
+		designSubsetTable.getSelectionModel().addListSelectionListener(this);
+		wrapper.add(new JScrollPane(designSubsetTable), BorderLayout.CENTER);
 
 		designEditorPanel = new ProjectDesignEditorPanel();
 		wrapper.add(designEditorPanel, BorderLayout.EAST);
 
 		expDesignEditorDialog = new ExpDesignEditorDialog(this);
-		initActions();
 		loadLayout(layoutConfigFile);
 		populatePanelsMenu();
 	}
@@ -457,13 +441,7 @@ public class DesignSubsetPanel extends DockableMRC2ToolboxPanel implements Table
 	public File getLayoutFile() {
 		return layoutConfigFile;
 	}
-
-	@Override
-	protected void initActions() {
-		// TODO Auto-generated method stub
-		
-	}
-
+	
 	@Override
 	public void populatePanelsMenu() {
 		// TODO Auto-generated method stub

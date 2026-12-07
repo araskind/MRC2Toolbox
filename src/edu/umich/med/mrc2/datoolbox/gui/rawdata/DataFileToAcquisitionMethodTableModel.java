@@ -63,7 +63,7 @@ public class DataFileToAcquisitionMethodTableModel extends BasicTableModel {
 				sorted().collect(Collectors.toList());
 		for (DataFile file : sortedFiles) {
 
-			Object[] obj = new Object[] { 
+			Object[] obj = { 
 					file, 
 					file.getDataAcquisitionMethod(), 
 				};

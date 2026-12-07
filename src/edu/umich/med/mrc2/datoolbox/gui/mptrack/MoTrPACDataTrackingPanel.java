@@ -33,7 +33,6 @@ import javax.swing.event.TreeSelectionListener;
 
 import org.apache.commons.lang.StringUtils;
 
-import bibliothek.gui.dock.action.actions.SimpleButtonAction;
 import edu.umich.med.mrc2.datoolbox.data.lims.LIMSExperiment;
 import edu.umich.med.mrc2.datoolbox.data.motrpac.MoTrPACAssay;
 import edu.umich.med.mrc2.datoolbox.data.motrpac.MoTrPACReport;
@@ -72,27 +71,22 @@ import edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.mp.MotrpacLimsDataPullTask
 public class MoTrPACDataTrackingPanel extends DockableMRC2ToolboxPanel implements TreeSelectionListener {
 
 	private static final Icon componentIcon = GuiUtils.getIcon("MoTrPAC", 16);
-	private static final Icon refreshDataIcon = GuiUtils.getIcon("refreshDbData", 24);
-	private static final Icon showMetadataIcon = GuiUtils.getIcon("metadata", 24);
-	private static final Icon createFilesIcon = GuiUtils.getIcon("addMultifile", 24);
-	private static final Icon uploadReportIcon = GuiUtils.getIcon("addSop", 24);
 	private static final File layoutConfigFile = 
 			new File(MRC2ToolBoxCore.configDir + "MoTrPACDataTrackingPanel.layout");
 
-	private MotrpacReferenceDataDialog motrpacReferenceDataDialog;
-//	private DockableMotrpacProjectTree projectTree;
-	private DockableMoTrPACStudyManagerPanel studyManagerPanel;
-	private DockableExperimentListingTable experimentListingTable;
-	private DockableMoTrPACTissueCodeListingPanel tissueCodeListingPanel;
-	private DockableMoTrPACStudyAssayListingPanel studyAssayListingPanel;
-	private DockableMoTrPACReportListingPanel reportListingPanel;
+//	private final DockableMotrpacProjectTree projectTree;
+	private final DockableMoTrPACStudyManagerPanel studyManagerPanel;
+	private final DockableExperimentListingTable experimentListingTable;
+	private final DockableMoTrPACTissueCodeListingPanel tissueCodeListingPanel;
+	private final DockableMoTrPACStudyAssayListingPanel studyAssayListingPanel;
+	private final DockableMoTrPACReportListingPanel reportListingPanel;
 	
-	private MotrpacReportUploadDialog motrpacReportUploadDialog;
-	private MotrpacReportEmptyFileGeneratorDialog motrpacReportEmptyFileGeneratorDialog;
+	private MotrpacReferenceDataDialog motrpacReferenceDataDialog;
+	private MotrpacReportUploadDialog motrpacReportUploadDialog;	
 	private MoTrPACRawDataCompressionSetupDialog motrpacRawDataCompressionSetupDialog;
-	private boolean limsDataLoaded;
 	private MoTrPACManifestForUploadDialog motrpacManifestForUploadDialog;
 	
+	private boolean limsDataLoaded;	
 	private int compressionTaskCounter;
 	private int compressionTasksCompleted;
 
@@ -123,38 +117,9 @@ public class MoTrPACDataTrackingPanel extends DockableMRC2ToolboxPanel implement
 
 		control.getContentArea().deploy(grid);
 		add(control.getContentArea(), BorderLayout.CENTER);
-		initActions();
 		loadLayout(layoutConfigFile);
 		populatePanelsMenu();
 		limsDataLoaded = false;
-	}
-
-	@Override
-	protected void initActions() {
-		
-		super.initActions();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.REFRESH_LIMS_DATA_COMMAND.getName(),
-				MainActionCommands.REFRESH_LIMS_DATA_COMMAND.getName(), 
-				refreshDataIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_MOTRPAC_METADATA_REFERENCE_COMMAND.getName(),
-				MainActionCommands.SHOW_MOTRPAC_METADATA_REFERENCE_COMMAND.getName(), 
-				showMetadataIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.CREATE_MOTRPAC_REPORT_FILES_COMMAND.getName(),
-				MainActionCommands.CREATE_MOTRPAC_REPORT_FILES_COMMAND.getName(), 
-				createFilesIcon, this));
-		
-		menuActions.addSeparator();
-		
-		SimpleButtonAction uploadAction = GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_MOTRPAC_REPORT_UPLOAD_DIALOG_COMMAND.getName(),
-				MainActionCommands.SHOW_MOTRPAC_REPORT_UPLOAD_DIALOG_COMMAND.getName(), 
-				uploadReportIcon, this);
-		uploadAction.setEnabled(false);
-		menuActions.add(uploadAction);		
 	}
 	
 	@Override
@@ -255,7 +220,8 @@ public class MoTrPACDataTrackingPanel extends DockableMRC2ToolboxPanel implement
 	}
 	
 	private void createEmptyReportFiles() {
-		motrpacReportEmptyFileGeneratorDialog = new MotrpacReportEmptyFileGeneratorDialog();
+		MotrpacReportEmptyFileGeneratorDialog motrpacReportEmptyFileGeneratorDialog = 
+				new MotrpacReportEmptyFileGeneratorDialog();
 		motrpacReportEmptyFileGeneratorDialog.setLocationRelativeTo(this.getContentPane());
 		motrpacReportEmptyFileGeneratorDialog.setVisible(true);
 	}

@@ -595,6 +595,9 @@ public enum MainActionCommands {
 	SET_ACTIVE_FEATURE_SUBSET_COMMAND("Set as active feature subset"),
 	CREATE_FEATURE_SUBSET_FROM_EXTERNAL_LIST("Create feature subset from external list"),
 	IMPORT_FEATURE_SUBSET_FROM_EXTERNAL_LIST("Import feature subset from external list"),
+	
+	//	Cluster set table
+	SET_ACTIVE_FEATURE_CLUSTER_SET_COMMAND("Set as active feature cluster set"),
 
 	// Design subset commands
 	SHOW_DESIGN_SUBSET_DIALOG_COMMAND("Show design subset editor"),

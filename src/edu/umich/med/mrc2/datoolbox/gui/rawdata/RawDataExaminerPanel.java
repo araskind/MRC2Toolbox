@@ -135,28 +135,26 @@ import umich.ms.fileio.exceptions.FileParsingException;
 public class RawDataExaminerPanel extends DockableMRC2ToolboxPanel 
 	implements TreeSelectionListener, BackedByPreferences {
 
-	private DockableChromatogramPlot chromatogramPanel;
-	private DockableSpectumPlot msPlotPanel;
-	private DockableMsTable msTable;
-	private DockableSpectumPlot msmsPlotPanel;
-	private DockableMsMsTable msmsTable;
-	private DockableDataTreePanel dataFileTreePanel;
-	private DockableXICSetupPanel xicSetupPanel;
-	private DockableMsExtractorPanel msExtractorPanel;
-	private DockableRawDataFilePropertiesTable rawDataFilePropertiesTable;
-	private DockableScanPanel scanNavigationPanel;
-	private DockableXICListingPanel chromatogramListingPanel;
-	private DockableSpectraListingPanel avgSpectraListingPanel;
-	private IndeterminateProgressDialog idp;
-	private CloseRawDataFilesDialog closeRawDataFilesDialog;
-	private RawDataConversionSetupDialog rawDataConversionSetupDialog;
+	private final DockableChromatogramPlot chromatogramPanel;
+	private final DockableSpectumPlot msPlotPanel;
+	private final DockableMsTable msTable;
+	private final DockableSpectumPlot msmsPlotPanel;
+	private final DockableMsMsTable msmsTable;
+	private final DockableDataTreePanel dataFileTreePanel;
+	private final DockableXICSetupPanel xicSetupPanel;
+	private final DockableMsExtractorPanel msExtractorPanel;
+	private final DockableRawDataFilePropertiesTable rawDataFilePropertiesTable;
+	private final DockableScanPanel scanNavigationPanel;
+	private final DockableXICListingPanel chromatogramListingPanel;
+	private final DockableSpectraListingPanel avgSpectraListingPanel;
 	
-	private RawDataAnalysisExperimentSetupDialog rawDataAnalysisExperimentSetupDialog;
+	private CloseRawDataFilesDialog closeRawDataFilesDialog;
+	private RawDataConversionSetupDialog rawDataConversionSetupDialog;	
+	private RawDataAnalysisExperimentSetupDialog rawDataAnalysisExperimentSetupDialog;	
 	private boolean showOpenExperimentDialog;	
 	private boolean saveOnCloseRequested;
 	private boolean saveOnExitRequested;
-	private boolean showNewExperimentDialog;
-	
+	private boolean showNewExperimentDialog;	
 	private MSMSFeatureExtractionSetupDialog msmsFeatureExtractionSetupDialog;	
 	private RDEMetadataWizard rawDataExperimentMetadataWizard;
 	private RawDataAnalysisExperimentDatabaseUploadDialog rawDataAnalysisExperimentDatabaseUploadDialog;
@@ -168,21 +166,6 @@ public class RawDataExaminerPanel extends DockableMRC2ToolboxPanel
 	private Preferences preferences;
 	private static final String BASE_DIRECTORY = "BASE_DIRECTORY";
 	private File baseDirectory; 
-
-	private static final Icon newRdaExperimentIcon = GuiUtils.getIcon("newRawDataAnalysisProject", 24);
-	private static final Icon editRdaExperimentIcon = GuiUtils.getIcon("editRawDataAnalysisProject", 24);
-	private static final Icon openExperimentIcon = GuiUtils.getIcon("openRawDataAnalysisProject", 24);
-	private static final Icon closeExperimentIcon = GuiUtils.getIcon("closeRawDataAnalysisProject", 24);
-	private static final Icon saveExperimentIcon = GuiUtils.getIcon("saveRawDataAnalysisProject", 24);	
-	private static final Icon extractMSMSFeaturesIcon = GuiUtils.getIcon("findMSMSFeatures", 24);	
-	private static final Icon sendToIDTrackerIcon = GuiUtils.getIcon("sendToIDTracker", 24);	
-	private static final Icon openDataFileIcon = GuiUtils.getIcon("openDataFile", 24);
-	private static final Icon closeDataFileIcon = GuiUtils.getIcon("closeDataFile", 24);
-	private static final Icon msConvertIcon = GuiUtils.getIcon("msConvert", 24);
-	private static final Icon indexRawFilesIcon = GuiUtils.getIcon("indexRawFiles", 24);
-	private static final Icon dataFileToolsIcon = GuiUtils.getIcon("dataFileTools", 24);
-	private static final Icon addMetaDataIcon = GuiUtils.getIcon("addMetadata", 24);
-	private static final Icon sendExperimentToDatabaseIcon = GuiUtils.getIcon("xml2Database", 24);
 	
 	public RawDataExaminerPanel(){
 		
@@ -223,95 +206,12 @@ public class RawDataExaminerPanel extends DockableMRC2ToolboxPanel
 		grid.add( 25, 0, 75, 50, chromatogramPanel );
 		grid.add( 25, 50, 50, 50, msPlotPanel, msTable, msmsPlotPanel, msmsTable);
 		grid.add( 75, 50, 25, 50, xicSetupPanel, msExtractorPanel);
-				
-//		station.dropTree( grid.toTree() );
-//		add(station, BorderLayout.CENTER);	
 		
 		control.getContentArea().deploy( grid );
 		add(control.getContentArea(), BorderLayout.CENTER);	
-		
-		initActions();
 		loadLayout(layoutConfigFile);
 		loadPreferences();
 		populatePanelsMenu();
-	}
-	
-	@Override
-	protected void initActions() {
-		
-		super.initActions();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.NEW_RAW_DATA_EXPERIMENT_SETUP_COMMAND.getName(),
-				MainActionCommands.NEW_RAW_DATA_EXPERIMENT_SETUP_COMMAND.getName(), 
-				newRdaExperimentIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.OPEN_RAW_DATA_EXPERIMENT_COMMAND.getName(),
-				MainActionCommands.OPEN_RAW_DATA_EXPERIMENT_COMMAND.getName(), 
-				openExperimentIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.CLOSE_RAW_DATA_EXPERIMENT_COMMAND.getName(),
-				MainActionCommands.CLOSE_RAW_DATA_EXPERIMENT_COMMAND.getName(), 
-				closeExperimentIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SAVE_RAW_DATA_EXPERIMENT_COMMAND.getName(),
-				MainActionCommands.SAVE_RAW_DATA_EXPERIMENT_COMMAND.getName(), 
-				saveExperimentIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.EDIT_RAW_DATA_EXPERIMENT_SETUP_COMMAND.getName(),
-				MainActionCommands.EDIT_RAW_DATA_EXPERIMENT_SETUP_COMMAND.getName(), 
-				editRdaExperimentIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.MSMS_FEATURE_EXTRACTION_SETUP_COMMAND.getName(),
-				MainActionCommands.MSMS_FEATURE_EXTRACTION_SETUP_COMMAND.getName(), 
-				extractMSMSFeaturesIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SEND_MSMS_FEATURES_TO_IDTRACKER_WORKBENCH.getName(),
-				MainActionCommands.SEND_MSMS_FEATURES_TO_IDTRACKER_WORKBENCH.getName(), 
-				sendToIDTrackerIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.ADD_EXPERIMENT_METADATA_COMMAND.getName(),
-				MainActionCommands.ADD_EXPERIMENT_METADATA_COMMAND.getName(), 
-				addMetaDataIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SET_EXPERIMENT_DATA_UPLOAD_PARAMETERS_COMMAND.getName(),
-				MainActionCommands.SET_EXPERIMENT_DATA_UPLOAD_PARAMETERS_COMMAND.getName(), 
-				sendExperimentToDatabaseIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.OPEN_RAW_DATA_FILE_COMMAND.getName(),
-				MainActionCommands.OPEN_RAW_DATA_FILE_COMMAND.getName(), 
-				openDataFileIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.CLOSE_RAW_DATA_FILE_COMMAND.getName(),
-				MainActionCommands.CLOSE_RAW_DATA_FILE_COMMAND.getName(), 
-				closeDataFileIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SETUP_RAW_DATA_CONVERSION_COMMAND.getName(),
-				MainActionCommands.SETUP_RAW_DATA_CONVERSION_COMMAND.getName(), 
-				msConvertIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.INDEX_RAW_DATA_REPOSITORY_COMMAND.getName(),
-				MainActionCommands.INDEX_RAW_DATA_REPOSITORY_COMMAND.getName(), 
-				indexRawFilesIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_RAW_DATA_FILE_TOOLS_COMMAND.getName(),
-				MainActionCommands.SHOW_RAW_DATA_FILE_TOOLS_COMMAND.getName(), 
-				dataFileToolsIcon, this));
 	}
 
 	@Override
@@ -1210,7 +1110,7 @@ public class RawDataExaminerPanel extends DockableMRC2ToolboxPanel
 		OpenRawDataFilesTask task = new OpenRawDataFilesTask(rdoTask.getOpenedFiles());
 		MRC2ToolBoxCore.getTaskController().getTaskQueue().clear();
 		MainWindow.hideProgressDialog();		
-		idp = new IndeterminateProgressDialog("Loading raw data tree ...", this.getContentPane(), task);
+		IndeterminateProgressDialog idp = new IndeterminateProgressDialog("Loading raw data tree ...", this.getContentPane(), task);
 		idp.setLocationRelativeTo(this.getContentPane());
 		idp.setVisible(true);
 	}
@@ -1229,7 +1129,7 @@ public class RawDataExaminerPanel extends DockableMRC2ToolboxPanel
 		MessageDialog.showInfoMsg(StringUtils.join(log, "\n"), this.getContentPane());
 		OpenRawDataFilesTask ordTask = new OpenRawDataFilesTask(
 				MRC2ToolBoxCore.getActiveOfflineRawDataAnalysisExperiment().getDataFiles(), false);
-		idp = new IndeterminateProgressDialog("Loading raw data tree ...", this.getContentPane(), ordTask);
+		IndeterminateProgressDialog idp = new IndeterminateProgressDialog("Loading raw data tree ...", this.getContentPane(), ordTask);
 		idp.setLocationRelativeTo(this.getContentPane());
 		idp.setVisible(true);
 	}
@@ -1252,7 +1152,7 @@ public class RawDataExaminerPanel extends DockableMRC2ToolboxPanel
 		
 		RecentDataManager.addExperiment(MRC2ToolBoxCore.getActiveOfflineRawDataAnalysisExperiment());
 		
-		idp = new IndeterminateProgressDialog("Loading raw data tree ...", this.getContentPane(), ordTask);
+		IndeterminateProgressDialog idp = new IndeterminateProgressDialog("Loading raw data tree ...", this.getContentPane(), ordTask);
 		idp.setLocationRelativeTo(this.getContentPane());
 		idp.setVisible(true);		
 		sendMSMSFeaturesToIDTrackerWorkbench();
@@ -1307,7 +1207,8 @@ public class RawDataExaminerPanel extends DockableMRC2ToolboxPanel
 		OpenRawDataFilesTask ordTask = new OpenRawDataFilesTask(filesToLoad);
 		MRC2ToolBoxCore.getTaskController().getTaskQueue().clear();
 		MainWindow.hideProgressDialog();
-		idp = new IndeterminateProgressDialog("Loading raw data tree ...", this.getContentPane(), ordTask);
+		IndeterminateProgressDialog idp = 
+				new IndeterminateProgressDialog("Loading raw data tree ...", this.getContentPane(), ordTask);
 		idp.setLocationRelativeTo(this.getContentPane());
 		idp.setVisible(true);
 	}
@@ -1344,7 +1245,8 @@ public class RawDataExaminerPanel extends DockableMRC2ToolboxPanel
 	public void loadRawData(Collection<DataFile>dataFiles) {
 		
 		OpenRawDataFilesTask task = new OpenRawDataFilesTask(dataFiles);
-		idp = new IndeterminateProgressDialog("Loading raw data tree ...", this.getContentPane(), task);
+		IndeterminateProgressDialog idp = 
+				new IndeterminateProgressDialog("Loading raw data tree ...", this.getContentPane(), task);
 		idp.setLocationRelativeTo(this.getContentPane());
 		idp.setVisible(true);
 	}
@@ -1501,38 +1403,12 @@ public class RawDataExaminerPanel extends DockableMRC2ToolboxPanel
 			}
 		}
 	}
-	
-//	private Collection<Double>getMsFeatureRtMarkers(MsFeature msFeature, DataFile df){
-//		
-//		Collection<Double>markers = new TreeSet<Double>();
-//		if(msFeature.getSpectrum() != null
-//				&& msFeature.getSpectrum().getExperimentalTandemSpectrum() != null) {
-//			
-//			Set<Integer> msmsScanNums = msFeature.getSpectrum().
-//					getExperimentalTandemSpectrum().getAveragedScanNumbers().keySet();
-//			if(!msmsScanNums.isEmpty()) {
-//				
-//				LCMSData rawData = RawDataManager.getRawData(df);	
-//				TreeMap<Integer, IScan> num2scan = 
-//						rawData.getScans().getMapMsLevel2index().get(2).getNum2scan();
-//
-//				for(int scanNum : msmsScanNums) {
-//					IScan scan = num2scan.get(scanNum);
-//					if(scan != null)
-//						markers.add(scan.getRt());
-//				}
-//			}
-//		}	
-//		if(markers.isEmpty())
-//			markers.add(msFeature.getRetentionTime());
-//		
-//		return markers;
-//	}
 
 	private void showFiles(List<DataFile> files) {
 		
 		ShowRawDataFilesTask task = new ShowRawDataFilesTask(files);
-		idp = new IndeterminateProgressDialog("Loading raw data display ...", this.getContentPane(), task);
+		IndeterminateProgressDialog idp = 
+				new IndeterminateProgressDialog("Loading raw data display ...", this.getContentPane(), task);
 		idp.setLocationRelativeTo(this.getContentPane());
 		idp.setVisible(true);
 	}

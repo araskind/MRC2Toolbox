@@ -75,7 +75,6 @@ import edu.umich.med.mrc2.datoolbox.gui.io.msms.DecoyMSMSLibraryImportDialog;
 import edu.umich.med.mrc2.datoolbox.gui.io.msms.ReferenceMSMSLibraryExportDialog;
 import edu.umich.med.mrc2.datoolbox.gui.library.feditor.DockableLibraryFeatureEditorPanel;
 import edu.umich.med.mrc2.datoolbox.gui.library.manager.ExternalLibraryVerificationAndUploadDialog;
-import edu.umich.med.mrc2.datoolbox.gui.library.manager.LibraryInfoDialog;
 import edu.umich.med.mrc2.datoolbox.gui.library.manager.LibraryManager;
 import edu.umich.med.mrc2.datoolbox.gui.library.upload.LibraryRtImportDialog;
 import edu.umich.med.mrc2.datoolbox.gui.main.DockableMRC2ToolboxPanel;
@@ -105,36 +104,20 @@ import edu.umich.med.mrc2.datoolbox.utils.MsUtils;
 
 public class MsLibraryPanel extends DockableMRC2ToolboxPanel implements ItemListener {
 
-	private DockableLibraryFeatureTable libraryFeatureTable;
-	private DockableMolStructurePanel molStructurePanel;
-	private LibraryManager libraryManager;
-	private LibraryExportDialog libraryExportDialog;
-	private LibraryInfoDialog libraryInfoDialog;
-	private ConvertLibraryForRecursionDialog convertLibraryForRecursionDialog;
-	private DockableLibraryFeatureEditorPanel libraryFeatureEditorPanel;
+	private static final Icon componentIcon = GuiUtils.getIcon("editLibrary", 16);
+	private static final File layoutConfigFile = new File(
+			MRC2ToolBoxCore.configDir + "MsLibraryPanel.layout");
+	
+	private final DockableLibraryFeatureTable libraryFeatureTable;
+	private final DockableMolStructurePanel molStructurePanel;
+	private final DockableLibraryFeatureEditorPanel libraryFeatureEditorPanel;
+	
 	private CompoundLibrary currentLibrary;
 	private File baseDirectory;
 	private boolean showFeaturePending = false;
 	private String pendingFeatureId = null;
 	private LibraryRtImportDialog libraryRtImportDialog;
 	private ExternalLibraryVerificationAndUploadDialog externalLibraryVerificationAndUploadDialog;
-
-	private static final Icon componentIcon = GuiUtils.getIcon("editLibrary", 16);
-	private static final Icon libraryManagerIcon = GuiUtils.getIcon("libraryManager", 24);
-	private static final Icon closeLibraryIcon = GuiUtils.getIcon("close", 24);
-	private static final Icon importLibraryIcon = GuiUtils.getIcon("importLibraryToDb", 24);
-	private static final Icon exportLibraryIcon = GuiUtils.getIcon("exportLibrary", 24);
-	private static final Icon exportFilteredLibraryIcon = GuiUtils.getIcon("exportFilteredLibraryToFile", 24);
-	private static final Icon mergeLibrariesIcon = GuiUtils.getIcon("mergeLibraries", 24);
-	private static final Icon newFeatureIcon = GuiUtils.getIcon("newLibraryFeature", 24);
-	private static final Icon editFeatureIcon = GuiUtils.getIcon("editLibraryFeature", 24);
-	private static final Icon deleteFeatureIcon = GuiUtils.getIcon("deleteFeature", 24);
-	private static final Icon importRtIcon = GuiUtils.getIcon("importLibraryRtValues", 24);
-	private static final Icon libraryExportIcon = GuiUtils.getIcon("exportLibrary", 24);
-	private static final Icon libraryImportIcon = GuiUtils.getIcon("importLibraryToDb", 24);
-
-	private static final File layoutConfigFile = new File(
-			MRC2ToolBoxCore.configDir + "MsLibraryPanel.layout");
 
 	public MsLibraryPanel() {
 
@@ -155,17 +138,11 @@ public class MsLibraryPanel extends DockableMRC2ToolboxPanel implements ItemList
 		grid.add(0, 50, 100, 60, libraryFeatureEditorPanel);
 		control.getContentArea().deploy(grid);
 		add(control.getContentArea(), BorderLayout.CENTER);
-		initActions();
 		loadLayout(layoutConfigFile);
 		populatePanelsMenu();
 		((MsLibraryPanelMenuBar)menuBar).createActiveLibraryLabelBlock();
 		baseDirectory = new File(MRC2ToolBoxCore.dataDir);
 		currentLibrary = null;
-	}
-
-	@Override
-	protected void initActions() {
-
 	}
 	
 	@Override
@@ -360,6 +337,7 @@ public class MsLibraryPanel extends DockableMRC2ToolboxPanel implements ItemList
 	}
 
 	private void showLibraryManager() {
+  LibraryManager libraryManager;
 
 		libraryManager = new LibraryManager(this, currentLibrary);		
 		libraryManager.setLocationRelativeTo(this.getContentPane());
@@ -828,6 +806,7 @@ public class MsLibraryPanel extends DockableMRC2ToolboxPanel implements ItemList
 	}
 
 	private void exportLibrary(String exportCommand) {
+  LibraryExportDialog libraryExportDialog;
 
 		if (currentLibrary != null) {
 
@@ -847,7 +826,8 @@ public class MsLibraryPanel extends DockableMRC2ToolboxPanel implements ItemList
 
 	private void convertLibraryForRecursion() {
 		
-		convertLibraryForRecursionDialog = new ConvertLibraryForRecursionDialog();
+		ConvertLibraryForRecursionDialog convertLibraryForRecursionDialog = 
+				new ConvertLibraryForRecursionDialog();
 		convertLibraryForRecursionDialog.setLocationRelativeTo(this.getContentPane());
 		convertLibraryForRecursionDialog.setVisible(true);		
 	}

@@ -61,7 +61,6 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 
 import org.apache.commons.lang3.StringUtils;
 
-import bibliothek.gui.dock.action.actions.SimpleButtonAction;
 import edu.umich.med.mrc2.datoolbox.data.BinnerAnnotationCluster;
 import edu.umich.med.mrc2.datoolbox.data.CompoundIdentity;
 import edu.umich.med.mrc2.datoolbox.data.DataFile;
@@ -124,7 +123,6 @@ import edu.umich.med.mrc2.datoolbox.gui.cpddatabase.CompoundDatabasePanel;
 import edu.umich.med.mrc2.datoolbox.gui.idtable.DockableUniversalIdentificationResultsTable;
 import edu.umich.med.mrc2.datoolbox.gui.idtable.IDTrackerIdentificationTableModelListener;
 import edu.umich.med.mrc2.datoolbox.gui.idtable.UniversalIdentificationResultsTablePopupMenu;
-import edu.umich.med.mrc2.datoolbox.gui.idtlims.IDTrackerLimsManagerPanel;
 import edu.umich.med.mrc2.datoolbox.gui.idworks.clustree.ClusteringByStructureSetupDialog;
 import edu.umich.med.mrc2.datoolbox.gui.idworks.clustree.DockableMSMSFeatureClusterTree;
 import edu.umich.med.mrc2.datoolbox.gui.idworks.clustree.MSMSFeatureClusterTree;
@@ -258,60 +256,51 @@ public class IDWorkbenchPanel extends DockableMRC2ToolboxPanel
 	private static final int MASK =
 		    Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx();	
     
-	private DockableReferenceMsOneFeatureTable msOneFeatureTable;
-	private DockableMSMSFeatureTable msTwoFeatureTable;
-	private DockableMolStructurePanel molStructurePanel;
-	private DockableMolStructurePanel referenceMolStructurePanel;
-	private DockablePepSearchParameterListingPanel pepSearchParameterListingPanel;
-	private DockableObjectAnnotationPanel featureAnnotationPanel;
-	private DockableSpectumPlot msOnePlot;
-	private DockableSpectumPlot msTwoPlot;
-	private DockableMsTable msOneTable;
-	private DockableMsMsTable msTwoTable;
-	private DockableMsMsInfoPanel msMsInfoPanel;
-	private DockableMSMSLibraryEntryPropertiesTable msmsLibraryEntryPropertiesTable;	
-	private DockableChromatogramPlot chromatogramPanel;
-	private DockableMSMSFeatureClusterTree msmsFeatureClusterTreePanel;	
-	private DockableLookupFeatureTable lookupFeatureTable;
-	private DockableBinnerAnnotationDetailsPanel binnerAnnotationDetailsPanel;
-	private IDSetupDialog idSetupDialog;
-	private JFileChooser chooser;
-	private File baseDirectory;
-	private FileNameExtensionFilter txtFilter;
-	private FileNameExtensionFilter xmlFilter;
-	private FileNameExtensionFilter mgfFilter;
-	private IDTrackerLimsManagerPanel idTrackerManager;
-	private LIMSExperiment idTrackerExperiment;
+	private final DockableReferenceMsOneFeatureTable msOneFeatureTable;
+	private final DockableMSMSFeatureTable msTwoFeatureTable;
+	private final DockableMolStructurePanel molStructurePanel;
+	private final DockableMolStructurePanel referenceMolStructurePanel;
+	private final DockablePepSearchParameterListingPanel pepSearchParameterListingPanel;
+	private final DockableObjectAnnotationPanel featureAnnotationPanel;
+	private final DockableSpectumPlot msOnePlot;
+	private final DockableSpectumPlot msTwoPlot;
+	private final DockableMsTable msOneTable;
+	private final DockableMsMsTable msTwoTable;
+	private final DockableMsMsInfoPanel msMsInfoPanel;
+	private final DockableMSMSLibraryEntryPropertiesTable msmsLibraryEntryPropertiesTable;	
+	private final DockableChromatogramPlot chromatogramPanel;
+	private final DockableMSMSFeatureClusterTree msmsFeatureClusterTreePanel;	
+	private final DockableLookupFeatureTable lookupFeatureTable;
+	private final DockableBinnerAnnotationDetailsPanel binnerAnnotationDetailsPanel;
+	private final DockableUniversalIdentificationResultsTable identificationsTable;
+	private final DockableFollowupStepTable followupStepTable;	
+	private final DockableStandardFeatureAnnotationTable standardFeatureAnnotationTable;
+//	private final DockableCompoundClasyFireViewer clasyFireViewer;
+	private final UniversalIdentificationResultsTablePopupMenu idTablePopupMenu;
+	private final MsMsFeaturePopupMenu msmsFeaturePopupMenu;
+	private final ReferenceMsOneFeaturePopupMenu referenceMsOneFeaturePopupMenu;
+	
 	private PepSearchSetupDialog pepSearchSetupDialog;
-	private NISTMSSerchSetupDialog nistMSSerchSetupDialog;
-	private DockableUniversalIdentificationResultsTable identificationsTable;
-	private FollowupStepAssignmentDialog followupStepAssignmentDialog;
-	private DockableFollowupStepTable followupStepTable;	
+	private FollowupStepAssignmentDialog followupStepAssignmentDialog;	
 	private StandardFeatureAnnotationAssignmentDialog standardFeatureAnnotationAssignmentDialog;
-	private DockableStandardFeatureAnnotationTable standardFeatureAnnotationTable;
 	
-	//	private DockableCompoundClasyFireViewer clasyFireViewer;
-	
+	private File baseDirectory;
 	private Map<LIMSSamplePreparation, Collection<DataAcquisitionMethod>> samplePrepAcquisitionMethodMap;
 	private Map<DataAcquisitionMethod, Collection<DataExtractionMethod>> acquisitionDataExtractionMethodMap;
 	private Map<DataExtractionMethod,Collection<MsFeature>>featureSetataExtractionMethodMap;
 	private Collection<DataAcquisitionMethod>dataAcquisitionMethods;
 	
 	private ManualIdentificationDialog manualIdentificationDialog;
-	private IdFollowupStepManagerDialog idFollowupStepManagerDialog;
-	private StandardFeatureAnnotationManagerDialog standardFeatureAnnotationManagerDialog;
-	private IdLevelManagerDialog idLevelManagerDialog;
-	private UniversalIdentificationResultsTablePopupMenu idTablePopupMenu;
-	private MsMsFeaturePopupMenu msmsFeaturePopupMenu;
-	private ReferenceMsOneFeaturePopupMenu referenceMsOneFeaturePopupMenu;
+	private ExperimentMZRTDataSearchDialog experimentMzRtDataSearchDialog;
+	private IDTrackerDataSearchDialog idTrackerDataSearchDialog;
+	private PepserchResultsImportDialog pepSearchResultVerifierDialog;	
+	private AddFeaturesToCollectionDialog addFeaturesToCollectionDialog;
+	
 	private IDTrackerDataExportDialog idTrackerDataExportDialog;
 	private XICSetupDialog xicSetupDialog;
 	private SiriusDataExportDialog siriusDataExportDialog;
-	private IDTrackerDataSearchDialog idTrackerDataSearchDialog;
-	private PepserchResultsImportDialog pepSearchResultVerifierDialog;	
 	private IDTrackerDataExplorerPlotFrame idTrackerDataExplorerPlotDialog;	
 	private DataCollectionsManagerDialog dataCollectionManagerDialog;
-	private AddFeaturesToCollectionDialog addFeaturesToCollectionDialog;
 	private MsFeatureInfoBundleCollection activeFeatureCollection;
 	private IMSMSClusterDataSet activeMSMSClusterDataSet;
 	private IMsFeatureInfoBundleCluster activeCluster;
@@ -320,7 +309,6 @@ public class IDWorkbenchPanel extends DockableMRC2ToolboxPanel
 	private FilterTrackerMSMSFeaturesDialog filterTrackerFeaturesDialog;
 	private MSMSFeatureRTIDSearchDialog msmsFeatureRTIDSearchDialog;	
 	private EntropyScoringSetupDialog entropyScoringSetupDialog;
-	private ExperimentMZRTDataSearchDialog experimentMzRtDataSearchDialog;
 	private ActiveDataSetMZRTDataSearchDialog activeDataSetMZRTDataSearchDialog;
 	private DatasetSummaryDialog datasetSummaryDialog;	
 	private MSMSClusterDataSetEditorDialog msmsClusterDataSetEditorDialog;	
@@ -337,36 +325,6 @@ public class IDWorkbenchPanel extends DockableMRC2ToolboxPanel
 	private MultipleSpectraDisplayDialog multipleSpectraDisplayDialog;
 	private MultipleCompoundIdSearchSetupDialog multipleCompoundIdSearchSetupDialog;
 	private ClusteringByStructureSetupDialog clusteringByStructureSetupDialog;
-	
-	private static final Icon searchIdTrackerIcon = GuiUtils.getIcon("searchDatabase", 24);
-	private static final Icon searchExperimentIcon = GuiUtils.getIcon("searchIdExperiment", 24);
-	private static final Icon searchIdActiveDataSetIcon = GuiUtils.getIcon("searchIdActiveDataSet", 24);
-	private static final Icon dsSummaryIcon = GuiUtils.getIcon("infoGreen", 24);
-	private static final Icon openCdpIdExperimentIcon = GuiUtils.getIcon("openIdExperiment", 24);
-	private static final Icon loadLibraryIcon = GuiUtils.getIcon("loadLibrary", 24);
-	private static final Icon idSetupIcon = GuiUtils.getIcon("searchCompounds", 24);
-	private static final Icon nistMsIcon = GuiUtils.getIcon("NISTMS", 24);
-	private static final Icon nistPepMsIcon = GuiUtils.getIcon("NISTMS-pep", 24);
-	private static final Icon nistPepMsOfflineIcon = GuiUtils.getIcon("NISTMS-pep-offline", 24);
-	private static final Icon nistPepMsOfflineUploadIcon = GuiUtils.getIcon("NISTMS-pep-upload", 24);
-	private static final Icon validateNistPepMsIcon = GuiUtils.getIcon("acceptMsMs", 24);
-	private static final Icon iddaIcon = GuiUtils.getIcon("importIDDAdata", 24);
-	private static final Icon trackerManegerIcon = GuiUtils.getIcon("experimentDatabase", 24);
-	private static final Icon exportMSPIcon = GuiUtils.getIcon("exportToMSP", 24);
-	private static final Icon siriusIcon = GuiUtils.getIcon("sirius", 24);
-	private static final Icon exportSiriusMSIcon = GuiUtils.getIcon("exportSiriusMs", 24);
-	private static final Icon exportTrackerDataIcon = GuiUtils.getIcon("saveList", 24);
-	private static final Icon idStatusManagerIcon = GuiUtils.getIcon("idStatusManager", 24);
-	private static final Icon idFollowupStepManagerIcon = GuiUtils.getIcon("idFollowupStepManager", 24);
-	private static final Icon standardFeatureAnnotationManagerIcon = GuiUtils.getIcon("editCollection", 24);
-	private static final Icon openMsMsDataFileIcon = GuiUtils.getIcon("openMsMsDataFile", 24);
-	private static final Icon clearDuplicatesIcon = GuiUtils.getIcon("clearDuplicates", 24);	
-	private static final Icon bubblePlotIcon = GuiUtils.getIcon("bubble", 24);
-	private static final Icon editFeatureCollectionIcon = GuiUtils.getIcon("clusterFeatureTable", 24);
-	private static final Icon fdrIcon = GuiUtils.getIcon("fdr", 24);	
-	private static final Icon reassignTopHitsIcon = GuiUtils.getIcon("recalculateScores", 24);
-	private static final Icon filterIcon = GuiUtils.getIcon("filter", 24);
-	private static final Icon entropyIcon = GuiUtils.getIcon("spectrumEntropy", 24);
 
 	public IDWorkbenchPanel() {
 
@@ -456,123 +414,9 @@ public class IDWorkbenchPanel extends DockableMRC2ToolboxPanel
 
 		control.getContentArea().deploy(grid);
 		add(control.getContentArea(), BorderLayout.CENTER);
-		initActions();
 		loadLayout(layoutConfigFile);
 		populatePanelsMenu();
-		
-		idSetupDialog = new IDSetupDialog(this);
 		initDataMaps();
-	}
-	
-	@Override
-	protected void initActions() {	
-		
-		super.initActions();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_IDTRACKER_SEARCH_DIALOG_COMMAND.getName(),
-				MainActionCommands.SHOW_IDTRACKER_SEARCH_DIALOG_COMMAND.getName(), 
-				searchIdTrackerIcon, this));
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_IDTRACKER_BY_EXPERIMENT_MZ_RT_SEARCH_DIALOG_COMMAND.getName(),
-				MainActionCommands.SHOW_IDTRACKER_BY_EXPERIMENT_MZ_RT_SEARCH_DIALOG_COMMAND.getName(), 
-				searchExperimentIcon, this));
-
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_ACTIVE_DATA_SET_MZ_RT_SEARCH_DIALOG_COMMAND.getName(),
-				MainActionCommands.SHOW_ACTIVE_DATA_SET_MZ_RT_SEARCH_DIALOG_COMMAND.getName(), 
-				searchIdActiveDataSetIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_ACTIVE_DATA_SET_SUMMARY_COMMAND.getName(),
-				MainActionCommands.SHOW_ACTIVE_DATA_SET_SUMMARY_COMMAND.getName(), 
-				dsSummaryIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.NIST_MS_PEPSEARCH_SETUP_COMMAND.getName(),
-				MainActionCommands.NIST_MS_PEPSEARCH_SETUP_COMMAND.getName(), 
-				nistPepMsIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.NIST_MS_OFFLINE_PEPSEARCH_SETUP_COMMAND.getName(),
-				MainActionCommands.NIST_MS_OFFLINE_PEPSEARCH_SETUP_COMMAND.getName(), 
-				nistPepMsOfflineIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.VALIDATE_PEPSEARCH_RESULTS_COMMAND.getName(),
-				MainActionCommands.VALIDATE_PEPSEARCH_RESULTS_COMMAND.getName(), 
-				nistPepMsOfflineUploadIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SETUP_DEFAULT_MSMS_LIBRARY_MATCH_REASSIGNMENT.getName(),
-				MainActionCommands.SETUP_DEFAULT_MSMS_LIBRARY_MATCH_REASSIGNMENT.getName(), 
-				reassignTopHitsIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SETUP_SPECTRUM_ENTROPY_SCORING.getName(),
-				MainActionCommands.SETUP_SPECTRUM_ENTROPY_SCORING.getName(), 
-				entropyIcon, this));
-		
-		menuActions.addSeparator();		
-		
-		SimpleButtonAction fdrItem = GuiUtils.setupButtonAction(
-				MainActionCommands.SETUP_FDR_ESTIMATION_FOR_LIBRARY_MATCHES.getName(),
-				MainActionCommands.SETUP_FDR_ESTIMATION_FOR_LIBRARY_MATCHES.getName(), 
-				fdrIcon, this);
-		fdrItem.setEnabled(false);
-		menuActions.add(fdrItem);
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_ID_LEVEL_MANAGER_DIALOG_COMMAND.getName(),
-				MainActionCommands.SHOW_ID_LEVEL_MANAGER_DIALOG_COMMAND.getName(), 
-				idStatusManagerIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_ID_FOLLOWUP_STEP_MANAGER_DIALOG_COMMAND.getName(),
-				MainActionCommands.SHOW_ID_FOLLOWUP_STEP_MANAGER_DIALOG_COMMAND.getName(), 
-				idFollowupStepManagerIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_STANDARD_FEATURE_ANNOTATION_MANAGER_DIALOG_COMMAND.getName(),
-				MainActionCommands.SHOW_STANDARD_FEATURE_ANNOTATION_MANAGER_DIALOG_COMMAND.getName(), 
-				standardFeatureAnnotationManagerIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.LOAD_RAW_DATA_FOR_CURRENT_MSMS_FEATURE_SET_COMMAND.getName(),
-				MainActionCommands.LOAD_RAW_DATA_FOR_CURRENT_MSMS_FEATURE_SET_COMMAND.getName(), 
-				openMsMsDataFileIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_IDTRACKER_DATA_EXPLORER_PLOT.getName(),
-				MainActionCommands.SHOW_IDTRACKER_DATA_EXPLORER_PLOT.getName(), 
-				bubblePlotIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_DATA_COLLECTIONS_MANAGER_DIALOG_COMMAND.getName(),
-				MainActionCommands.SHOW_DATA_COLLECTIONS_MANAGER_DIALOG_COMMAND.getName(), 
-				editFeatureCollectionIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.EXPORT_FEATURES_TO_MSP_COMMAND.getName(),
-				MainActionCommands.EXPORT_FEATURES_TO_MSP_COMMAND.getName(), 
-				exportMSPIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_SIRIUS_MS_EXPORT_DIALOG_COMMAND.getName(),
-				MainActionCommands.SHOW_SIRIUS_MS_EXPORT_DIALOG_COMMAND.getName(), 
-				siriusIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_IDTRACKER_DATA_EXPORT_DIALOG_COMMAND.getName(),
-				MainActionCommands.SHOW_IDTRACKER_DATA_EXPORT_DIALOG_COMMAND.getName(), 
-				exportTrackerDataIcon, this));
 	}
 
 	private void initDataMaps() {
@@ -2338,7 +2182,7 @@ public class IDWorkbenchPanel extends DockableMRC2ToolboxPanel
 
 	private void showNistSearchSetup() {
 
-		nistMSSerchSetupDialog = new NISTMSSerchSetupDialog(this);
+		NISTMSSerchSetupDialog nistMSSerchSetupDialog = new NISTMSSerchSetupDialog(this);
 		nistMSSerchSetupDialog.setLocationRelativeTo(this.getContentPane());
 		nistMSSerchSetupDialog.setVisible(true);
 	}
@@ -3131,21 +2975,23 @@ public class IDWorkbenchPanel extends DockableMRC2ToolboxPanel
 
 	private void showIdFollowupStepManager() {
 			
-		idFollowupStepManagerDialog = new IdFollowupStepManagerDialog();
+		IdFollowupStepManagerDialog idFollowupStepManagerDialog = 
+				new IdFollowupStepManagerDialog();
 		idFollowupStepManagerDialog.setLocationRelativeTo(this.getContentPane());
 		idFollowupStepManagerDialog.setVisible(true);
 	}
 	
 	private void showStandardFeatureAnnotationManager() {
 		
-		standardFeatureAnnotationManagerDialog = new StandardFeatureAnnotationManagerDialog();
+		StandardFeatureAnnotationManagerDialog standardFeatureAnnotationManagerDialog = 
+				new StandardFeatureAnnotationManagerDialog();
 		standardFeatureAnnotationManagerDialog.setLocationRelativeTo(this.getContentPane());
 		standardFeatureAnnotationManagerDialog.setVisible(true);
 	}
 
 	private void showIdIdLevelManager() {
 
-		idLevelManagerDialog = new IdLevelManagerDialog();
+		IdLevelManagerDialog idLevelManagerDialog = new IdLevelManagerDialog();
 		idLevelManagerDialog.setLocationRelativeTo(this.getContentPane());
 		idLevelManagerDialog.addListener(idTablePopupMenu);		
 		idLevelManagerDialog.addListener(msmsFeaturePopupMenu);
@@ -3526,10 +3372,7 @@ public class IDWorkbenchPanel extends DockableMRC2ToolboxPanel
 		if(msOneFeatureTable.getSelectedBundle() == null)
 			return;
 
-		if(manualIdentificationDialog == null) {
-			manualIdentificationDialog = new ManualIdentificationDialog(this);
-			//manualIdentificationDialog.setLocationRelativeTo(this.getContentPane());
-		}	
+		manualIdentificationDialog = new ManualIdentificationDialog(this);
 		manualIdentificationDialog.setActiveFeature(msOneFeatureTable.getSelectedBundle().getMsFeature());
 		manualIdentificationDialog.setVisible(true);
 	}

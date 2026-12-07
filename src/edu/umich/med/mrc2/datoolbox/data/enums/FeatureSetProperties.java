@@ -21,13 +21,21 @@
 
 package edu.umich.med.mrc2.datoolbox.data.enums;
 
+import edu.umich.med.mrc2.datoolbox.data.DataPipelineAlignmentParametersObject;
 import edu.umich.med.mrc2.datoolbox.data.MSRTSearchParametersObject;
 import edu.umich.med.mrc2.datoolbox.gui.fdata.cleanup.FeatureCleanupParameters;
+import edu.umich.med.mrc2.datoolbox.gui.fdata.cleanup.LibrarySearchCleanupParameters;
 
 public enum  FeatureSetProperties {
 
-	FILTERING_PARAMETERS("Filtering parameters", FeatureCleanupParameters.class),
-	MS_RT_LIBRARY_SEARCH_PARAMETERS("MS/RT library search parameters", MSRTSearchParametersObject.class),
+	FILTERING_PARAMETERS(
+			"Filtering parameters", FeatureCleanupParameters.class),
+	MS_RT_LIBRARY_SEARCH_PARAMETERS(
+			"MS/RT library search parameters", MSRTSearchParametersObject.class),
+	MS_RT_LIBRARY_SEARCH_CLEANUP_PARAMETERS(
+			"MS/RT library search cleanup parameters", LibrarySearchCleanupParameters.class),
+	DATA_PIPELINE_ALIGNMENT_PARAMETERS(
+			"Data pipeline alignment parameters", DataPipelineAlignmentParametersObject.class),	
 	;
 
 	private final String uiName;

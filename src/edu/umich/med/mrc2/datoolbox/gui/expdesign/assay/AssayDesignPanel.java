@@ -66,7 +66,7 @@ public class AssayDesignPanel extends DockableMRC2ToolboxPanel{
 	private static final Icon resetFilterIcon = GuiUtils.getIcon("resetFilter", 24);
 	private static final Icon deleteFilesIcon = GuiUtils.getIcon("deleteDataFile", 24);
 
-	private AssayDesignTable assayDesignTable;
+	private final AssayDesignTable assayDesignTable;
 
 	public AssayDesignPanel() {
 
@@ -79,48 +79,9 @@ public class AssayDesignPanel extends DockableMRC2ToolboxPanel{
 		assayDesignTable.addTablePopupMenu(new AssayDesignPopupMenu(this, assayDesignTable));
 		assayDesignTable.setTablePopupEnabled(false);
 		JScrollPane designScrollPane = new JScrollPane(assayDesignTable);
-		add(designScrollPane, BorderLayout.CENTER);
-		initActions();
-		
+		add(designScrollPane, BorderLayout.CENTER);	
 		loadLayout(layoutConfigFile);
 		populatePanelsMenu();
-	}
-
-	@Override
-	protected void initActions() {
-		super.initActions();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.ENABLE_SELECTED_SAMPLES_COMMAND.getName(),
-				MainActionCommands.ENABLE_SELECTED_SAMPLES_COMMAND.getName(), 
-				enableSelectedIcon, this));		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.DISABLE_SELECTED_SAMPLES_COMMAND.getName(),
-				MainActionCommands.DISABLE_SELECTED_SAMPLES_COMMAND.getName(), 
-				disableSelectedIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.ENABLE_ALL_SAMPLES_COMMAND.getName(),
-				MainActionCommands.ENABLE_ALL_SAMPLES_COMMAND.getName(), 
-				enableAllIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.DISABLE_ALL_SAMPLES_COMMAND.getName(),
-				MainActionCommands.DISABLE_ALL_SAMPLES_COMMAND.getName(), 
-				disableAllIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.INVERT_ENABLED_SAMPLES_COMMAND.getName(),
-				MainActionCommands.INVERT_ENABLED_SAMPLES_COMMAND.getName(), 
-				invertEnabledIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.CLEAR_SAMPLES_FILTER_COMMAND.getName(),
-				MainActionCommands.CLEAR_SAMPLES_FILTER_COMMAND.getName(), 
-				resetFilterIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.DELETE_DATA_FILES_COMMAND.getName(),
-				MainActionCommands.DELETE_DATA_FILES_COMMAND.getName(), 
-				deleteFilesIcon, this));
 	}
 	
 	@Override

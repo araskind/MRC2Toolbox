@@ -34,6 +34,7 @@ import edu.umich.med.mrc2.datoolbox.gui.communication.ExperimentDesignEvent;
 import edu.umich.med.mrc2.datoolbox.gui.communication.ExperimentDesignSubsetEvent;
 import edu.umich.med.mrc2.datoolbox.gui.communication.FeatureSetEvent;
 import edu.umich.med.mrc2.datoolbox.gui.communication.MsFeatureEvent;
+import edu.umich.med.mrc2.datoolbox.gui.expsetup.clustlist.FeatureClusterSetsPanel;
 import edu.umich.med.mrc2.datoolbox.gui.expsetup.expdesign.DesignSubsetPanel;
 import edu.umich.med.mrc2.datoolbox.gui.expsetup.featurelist.FeatureSubsetPanel;
 import edu.umich.med.mrc2.datoolbox.gui.expsetup.projinfo.DockableLIMSDataPanel;
@@ -47,11 +48,11 @@ import edu.umich.med.mrc2.datoolbox.taskcontrol.TaskEvent;
 
 public class ExperimentSetupDraw extends DockableMRC2ToolboxPanel {
 
-	private ExperimentDetailsPanel experimentDetailsPanel;
-	private DockableLIMSDataPanel limsDataPanel;
-	private DesignSubsetPanel designSubsetPanel;
-	private FeatureSubsetPanel featureSubsetPanel;
-//	private ProjectToolbar projectToolbar;
+	private final ExperimentDetailsPanel experimentDetailsPanel;
+	private final DockableLIMSDataPanel limsDataPanel;
+	private final DesignSubsetPanel designSubsetPanel;
+	private final FeatureSubsetPanel featureSubsetPanel;
+	private final FeatureClusterSetsPanel featureClusterSetsPanel;
 
 	private static final Icon componentIcon = GuiUtils.getIcon("MDAToolkit_icon", 16);
 	private static final File layoutConfigFile = 
@@ -61,38 +62,31 @@ public class ExperimentSetupDraw extends DockableMRC2ToolboxPanel {
 
 		super("ExperimentSetupDraw", "Experiment setup", componentIcon);
 		setLayout(new BorderLayout(0, 0));
-		
-//		projectToolbar = new ProjectToolbar(null);
-//		add(projectToolbar, BorderLayout.NORTH);
 
 		experimentDetailsPanel = new ExperimentDetailsPanel();
 		limsDataPanel = new DockableLIMSDataPanel();
 		designSubsetPanel = new DesignSubsetPanel();
 		featureSubsetPanel = new FeatureSubsetPanel();
+		featureClusterSetsPanel = new FeatureClusterSetsPanel();
 
 		grid.add( 0, 0, 100, 30, experimentDetailsPanel, limsDataPanel);
 		grid.add( 0, 30, 100, 30, designSubsetPanel);
-		grid.add( 0, 60, 100, 30, featureSubsetPanel);
+		grid.add( 0, 60, 100, 30, featureSubsetPanel, featureClusterSetsPanel);
 		grid.select(0, 0, 100, 30, experimentDetailsPanel);
 		control.getContentArea().deploy( grid );
 
 		add(control.getContentArea(), BorderLayout.CENTER);
-		initActions();
 		loadLayout(layoutConfigFile);
 		populatePanelsMenu();
 	}
 	
-//	public void setActionListener(ActionListener listener) {
-//		projectToolbar.setActionListener(listener);
-//	}
-
 	public synchronized void clearPanel() {
 
 		experimentDetailsPanel.clearPanel();
 		limsDataPanel.clearPanel();
 		designSubsetPanel.clearPanel();
 		featureSubsetPanel.clearPanel();
-//		projectToolbar.noProject();
+		featureClusterSetsPanel.clearPanel();
 	}
 
 	public void closeExperiment() {
@@ -101,6 +95,7 @@ public class ExperimentSetupDraw extends DockableMRC2ToolboxPanel {
 		limsDataPanel.clearPanel();
 		designSubsetPanel.closeExperiment();
 		featureSubsetPanel.closeExperiment();
+		featureClusterSetsPanel.closeExperiment();
 	}
 
 	public void setActiveFeatureSubset(MsFeatureSet features) {
@@ -133,6 +128,7 @@ public class ExperimentSetupDraw extends DockableMRC2ToolboxPanel {
 					currentExperiment.getLimsProject(),
 					currentExperiment.getLimsExperiment());
 		}
+		featureClusterSetsPanel.loadProjectData(currentExperiment);
 	}
 
 	@Override
@@ -192,12 +188,6 @@ public class ExperimentSetupDraw extends DockableMRC2ToolboxPanel {
 
 	public FeatureSubsetPanel getFeatureSubsetPanel() {
 		return featureSubsetPanel;
-	}
-
-	@Override
-	protected void initActions() {
-		// TODO Auto-generated method stub
-		
 	}
 
 	@Override

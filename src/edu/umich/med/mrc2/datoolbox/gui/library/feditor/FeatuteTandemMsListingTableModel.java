@@ -55,7 +55,7 @@ public class FeatuteTandemMsListingTableModel extends BasicTableModel {
 		List<Object[]>rowData = new ArrayList<Object[]>();
 		for(TandemMassSpectrum msms : feature.getSpectrum().getTandemSpectra()) {
 
-			Object[] obj = new Object[] {
+			Object[] obj = {
 					msms
 			};
 			rowData.add(obj);

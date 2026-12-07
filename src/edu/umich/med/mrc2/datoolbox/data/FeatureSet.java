@@ -22,14 +22,10 @@
 package edu.umich.med.mrc2.datoolbox.data;
 
 import java.io.Serializable;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.EventListener;
-import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.concurrent.ConcurrentHashMap;
@@ -42,6 +38,7 @@ import edu.umich.med.mrc2.datoolbox.data.enums.FeatureSetProperties;
 import edu.umich.med.mrc2.datoolbox.data.enums.ParameterSetStatus;
 import edu.umich.med.mrc2.datoolbox.gui.communication.FeatureSetEvent;
 import edu.umich.med.mrc2.datoolbox.gui.communication.FeatureSetListener;
+import edu.umich.med.mrc2.datoolbox.project.FeatureSetPropertiesXmlHandler;
 import edu.umich.med.mrc2.datoolbox.project.store.CommonFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
@@ -241,54 +238,57 @@ public abstract class FeatureSet implements Serializable, Comparable<FeatureSet>
 		active = Boolean.parseBoolean(
 				featureSetElement.getAttributeValue(CommonFields.Enabled.name()));
 
-		List<Element>propertyElementList = 
-				featureSetElement.getChild(CommonFields.Properties.name()).
-				getChildren(CommonFields.Property.name());
-		for(Element propertyElement : propertyElementList) {
-			
-			FeatureSetProperties property = null;
-			String propertyName = 
-					propertyElement.getAttributeValue(CommonFields.Name.name());
-			
-			if(propertyName != null && !propertyName.isBlank())
-				property =  FeatureSetProperties.getOptionByName(propertyName);
-			
-			if(property == null)
-				continue;
-			
-			String propertyClazzName = 
-					propertyElement.getAttributeValue(CommonFields.Id.name());
-			
-			Class<?> myPropertyClass = null;
-			try {
-				myPropertyClass = Class.forName(propertyClazzName);
-			} catch (ClassNotFoundException e) {
-				logger.error(String.format("Class  %s not found", propertyClazzName), e);
-			}
-			if(myPropertyClass != null 
-					&& XmlStorable.class.isAssignableFrom(myPropertyClass)) {
-				
-				Constructor<?> xmlElementConstructor = null;
-				try {
-					xmlElementConstructor = myPropertyClass.getConstructor(Element.class);
-				} catch (NoSuchMethodException | SecurityException e) {
-					logger.error(String.format("Failed to get constructor "
-							+ "with XML Element argument for %s class", propertyClazzName), e);
-				}
-				if(xmlElementConstructor != null) {
-					
-					XmlStorable propValue = null;
-					try {
-						propValue = (XmlStorable) xmlElementConstructor.newInstance(propertyElement.getChildren().get(0));
-					} catch (InstantiationException | IllegalAccessException |
-							IllegalArgumentException | InvocationTargetException e) {
-						logger.error(String.format("Failed to instantiate class %s from XML element", propertyClazzName), e);
-					}
-					if(propValue != null)
-						properties.put(property, propValue);
-				}
-			}			
-		}
+		FeatureSetPropertiesXmlHandler.restorePropertiesFromXml(
+				featureSetElement, properties);
+		
+//		List<Element>propertyElementList = 
+//				featureSetElement.getChild(CommonFields.Properties.name()).
+//				getChildren(CommonFields.Property.name());
+//		for(Element propertyElement : propertyElementList) {
+//			
+//			FeatureSetProperties property = null;
+//			String propertyName = 
+//					propertyElement.getAttributeValue(CommonFields.Name.name());
+//			
+//			if(propertyName != null && !propertyName.isBlank())
+//				property =  FeatureSetProperties.getOptionByName(propertyName);
+//			
+//			if(property == null)
+//				continue;
+//			
+//			String propertyClazzName = 
+//					propertyElement.getAttributeValue(CommonFields.Id.name());
+//			
+//			Class<?> myPropertyClass = null;
+//			try {
+//				myPropertyClass = Class.forName(propertyClazzName);
+//			} catch (ClassNotFoundException e) {
+//				logger.error(String.format("Class  %s not found", propertyClazzName), e);
+//			}
+//			if(myPropertyClass != null 
+//					&& XmlStorable.class.isAssignableFrom(myPropertyClass)) {
+//				
+//				Constructor<?> xmlElementConstructor = null;
+//				try {
+//					xmlElementConstructor = myPropertyClass.getConstructor(Element.class);
+//				} catch (NoSuchMethodException | SecurityException e) {
+//					logger.error(String.format("Failed to get constructor "
+//							+ "with XML Element argument for %s class", propertyClazzName), e);
+//				}
+//				if(xmlElementConstructor != null) {
+//					
+//					XmlStorable propValue = null;
+//					try {
+//						propValue = (XmlStorable) xmlElementConstructor.newInstance(propertyElement.getChildren().get(0));
+//					} catch (InstantiationException | IllegalAccessException |
+//							IllegalArgumentException | InvocationTargetException e) {
+//						logger.error(String.format("Failed to instantiate class %s from XML element", propertyClazzName), e);
+//					}
+//					if(propValue != null)
+//						properties.put(property, propValue);
+//				}
+//			}			
+//		}
 	}
 	
 	@Override
@@ -298,19 +298,20 @@ public abstract class FeatureSet implements Serializable, Comparable<FeatureSet>
 			new Element(ObjectNames.FeatureSet.name());
 		featureSetElement.setAttribute(CommonFields.Name.name(), featureSetName);
 		featureSetElement.setAttribute(
-				CommonFields.Enabled.name(), Boolean.toString(active));
-		
-		Element propertiesElement = new Element(CommonFields.Properties.name());
-		for(Entry<FeatureSetProperties,XmlStorable>pEntry : properties.entrySet()) {
-			
-			Element propertyElement = new Element(CommonFields.Property.name());
-			propertyElement.setAttribute(CommonFields.Name.name(), pEntry.getKey().name());
-			propertyElement.setAttribute(
-					CommonFields.Id.name(), pEntry.getKey().getClazz().getName());
-			propertyElement.addContent(pEntry.getValue().getXmlElement());
-			
-			propertiesElement.addContent(propertyElement);
-		}	
+				CommonFields.Enabled.name(), Boolean.toString(active));		
+		Element propertiesElement = 
+				FeatureSetPropertiesXmlHandler.createPropertiesXmlElement(properties);
+//		Element propertiesElement = new Element(CommonFields.Properties.name());
+//		for(Entry<FeatureSetProperties,XmlStorable>pEntry : properties.entrySet()) {
+//			
+//			Element propertyElement = new Element(CommonFields.Property.name());
+//			propertyElement.setAttribute(CommonFields.Name.name(), pEntry.getKey().name());
+//			propertyElement.setAttribute(
+//					CommonFields.Id.name(), pEntry.getKey().getClazz().getName());
+//			propertyElement.addContent(pEntry.getValue().getXmlElement());
+//			
+//			propertiesElement.addContent(propertyElement);
+//		}	
 		featureSetElement.addContent(propertiesElement);
 		return featureSetElement;
 	}

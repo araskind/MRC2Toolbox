@@ -37,7 +37,9 @@ import edu.umich.med.mrc2.datoolbox.data.MsFeatureCluster;
 import edu.umich.med.mrc2.datoolbox.data.MsFeatureClusterSet;
 import edu.umich.med.mrc2.datoolbox.data.MsFeatureIdentity;
 import edu.umich.med.mrc2.datoolbox.data.MsFeatureSet;
+import edu.umich.med.mrc2.datoolbox.data.enums.FeatureSetProperties;
 import edu.umich.med.mrc2.datoolbox.data.lims.DataPipeline;
+import edu.umich.med.mrc2.datoolbox.gui.fdata.cleanup.LibrarySearchCleanupParameters;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.AbstractTask;
 import edu.umich.med.mrc2.datoolbox.taskcontrol.Task;
@@ -46,6 +48,7 @@ import edu.umich.med.mrc2.datoolbox.utils.DataSetUtils;
 
 public class CleanupLibrarySerchResultsTask extends AbstractTask {
 
+	private LibrarySearchCleanupParameters params;
 	private int maxPercentMissing;
 	private double maxDistanceBetweenAdducts;
 	private int minPercentOfMinorAdduct;
@@ -60,17 +63,15 @@ public class CleanupLibrarySerchResultsTask extends AbstractTask {
 	public CleanupLibrarySerchResultsTask(
 			MsFeatureSet msFeatureSet,
 			DataPipeline dataPipeline,
-			int maxPercentMissing, 
-			double maxDistanceBetweenAdducts,
-			int minPercentOfMinorAdduct, 
-			double minCorrelationBetweenAdducts) {
+			LibrarySearchCleanupParameters params) {
 		super();
 		this.msFeatureSet = msFeatureSet;
 		this.dataPipeline = dataPipeline;
-		this.maxPercentMissing = maxPercentMissing;
-		this.maxDistanceBetweenAdducts = maxDistanceBetweenAdducts;
-		this.minPercentOfMinorAdduct = minPercentOfMinorAdduct;
-		this.minCorrelationBetweenAdducts = minCorrelationBetweenAdducts;
+		this.params = params;
+		this.maxPercentMissing = params.getMaxPercentMissing();
+		this.maxDistanceBetweenAdducts = params.getMaxDistanceBetweenAdducts();
+		this.minPercentOfMinorAdduct = params.getMinPercentOfMinorAdduct();
+		this.minCorrelationBetweenAdducts = params.getMinCorrelationBetweenAdducts();
 		featureClusters = new ArrayList<>();
 		pearson = new PearsonsCorrelation();
 	}
@@ -227,17 +228,14 @@ public class CleanupLibrarySerchResultsTask extends AbstractTask {
 		return new CleanupLibrarySerchResultsTask(
 				msFeatureSet,
 				dataPipeline,
-				maxPercentMissing, 
-				maxDistanceBetweenAdducts,
-				minPercentOfMinorAdduct, 
-				minCorrelationBetweenAdducts);
+				params);
 	}
 
 	public MsFeatureClusterSet getFeatureClusterSet() {
 		
 		MsFeatureClusterSet cSet = new MsFeatureClusterSet("Clusters for " + msFeatureSet.getName());
 		cSet.addClusterCollection(featureClusters);
+		cSet.setProperty(FeatureSetProperties.MS_RT_LIBRARY_SEARCH_CLEANUP_PARAMETERS, params);
 		return cSet;
 	}
-
 }

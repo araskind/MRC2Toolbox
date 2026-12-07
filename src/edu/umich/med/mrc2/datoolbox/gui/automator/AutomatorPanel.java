@@ -63,26 +63,6 @@ import edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.QualAutomation.QualAutomat
 public class AutomatorPanel extends DockableMRC2ToolboxPanel implements TaskControlListener {
 
 	private static final int PAUSE_BETWEEN_TASKS = 50;
-	
-	private AutomatorToolbar toolbar;
-	private DockableProcessingMethodsPanel parametersPanel;
-	private DockableInputFilesPanel dataFilesPanel;
-	private DockableAutomatorTaskTable runningTaskTable;
-	private DockableFailedTasksTable failedTasksTable;
-	private DockableAutomatorConsole console;
-	private PrintStream ps;
-	private TextAreaOutputStream taos;
-	private FileFilter dotDfilter;
-	private FileFilter cefFilter;
-	private ArrayList<Task> tasksToRerurn;
-	private int processNumber;
-	private File[] posDataFileList;
-	private File[] negDataFileList;
-	private File positiveModeDataFilesFolder;
-	private File negativeModeDataFilesFolder;
-	private File positiveModeMethod;
-	private File negativeModeMethod;
-	private File qualAutomationBinary;
 
 	private static final Icon componentIcon = GuiUtils.getIcon("script", 16);
 	private static final Icon runIcon = GuiUtils.getIcon("run", 24);
@@ -90,7 +70,24 @@ public class AutomatorPanel extends DockableMRC2ToolboxPanel implements TaskCont
 	private static final Icon stopIcon = GuiUtils.getIcon("stop", 24);
 	private static final File layoutConfigFile = new File(MRC2ToolBoxCore.configDir + "AutomatorPanel.layout");
 	
-	//	private LinkedHashMap<SingleCDockable, Boolean> panelShowing;
+	private final AutomatorToolbar toolbar;
+	private final DockableProcessingMethodsPanel parametersPanel;
+	private final DockableInputFilesPanel dataFilesPanel;
+	private final DockableAutomatorTaskTable runningTaskTable;
+	private final DockableFailedTasksTable failedTasksTable;
+	private final DockableAutomatorConsole console;
+	private final FileFilter dotDfilter;
+	private final FileFilter cefFilter;
+	private final ArrayList<Task> tasksToRerurn;
+	
+	private int processNumber;
+	private File[] posDataFileList;
+	private File[] negDataFileList;
+	private File positiveModeMethod;
+	private File negativeModeMethod;
+	private File qualAutomationBinary;	
+	private PrintStream ps;
+	private TextAreaOutputStream taos;
 
 	public AutomatorPanel() {
 
@@ -115,32 +112,12 @@ public class AutomatorPanel extends DockableMRC2ToolboxPanel implements TaskCont
 
 		control.getContentArea().deploy( grid );
 		add(control.getContentArea(), BorderLayout.CENTER);
-		initActions();
 		loadLayout(layoutConfigFile);
 		populatePanelsMenu();
 
 		dotDfilter = FileFilterUtils.makeDirectoryOnly(new RegexFileFilter(".+\\.[dD]$"));
 		cefFilter = FileFilterUtils.makeFileOnly(new RegexFileFilter("(?i).+\\.cef$"));
 		tasksToRerurn = new ArrayList<Task>();
-	}
-
-	@Override
-	protected void initActions() {
-
-		super.initActions();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.RUN_AUTOMATOR_COMMAND.getName(),
-				MainActionCommands.RUN_AUTOMATOR_COMMAND.getName(), 
-				runIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.RERUN_FAILED_ASSAY_COMMAND.getName(),
-				MainActionCommands.RERUN_FAILED_ASSAY_COMMAND.getName(), 
-				reRunIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.STOP_AUTOMATOR_COMMAND.getName(),
-				MainActionCommands.STOP_AUTOMATOR_COMMAND.getName(), 
-				stopIcon, this));
 	}
 	
 	@Override
@@ -157,21 +134,17 @@ public class AutomatorPanel extends DockableMRC2ToolboxPanel implements TaskCont
 		String command = event.getActionCommand();
 		if (command.equals(MainActionCommands.RUN_AUTOMATOR_COMMAND.getName())) {
 			runAnalysis();
-			return;
 		}
 		else if (command.equals(MainActionCommands.RERUN_FAILED_ASSAY_COMMAND.getName())) {
 			rerunFailedAnalysis();
-			return;
 		}
 		else if (command.equals(MainActionCommands.STOP_AUTOMATOR_COMMAND.getName())) {
 			stopAnalysis();
-			return;
 		}
 		else if (command.equals(MainActionCommands.CANCEL_ALL_TASKS_COMMAND.getName())) {
 
 			MRC2ToolBoxCore.getTaskController().cancelAllTasks();
 			MainWindow.hideProgressDialog();
-			return;
 		}
 		else {
 			Task[] selectedTasks = runningTaskTable.getSelectedTasks();
@@ -242,7 +215,7 @@ public class AutomatorPanel extends DockableMRC2ToolboxPanel implements TaskCont
 		// Input data and methods
 		posDataFileList = new File[0];
 		File[]posCefList = new File[0];
-		positiveModeDataFilesFolder = dataFilesPanel.getPositiveDataFolder();
+		File positiveModeDataFilesFolder = dataFilesPanel.getPositiveDataFolder();
 		if (positiveModeDataFilesFolder.exists()) {
 			posDataFileList = positiveModeDataFilesFolder.listFiles(dotDfilter);
 			posCefList = positiveModeDataFilesFolder.listFiles(cefFilter);
@@ -259,7 +232,7 @@ public class AutomatorPanel extends DockableMRC2ToolboxPanel implements TaskCont
 		
 		negDataFileList = new File[0];
 		File[]negCefList = new File[0];
-		negativeModeDataFilesFolder = dataFilesPanel.getNegativeDataFolder();
+		File negativeModeDataFilesFolder = dataFilesPanel.getNegativeDataFolder();
 		if (negativeModeDataFilesFolder.exists()) {
 			negDataFileList = negativeModeDataFilesFolder.listFiles(dotDfilter);
 			negCefList = negativeModeDataFilesFolder.listFiles(cefFilter);

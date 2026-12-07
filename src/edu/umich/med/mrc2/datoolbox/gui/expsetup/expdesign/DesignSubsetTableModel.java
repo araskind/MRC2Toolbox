@@ -56,7 +56,7 @@ public class DesignSubsetTableModel extends BasicTableModel {
 		List<Object[]>rowData = new ArrayList<Object[]>();
 		for (ExperimentDesignSubset eds : currentProject.getExperimentDesign().getDesignSubsets()) {
 
-			Object[] obj = new Object[] { eds.isActive(), eds };
+			Object[] obj = { eds.isActive(), eds };
 			rowData.add(obj);
 		}
 		if(!rowData.isEmpty())

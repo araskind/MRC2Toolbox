@@ -89,12 +89,12 @@ import edu.umich.med.mrc2.datoolbox.gui.communication.MsFeatureEvent;
 import edu.umich.med.mrc2.datoolbox.gui.cpddatabase.DatabaseSearchSetupDialog;
 import edu.umich.med.mrc2.datoolbox.gui.datexp.DataExplorerPlotFrame;
 import edu.umich.med.mrc2.datoolbox.gui.datexp.msone.MultiMSFeatureQCPlotFrame;
-import edu.umich.med.mrc2.datoolbox.gui.dereplication.clustering.CorrelationResultsPanel;
 import edu.umich.med.mrc2.datoolbox.gui.dereplication.duplicates.DuplicateMergeDialog;
 import edu.umich.med.mrc2.datoolbox.gui.expdesign.pools.ExperimentPooledSampleManagerDialog;
 import edu.umich.med.mrc2.datoolbox.gui.fdata.cleanup.FeatureCleanupParameters;
 import edu.umich.med.mrc2.datoolbox.gui.fdata.cleanup.FeatureDataCleanupDialog;
 import edu.umich.med.mrc2.datoolbox.gui.fdata.cleanup.LibrarySearchCleanupDialog;
+import edu.umich.med.mrc2.datoolbox.gui.fdata.cleanup.LibrarySearchCleanupParameters;
 import edu.umich.med.mrc2.datoolbox.gui.fdata.corr.DockableCorrelationDataPanel;
 import edu.umich.med.mrc2.datoolbox.gui.fdata.noid.MissingIdentificationsDialog;
 import edu.umich.med.mrc2.datoolbox.gui.idtable.DockableUniversalIdentificationResultsTable;
@@ -168,40 +168,29 @@ import edu.umich.med.mrc2.datoolbox.utils.Range;
 
 public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSelectionListener {
 
-	private DockableFeatureDataTable featureDataTable;
-	private DockableDataPlot dataPlot;
-	private DockableFeatureIntensitiesTable featureIntensitiesTable;
-	private DockableSpectumPlot spectrumPlot;
-	private DockableMsTable spectrumTable;
-	private DockableMolStructurePanel molStructurePanel;
-	private DockableObjectAnnotationPanel featureAnnotationPanel;
-	private DockableCorrelationDataPanel correlationPanel;
-	private DockableBinnerAnnotationDetailsPanel binnerAnnotationDetailsPanel;
-	private DockableUniversalIdentificationResultsTable identificationsTable;
-	private LibrarySearchSetupDialog librarySearchSetupDialog;
-	private DatabaseSearchSetupDialog databaseSearchSetupDialog;
-	private DataImputationSetupDialog dataImputationSetupDialog;
-	private FilterTreeDialog filterFeaturesDialog;
-	private DuplicateMergeDialog duplicateMergeDialog;
-	private MissingIdentificationsDialog missingIdentificationsDialog;
-
-	private MsFeatureSet activeMsFeatureSet;
-	private Map<DataPipeline, Collection<MsFeature>> selectedFeaturesMap;
-	private Collection<CompoundLibrary> libsToLoad;
-	private Collection<CompoundLibrary> missingLookupLibs;
-	private int loadedLibsCount;
-	private Set<MsFeature> identifiedFeatures;
-	private FeatureFilter activeFeatureFilter;
+	private final DockableFeatureDataTable featureDataTable;
+	private final DockableDataPlot dataPlot;
+	private final DockableFeatureIntensitiesTable featureIntensitiesTable;
+	private final DockableSpectumPlot spectrumPlot;
+	private final DockableMsTable spectrumTable;
+	private final DockableMolStructurePanel molStructurePanel;
+	private final DockableObjectAnnotationPanel featureAnnotationPanel;
+	private final DockableCorrelationDataPanel correlationPanel;
+	private final DockableBinnerAnnotationDetailsPanel binnerAnnotationDetailsPanel;
+	private final DockableUniversalIdentificationResultsTable identificationsTable;
 	
 	private MultiFileDataImportDialog multiFileDataImportDialog;
 	private ExcelImportWizard excelImportWizard;
-	private TextDataImportDialog textDataImportDialog;
-	private DataExportDialog exportDialog;
-	private MWTabExportDialog mwTabExportDialog;
-	private IntegratedReportDialog integratedReportDialog;
-	private FeatureDataCleanupDialog featureDataCleanupDialog;
-	private PeakQualityImportDialog peakQualityImportDialog;
 	
+	private TextDataImportDialog textDataImportDialog;
+	private DataImputationSetupDialog dataImputationSetupDialog;
+	private FilterTreeDialog filterFeaturesDialog;
+	private DuplicateMergeDialog duplicateMergeDialog;
+	private LibrarySearchSetupDialog librarySearchSetupDialog;
+	private DatabaseSearchSetupDialog databaseSearchSetupDialog;
+	private MissingIdentificationsDialog missingIdentificationsDialog;
+	private FeatureDataCleanupDialog featureDataCleanupDialog;
+	private PeakQualityImportDialog peakQualityImportDialog;	
 	private MzFrequencyAnalysisSetupDialog mzFrequencyAnalysisSetupDialog;
 	private ExperimentPooledSampleManagerDialog experimentPooledSampleManagerDialog;
 	private MultiMSFeatureQCPlotFrame multiSpectraPlotFrame;
@@ -209,32 +198,16 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 	private MZDeltaAnalysisDialog mzDeltaAnalysisDialog;
 	private FilterFeaturesByMzRtListDialog filterFeaturesByMzRtListDialog;
 	private LibrarySearchCleanupDialog librarySearchCleanupDialog;
+	
+	private MsFeatureSet activeMsFeatureSet;
+	private Map<DataPipeline, Collection<MsFeature>> selectedFeaturesMap;
+	private Collection<CompoundLibrary> libsToLoad;
+	private Collection<CompoundLibrary> missingLookupLibs;
+	private int loadedLibsCount;
+	private Set<MsFeature> identifiedFeatures;
+	private FeatureFilter activeFeatureFilter;
 
 	private static final Icon componentIcon = GuiUtils.getIcon("barChart", 16);
-	private static final Icon loadLibraryIcon = GuiUtils.getIcon("loadLibrary", 24);
-	private static final Icon loadPlainDataFileIcon = GuiUtils.getIcon("importTextfile", 24);
-	private static final Icon loadMultiFileIcon = GuiUtils.getIcon("importMultifile", 24);	
-	private static final Icon addMultiFileIcon = GuiUtils.getIcon("addMultifile", 24);
-	private static final Icon loadFromExcelIcon = GuiUtils.getIcon("excelImport", 24);
-	private static final Icon calcStatsIcon = GuiUtils.getIcon("calcStats", 24);
-	private static final Icon cleanEmptyFeaturesIcon = GuiUtils.getIcon("cleanEmpty", 24);
-	private static final Icon filterIcon = GuiUtils.getIcon("filter", 24);
-	private static final Icon resetFilterIcon = GuiUtils.getIcon("resetFilter", 24);
-	private static final Icon knownIcon = GuiUtils.getIcon("showKnowns", 24);
-	private static final Icon qcIcon = GuiUtils.getIcon("qc", 24);
-	private static final Icon unknownIcon = GuiUtils.getIcon("showUnknowns", 24);
-	private static final Icon inClusterIcon = GuiUtils.getIcon("inCluster", 24);
-	private static final Icon notInClusterIcon = GuiUtils.getIcon("notInCluster", 24);
-	private static final Icon searchLibraryIcon = GuiUtils.getIcon("searchLibrary", 24);
-	private static final Icon searchDatabaseIcon = GuiUtils.getIcon("searchDatabase", 24);
-	private static final Icon showMissingIdentificationsIcon = GuiUtils.getIcon("missingIdentifications", 24);
-	private static final Icon clearIdentificationsIcon = GuiUtils.getIcon("clearIdentifications", 24);
-	private static final Icon imputeDataIcon = GuiUtils.getIcon("impute", 24);
-	private static final Icon bubblePlotIcon = GuiUtils.getIcon("bubble", 24);
-	private static final Icon checkDuplicateNamesIcon = GuiUtils.getIcon("checkDuplicateNames", 24);	
-	private static final Icon exportResultsIcon = GuiUtils.getIcon("export", 24);
-	private static final Icon exportExcelIcon = GuiUtils.getIcon("excel", 24);
-	private static final Icon exportMwTabIcon = GuiUtils.getIcon("mwTabReport", 24);
 
 	private static final File layoutConfigFile = 
 			new File(MRC2ToolBoxCore.configDir + "FeatureStatisticsPanel.layout");
@@ -284,123 +257,12 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 		grid.select(0, 50, 50, 50, dataPlot);
 		control.getContentArea().deploy(grid);
 		add(control.getContentArea(), BorderLayout.CENTER);
-		initActions();
 		loadLayout(layoutConfigFile);
 		populatePanelsMenu();
-		
-		dataImputationSetupDialog = new DataImputationSetupDialog(this);
-		duplicateMergeDialog = new DuplicateMergeDialog(this);
+
 		selectedFeaturesMap = new TreeMap<>();
 		activeMsFeatureSet = null;
 		activeFeatureFilter = FeatureFilter.ALL_FEATURES;
-	}
-
-	@Override
-	protected void initActions() {
-		super.initActions();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.LOAD_DATA_FROM_MULTIFILES_COMMAND.getName(),
-				MainActionCommands.LOAD_DATA_FROM_MULTIFILES_COMMAND.getName(), 
-				loadMultiFileIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.ADD_DATA_FROM_MULTIFILES_COMMAND.getName(),
-				MainActionCommands.ADD_DATA_FROM_MULTIFILES_COMMAND.getName(), 
-				addMultiFileIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.LOAD_DATA_FROM_EXCEL_FILE_COMMAND.getName(),
-				MainActionCommands.LOAD_DATA_FROM_EXCEL_FILE_COMMAND.getName(), 
-				loadFromExcelIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.LOAD_DATA_COMMAND.getName(),
-				MainActionCommands.LOAD_DATA_COMMAND.getName(), 
-				loadPlainDataFileIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.LOAD_LIBRARY_COMMAND.getName(),
-				MainActionCommands.LOAD_LIBRARY_COMMAND.getName(), 
-				loadLibraryIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.CALC_FEATURES_STATS_COMMAND.getName(),
-				MainActionCommands.CALC_FEATURES_STATS_COMMAND.getName(), 
-				calcStatsIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.CLEAN_EMPTY_FEATURES_COMMAND.getName(),
-				MainActionCommands.CLEAN_EMPTY_FEATURES_COMMAND.getName(), 
-				cleanEmptyFeaturesIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.CHECK_FOR_DUPLICATE_NAMES_COMMAND.getName(),
-				MainActionCommands.CHECK_FOR_DUPLICATE_NAMES_COMMAND.getName(), 
-				checkDuplicateNamesIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_KNOWN_FEATURES_COMMAND.getName(),
-				MainActionCommands.SHOW_KNOWN_FEATURES_COMMAND.getName(), 
-				knownIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_UNKNOWN_FEATURES_COMMAND.getName(),
-				MainActionCommands.SHOW_UNKNOWN_FEATURES_COMMAND.getName(), 
-				unknownIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_QC_FEATURES_COMMAND.getName(),
-				MainActionCommands.SHOW_QC_FEATURES_COMMAND.getName(), 
-				qcIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_FEATURE_FILTER_COMMAND.getName(),
-				MainActionCommands.SHOW_FEATURE_FILTER_COMMAND.getName(), 
-				filterIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.RESET_FILTER_CLUSTERS_COMMAND.getName(),
-				MainActionCommands.RESET_FILTER_CLUSTERS_COMMAND.getName(), 
-				resetFilterIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.MS_RT_LIBRARY_SEARCH_SETUP_COMMAND.getName(),
-				MainActionCommands.MS_RT_LIBRARY_SEARCH_SETUP_COMMAND.getName(), 
-				searchLibraryIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.COMPOUND_DATABASE_SEARCH_SETUP_COMMAND.getName(),
-				MainActionCommands.COMPOUND_DATABASE_SEARCH_SETUP_COMMAND.getName(), 
-				searchDatabaseIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_MISSING_IDENTIFICATIONS_COMMAND.getName(),
-				MainActionCommands.SHOW_MISSING_IDENTIFICATIONS_COMMAND.getName(), 
-				showMissingIdentificationsIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.CLEAR_IDENTIFICATIONS_COMMAND.getName(),
-				MainActionCommands.CLEAR_IDENTIFICATIONS_COMMAND.getName(), 
-				clearIdentificationsIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_DATA_EXPLORER_FRAME.getName(),
-				MainActionCommands.SHOW_DATA_EXPLORER_FRAME.getName(), 
-				bubblePlotIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.EXPORT_RESULTS_COMMAND.getName(),
-				MainActionCommands.EXPORT_RESULTS_COMMAND.getName(), 
-				exportResultsIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.EXPORT_RESULTS_TO_EXCEL_COMMAND.getName(),
-				MainActionCommands.EXPORT_RESULTS_TO_EXCEL_COMMAND.getName(), 
-				exportExcelIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.EXPORT_RESULTS_TO_MWTAB_COMMAND.getName(),
-				MainActionCommands.EXPORT_RESULTS_TO_MWTAB_COMMAND.getName(), 
-				exportMwTabIcon, this));
 	}
 
 	@Override
@@ -823,7 +685,7 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 		if (currentExperiment == null)
 			return;
 
-		integratedReportDialog = new IntegratedReportDialog(currentExperiment);
+		IntegratedReportDialog integratedReportDialog = new IntegratedReportDialog(currentExperiment);
 		integratedReportDialog.setLocationRelativeTo(this.getContentPane());
 		integratedReportDialog.setVisible(true);
 	}
@@ -833,7 +695,7 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 		if(currentExperiment == null)
 			return;
 
-		mwTabExportDialog = new MWTabExportDialog();
+		MWTabExportDialog mwTabExportDialog = new MWTabExportDialog();
 		mwTabExportDialog.setLocationRelativeTo(this.getContentPane());
 		mwTabExportDialog.setVisible(true);
 	}
@@ -841,7 +703,7 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 	private void exportAnalysisResults(String command) {
 		
 		if(command.equals(MainActionCommands.EXPORT_RESULTS_COMMAND.getName())) {
-			exportDialog = new DataExportDialog();
+			DataExportDialog exportDialog = new DataExportDialog();
 			exportDialog.setLocationRelativeTo(this.getContentPane());
 			exportDialog.setVisible(true);
 			return;
@@ -866,7 +728,7 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 				return;
 			}
 		}		
-		exportDialog = new DataExportDialog(exportType);
+		DataExportDialog exportDialog = new DataExportDialog(exportType);
 		exportDialog.setLocationRelativeTo(this.getContentPane());
 		exportDialog.setVisible(true);		
 	}
@@ -1048,11 +910,8 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 	private void populateMissingIdDialog(Set<MsFeature> identified, 
 			Collection<CompoundLibrary> libraries) {
 
-		if (missingIdentificationsDialog == null)
-			missingIdentificationsDialog = new MissingIdentificationsDialog();
-
+		missingIdentificationsDialog = new MissingIdentificationsDialog();
 		missingIdentificationsDialog.populateMissingIdsTable(identified, libraries);
-
 		missingIdentificationsDialog.setLocationRelativeTo(this.getContentPane());
 		missingIdentificationsDialog.setVisible(true);
 	}
@@ -1066,7 +925,8 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 				duplicateMergeDialog.getMergeOption());
 		ddt.addTaskListener(this);
 		MRC2ToolBoxCore.getTaskController().addTask(ddt);
-		duplicateMergeDialog.setVisible(false);
+		duplicateMergeDialog.savePreferences();
+		duplicateMergeDialog.dispose();
 	}
 
 	private void showMergeSelectedFeaturesDialog() {
@@ -1083,6 +943,7 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 		if (MessageDialog.showChoiceMsg(yesNoQuestion, 
 				this.getContentPane()) == JOptionPane.YES_OPTION) {
 
+			duplicateMergeDialog = new DuplicateMergeDialog(this);
 			duplicateMergeDialog.setLocationRelativeTo(this.getContentPane());
 			duplicateMergeDialog.setVisible(true);
 		}
@@ -1212,26 +1073,21 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 
 	private void cleanupLibrarySerchResults() {
 		
-		librarySearchCleanupDialog.getMaxPercentMissing();
-		librarySearchCleanupDialog.getMaxDistanceBetweenAdducts();		
-		librarySearchCleanupDialog.getMinPercentOfMinorAdduct();
-		librarySearchCleanupDialog.getMinCorrelationBetweenAdducts();
-		
+		LibrarySearchCleanupParameters params = 
+				librarySearchCleanupDialog.getLibrarySearchCleanupParameters();
+
 		CleanupLibrarySerchResultsTask task = new CleanupLibrarySerchResultsTask(
 				currentExperiment.getActiveFeatureSetForDataPipeline(activeDataPipeline),
 				activeDataPipeline,
-				librarySearchCleanupDialog.getMaxPercentMissing(),
-				librarySearchCleanupDialog.getMaxDistanceBetweenAdducts(),
-				librarySearchCleanupDialog.getMinPercentOfMinorAdduct(),
-				librarySearchCleanupDialog.getMinCorrelationBetweenAdducts());
+				params);
 		task.addTaskListener(this);
 		MRC2ToolBoxCore.getTaskController().addTask(task);
 		librarySearchCleanupDialog.dispose();
 	}
 
 	private void showDataImputationDialog() {
-
-		dataImputationSetupDialog.setLocationRelativeTo(MRC2ToolBoxCore.getMainWindow());
+		dataImputationSetupDialog = new DataImputationSetupDialog(this);
+		dataImputationSetupDialog.setLocationRelativeTo(this.getContentPane());
 		dataImputationSetupDialog.setVisible(true);
 	}
 	
@@ -1264,7 +1120,7 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 		peakQualityImportDialog = 
 				new PeakQualityImportDialog(currentExperiment,activeDataPipeline,this);
 		peakQualityImportDialog.setLocationRelativeTo(this.getContentPane());
-		peakQualityImportDialog.setVisible(true);	
+		peakQualityImportDialog.dispose();
 	}
 	
 	private void addPeakQualityData() {
@@ -1986,10 +1842,11 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 	private void finalizeCleanupLibrarySerchResultsTask(CleanupLibrarySerchResultsTask task) {
 		
 		if(task.getFeatureClusterSet() != null && !task.getFeatureClusterSet().getClusters().isEmpty()) {
-			CorrelationResultsPanel duplicatesPanel =  
-					(CorrelationResultsPanel)MRC2ToolBoxCore.getMainWindow().getPanel(PanelList.CORRELATIONS);
-			duplicatesPanel.loadFeatureClusterSet(task.getFeatureClusterSet());
-			MRC2ToolBoxCore.getMainWindow().showPanel(PanelList.CORRELATIONS);
+			
+			DataIntegratorPanel dataIntegratorPanel = 
+					(DataIntegratorPanel)MRC2ToolBoxCore.getMainWindow().getPanel(PanelList.INTEGRATION);
+			dataIntegratorPanel.loadFeatureClusterSet(task.getFeatureClusterSet());
+			MRC2ToolBoxCore.getMainWindow().showPanel(PanelList.INTEGRATION);
 		}
 	}
 

@@ -30,6 +30,7 @@ import java.util.stream.Collectors;
 import org.apache.commons.lang.StringUtils;
 import org.jdom2.Element;
 
+import edu.umich.med.mrc2.datoolbox.data.enums.FeatureSetProperties;
 import edu.umich.med.mrc2.datoolbox.data.lims.DataPipeline;
 import edu.umich.med.mrc2.datoolbox.project.DataAnalysisProject;
 import edu.umich.med.mrc2.datoolbox.project.store.DataPipelineAlignmentResultsFields;
@@ -38,8 +39,8 @@ import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 public class DataPipelineAlignmentResults extends MsFeatureClusterSet {
 
 	private static final long serialVersionUID = -3271646008576341113L;
-	private DataPipelineAlignmentParametersObject alignmentSettings;
-	private Collection<LibraryMsFeature>unmatchedReferenceFeatures;
+	private final DataPipelineAlignmentParametersObject alignmentSettings;
+	private final Collection<LibraryMsFeature>unmatchedReferenceFeatures;
 
 	public DataPipelineAlignmentResults(
 			DataPipelineAlignmentParametersObject alignmentSettings,
@@ -47,6 +48,7 @@ public class DataPipelineAlignmentResults extends MsFeatureClusterSet {
 			Collection<LibraryMsFeature> unmatchedReferenceFeatures) {
 		super(alignmentSettings.getName(), clusterSet);
 		this.alignmentSettings = alignmentSettings;
+		properties.put(FeatureSetProperties.DATA_PIPELINE_ALIGNMENT_PARAMETERS, alignmentSettings);
 		this.unmatchedReferenceFeatures = unmatchedReferenceFeatures;
 	}
 

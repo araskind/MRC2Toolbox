@@ -59,7 +59,7 @@ public class VendorRawDataFileTableModel extends BasicTableModel {
 		List<Object[]>rowData = new ArrayList<Object[]>();
 		for (File file : sortedFiles) {
 
-			Object[] obj = new Object[] { 
+			Object[] obj = { 
 					file, 
 					file.getAbsolutePath()
 				};

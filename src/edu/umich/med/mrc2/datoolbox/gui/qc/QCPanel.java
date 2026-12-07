@@ -50,14 +50,12 @@ import edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.stats.PCATask;
 
 public class QCPanel extends DockableMRC2ToolboxPanel {
 
-	private DockableDataSetStatsTable dataSetStatsTable;
-	private Dockable2DQCPanel twoDQCpanel;
-	//private Dockable3DChartPanel threeDpanel;
-
 	private static final Icon componentIcon = GuiUtils.getIcon("qc", 16);
-	static final Icon calcStatsIcon = GuiUtils.getIcon("stats", 24);
-	static final Icon pcaIcon = GuiUtils.getIcon("scatterPlot3D", 24);
 	private static final File layoutConfigFile = new File(MRC2ToolBoxCore.configDir + "QCPanel.layout");
+	
+	private final DockableDataSetStatsTable dataSetStatsTable;
+	private final Dockable2DQCPanel twoDQCpanel;
+	//private final Dockable3DChartPanel threeDpanel;
 
 	public QCPanel() {
 
@@ -79,24 +77,8 @@ public class QCPanel extends DockableMRC2ToolboxPanel {
 		grid.select(0, 50, 100, 50, twoDQCpanel);
 		control.getContentArea().deploy(grid);
 		add(control.getContentArea(), BorderLayout.CENTER);
-		initActions();
 		loadLayout(layoutConfigFile);
 		populatePanelsMenu();
-	}
-
-	@Override
-	protected void initActions() {
-		
-		super.initActions();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.CALC_DATASET_STATS_COMMAND.getName(),
-				MainActionCommands.CALC_DATASET_STATS_COMMAND.getName(), 
-				calcStatsIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.CALC_DATASET_PCA_COMMAND.getName(),
-				MainActionCommands.CALC_DATASET_PCA_COMMAND.getName(), 
-				pcaIcon, this));	
 	}
 	
 	@Override

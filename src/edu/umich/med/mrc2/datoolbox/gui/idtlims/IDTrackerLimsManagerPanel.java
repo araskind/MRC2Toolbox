@@ -45,7 +45,6 @@ import javax.swing.tree.DefaultMutableTreeNode;
 
 import org.apache.commons.lang3.StringUtils;
 
-import bibliothek.gui.dock.action.actions.SimpleButtonAction;
 import bibliothek.gui.dock.common.intern.CDockable;
 import edu.umich.med.mrc2.datoolbox.data.lims.DataAcquisitionMethod;
 import edu.umich.med.mrc2.datoolbox.data.lims.DataExtractionMethod;
@@ -101,41 +100,29 @@ import edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.idt.MSMSSearchResultsBatch
 
 public class IDTrackerLimsManagerPanel extends DockableMRC2ToolboxPanel implements ItemListener, TreeSelectionListener {
 
-	/**
-	 *
-	 */
 	private static final long serialVersionUID = -9147078549907652550L;
 	
-	private static final Icon componentIcon = GuiUtils.getIcon("idTrackerDatabase", 16);
-	private static final Icon refreshDataIcon = GuiUtils.getIcon("refreshDbData", 24);
-	private static final Icon newCdpIdProjectIcon = GuiUtils.getIcon("newIdProject", 24);
-	private static final Icon newCdpIdExperimentIcon = GuiUtils.getIcon("newIdExperiment", 24);
-	private static final Icon loadMultiFileIcon = GuiUtils.getIcon("importMultifile", 24);
-	private static final Icon loadAvgMS1DataFileIcon = GuiUtils.getIcon("importTextfile", 24);
-	private static final Icon importBinnerDataIcon = GuiUtils.getIcon("importBins", 24);
-	private static final Icon scanCefIcon = GuiUtils.getIcon("scanCef", 24);
-	private static final Icon wizardIcon = GuiUtils.getIcon("wizard", 24);
-	
+	private static final Icon componentIcon = GuiUtils.getIcon("idTrackerDatabase", 16);	
 	private static final File layoutConfigFile = new File(MRC2ToolBoxCore.configDir + "IDTrackerLimsManager.layout");
 
-	private DockableIdProjectTree projectTreePanel;
-	private DockableIDTrackerExperimentDesignEditorPanel designEditor;
-	private DockableStockSampleManagerPanel stockSampleManagerPanel;
-	private DockableInstrumentManagerPanel instrumentManagerPanel;
-	private DockableAcquisitionMethodManagerPanel acquisitionMethodManagerPanel;	
-	private DockableVendorManagerPanel vendorManagerPanel;
-	private DockableSoftwareManagerPanel softwareManagerPanel;
-	private DockableMobilePhaseManagerPanel mobilePhaseManagerPanel;
-	private DockableChromatographicColumnManagerPanel cromatographicColumnManagerPanel;
-	private DockableDataExtractionMethodManagerPanel dataExtractionMethodManagerPanel;
-	private DockableSOPProtocolsManagerPanel protocolManagerPanel;
-	private DockableSamplePrepManagerPanel samplePrepManagerPanel;
-	private DockableWorklistManagerPanel instrumentSequenceManagerPanel;
-	private DockableIDTrackerResultsOverviewPanel resultsOverviewPanel;
+	private final DockableIdProjectTree projectTreePanel;
+	private final DockableIDTrackerExperimentDesignEditorPanel designEditor;
+	private final DockableStockSampleManagerPanel stockSampleManagerPanel;
+	private final DockableInstrumentManagerPanel instrumentManagerPanel;
+	private final DockableAcquisitionMethodManagerPanel acquisitionMethodManagerPanel;	
+	private final DockableVendorManagerPanel vendorManagerPanel;
+	private final DockableSoftwareManagerPanel softwareManagerPanel;
+	private final DockableMobilePhaseManagerPanel mobilePhaseManagerPanel;
+	private final DockableChromatographicColumnManagerPanel cromatographicColumnManagerPanel;
+	private final DockableDataExtractionMethodManagerPanel dataExtractionMethodManagerPanel;
+	private final DockableSOPProtocolsManagerPanel protocolManagerPanel;
+	private final DockableSamplePrepManagerPanel samplePrepManagerPanel;
+	private final DockableWorklistManagerPanel instrumentSequenceManagerPanel;
+	private final DockableIDTrackerResultsOverviewPanel resultsOverviewPanel;
+	
 	private IDTrackerProjectDialog projectDialog;
 	private IDTrackerExperimentDialog experimentDialog;
 	private IDTrackerMultiFileMSMSDataImportDialog multiFileDataImportDialog;
-	private IndeterminateProgressDialog idp;
 	private IDtrackerAverageMsOneImportDialog idtrackerAverageMsOneImportDialog;
 
 	private CefMsMsPrescanSetupDialog cefMsMsPrescanSetupDialog;
@@ -182,66 +169,9 @@ public class IDTrackerLimsManagerPanel extends DockableMRC2ToolboxPanel implemen
 		control.getContentArea().deploy(grid);
 		add(control.getContentArea(), BorderLayout.CENTER);
 
-		control.getController().setFocusedDockable(designEditor.intern(), true);
-		initActions();
+		control.getController().setFocusedDockable(designEditor.intern(), true);;
 		loadLayout(layoutConfigFile);
 		populatePanelsMenu();
-	}
-	
-	@Override
-	protected void initActions() {
-
-		super.initActions();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.REFRESH_LIMS_DATA_COMMAND.getName(),
-				MainActionCommands.REFRESH_LIMS_DATA_COMMAND.getName(), 
-				refreshDataIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.NEW_IDTRACKER_PROJECT_DIALOG_COMMAND.getName(),
-				MainActionCommands.NEW_IDTRACKER_PROJECT_DIALOG_COMMAND.getName(), 
-				newCdpIdProjectIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.NEW_IDTRACKER_EXPERIMENT_DIALOG_COMMAND.getName(),
-				MainActionCommands.NEW_IDTRACKER_EXPERIMENT_DIALOG_COMMAND.getName(), 
-				newCdpIdExperimentIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_DATA_UPLOAD_WIZARD_COMMAND.getName(),
-				MainActionCommands.SHOW_DATA_UPLOAD_WIZARD_COMMAND.getName(), 
-				wizardIcon, this));
-		
-		menuActions.addSeparator();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.CEF_MSMS_SCAN_SETUP_COMMAND.getName(),
-				MainActionCommands.CEF_MSMS_SCAN_SETUP_COMMAND.getName(), 
-				scanCefIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.LOAD_MSMS_DATA_FROM_MULTIFILES_COMMAND.getName(),
-				MainActionCommands.LOAD_MSMS_DATA_FROM_MULTIFILES_COMMAND.getName(), 
-				loadMultiFileIcon, this));
-		
-		SimpleButtonAction avgMS1action = GuiUtils.setupButtonAction(
-				MainActionCommands.LOAD_AVG_MS1_DATA_FROM_FILE_COMMAND.getName(),
-				MainActionCommands.LOAD_AVG_MS1_DATA_FROM_FILE_COMMAND.getName(), 
-				loadAvgMS1DataFileIcon, this);
-		avgMS1action.setEnabled(false);
-		menuActions.add(avgMS1action);
-		
-		menuActions.addSeparator();
-		
-		SimpleButtonAction importBinnerDataAction = GuiUtils.setupButtonAction(
-				MainActionCommands.SHOW_BINNER_REPORT_IMPORT_DIALOG.getName(),
-				MainActionCommands.SHOW_BINNER_REPORT_IMPORT_DIALOG.getName(), 
-				importBinnerDataIcon, this);
-		importBinnerDataAction.setEnabled(false);
-		menuActions.add(importBinnerDataAction);
 	}
 
 	@Override
@@ -535,7 +465,7 @@ public class IDTrackerLimsManagerPanel extends DockableMRC2ToolboxPanel implemen
 
 			DeleteTrackerProjectTask task = 
 					new DeleteTrackerProjectTask(project);
-			idp = new IndeterminateProgressDialog(
+			IndeterminateProgressDialog idp = new IndeterminateProgressDialog(
 					"Deleting data for project "+ project.getName() + 
 					" ...", this.getContentPane(), task);
 			idp.setLocationRelativeTo(this.getContentPane());
@@ -557,7 +487,7 @@ public class IDTrackerLimsManagerPanel extends DockableMRC2ToolboxPanel implemen
 
 			DeleteTrackerExperimentTask task = 
 					new DeleteTrackerExperimentTask(experiment);
-			idp = new IndeterminateProgressDialog(
+			IndeterminateProgressDialog idp = new IndeterminateProgressDialog(
 					"Deleting data for experiment "+ experiment.getName() + 
 					" ...", this.getContentPane(), task);
 			idp.setLocationRelativeTo(this.getContentPane());

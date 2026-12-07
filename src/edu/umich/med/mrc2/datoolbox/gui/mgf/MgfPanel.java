@@ -64,17 +64,14 @@ import edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.io.MgfImportTask;
 
 public class MgfPanel extends DockableMRC2ToolboxPanel implements TreeSelectionListener {
 
-	private DockableMsMsTree msMsTree;
-	private DockableSpectumPlot msPlot;
-	private DockableMsMsTable msMsTable;
-	private DockableMsMsClusterTable msMsClusterTable;
-	private File baseDirectory;
-
 	private static final Icon componentIcon = GuiUtils.getIcon("filterMsMs", 16);
-	private static final Icon importMgfIcon = GuiUtils.getIcon("loadMgf", 24);
-	private static final Icon exportMsMsIcon = GuiUtils.getIcon("exportMsMs", 24);
-
 	private static final File layoutConfigFile = new File(MRC2ToolBoxCore.configDir + "MgfPanel.layout");
+	
+	private final DockableMsMsTree msMsTree;
+	private final DockableSpectumPlot msPlot;
+	private final DockableMsMsTable msMsTable;
+	private final DockableMsMsClusterTable msMsClusterTable;
+	private File baseDirectory;
 
 	public MgfPanel() {
 
@@ -99,26 +96,10 @@ public class MgfPanel extends DockableMRC2ToolboxPanel implements TreeSelectionL
 
 		control.getContentArea().deploy(grid);
 		add(control.getContentArea(), BorderLayout.CENTER);
-		initActions();
 		loadLayout(layoutConfigFile);
 		populatePanelsMenu();
 		
 		baseDirectory = new File(MRC2ToolBoxConfiguration.getDefaultExperimentsDirectory());
-	}
-
-	@Override
-	protected void initActions() {
-		
-		super.initActions();
-		
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.IMPORT_MGF_COMMAND.getName(),
-				MainActionCommands.IMPORT_MGF_COMMAND.getName(), 
-				importMgfIcon, this));
-		menuActions.add(GuiUtils.setupButtonAction(
-				MainActionCommands.EXPORT_MSMS_COMMAND.getName(),
-				MainActionCommands.EXPORT_MSMS_COMMAND.getName(), 
-				exportMsMsIcon, this));		
 	}
 	
 	@Override

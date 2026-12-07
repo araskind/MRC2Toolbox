@@ -59,7 +59,7 @@ public class MSMSFeatureExtractionParametersTableModel extends BasicTableModel {
 			if(parSet.getPolarity() != null)
 				polarityName = parSet.getPolarity().name();
 			
-			Object[] obj = new Object[] { 
+			Object[] obj = { 
 					parSet.getId(), 
 					parSet,
 					polarityName,
