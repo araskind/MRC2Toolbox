@@ -1042,58 +1042,34 @@ public class JWordProcessor extends JPanel {
 		return StyleConstants.ALIGN_JUSTIFIED;
 	}
 
-	/**
-	 * @return the textArea
-	 */
 	public JTextPane getTextArea() {
 		return textArea;
 	}
 
-	/**
-	 * @return the w_doc
-	 */
 	public Document getStyledDocument() {
 		return w_doc;
 	}
 
-	/**
-	 * @return the w_kit
-	 */
 	public AdvancedRTFEditorKit getRTFEditorKit() {
 		return w_kit;
 	}
 
-	/**
-	 * @return the f_toolBar
-	 */
 	public JToolBar getF_toolBar() {
 		return f_toolBar;
 	}
 
-	/**
-	 * @return the menubar
-	 */
 	public JMenuBar getMenubar() {
 		return menubar;
 	}
 
-	/**
-	 * @return the w_fontDialog
-	 */
 	public FontDialog getW_fontDialog() {
 		return w_fontDialog;
 	}
 
-	/**
-	 * @return the m_paragraphDialog
-	 */
 	public ParagraphDialog getM_paragraphDialog() {
 		return m_paragraphDialog;
 	}
 
-	/**
-	 * @return the w_findDialog
-	 */
 	public FindDialog getW_findDialog() {
 		return w_findDialog;
 	}

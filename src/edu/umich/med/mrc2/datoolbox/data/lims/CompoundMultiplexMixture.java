@@ -30,22 +30,19 @@ public class CompoundMultiplexMixture implements Comparable<CompoundMultiplexMix
 	private String name;
 	private MobilePhase solvent;
 	private double aliquoteVolume;
-	private Set<CompoundMultiplexMixtureComponent>mixComponents;
-	
-	public CompoundMultiplexMixture(String id, String name, MobilePhase solvent, double aliquoteVolume) {
-		super();
-		this.id = id;
-		this.name = name;
-		this.solvent = solvent;
-		this.aliquoteVolume = aliquoteVolume;
-		mixComponents = new HashSet<CompoundMultiplexMixtureComponent>();
-	}
+	private final Set<CompoundMultiplexMixtureComponent>mixComponents;
 
 	public CompoundMultiplexMixture(String name, MobilePhase solvent) {
 		super();
 		this.name = name;
 		this.solvent = solvent;
 		mixComponents = new HashSet<CompoundMultiplexMixtureComponent>();
+	}
+	
+	public CompoundMultiplexMixture(String id, String name, MobilePhase solvent, double aliquoteVolume) {
+		this(name, solvent);
+		this.id = id;
+		this.aliquoteVolume = aliquoteVolume;
 	}
 
 	@Override

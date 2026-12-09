@@ -44,7 +44,7 @@ public class MobilePhase implements Serializable, Comparable<MobilePhase>, XmlSt
 	private static final long serialVersionUID = -9155091023958759740L;
 	private String id;
 	private String name;
-	private Set<String>synonyms;
+	private final Set<String>synonyms;
 	private double startingPercentage;
 	
 	public MobilePhase(String id, String name) {
@@ -62,30 +62,18 @@ public class MobilePhase implements Serializable, Comparable<MobilePhase>, XmlSt
 		this(null, name);
 	}
 
-	/**
-	 * @return the id
-	 */
 	public String getId() {
 		return id;
 	}
 
-	/**
-	 * @return the name
-	 */
 	public String getName() {
 		return name;
 	}
 
-	/**
-	 * @param name the name to set
-	 */
 	public void setName(String name) {
 		this.name = name;
 	}
 
-	/**
-	 * @param id the id to set
-	 */
 	public void setId(String id) {
 		this.id = id;
 	}

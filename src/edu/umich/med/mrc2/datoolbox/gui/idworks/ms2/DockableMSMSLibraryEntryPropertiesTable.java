@@ -52,9 +52,6 @@ public class DockableMSMSLibraryEntryPropertiesTable extends DefaultSingleCDocka
 		add(new JScrollPane(propertiesTable));		
 	}
 
-	/**
-	 * @return the libraryFeatureTable
-	 */
 	public PropertiesTable getTable() {
 		return propertiesTable;
 	}

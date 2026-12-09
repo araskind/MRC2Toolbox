@@ -38,16 +38,10 @@ public class LIMSSampleType implements Serializable, Comparable<LIMSSampleType>{
 		this.name = sampleTypeName;
 	}
 
-	/**
-	 * @return the sampleTypeId
-	 */
 	public String getId() {
 		return id;
 	}
 
-	/**
-	 * @return the sampleTypeName
-	 */
 	public String getName() {
 		return name;
 	}
@@ -57,16 +51,10 @@ public class LIMSSampleType implements Serializable, Comparable<LIMSSampleType>{
 		return name;
 	}
 
-	/**
-	 * @param sampleTypeId the sampleTypeId to set
-	 */
 	public void setId(String sampleTypeId) {
 		this.id = sampleTypeId;
 	}
 
-	/**
-	 * @param sampleTypeName the sampleTypeName to set
-	 */
 	public void setName(String sampleTypeName) {
 		this.name = sampleTypeName;
 	}

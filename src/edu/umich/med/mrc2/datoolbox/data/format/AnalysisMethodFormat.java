@@ -34,7 +34,7 @@ public class AnalysisMethodFormat extends Format {
 	 *
 	 */
 	private static final long serialVersionUID = -1444711571718369398L;
-	private SortProperty field;
+	private final SortProperty field;
 	private AnalysisMethod assay;
 
 	public AnalysisMethodFormat(SortProperty field) {
@@ -44,9 +44,10 @@ public class AnalysisMethodFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof AnalysisMethod) {
+		assay = null;
+		if(obj instanceof AnalysisMethod am) {
 
-			assay = (AnalysisMethod)obj;
+			assay = am;
 			if(field.equals(SortProperty.Name))
 				return toAppendTo.append(assay.getName());
 

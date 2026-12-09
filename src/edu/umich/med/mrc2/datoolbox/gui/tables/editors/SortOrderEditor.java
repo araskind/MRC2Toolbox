@@ -43,9 +43,6 @@ public class SortOrderEditor  extends DefaultCellEditor {
 	private static final Icon ascIcon = GuiUtils.getIcon("sortAsc", 16);
 	private static final Icon descIcon = GuiUtils.getIcon("sortDesc", 16);
 
-	/**
-	 * @param comboBox
-	 */
 	public SortOrderEditor() {
 
 		super(new JComboBox<>());

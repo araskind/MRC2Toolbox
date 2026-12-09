@@ -236,9 +236,6 @@ public class AcquisitionMethodExtendedEditorDialog extends JDialog implements Pe
 		return layoutConfigFile;
 	}
 
-	/**
-	 * @return the dataPanel
-	 */
 	public DockableAcquisitionMethodDataPanel getDataPanel() {
 		return dataPanel;
 	}

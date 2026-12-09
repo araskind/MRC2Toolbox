@@ -29,7 +29,6 @@ import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.Collection;
-import java.util.stream.Collectors;
 
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
@@ -83,7 +82,7 @@ public class SoftwareSelectorDialog extends JDialog {
 		if(softwareType != null) {
 			softwareList = softwareList.stream().
 				filter(s -> s.getSoftwareType().equals(softwareType)).
-				sorted().collect(Collectors.toList());
+				sorted().toList();
 		}
 		softwareTable.setTableModelFromSoftwareList(softwareList);
 		softwareTable.addMouseListener(

@@ -58,12 +58,30 @@ public class MSMSClusterDataSet implements IMSMSClusterDataSet {
 	private Date dateCreated;
 	private Date lastModified;
 	private MSMSClusteringParameterSet parameters;
-	private Set<IMsFeatureInfoBundleCluster>clusters;
-	private Set<String>clusterIds;
+	private final Set<IMsFeatureInfoBundleCluster>clusters;
+	private final Set<String>clusterIds;
 	private FeatureLookupList featureLookupDataSet;
 	private BinnerAnnotationLookupDataSet binnerAnnotationDataSet;
 	
 	//	TODO specify data set type in constructor
+
+	public MSMSClusterDataSet(
+			String name, 
+			String description, 
+			LIMSUser createdBy, 
+			Date dateCreated,
+			Date lastModified) {
+		super();
+		this.id = DataPrefix.MSMS_CLUSTER_DATA_SET.getName() + 
+				UUID.randomUUID().toString().substring(0, 12);
+		this.name = name;
+		this.description = description;
+		this.createdBy = createdBy;
+		this.dateCreated = dateCreated;
+		this.lastModified = lastModified;
+		clusters = new HashSet<>();
+		clusterIds = new TreeSet<>();
+	}
 	
 	public MSMSClusterDataSet(
 			String name, 
@@ -85,24 +103,6 @@ public class MSMSClusterDataSet implements IMSMSClusterDataSet {
 			Date lastModified) {
 		this(name, description, createdBy, dateCreated, lastModified);
 		this.id = id;
-	}
-
-	public MSMSClusterDataSet(
-			String name, 
-			String description, 
-			LIMSUser createdBy, 
-			Date dateCreated,
-			Date lastModified) {
-		super();
-		this.id = DataPrefix.MSMS_CLUSTER_DATA_SET.getName() + 
-				UUID.randomUUID().toString().substring(0, 12);
-		this.name = name;
-		this.description = description;
-		this.createdBy = createdBy;
-		this.dateCreated = dateCreated;
-		this.lastModified = lastModified;
-		clusters = new HashSet<>();
-		clusterIds = new TreeSet<>();
 	}
 	
 	public Set<IMsFeatureInfoBundleCluster> getClusters() {
@@ -370,8 +370,8 @@ public class MSMSClusterDataSet implements IMSMSClusterDataSet {
 	public Collection<MSFeatureInfoBundle> getAllFeatures(){ 
 	
 		return clusters.stream().
-				flatMap(c -> c.getComponents().stream()).distinct().
-				collect(Collectors.toList());
+				flatMap(c -> c.getComponents().stream()).
+				distinct().toList();
 	}
 
 	@Override

@@ -53,44 +53,26 @@ public class DataExtractionMethod extends AnalysisMethod implements Serializable
 		this.createdOn = createdOn;
 	}
 
-	/**
-	 * @return the methodDescription
-	 */
 	public String getDescription() {
 		return description;
 	}
 
-	/**
-	 * @return the createdBy
-	 */
 	public LIMSUser getCreatedBy() {
 		return createdBy;
 	}
 
-	/**
-	 * @return the createdOn
-	 */
 	public Date getCreatedOn() {
 		return createdOn;
 	}
 
-	/**
-	 * @param methodDescription the methodDescription to set
-	 */
 	public void setDescription(String methodDescription) {
 		this.description = methodDescription;
 	}
 
-	/**
-	 * @param createdBy the createdBy to set
-	 */
 	public void setCreatedBy(LIMSUser createdBy) {
 		this.createdBy = createdBy;
 	}
 
-	/**
-	 * @param createdOn the createdOn to set
-	 */
 	public void setCreatedOn(Date createdOn) {
 		this.createdOn = createdOn;
 	}

@@ -46,8 +46,8 @@ import edu.umich.med.mrc2.datoolbox.utils.Range;
 public class BinnerAnnotationCluster {
 	
 	private String id;
-	private int molIonNumber;
-	private Set<BinnerAnnotation>annotations;
+	private final int molIonNumber;
+	private final Set<BinnerAnnotation>annotations;
 	private BinnerAnnotation primaryFeatureAnnotation;
 		
 	public BinnerAnnotationCluster(String id, int molIonNumber) {
@@ -58,12 +58,9 @@ public class BinnerAnnotationCluster {
 	}
 
 	public BinnerAnnotationCluster(BinnerAnnotation firstAnnotation) {
-		super();
-		this.id = DataPrefix.BINNER_ANNOTATIONS_CLUSTER.getName() + 
-				UUID.randomUUID().toString().substring(0, 7);
-		annotations = new TreeSet<BinnerAnnotation>();
+		this(DataPrefix.BINNER_ANNOTATIONS_CLUSTER.getName() + UUID.randomUUID().toString().substring(0, 7), 
+				firstAnnotation.getMolIonNumber());
 		annotations.add(firstAnnotation);
-		molIonNumber = firstAnnotation.getMolIonNumber();
 		if(firstAnnotation.isPrimary())
 			primaryFeatureAnnotation = firstAnnotation;
 	}

@@ -109,51 +109,30 @@ return;
 				componentNumber);
 	}
 
-	/**
-	 * @return the aciveAssay
-	 */
 	public DataPipeline getAciveDataPipeline() {
 		return aciveDataPipeline;
 	}
 
-	/**
-	 * @return the activeDesign
-	 */
 	public ExperimentDesignSubset getActiveDesign() {
 		return activeDesign;
 	}
 
-	/**
-	 * @return the activeFeatures
-	 */
 	public MsFeatureSet getActiveFeatures() {
 		return activeFeatures;
 	}
 
-	/**
-	 * @return the componentNumber
-	 */
 	public int getComponentNumber() {
 		return componentNumber;
 	}
 
-	/**
-	 * @return the projection
-	 */
 	public Matrix getProjection() {
 		return projection;
 	}
 
-	/**
-	 * @return the dataSubset
-	 */
 	public Matrix getDataSubset() {
 		return dataSubset;
 	}
 
-	/**
-	 * @return the importanceMatrix
-	 */
 	public Matrix getImportanceMatrix() {
 		return importanceMatrix;
 	}

@@ -41,10 +41,6 @@ public class ReportDataTypeEditor  extends DefaultCellEditor {
 	private static final long serialVersionUID = 2021614643128963942L;
 	private JComboBox<ReportDataType> comboBox = new JComboBox<ReportDataType>();
 
-
-	/**
-	 * @param comboBox
-	 */
 	public ReportDataTypeEditor() {
 
 		super(new JComboBox<>());

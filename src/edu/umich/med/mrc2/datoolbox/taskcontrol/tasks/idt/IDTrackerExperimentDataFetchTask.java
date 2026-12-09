@@ -263,18 +263,10 @@ public class IDTrackerExperimentDataFetchTask extends IDTMSMSFeatureSearchTask {
 		return new IDTrackerExperimentDataFetchTask(idTrackerExperiment);
 	}
 
-
-	/**
-	 * @return the featureSetataExtractionMethodMap
-	 */
 	public Map<DataExtractionMethod, Collection<MsFeature>> getFeatureSetataExtractionMethodMap() {
 		return featureSetataExtractionMethodMap;
 	}
 
-
-	/**
-	 * @return the idTrackerExperiment
-	 */
 	public LIMSExperiment getIdTrackerExperiment() {
 		return idTrackerExperiment;
 	}

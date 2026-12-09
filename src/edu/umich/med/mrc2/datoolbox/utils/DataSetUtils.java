@@ -100,7 +100,7 @@ public class DataSetUtils {
 			
 			featureCoordinates = 
 					features.stream().map(f -> sourceMatrix.getColumnForLabel(f)).
-					sorted().collect(Collectors.toList());
+					sorted().toList();
 			newFeatureMatrix = featureMatrix.selectColumns(Ret.NEW, featureCoordinates);
 		}
 		if(dataFiles != null) {
@@ -145,7 +145,7 @@ public class DataSetUtils {
 
 		Matrix featureMatrix = source.getMetaDataDimensionMatrix(0);
 		Collection<Long>features = activeFeatures.stream().
-				map(f -> source.getColumnForLabel(f)).sorted().collect(Collectors.toList());
+				map(f -> source.getColumnForLabel(f)).sorted().toList();
 		Matrix newFeatureMatrix = featureMatrix.selectColumns(Ret.NEW, features);
 
 		Matrix subset = source.selectColumns(Ret.NEW, features);

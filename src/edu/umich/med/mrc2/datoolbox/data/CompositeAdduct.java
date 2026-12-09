@@ -24,7 +24,8 @@ package edu.umich.med.mrc2.datoolbox.data;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Objects;
@@ -47,12 +48,13 @@ public class CompositeAdduct implements Adduct, Serializable {
 	 */
 	private static final long serialVersionUID = 1236657935347735006L;
 	private String id;
-	private SimpleAdduct chargeCarrier;
-	private Collection<SimpleAdduct>neutralLosses;
-	private Collection<SimpleAdduct>neutralAdducts;
+	private final SimpleAdduct chargeCarrier;
+	private final List<SimpleAdduct>neutralLosses;
+	private final List<SimpleAdduct>neutralAdducts;
+	private final Map<AdductNotationType,String>notations;
 	private String description;
 	private double massCorrection;
-	private Map<AdductNotationType,String>notations;
+	
 	
 	public CompositeAdduct(String id, SimpleAdduct chargeCarrier, String description) {
 		super();
@@ -93,28 +95,28 @@ public class CompositeAdduct implements Adduct, Serializable {
 
 	public void addNeutralLoss(SimpleAdduct loss) {
 		neutralLosses.add(loss);
-		Collections.sort((ArrayList<SimpleAdduct>)neutralLosses);
+		neutralLosses.sort(Comparator.naturalOrder());
 		massCorrection = 
 				MsUtils.calculateMassCorrectionFromAddedRemovedGroups(this);
 	}
 	
 	public void removeNeutralLoss(SimpleAdduct loss) {
 		neutralLosses.remove(loss);
-		Collections.sort((ArrayList<SimpleAdduct>)neutralLosses);
+		neutralLosses.sort(Comparator.naturalOrder());
 		massCorrection = 
 				MsUtils.calculateMassCorrectionFromAddedRemovedGroups(this);
 	}
 	
 	public void addNeutralAdduct(SimpleAdduct neutralAdduct) {
 		neutralAdducts.add(neutralAdduct);
-		Collections.sort((ArrayList<SimpleAdduct>)neutralAdducts);
+		neutralAdducts.sort(Comparator.naturalOrder());
 		massCorrection = 
 				MsUtils.calculateMassCorrectionFromAddedRemovedGroups(this);
 	}
 	
 	public void removeNeutralAdduct(SimpleAdduct neutralAdduct) {
 		neutralAdducts.remove(neutralAdduct);
-		Collections.sort((ArrayList<SimpleAdduct>)neutralAdducts);
+		neutralAdducts.sort(Comparator.naturalOrder());
 		massCorrection = 
 				MsUtils.calculateMassCorrectionFromAddedRemovedGroups(this);
 	}

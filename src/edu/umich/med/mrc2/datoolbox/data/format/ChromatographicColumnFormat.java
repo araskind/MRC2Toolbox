@@ -34,7 +34,7 @@ public class ChromatographicColumnFormat extends Format {
 	 *
 	 */
 	private static final long serialVersionUID = -1444711571718369398L;
-	private SortProperty field;
+	private final SortProperty field;
 	private LIMSChromatographicColumn column;
 
 	public ChromatographicColumnFormat(SortProperty field) {
@@ -44,9 +44,10 @@ public class ChromatographicColumnFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof LIMSChromatographicColumn) {
+		column = null;
+		if(obj instanceof LIMSChromatographicColumn cc) {
 
-			column = (LIMSChromatographicColumn)obj;
+			column = cc;
 			if(field.equals(SortProperty.Name))
 				return toAppendTo.append(column.getColumnName());
 

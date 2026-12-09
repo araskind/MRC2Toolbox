@@ -25,7 +25,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.TreeSet;
-import java.util.stream.Collectors;
 
 import edu.umich.med.mrc2.datoolbox.data.DataFile;
 import edu.umich.med.mrc2.datoolbox.data.lims.DataAcquisitionMethod;
@@ -60,7 +59,7 @@ public class DataFileToAcquisitionMethodTableModel extends BasicTableModel {
 		List<Object[]>rowData = new ArrayList<Object[]>();
 		List<DataFile> sortedFiles = 
 				files.stream().distinct().
-				sorted().collect(Collectors.toList());
+				sorted().toList();
 		for (DataFile file : sortedFiles) {
 
 			Object[] obj = { 

@@ -115,9 +115,6 @@ public class MassDifferenceExtractionTask extends AbstractTask {
 		return new MassDifferenceExtractionTask(clusters, massDiffRange, binningWindow, minFrequency, maxClusterSize);
 	}
 
-	/**
-	 * @return the massDifferenceBins
-	 */
 	public Collection<DoubleValueBin> getMassDifferenceBins() {
 		return massDifferenceBins;
 	}

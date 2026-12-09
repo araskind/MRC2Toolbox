@@ -14,7 +14,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.TreeMap;
-import java.util.stream.Collectors;
 
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartPanel;
@@ -367,7 +366,7 @@ public class PeakIntegrationPlotPanel extends MasterPlotPanel {
 //		chart.setNotify(false);
 		edu.umich.med.mrc2.datoolbox.utils.Range featureRtRange = null;
 		List<MsFeature> toUpdate = reintegratedChromatograms.stream().
-				map(c -> c.getParentFeature()).collect(Collectors.toList());
+				map(c -> c.getParentFeature()).toList();
 		
 		for(MsFeature f : fList) {
 			

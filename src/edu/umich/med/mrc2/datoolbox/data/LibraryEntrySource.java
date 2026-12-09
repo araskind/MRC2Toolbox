@@ -44,30 +44,18 @@ public class LibraryEntrySource implements Serializable {
 		this.adduct = adduct;
 	}
 
-	/**
-	 * @return the bulkId
-	 */
 	public String getBulkId() {
 		return bulkId;
 	}
 
-	/**
-	 * @return the rt
-	 */
 	public double getRt() {
 		return rt;
 	}
 
-	/**
-	 * @return the polarity
-	 */
 	public Polarity getPolarity() {
 		return polarity;
 	}
 
-	/**
-	 * @return the adduct
-	 */
 	public Adduct getAdduct() {
 		return adduct;
 	}

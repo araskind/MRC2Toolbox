@@ -66,9 +66,6 @@ return;
 		}
 	}
 
-	/**
-	 * @return the design
-	 */
 	public ExperimentDesign getDesign() {
 		return design;
 	}

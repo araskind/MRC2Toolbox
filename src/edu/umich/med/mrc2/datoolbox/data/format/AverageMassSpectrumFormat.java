@@ -34,7 +34,7 @@ public class AverageMassSpectrumFormat extends Format {
 	 * 
 	 */
 	private static final long serialVersionUID = -6242120878395269839L;
-	private SortProperty field;
+	private final SortProperty field;
 	private AverageMassSpectrum spectrum;
 
 	public AverageMassSpectrumFormat(SortProperty field) {
@@ -47,6 +47,7 @@ public class AverageMassSpectrumFormat extends Format {
 		if(obj == null)
 			return toAppendTo;
 		
+		spectrum = null;
 		if(AverageMassSpectrum.class.isAssignableFrom(obj.getClass())) {
 
 			spectrum = (AverageMassSpectrum)obj;

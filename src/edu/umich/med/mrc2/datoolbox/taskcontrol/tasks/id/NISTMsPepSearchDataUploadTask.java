@@ -37,7 +37,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
-import java.util.stream.Collectors;
 
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang.StringUtils;
@@ -290,7 +289,7 @@ return;
 		taskDescription = "Getting feature MSMS data ...";
 		List<String> uniqueMSMSFeatureIds = pooList.stream().
 				map(p -> p.getMsmsFeatureId()).distinct().
-				sorted().collect(Collectors.toList());
+				sorted().toList();
 		total = uniqueMSMSFeatureIds.size();
 		processed = 0;	
 		spectraMap = new HashMap<String,Collection<MsPoint>>();
@@ -321,7 +320,7 @@ return;
 		taskDescription = "Populating MSMS library data cache ...";
 		List<String> uniqueMSMSLibraryIds = pooList.stream().
 				map(p -> p.getMrc2libid()).distinct().
-				sorted().collect(Collectors.toList());
+				sorted().toList();
 		total = uniqueMSMSLibraryIds.size();
 		processed = 0;	
 		OfflineExperimentLoadCache.reset();

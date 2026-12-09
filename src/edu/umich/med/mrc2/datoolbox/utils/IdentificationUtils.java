@@ -115,11 +115,11 @@ public class IdentificationUtils {
 		
 		if(decoyExportHandling.equals(DecoyExportHandling.NORMAL_ONLY))
 			toScore = toScore.stream().
-				filter(id -> !isDecoyHit(id)).collect(Collectors.toList());
+				filter(id -> !isDecoyHit(id)).toList();
 		
 		if(decoyExportHandling.equals(DecoyExportHandling.DECOY_ONLY))
 			toScore = toScore.stream().
-				filter(id -> isDecoyHit(id)).collect(Collectors.toList());
+				filter(id -> isDecoyHit(id)).toList();
 		
 		if(toScore.isEmpty())
 			return null;

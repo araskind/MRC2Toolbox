@@ -197,7 +197,7 @@ public class PlotDataSetUtils {
 			for(Set<ExperimentDesignLevel>levelSet : seriesSet) {
 
 				List<String> labList = levelSet.stream().
-						map(l -> l.getName()).collect(Collectors.toList());
+						map(l -> l.getName()).toList();
 				String seriesLabel = StringUtils.join(labList, "\n");
 				dataFileMapInterm.put(seriesLabel, new TreeSet<>());
 

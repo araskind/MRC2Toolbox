@@ -37,7 +37,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.TreeSet;
-import java.util.stream.Collectors;
 
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartPanel;
@@ -350,23 +349,14 @@ public class LCMSPlotPanel extends MasterPlotPanel {
 		return rtRange;
 	}
 
-	/**
-	 * @return the marker
-	 */
 	public Marker getMarker() {
 		return marker;
 	}
 
-	/**
-	 * @return the markerEnd
-	 */
 	public Double getMarkerEnd() {
 		return domainMarker.getEndValue();
 	}
 
-	/**
-	 * @return the markerStart
-	 */
 	public Double getMarkerStart() {
 		return domainMarker.getStartValue();
 	}
@@ -1012,7 +1002,7 @@ public class LCMSPlotPanel extends MasterPlotPanel {
 		for(DataFile f : files) {
 			
 			Collection<ExtractedChromatogram> chroms = 
-					chromatograms.stream().filter(c -> c.getDataFile().equals(f)).collect(Collectors.toList());
+					chromatograms.stream().filter(c -> c.getDataFile().equals(f)).toList();
 			if(!chroms.isEmpty()) {
 				
 				for(ExtractedChromatogram c : chroms) {

@@ -35,7 +35,7 @@ public class MzFrequencyObjectFormat extends Format {
 	 *
 	 */
 	private static final long serialVersionUID = -1444711571718369398L;
-	private SortProperty field;
+	private final SortProperty field;
 	private MzFrequencyObject mzfo;
 
 	public MzFrequencyObjectFormat(SortProperty field) {
@@ -45,9 +45,10 @@ public class MzFrequencyObjectFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof MzFrequencyObject) {
+		mzfo = null;
+		if(obj instanceof MzFrequencyObject mf) {
 
-			mzfo = (MzFrequencyObject)obj;
+			mzfo = mf;
 			if(field.equals(SortProperty.rangeMidpoint))
 				return toAppendTo.append(
 						MRC2ToolBoxConfiguration.getMzFormat().format(mzfo.getMzRange().getAverage()));

@@ -54,18 +54,10 @@ public class CompoundBioLocation implements Serializable{
 		this.globalId = globalId;
 	}
 
-
-
-	/**
-	 * @return the locationName
-	 */
 	public String getLocationName() {
 		return locationName;
 	}
 
-	/**
-	 * @return the locationType
-	 */
 	public CompoundLocationType getLocationType() {
 		return locationType;
 	}

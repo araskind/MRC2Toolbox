@@ -51,9 +51,6 @@ public class DockableMsMsClusterTable extends DefaultSingleCDockable implements 
 		msMsClusterTable.getSelectionModel().addListSelectionListener(mgfPanel);
 	}
 
-	/**
-	 * @return the libraryFeatureTable
-	 */
 	public MsMsClusterTable getTable() {
 		return msMsClusterTable;
 	}

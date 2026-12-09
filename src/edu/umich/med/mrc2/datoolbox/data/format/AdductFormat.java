@@ -34,7 +34,7 @@ public class AdductFormat extends Format {
 	 *
 	 */
 	private static final long serialVersionUID = 4707940554382351592L;
-	private SortProperty field;
+	private final SortProperty field;
 	private Adduct adduct;
 
 	public AdductFormat(SortProperty field) {
@@ -45,9 +45,10 @@ public class AdductFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof Adduct) {
+		adduct = null;
+		if(obj instanceof Adduct ad) {
 
-			adduct = (Adduct)obj;
+			adduct = ad;
 			if(field.equals(SortProperty.Name))
 				return toAppendTo.append(adduct.getName());
 

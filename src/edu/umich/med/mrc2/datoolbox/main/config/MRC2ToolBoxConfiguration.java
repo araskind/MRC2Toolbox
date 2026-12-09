@@ -407,9 +407,6 @@ public class MRC2ToolBoxConfiguration {
 		return prefs.get(property, null);
 	}
 
-	/**
-	 * @param massAccuracy the massAccuracy to set
-	 */
 	public static void setMassAccuracy(double massAcc) {
 		prefs.putDouble(MASS_ACCURACY, massAcc);
 		massAccuracy = massAcc;
@@ -469,116 +466,68 @@ public class MRC2ToolBoxConfiguration {
 				prefs.get(PPM_FORMAT, DefaultFormatStore.PPM_FORMAT_DEFAULT));
 	}
 
-	/**
-	 * @return the mzFormat
-	 */
 	public static NumberFormat getMzFormat() {
 		return mzFormat;
 	}
-	
-	/**
-	 * @return the rtFormat
-	 */
+
 	public static NumberFormat getRtFormat() {
 		return rtFormat;
 	}
 
-	/**
-	 * @return the spectrumIntensityFormat
-	 */
 	public static NumberFormat getSpectrumIntensityFormat() {
 		return spectrumIntensityFormat;
 	}
 
-	/**
-	 * @return the ppmFormat
-	 */
 	public static DecimalFormat getPpmFormat() {
 		return ppmFormat;
 	}
 
-	/**
-	 * @return the rtWindow
-	 */
 	public static double getRtWindow() {
 		return rtWindow;
 	}
 
-	/**
-	 * @return the dateTimeFormat
-	 */
 	public static DateFormat getDateTimeFormat() {
 		return dateTimeFormat;
 	}
 
-	/**
-	 * @return the fileTimeStampFormat
-	 */
 	public static DateFormat getFileTimeStampFormat() {
 		return fileTimeStampFormat;
 	}
 
-	/**
-	 * @param fileTimeStampFormat the fileTimeStampFormat to set
-	 */
 	public static void setFileTimeStampFormat(String newFormat) {
 		prefs.put(FILE_TIMESTAMP_FORMAT, newFormat);
 		fileTimeStampFormat = new SimpleDateFormat(newFormat);
 	}
 
-	/**
-	 * @return the intensityFormat
-	 */
 	public static NumberFormat getIntensityFormat() {
 		return intensityFormat;
 	}
 
-	/**
-	 * @return the maxThreadNumber
-	 */
 	public static int getMaxThreadNumber() {
 		return prefs.getInt(MAX_THREADS, MAX_THREADS_DEFAULT);
 	}
 
-	/**
-	 * @param maxThreadNumber the maxThreadNumber to set
-	 */
 	public static void setMaxThreadNumber(int maxNumber) {
 		prefs.putInt(MAX_THREADS, maxNumber);
 		MRC2ToolBoxCore.getTaskController().setMaxRunningThreads(maxNumber);
 	}
 
-	/**
-	 * @return the xicMassAcuracy
-	 */
 	public static double getXicMassAcuracy() {
 		return xicMassAcuracy;
 	}
 
-	/**
-	 * @return the qualTemplate
-	 */
 	public static String getXicTemplateFile() {
 		return prefs.get(QUAL_XIC_TEMPLATE_FILE, QUAL_XIC_TEMPLATE_FILE_DEFAULT);
 	}
 
-	/**
-	 * @return the prefs
-	 */
 	public static Preferences getPreferences() {
 		return prefs;
 	}
 
-	/**
-	 * @return the qualAutomationExecutableFile
-	 */
 	public static String getQualAutomationExecutableFile() {
 		return prefs.get(QUAL_AUTOMATION_EXECUTABLE_FILE, QUAL_AUTOMATION_EXECUTABLE_FILE_DEFAULT);
 	}
 
-	/**
-	 * @param qualAutomationExecutableFile the qualAutomationExecutableFile to set
-	 */
 	public static void setQualAutomationExecutableFile(String qaExecutableFile) {
 		prefs.put(QUAL_AUTOMATION_EXECUTABLE_FILE, qaExecutableFile);
 	}
@@ -587,23 +536,14 @@ public class MRC2ToolBoxConfiguration {
 		return prefs.get(MS_CONVERT_EXECUTABLE_FILE, MS_CONVERT_EXECUTABLE_FILE_DEFAULT);
 	}
 
-	/**
-	 * @param qualAutomationExecutableFile the qualAutomationExecutableFile to set
-	 */
 	public static void setMsConvertExecutableFile(String mscExecutableFile) {
 		prefs.put(MS_CONVERT_EXECUTABLE_FILE, mscExecutableFile);
 	}
 
-	/**
-	 * @return the rtUnits
-	 */
 	public static RetentionUnits getRtUnits() {
 		return rtUnits;
 	}
 
-	/**
-	 * @param rtUnits the rtUnits to set
-	 */
 	public static void setRtUnits(RetentionUnits rtu) {
 
 		for(RetentionUnits ru : RetentionUnits.values()) {
@@ -615,16 +555,10 @@ public class MRC2ToolBoxConfiguration {
 		}
 	}
 
-	/**
-	 * @return the intensityNotation
-	 */
 	public static IntensityFormat getIntensityNotation() {
 		return intensityNotation;
 	}
 
-	/**
-	 * @param intensityNotation the intensityNotation to set
-	 */
 	public static void setIntensityNotation(IntensityFormat inotn) {
 
 		for(IntensityFormat inot : IntensityFormat.values()) {
@@ -637,16 +571,10 @@ public class MRC2ToolBoxConfiguration {
 		}
 	}
 
-	/**
-	 * @return the intensityDecimals
-	 */
 	public static int getIntensityDecimals() {
 		return prefs.getInt(INTENSITY_DECIMALS, INTENSITY_DECIMALS_DEFAULT);
 	}
 
-	/**
-	 * @param intensityDecimals the intensityDecimals to set
-	 */
 	public static void setIntensityDecimals(int intDecimals) {
 		prefs.putInt(INTENSITY_DECIMALS, intDecimals);
 	}
@@ -659,30 +587,18 @@ public class MRC2ToolBoxConfiguration {
 		prefs.put(QUAL_XIC_METHOD_DIR, xicMethodDir);
 	}
 
-	/**
-	 * @return the sampleIdMask
-	 */
 	public static String getSampleIdMask() {
 		return prefs.get(SAMPLE_ID_MASK, SAMPLE_ID_MASK_DEFAULT);
 	}
 
-	/**
-	 * @return the sampleNameMask
-	 */
 	public static String getSampleNameMask() {
 		return prefs.get(SAMPLE_NAME_MASK, SAMPLE_NAME_MASK_DEFAULT);
 	}
 
-	/**
-	 * @param sampleIdMask the sampleIdMask to set
-	 */
 	public static void setSampleIdMask(String sidMask) {
 		prefs.put(SAMPLE_ID_MASK, sidMask);
 	}
 
-	/**
-	 * @param sampleNameMask the sampleNameMask to set
-	 */
 	public static void setSampleNameMask(String snameMask) {
 		prefs.put(SAMPLE_NAME_MASK, snameMask);
 	}

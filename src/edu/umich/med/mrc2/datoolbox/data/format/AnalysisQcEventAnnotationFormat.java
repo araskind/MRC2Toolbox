@@ -34,7 +34,7 @@ public class AnalysisQcEventAnnotationFormat extends Format {
 	 *
 	 */
 	private static final long serialVersionUID = -1444711571718369398L;
-	private SortProperty field;
+	private final SortProperty field;
 	private AnalysisQcEventAnnotation annotation;
 
 	public AnalysisQcEventAnnotationFormat(SortProperty field) {
@@ -44,9 +44,9 @@ public class AnalysisQcEventAnnotationFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof AnalysisQcEventAnnotation) {
+		if(obj instanceof AnalysisQcEventAnnotation an) {
 
-			annotation = (AnalysisQcEventAnnotation)obj;
+			annotation = an;
 			if(field.equals(SortProperty.Quality))
 				return toAppendTo.append(annotation.getQcEventType().getName());
 

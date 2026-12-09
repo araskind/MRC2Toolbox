@@ -44,65 +44,38 @@ public class MsFeatureDataSource implements Serializable {
 		this.dataSourceId = dataSourceId;
 	}
 
-	/**
-	 * @return the dataSourceId
-	 */
 	public String getDataSourceId() {
 		return dataSourceId;
 	}
 
-	/**
-	 * @return the sample
-	 */
 	public IDTExperimentalSample getSample() {
 		return sample;
 	}
 
-	/**
-	 * @return the experiment
-	 */
 	public LIMSExperiment getExperiment() {
 		return experiment;
 	}
 
-	/**
-	 * @return the acquisitionMethod
-	 */
 	public DataAcquisitionMethod getAcquisitionMethod() {
 		return acquisitionMethod;
 	}
 
-	/**
-	 * @return the dataExtractionMethod
-	 */
 	public DataExtractionMethod getDataExtractionMethod() {
 		return dataExtractionMethod;
 	}
 
-	/**
-	 * @param sample the sample to set
-	 */
 	public void setSample(IDTExperimentalSample sample) {
 		this.sample = sample;
 	}
 
-	/**
-	 * @param experiment the experiment to set
-	 */
 	public void setExperiment(LIMSExperiment experiment) {
 		this.experiment = experiment;
 	}
 
-	/**
-	 * @param acquisitionMethod the acquisitionMethod to set
-	 */
 	public void setAcquisitionMethod(DataAcquisitionMethod acquisitionMethod) {
 		this.acquisitionMethod = acquisitionMethod;
 	}
 
-	/**
-	 * @param dataExtractionMethod the dataExtractionMethod to set
-	 */
 	public void setDataExtractionMethod(DataExtractionMethod dataExtractionMethod) {
 		this.dataExtractionMethod = dataExtractionMethod;
 	}

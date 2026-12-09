@@ -768,7 +768,7 @@ public class IDTMSMSFeatureSearchTask extends AbstractTask {
 							fb.getMsFeature().getSpectrum().getMsPoints().stream().
 							filter(p -> !p.equals(m1p)).
 							filter(p -> iw.contains(p.getMz())).
-							sorted(MsUtils.mzSorter).collect(Collectors.toList());					
+							sorted(MsUtils.mzSorter).toList();					
 					msms.setMinorParentIons(minorParentIons, msOneParent);
 					
 					//	Get scan map

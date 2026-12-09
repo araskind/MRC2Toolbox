@@ -29,8 +29,8 @@ import edu.umich.med.mrc2.datoolbox.utils.ProjectUtils;
 
 public class ThermoRawMetadata {
 
-	private String fileName;
-	private Collection<ThermoRawMetadataEntry>entries;
+	private final String fileName;
+	private final Collection<ThermoRawMetadataEntry>entries;
 	
 	public ThermoRawMetadata(String fileName) {
 		super();
@@ -76,6 +76,9 @@ public class ThermoRawMetadata {
 				entries.stream().
 				filter(e -> e.getCvParam().equals(ThermoCvParams.CREATION_DATE)).
 				findFirst().orElse(null);
-		return ProjectUtils.parseDateString(entry.getValue());
+		if(entry != null)
+			return ProjectUtils.parseDateString(entry.getValue());
+		
+		return null;
 	}
 }

@@ -76,11 +76,8 @@ public class BinnerAnnotation implements Serializable, Comparable<BinnerAnnotati
 	}
 
 	public BinnerAnnotation(String featureName, String annotation) {
-		super();
-		this.id = DataPrefix.BINNER_ANNOTATIONS_CLUSTER_COMPONENT.getName() + 
-				UUID.randomUUID().toString().substring(0, 11);
-		this.featureName = featureName;
-		this.annotation = annotation;
+		this(DataPrefix.BINNER_ANNOTATIONS_CLUSTER_COMPONENT.getName() + UUID.randomUUID().toString().substring(0, 11), 
+				featureName, annotation);
 	}
 
 	public String toString() {

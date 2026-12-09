@@ -45,7 +45,6 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -104,7 +103,7 @@ public class NISTDataUploader {
 		
 		List<Path> pathList = Files.find(Paths.get(sdfDirectoryPath), 1,
 				(filePath, fileAttr) -> filePath.toString().toLowerCase().endsWith(".sdf") 
-					&& fileAttr.isRegularFile()).collect(Collectors.toList());
+					&& fileAttr.isRegularFile()).toList();
 		
 		for(Path sdf : pathList) {
 			
@@ -170,7 +169,7 @@ public class NISTDataUploader {
 		try {
 			mspFiles = Files.find(Paths.get(mspDirectoryPath), 1,
 					(filePath, fileAttr) -> filePath.toString().toLowerCase().endsWith(".msp") && fileAttr.isRegularFile()).
-					map(p -> p.toFile()).collect(Collectors.toList());
+					map(p -> p.toFile()).toList();
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -179,7 +178,7 @@ public class NISTDataUploader {
 		try {
 			sdfFiles = Files.find(Paths.get(sdfDirectoryPath), 1,
 					(filePath, fileAttr) -> filePath.toString().toLowerCase().endsWith(".sdf") && fileAttr.isRegularFile()).
-					map(p -> p.toFile()).collect(Collectors.toList());
+					map(p -> p.toFile()).toList();
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();

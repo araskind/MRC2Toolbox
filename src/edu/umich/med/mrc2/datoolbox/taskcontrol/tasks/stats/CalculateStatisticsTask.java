@@ -222,7 +222,7 @@ public class CalculateStatisticsTask extends AbstractTask {
 
 			List<Long> rem = featuresToRemove.stream().
 					mapToLong(cf -> dataMatrix.getColumnForLabel(cf)).
-					boxed().collect(Collectors.toList());
+					boxed().toList();
 
 			processed = 50;
 

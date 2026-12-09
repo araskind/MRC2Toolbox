@@ -62,7 +62,7 @@ public class MsFeatureInfoBundleCluster implements IMsFeatureInfoBundleCluster{
 
 	private String id;
 	private String name;
-	private Set<MSFeatureInfoBundle>components;
+	private final Set<MSFeatureInfoBundle>components;
 	private double mz;
 	private double rt;
 	private double medianArea;
@@ -72,15 +72,13 @@ public class MsFeatureInfoBundleCluster implements IMsFeatureInfoBundleCluster{
 	private MinimalMSOneFeature lookupFeature;
 	
 	public MsFeatureInfoBundleCluster() {
-		this(null, 0.0d, 0.0d, null);
-		this.id = DataPrefix.MSMS_CLUSTER.getName() + 
-				UUID.randomUUID().toString().substring(0, 12);
+		this(DataPrefix.MSMS_CLUSTER.getName() + 
+				UUID.randomUUID().toString().substring(0, 12), 0.0d, 0.0d, null);
 	}
 	
 	public MsFeatureInfoBundleCluster(MinimalMSOneFeature parentFeature) {
-		this(null, parentFeature.getMz(), parentFeature.getRt(), null);
-		this.id = DataPrefix.MSMS_CLUSTER.getName() + 
-				UUID.randomUUID().toString().substring(0, 12);
+		this(DataPrefix.MSMS_CLUSTER.getName() + 
+				UUID.randomUUID().toString().substring(0, 12), parentFeature.getMz(), parentFeature.getRt(), null);
 	}
 	
 	public MsFeatureInfoBundleCluster(
@@ -359,6 +357,8 @@ public class MsFeatureInfoBundleCluster implements IMsFeatureInfoBundleCluster{
 				clusterElement.getChild(ObjectNames.MSFID.name());
 		if(primaryIdElement != null)
 			primaryIdentity = new MsFeatureIdentity(primaryIdElement);
+		
+		components = new HashSet<MSFeatureInfoBundle>();
 	}
 
 	public Collection<String> getFeatureIds() {
@@ -369,8 +369,7 @@ public class MsFeatureInfoBundleCluster implements IMsFeatureInfoBundleCluster{
 		return featureIds;
 	}
 	
-	public void setFeatures(Collection<MSFeatureInfoBundle> featureBundles) {
-		components = new HashSet<MSFeatureInfoBundle>();
+	public void setFeatures(Collection<MSFeatureInfoBundle> featureBundles) {		
 		components.addAll(featureBundles);
 	}
 
@@ -423,8 +422,7 @@ public class MsFeatureInfoBundleCluster implements IMsFeatureInfoBundleCluster{
 		MsFeatureIdentity bestId = null;
 		List<MsFeatureIdentity> allIds = components.stream().
 				flatMap(c -> c.getMsFeature().getIdentifications().stream()).
-				filter(cid -> Objects.nonNull(cid.getReferenceMsMsLibraryMatch())).
-				collect(Collectors.toList());
+				filter(cid -> Objects.nonNull(cid.getReferenceMsMsLibraryMatch())).toList();
 		if(includeInSourceHits) {
 			bestId = allIds.stream().
 				filter(cid -> !cid.getReferenceMsMsLibraryMatch().getMatchType().equals(MSMSMatchType.Hybrid)).
@@ -521,8 +519,7 @@ public class MsFeatureInfoBundleCluster implements IMsFeatureInfoBundleCluster{
 
 		return getComponents().stream().
 				filter(f -> rtRange.contains(f.getRetentionTime())).
-				filter(f -> mzRange.contains(f.getPrecursorMz())).
-				collect(Collectors.toList());
+				filter(f -> mzRange.contains(f.getPrecursorMz())).toList();
 	}
 	
 	@Override

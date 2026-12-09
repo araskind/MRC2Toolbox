@@ -47,24 +47,15 @@ public class ComponentCellRenderer implements TableCellRenderer, ListCellRendere
 		this(false, null);
 	}
 
-	/**
-	 * @param font
-	 */
 	public ComponentCellRenderer(boolean createTooltips) {
 		this(createTooltips, null);
 	}
 
-	/**
-	 * @param font
-	 */
 	public ComponentCellRenderer(boolean createTooltips, Font font) {
 		this.createTooltips = createTooltips;
 		this.font = font;
 	}
 
-	/**
-	 * @param font
-	 */
 	public ComponentCellRenderer(Font font) {
 		this(false, font);
 	}

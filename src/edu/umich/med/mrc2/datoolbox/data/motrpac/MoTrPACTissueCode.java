@@ -43,23 +43,14 @@ public class MoTrPACTissueCode implements Serializable, Comparable<MoTrPACTissue
 		return code.compareTo(o.getCode());
 	}
 
-	/**
-	 * @return the sampleType
-	 */
 	public String getCode() {
 		return code;
 	}
 
-	/**
-	 * @return the description
-	 */
 	public String getDescription() {
 		return description;
 	}
 
-	/**
-	 * @param description the description to set
-	 */
 	public void setDescription(String description) {
 		this.description = description;
 	}

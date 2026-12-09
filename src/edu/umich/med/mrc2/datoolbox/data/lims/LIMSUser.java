@@ -119,44 +119,26 @@ public class LIMSUser implements Serializable, Comparable<LIMSUser>{
         return hash;
     }
 
-	/**
-	 * @return the lastName
-	 */
 	public String getLastName() {
 		return lastName;
 	}
 
-	/**
-	 * @return the firstName
-	 */
 	public String getFirstName() {
 		return firstName;
 	}
 
-	/**
-	 * @return the laboratory
-	 */
 	public String getLaboratory() {
 		return laboratory;
 	}
 
-	/**
-	 * @return the email
-	 */
 	public String getEmail() {
 		return email;
 	}
 
-	/**
-	 * @return the phone
-	 */
 	public String getPhone() {
 		return phone;
 	}
 
-	/**
-	 * @return the username
-	 */
 	public String getUserName() {
 		return username;
 	}
@@ -165,23 +147,14 @@ public class LIMSUser implements Serializable, Comparable<LIMSUser>{
 		return lastName + ", " + firstName;
 	}
 
-	/**
-	 * @return the superUser
-	 */
 	public boolean isSuperUser() {
 		return superUser;
 	}
 
-	/**
-	 * @return the affiliation
-	 */
 	public String getAffiliation() {
 		return affiliation;
 	}
 
-	/**
-	 * @param superUser the superUser to set
-	 */
 	public void setSuperUser(boolean superUser) {
 		this.superUser = superUser;
 	}
@@ -212,79 +185,46 @@ public class LIMSUser implements Serializable, Comparable<LIMSUser>{
 		return getFullName();
 	}
 
-	/**
-	 * @return the active
-	 */
 	public boolean isActive() {
 		return active;
 	}
 
-	/**
-	 * @param active the active to set
-	 */
 	public void setActive(boolean active) {
 		this.active = active;
 	}
 
-	/**
-	 * @param id the id to set
-	 */
 	public void setId(String id) {
 		this.id = id;
 	}
 
-	/**
-	 * @return the id
-	 */
 	public String getId() {
 		return id;
 	}
 
-	/**
-	 * @param lastName the lastName to set
-	 */
 	public void setLastName(String lastName) {
 		this.lastName = lastName;
 	}
 
-	/**
-	 * @param firstName the firstName to set
-	 */
 	public void setFirstName(String firstName) {
 		this.firstName = firstName;
 	}
 
-	/**
-	 * @param laboratory the laboratory to set
-	 */
 	public void setLaboratory(String laboratory) {
 		this.laboratory = laboratory;
 	}
 
-	/**
-	 * @param email the email to set
-	 */
 	public void setEmail(String email) {
 		this.email = email;
 	}
 
-	/**
-	 * @param phone the phone to set
-	 */
 	public void setPhone(String phone) {
 		this.phone = phone;
 	}
 
-	/**
-	 * @param username the username to set
-	 */
 	public void setUsername(String username) {
 		this.username = username;
 	}
 
-	/**
-	 * @param affiliation the affiliation to set
-	 */
 	public void setAffiliation(String affiliation) {
 		this.affiliation = affiliation;
 	}

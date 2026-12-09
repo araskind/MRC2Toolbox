@@ -40,7 +40,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
-import java.util.stream.Collectors;
 
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang.StringUtils;
@@ -238,7 +237,7 @@ return;
 			decoyList = Files.find(Paths.get(decoyDir.getAbsolutePath()), 3,
 					(filePath, fileAttr) -> (filePath.toString().contains(File.separator + "decoys" + File.separator) &&
 					filePath.toString().endsWith(".tsv")) && fileAttr.isRegularFile()).
-					sorted().collect(Collectors.toList());
+					sorted().toList();
 		} catch (IOException e) {
 			e.printStackTrace();
 		}

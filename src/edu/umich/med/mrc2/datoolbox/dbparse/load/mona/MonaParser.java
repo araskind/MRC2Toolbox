@@ -515,9 +515,6 @@ public class MonaParser {
 		return count;
 	}
 
-	/**
-	 * @return the fields
-	 */
 	public TreeSet<String> getFields() {
 		return fields;
 	}

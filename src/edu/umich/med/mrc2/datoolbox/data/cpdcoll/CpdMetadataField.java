@@ -56,6 +56,10 @@ public class CpdMetadataField implements Comparable<CpdMetadataField>{
 	public CpdMetadataFieldCategory getCategory() {
 		return category;
 	}
+
+	public void setCategory(CpdMetadataFieldCategory category) {
+		this.category = category;
+	}
 	
     @Override
     public boolean equals(Object obj) {

@@ -48,30 +48,18 @@ public class LibraryMsFeatureDbBundle implements Serializable {
 		this.isQcStandard = isQcStandard;
 	}
 
-	/**
-	 * @return the feature
-	 */
 	public LibraryMsFeature getFeature() {
 		return feature;
 	}
 
-	/**
-	 * @return the conmpoundDatabaseAccession
-	 */
 	public String getConmpoundDatabaseAccession() {
 		return conmpoundDatabaseAccession;
 	}
 
-	/**
-	 * @return the isQcStandard
-	 */
 	public boolean isQcStandard() {
 		return isQcStandard;
 	}
 
-	/**
-	 * @return the idConfidence
-	 */
 	public CompoundIdentificationConfidence getIdConfidence() {
 		return idConfidence;
 	}

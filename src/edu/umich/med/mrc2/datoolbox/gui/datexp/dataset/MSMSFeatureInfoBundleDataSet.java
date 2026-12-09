@@ -150,7 +150,7 @@ public class MSMSFeatureInfoBundleDataSet extends AbstractXYDataset{
 				collect(Collectors.toList());
 		List<MSFeatureIdentificationLevel> idLevels = identified.stream().
 			map(f -> f.getMsFeature().getPrimaryIdentity().getIdentificationLevel()).
-			distinct().sorted().collect(Collectors.toList());
+			distinct().sorted().toList();
 		
 		for(MSFeatureIdentificationLevel level : idLevels) {
 			

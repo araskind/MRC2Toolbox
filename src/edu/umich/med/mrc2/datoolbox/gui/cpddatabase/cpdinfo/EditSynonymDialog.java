@@ -128,9 +128,6 @@ public class EditSynonymDialog extends JDialog {
 		pack();
 	}
 
-	/**
-	 * @return the originalName
-	 */
 	public String getOriginalName() {
 		return originalName;
 	}
@@ -139,9 +136,6 @@ public class EditSynonymDialog extends JDialog {
 		return textArea.getText().replace("\n", "").replace("\r", "").trim();
 	}
 
-	/**
-	 * @return the isPrimary
-	 */
 	public boolean isNamePrimary() {
 		return chckbxSetAsPrimary.isSelected();
 	}

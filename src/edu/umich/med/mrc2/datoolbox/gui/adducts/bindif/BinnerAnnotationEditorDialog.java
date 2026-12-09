@@ -206,7 +206,7 @@ public class BinnerAnnotationEditorDialog extends JDialog {
 				availableAdductExchanges = 
 						AdductManager.getAdductExchangeList().stream().
 						filter(a -> !usedAdductExchanges.contains(a)).
-						sorted().collect(Collectors.toList());
+						sorted().toList();
 			}
 			adductExchangeTable = new AdductExchangeTable();
 			adductExchangeTable
@@ -227,7 +227,7 @@ public class BinnerAnnotationEditorDialog extends JDialog {
 				availableBinnerNeutralMassDifferences = 
 						AdductManager.getBinnerNeutralMassDifferenceList().stream().
 						filter(a -> !usedBinnerNeutralMassDifferences.contains(a)).
-						sorted().collect(Collectors.toList());
+						sorted().toList();
 			}
 			binnerNeutralMassDifferenceSelectorPanel  = new BinnerNeutralMassDifferenceSelectorPanel();
 			binnerNeutralMassDifferenceSelectorPanel.populateBinnerNeutralMassDifferenceTable(

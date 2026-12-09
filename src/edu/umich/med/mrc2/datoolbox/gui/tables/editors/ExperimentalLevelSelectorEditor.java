@@ -42,9 +42,6 @@ public class ExperimentalLevelSelectorEditor extends DefaultCellEditor {
 	private ExperimentDesignLevel[] modelOptions = null;
 	private ExperimentDesignLevel selectedLevel = null;
 
-	/**
-	 * @param comboBox
-	 */
 	public ExperimentalLevelSelectorEditor(JComboBox comboBox) {
 		super(comboBox);
 	}

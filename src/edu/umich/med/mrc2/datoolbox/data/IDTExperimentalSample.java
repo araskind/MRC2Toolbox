@@ -55,44 +55,26 @@ public class IDTExperimentalSample extends ExperimentalSample implements Seriali
 		this.parentStockSample = parentStockSample;
 	}
 
-	/**
-	 * @return the parentStockSample
-	 */
 	public StockSample getParentStockSample() {
 		return parentStockSample;
 	}
 
-	/**
-	 * @param parentStockSample the parentStockSample to set
-	 */
 	public void setParentStockSample(StockSample parentStockSample) {
 		this.parentStockSample = parentStockSample;
 	}
 
-	/**
-	 * @return the dateCreated
-	 */
 	public Date getDateCreated() {
 		return dateCreated;
 	}
 
-	/**
-	 * @return the description
-	 */
 	public String getDescription() {
 		return description;
 	}
 
-	/**
-	 * @param dateCreated the dateCreated to set
-	 */
 	public void setDateCreated(Date dateCreated) {
 		this.dateCreated = dateCreated;
 	}
 
-	/**
-	 * @param description the description to set
-	 */
 	public void setDescription(String description) {
 		this.description = description;
 	}

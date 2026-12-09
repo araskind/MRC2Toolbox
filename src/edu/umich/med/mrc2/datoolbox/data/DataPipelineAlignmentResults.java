@@ -25,7 +25,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
 import org.jdom2.Element;
@@ -62,7 +61,7 @@ public class DataPipelineAlignmentResults extends MsFeatureClusterSet {
 	
 	public Collection<MsFeature> getUnmatchedReferenceFeaturesAsMsFetures() {
 		return unmatchedReferenceFeatures.stream().
-				map(MsFeature.class::cast).collect(Collectors.toList());
+				map(MsFeature.class::cast).toList();
 	}
 	
 	public boolean includesPipeline(DataPipeline dp) {
@@ -86,7 +85,7 @@ public class DataPipelineAlignmentResults extends MsFeatureClusterSet {
 		unmatchedReferenceFeaturesElement.setAttribute(ObjectNames.DataPipeline.name(), 
 				alignmentSettings.getReferencePipeline().getName());
 		List<String>unmatchedIds = unmatchedReferenceFeatures.stream().
-				map(f -> f.getId()).collect(Collectors.toList());
+				map(f -> f.getId()).toList();
 		unmatchedReferenceFeaturesElement.setText(StringUtils.join(unmatchedIds, ","));
 		dataPipelineAlignmentResults.addContent(unmatchedReferenceFeaturesElement);
 

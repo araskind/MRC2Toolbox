@@ -143,9 +143,6 @@ public class DataIntegrationFeatureSelectionTableModel extends BasicTableModel {
 			addRows(rowData);
 	}
 
-	/**
-	 * @param currentCluster the currentCluster to set
-	 */
 	public void setCurrentCluster(MsFeatureCluster currentCluster) {
 		this.currentCluster = currentCluster;
 	}

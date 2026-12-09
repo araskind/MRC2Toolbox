@@ -26,9 +26,9 @@ import java.util.Collection;
 
 public class ClassyFireExternalDescriptor {
 
-	private String source;
-	private String sourceId;
-	private Collection<String>annotations;
+	private final String source;
+	private final String sourceId;
+	private final Collection<String>annotations;
 	
 	public ClassyFireExternalDescriptor(String source, String sourceId) {
 		super();

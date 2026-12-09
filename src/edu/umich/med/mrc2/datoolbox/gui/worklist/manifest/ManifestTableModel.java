@@ -28,7 +28,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.Vector;
-import java.util.stream.Collectors;
 
 import javax.swing.table.DefaultTableModel;
 
@@ -79,7 +78,7 @@ public class ManifestTableModel extends DefaultTableModel {
 			flatMap(i -> i.getProperties().keySet().stream()).			
 			distinct().
 			filter(i -> !allColumnNames.contains(i)).
-			sorted().collect(Collectors.toList());
+			sorted().toList();
 		allColumnNames.addAll(worklistFields);
 
 		LinkedHashMap<String, Integer> valueCount = new LinkedHashMap<String, Integer>();

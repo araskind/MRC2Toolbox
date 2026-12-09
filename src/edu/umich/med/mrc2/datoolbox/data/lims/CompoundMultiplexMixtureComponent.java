@@ -32,19 +32,21 @@ public class CompoundMultiplexMixtureComponent implements Comparable<CompoundMul
 	private String mixtureId;
 	private CompoundIdentity compound;
 	private double concentrationMkMol;
-	private Map<String,String>compoundProperties;
-	
-	public CompoundMultiplexMixtureComponent(String id, String mixtureId, CompoundIdentity compound,
+	private final Map<String,String>compoundProperties;
+
+	public CompoundMultiplexMixtureComponent(
+			String id, 
+			String mixtureId, 
+			CompoundIdentity compound,
 			double concentrationMkMol) {
-		super();
+		this(compound, concentrationMkMol);
 		this.id = id;
 		this.mixtureId = mixtureId;
-		this.compound = compound;
-		this.concentrationMkMol = concentrationMkMol;
-		compoundProperties = new TreeMap<String,String>();
 	}
 
-	public CompoundMultiplexMixtureComponent(CompoundIdentity compound, double concentrationMkMol) {
+	public CompoundMultiplexMixtureComponent(
+			CompoundIdentity compound, 
+			double concentrationMkMol) {
 		super();
 		this.compound = compound;
 		this.concentrationMkMol = concentrationMkMol;

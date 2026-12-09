@@ -66,23 +66,14 @@ public class HMDBPathway implements Serializable{
 			this.keggMapId = null;
 	}
 
-	/**
-	 * @return the name
-	 */
 	public String getName() {
 		return name;
 	}
 
-	/**
-	 * @return the smpdbId
-	 */
 	public String getSmpdbId() {
 		return smpdbId;
 	}
 
-	/**
-	 * @return the keggMapId
-	 */
 	public String getKeggMapId() {
 		return keggMapId;
 	}

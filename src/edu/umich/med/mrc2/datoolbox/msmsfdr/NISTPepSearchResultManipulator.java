@@ -198,7 +198,7 @@ public class NISTPepSearchResultManipulator {
 		for(Entry<String, List<PepSearchOutputObject>> pooListEntry : hitMap.entrySet()) {
 			
 			List<PepSearchOutputObject> featureHits = pooListEntry.getValue().stream().
-					sorted(pooSorter).collect(Collectors.toList());
+					sorted(pooSorter).toList();
 			
 			PepSearchOutputObject topHit = featureHits.get(0);
 			if(featureHits.size() > 1) {				
@@ -251,7 +251,7 @@ public class NISTPepSearchResultManipulator {
 		for(Entry<String, List<PepSearchOutputObject>> pooListEntry : hitMap.entrySet()) {
 			
 			List<PepSearchOutputObject> featureHits = pooListEntry.getValue().stream().
-					sorted(pooSorter).collect(Collectors.toList());
+					sorted(pooSorter).toList();
 			
 			PepSearchOutputObject topHit = featureHits.get(0);
 			if(featureHits.size() > 1) {				
@@ -1271,7 +1271,7 @@ public class NISTPepSearchResultManipulator {
 			for(Entry<String, List<PepSearchOutputObject>> pooListEntry : hitMap.entrySet()) {
 				
 				List<PepSearchOutputObject> featureHits = pooListEntry.getValue().stream().
-						sorted(pooSorter).collect(Collectors.toList());
+						sorted(pooSorter).toList();
 				filtered.add(featureHits.get(0));
 			}
 		}
@@ -1286,7 +1286,7 @@ public class NISTPepSearchResultManipulator {
 		}
 		List<PepSearchOutputObject> sortedHits = 
 				filtered.stream().
-				sorted(pooSorter).collect(Collectors.toList());
+				sorted(pooSorter).toList();
 		
 		ArrayList<String>lines = new ArrayList<String>();
 		lines.add("query\ttarget\tscore");
@@ -1348,9 +1348,9 @@ public class NISTPepSearchResultManipulator {
 		DoubleSummaryStatistics sumStats = 
 				mergedData.stream().mapToDouble(o -> o.getScore()).summaryStatistics();
 		Collection<PepSearchOutputObject>libHits = 
-				mergedData.stream().filter(h -> !h.isDecoy()).collect(Collectors.toList());
+				mergedData.stream().filter(h -> !h.isDecoy()).toList();
 		Collection<PepSearchOutputObject>decoyHits = 
-				mergedData.stream().filter(h -> h.isDecoy()).collect(Collectors.toList());
+				mergedData.stream().filter(h -> h.isDecoy()).toList();
 
 		for(PepSearchOutputObject poo : libHits) {
 			

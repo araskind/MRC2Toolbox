@@ -34,7 +34,7 @@ public class ExperimentalSampleFormat extends Format {
 	 *
 	 */
 	private static final long serialVersionUID = -1444711571718369398L;
-	private SortProperty field;
+	private final SortProperty field;
 	private ExperimentalSample sample;
 
 	public ExperimentalSampleFormat(SortProperty field) {
@@ -44,9 +44,10 @@ public class ExperimentalSampleFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof ExperimentalSample) {
+		sample = null;
+		if(obj instanceof ExperimentalSample es) {
 
-			sample = (ExperimentalSample)obj;
+			sample = es;
 			if(field.equals(SortProperty.Name))
 				return toAppendTo.append(sample.getName());
 

@@ -57,7 +57,30 @@ public class ObjectAnnotation implements Comparable<ObjectAnnotation>, Serializa
 	private DocumentFormat linkedDocumentFormat;
 	private transient IChemModel chemModel;
 	private String chemModelNotes;
-	private File linkedDocumentFile;
+	private File linkedDocumentFile;	
+	
+	public ObjectAnnotation() {
+		super();
+		uniqueId = DataPrefix.ANNOTATION.getName() + UUID.randomUUID().toString();
+		this.dateCreated = new Date();
+		this.lastModified = new Date();
+	}
+
+	/**
+	 * Create new empty annotation for AnnotatedObject
+	 */
+	public ObjectAnnotation(
+			AnnotatedObject annotatedObject,
+			LIMSUser createBy) {
+		this();
+	
+		//	Replaced by sequence-based ID when inserted in the database
+		//	Is necessary to calculate hash value				
+		this.annotatedObjectType = annotatedObject.getAnnotatedObjectType();
+		this.annotatedObjectId = annotatedObject.getId();
+		this.createBy = createBy;
+		this.lastModifiedBy = createBy;
+	}
 	
 	/**
 	 * Instantiate Annotation with linked document from values stored in the database
@@ -71,7 +94,7 @@ public class ObjectAnnotation implements Comparable<ObjectAnnotation>, Serializa
 			LIMSUser createBy, 
 			LIMSUser lastModifiedBy,
 			String linkedDocumentId) {
-		super();
+		this();
 		this.uniqueId = uniqueId;
 		this.annotatedObjectType = annotatedObjectType;
 		this.annotatedObjectId = annotatedObjectId;
@@ -79,8 +102,6 @@ public class ObjectAnnotation implements Comparable<ObjectAnnotation>, Serializa
 		this.lastModified = lastModified;
 		this.createBy = createBy;
 		this.lastModifiedBy = lastModifiedBy;
-		this.rtfDocument = null;
-		this.chemModel = null;
 		this.linkedDocumentId = linkedDocumentId;
 	}
 
@@ -93,42 +114,14 @@ public class ObjectAnnotation implements Comparable<ObjectAnnotation>, Serializa
 			String annotatedObjectId,
 			String documentId,
 			LIMSUser createBy) {
-		super();
-		
+		this();		
 		//	Replaced by sequence-based ID when inserted in the database
-		//	Is necessary to calculate hash value
-		uniqueId = DataPrefix.ANNOTATION.getName() + UUID.randomUUID().toString();
-		
+		//	Is necessary to calculate hash value		
 		this.annotatedObjectType = annotatedObjectType;
 		this.annotatedObjectId = annotatedObjectId;
 		this.linkedDocumentId = documentId;
 		this.createBy = createBy;
 		this.lastModifiedBy = createBy;
-		this.dateCreated = new Date();
-		this.lastModified = new Date();
-		this.chemModel = null;
-	}
-	
-	/**
-	 * Create new empty annotation
-	 */
-	public ObjectAnnotation(
-			AnnotatedObject annotatedObject,
-			LIMSUser createBy) {
-		super();
-		
-		//	Replaced by sequence-based ID when inserted in the database
-		//	Is necessary to calculate hash value
-		uniqueId = DataPrefix.ANNOTATION.getName() + UUID.randomUUID().toString();
-		
-		this.annotatedObjectType = annotatedObject.getAnnotatedObjectType();
-		this.annotatedObjectId = annotatedObject.getId();
-		this.createBy = createBy;
-		this.lastModifiedBy = createBy;
-		this.dateCreated = new Date();
-		this.lastModified = new Date();
-		this.rtfDocument = null;
-		this.chemModel = null;
 	}
 
 	@Override
@@ -164,135 +157,78 @@ public class ObjectAnnotation implements Comparable<ObjectAnnotation>, Serializa
         return hash;
     }
 
-	/**
-	 * @return the uniqueId
-	 */
 	public String getUniqueId() {
 		return uniqueId;
 	}
 
-	/**
-	 * @return the rtfDocument
-	 */
 	public Document getRtfDocument() {
 		return rtfDocument;
 	}
 
-	/**
-	 * @param rtfDocument the rtfDocument to set
-	 */
 	public void setRtfDocument(Document rtfDocument) {
 		this.rtfDocument = rtfDocument;
 	}
 
-	/**
-	 * @return the annotatedObjectType
-	 */
 	public AnnotatedObjectType getAnnotatedObjectType() {
 		return annotatedObjectType;
 	}
 
-	/**
-	 * @return the annotatedObjectId
-	 */
 	public String getAnnotatedObjectId() {
 		return annotatedObjectId;
 	}
 
-	/**
-	 * @return the doi
-	 */
 	public String getDoi() {
 		return doi;
 	}
 
-	/**
-	 * @return the dateCreated
-	 */
 	public Date getDateCreated() {
 		return dateCreated;
 	}
 
-	/**
-	 * @return the lastModified
-	 */
 	public Date getLastModified() {
 		return lastModified;
 	}
 
-	/**
-	 * @return the createBy
-	 */
 	public LIMSUser getCreateBy() {
 		return createBy;
 	}
 
-	/**
-	 * @return the lastModifiedBy
-	 */
 	public LIMSUser getLastModifiedBy() {
 		return lastModifiedBy;
 	}
 
-	/**
-	 * @return the linkedDocumentId
-	 */
 	public String getLinkedDocumentId() {
 		return linkedDocumentId;
 	}
 
-	/**
-	 * @return the linkedDocumentName
-	 */
 	public String getLinkedDocumentName() {
 		return linkedDocumentName;
 	}
 
-	/**
-	 * @return the linkedDocumentFormat
-	 */
 	public DocumentFormat getLinkedDocumentFormat() {
 		return linkedDocumentFormat;
 	}
 
-	/**
-	 * @param doi the doi to set
-	 */
 	public void setDoi(String doi) {
 		this.doi = doi;
 	}
 
-	/**
-	 * @param lastModified the lastModified to set
-	 */
 	public void setLastModified(Date lastModified) {
 		this.lastModified = lastModified;
 	}
 
-	/**
-	 * @param lastModifiedBy the lastModifiedBy to set
-	 */
 	public void setLastModifiedBy(LIMSUser lastModifiedBy) {
 		this.lastModifiedBy = lastModifiedBy;
 	}
 
-	/**
-	 * @param linkedDocumentId the linkedDocumentId to set
-	 */
 	public void setLinkedDocumentId(String linkedDocumentId) {
 		this.linkedDocumentId = linkedDocumentId;
 	}
 
-	/**
-	 * @param linkedDocumentName the linkedDocumentName to set
-	 */
 	public void setLinkedDocumentName(String linkedDocumentName) {
 		this.linkedDocumentName = linkedDocumentName;
 	}
 
-	/**
-	 * @param linkedDocumentFormat the linkedDocumentFormat to set
-	 */
 	public void setLinkedDocumentFormat(DocumentFormat linkedDocumentFormat) {
 		this.linkedDocumentFormat = linkedDocumentFormat;
 	}
@@ -323,23 +259,14 @@ public class ObjectAnnotation implements Comparable<ObjectAnnotation>, Serializa
 		return text;
 	}
 
-	/**
-	 * @param uniqueId the uniqueId to set
-	 */
 	public void setUniqueId(String uniqueId) {
 		this.uniqueId = uniqueId;
 	}
 
-	/**
-	 * @return the chemModel
-	 */
 	public IChemModel getChemModel() {
 		return chemModel;
 	}
 
-	/**
-	 * @param chemModel the chemModel to set
-	 */
 	public void setChemModel(IChemModel chemModel) {
 		this.chemModel = chemModel;
 	}
@@ -357,16 +284,10 @@ public class ObjectAnnotation implements Comparable<ObjectAnnotation>, Serializa
 		return true;
 	}
 
-	/**
-	 * @return the chemModelNotes
-	 */
 	public String getChemModelNotes() {
 		return chemModelNotes;
 	}
 
-	/**
-	 * @param chemModelNotes the chemModelNotes to set
-	 */
 	public void setChemModelNotes(String chemModelNotes) {
 		this.chemModelNotes = chemModelNotes;
 	}

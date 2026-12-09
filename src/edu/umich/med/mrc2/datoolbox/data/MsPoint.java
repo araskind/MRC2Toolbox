@@ -118,9 +118,6 @@ public class MsPoint implements Serializable {
 		intensity = Double.parseDouble(parts[1]);
 	}
 
-	/**
-	 * @param adductType the adductType to set
-	 */
 	public void setAdductType(String adductType) {
 		this.adductType = adductType;
 	}

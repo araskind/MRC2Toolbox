@@ -472,16 +472,10 @@ public class MassSpectrum implements Serializable, XmlStorable {
 			return null;
 	}
 
-	/**
-	 * @return the detectionAlgorithm
-	 */
 	public String getDetectionAlgorithm() {
 		return detectionAlgorithm;
 	}
 
-	/**
-	 * @param detectionAlgorithm the detectionAlgorithm to set
-	 */
 	public void setDetectionAlgorithm(String detectionAlgorithm) {
 		this.detectionAlgorithm = detectionAlgorithm;
 	}

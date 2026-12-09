@@ -58,9 +58,6 @@ public class RTFEditorPanel extends JRootPane implements ActionListener{
 
 	}
 
-	/**
-	 * @return the wordProcessor
-	 */
 	public JWordProcessor getWordProcessor() {
 		return wordProcessor;
 	}
@@ -77,9 +74,6 @@ public class RTFEditorPanel extends JRootPane implements ActionListener{
    	wordProcessor.loadDocument(doc);
    }
 
-	/**
-	 * @return the w_kit
-	 */
 	public AdvancedRTFEditorKit getRTFEditorKit() {
 		return wordProcessor.getRTFEditorKit();
 	}

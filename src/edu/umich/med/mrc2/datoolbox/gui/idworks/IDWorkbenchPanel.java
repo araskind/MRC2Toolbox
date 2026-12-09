@@ -938,7 +938,7 @@ public class IDWorkbenchPanel extends DockableMRC2ToolboxPanel
 		mzFrequencyAnalysisSetupDialog.dispose();
 		Collection<MsFeature> featuresToProcess = 
 				msTwoFeatureTable.getBundles(TableRowSubset.ALL).stream().
-				map(b -> b.getMsFeature()).collect(Collectors.toList());
+				map(b -> b.getMsFeature()).toList();
 		MzFrequencyAnalysisTask task = new MzFrequencyAnalysisTask(
 				featuresToProcess, 
 				MzFrequencyType.MSMS_PARENT_FREQUENCY,
@@ -1163,12 +1163,12 @@ public class IDWorkbenchPanel extends DockableMRC2ToolboxPanel
 		Range mzRange = msmsClusterFilterDialog.getMzRange();
 		if(mzRange != null) {
 			filteredClusters = filteredClusters.stream().
-				filter(c -> mzRange.contains(c.getMz())).collect(Collectors.toList());
+				filter(c -> mzRange.contains(c.getMz())).toList();
 		}
 		Range rtRange = msmsClusterFilterDialog.getRTRange();
 		if(rtRange != null) {
 			filteredClusters = filteredClusters.stream().
-				filter(c -> rtRange.contains(c.getRt())).collect(Collectors.toList());
+				filter(c -> rtRange.contains(c.getRt())).toList();
 		}
 		String lookupName = msmsClusterFilterDialog.getLookupFeatureName();
 		if(!lookupName.isEmpty()) {
@@ -1266,7 +1266,6 @@ public class IDWorkbenchPanel extends DockableMRC2ToolboxPanel
 			MessageDialog.showWarningMsg(
 					"No matching clusters found", 
 					msmsClusterMZRTListFilterDialog);
-			return;
 		}
 		else {
 			clearMSMSFeatureData();
@@ -4069,7 +4068,7 @@ public class IDWorkbenchPanel extends DockableMRC2ToolboxPanel
 		Collection<DataFile> missingFiles = task.getMissingRawFiles();
 		if(!missingFiles.isEmpty()) {
 			
-			List<String> fileNames = missingFiles.stream().map(f -> f.getName()).sorted().collect(Collectors.toList());
+			List<String> fileNames = missingFiles.stream().map(f -> f.getName()).sorted().toList();
 			String message = "The following raw data files not in the repository:\n" +
 					StringUtils.join(fileNames, "\n");
 			MessageDialog.showWarningMsg(message, this.getContentPane());

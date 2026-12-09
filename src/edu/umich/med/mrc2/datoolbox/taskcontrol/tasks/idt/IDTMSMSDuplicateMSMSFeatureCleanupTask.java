@@ -129,7 +129,7 @@ public class IDTMSMSDuplicateMSMSFeatureCleanupTask extends AbstractTask {
 			Collection<MsFeatureIdentity>dupIds = DatabaseIdentificationUtils.getMSMSFeatureLibraryMatches(
 					featureId, conn);
 			
-			dupIds = dupIds.stream().filter(i -> i.isPrimary()).collect(Collectors.toList());
+			dupIds = dupIds.stream().filter(i -> i.isPrimary()).toList();
 			setSingleDefaultId(featureId, dupIds, conn);
 			processed++;
 		}

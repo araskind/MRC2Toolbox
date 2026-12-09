@@ -470,7 +470,7 @@ public class MSMSCLusterDataSetSummaryDialog extends JDialog implements ActionLi
 			List<MinimalMSOneFeature> notFoundLookupFeatures = 
 					lookupSet.getFeatures().stream().
 					filter(f -> !foundLookupFeatures.contains(f)).
-					sorted().collect(Collectors.toList());
+					sorted().toList();
 			if(!notFoundLookupFeatures.isEmpty())
 				notFoundLookupFeaturesTable.setTableModelFromFeatureCollection(notFoundLookupFeatures);
 			

@@ -162,7 +162,7 @@ public abstract class BinnerReportParserTask extends AbstractTask {
 		
 		List<BinnerField> obligatoryFields = 
 				Arrays.asList(BinnerField.values()).stream().
-				filter(v -> v.isObligatory()).collect(Collectors.toList());
+				filter(v -> v.isObligatory()).toList();
 		if(!CollectionUtils.containsAll(columnMap.keySet(), obligatoryFields)){
 			
 			Collection<BinnerField> missingColumns = 

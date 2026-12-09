@@ -34,7 +34,7 @@ public class CompoundLibraryFormat extends Format {
 	 *
 	 */
 	private static final long serialVersionUID = 4707940554382351592L;
-	private SortProperty field;
+	private final SortProperty field;
 	private CompoundLibrary library;
 
 	public CompoundLibraryFormat(SortProperty field) {
@@ -45,9 +45,10 @@ public class CompoundLibraryFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof CompoundLibrary) {
+		library = null;
+		if(obj instanceof CompoundLibrary lib) {
 
-			library = (CompoundLibrary)obj;
+			library = lib;
 			if(field.equals(SortProperty.Name))
 				return toAppendTo.append(library.getLibraryName());
 
@@ -59,7 +60,6 @@ public class CompoundLibraryFormat extends Format {
 
 	@Override
 	public Object parseObject(String source, ParsePosition pos) {
-
 		return library;
 	}
 }

@@ -116,7 +116,7 @@ public class AdductManager {
 	public static Collection<Adduct> getChargeCarriers() {
 		return getAdductList().stream().
 				filter(a -> a.getModificationType().equals(ModificationType.ADDUCT)).
-				sorted(adductTypeNameSorter).collect(Collectors.toList());
+				sorted(adductTypeNameSorter).toList();
 	}
 	
 	public static void refreshAdductList() {
@@ -247,14 +247,14 @@ public class AdductManager {
 		
 		return getAdductList().stream().
 				filter(a -> a.getModificationType().equals(type)).
-				sorted(adductTypeNameSorter).collect(Collectors.toList());	
+				sorted(adductTypeNameSorter).toList();	
 	}
 	
 	public static Collection<Adduct>getAdductsForPolarity(Polarity polarity){
 		
 		return getAdductList().stream().
 				filter(a -> a.getPolarity().equals(polarity)).
-				sorted(adductTypeNameSorter).collect(Collectors.toList());	
+				sorted(adductTypeNameSorter).toList();	
 	}
 	
 	public static Collection<Adduct>getAdductsForTypeAndPolarity(
@@ -263,14 +263,14 @@ public class AdductManager {
 		return getAdductList().stream().
 				filter(a -> a.getModificationType().equals(type)).
 				filter(a -> a.getPolarity().equals(polarity)).
-				sorted(adductTypeNameSorter).collect(Collectors.toList());	
+				sorted(adductTypeNameSorter).toList();	
 	}
 	
 	public static Collection<Adduct>getAdductsForCharge(int charge){
 		
 		return getAdductList().stream().
 				filter(a -> a.getCharge() == charge).
-				sorted(adductTypeNameSorter).collect(Collectors.toList());	
+				sorted(adductTypeNameSorter).toList();	
 	}
 	
 	public static Collection<Adduct>getAdductsForTypeAndCharge(
@@ -279,7 +279,7 @@ public class AdductManager {
 		return getAdductList().stream().
 				filter(a -> a.getModificationType().equals(type)).
 				filter(a -> a.getCharge() == charge).
-				sorted(adductTypeNameSorter).collect(Collectors.toList());	
+				sorted(adductTypeNameSorter).toList();	
 	}
 	
 	public static Adduct getAdductById(String id) {
@@ -314,30 +314,30 @@ public class AdductManager {
 		return getAdductList().stream().
 				filter(a -> (a.getModificationType().equals(ModificationType.LOSS) 
 						|| a.getModificationType().equals(ModificationType.REPEAT))).
-				sorted(adductTypeNameSorter).collect(Collectors.toList());	
+				sorted(adductTypeNameSorter).toList();	
 	}
 	
 	public static Collection<CompositeAdduct> getCompositeAdducts() {
 		
 		return getAdductList().stream().
 			filter(CompositeAdduct.class::isInstance).map(CompositeAdduct.class::cast).
-			sorted(adductTypeNameSorter).collect(Collectors.toList());
+			sorted(adductTypeNameSorter).toList();
 	}
 	
 	public static Collection<SimpleAdduct> getSimpleAdducts() {
 		
 		return getAdductList().stream().
 			filter(SimpleAdduct.class::isInstance).map(SimpleAdduct.class::cast).
-			sorted(adductTypeNameSorter).collect(Collectors.toList());
+			sorted(adductTypeNameSorter).toList();
 	}
 	
 	public static Collection<Adduct> getSimplifiedAdductListForPolarity(Polarity pol) {
 		
 		return getAdductList().stream().
-				filter(SimpleAdduct.class::isInstance).map(SimpleAdduct.class::cast).
+				filter(SimpleAdduct.class::isInstance).map(Adduct.class::cast).
 				filter(a -> a.getCharge() == pol.getSign()).
 				filter(a -> a.getOligomericState() == 1).
-				sorted(adductTypeNameSorter).collect(Collectors.toList());
+				sorted(adductTypeNameSorter).toList();
 	}
 	
 	public static Adduct getDefaultAdductForPolarity(Polarity pol) {

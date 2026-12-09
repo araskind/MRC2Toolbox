@@ -38,8 +38,9 @@ public class FeatureIdentificationStateFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof FeatureIdentificationState) {
-			state = (FeatureIdentificationState)obj;
+		state = null;
+		if(obj instanceof FeatureIdentificationState is) {
+			state = is;
 			return toAppendTo.append(state.getName());
 		}
 		else {

@@ -227,7 +227,7 @@ public class DataPipelineAlignmentTask extends AbstractTask {
 		return referenceFeatures.stream().
 			filter(f -> Objects.nonNull(f.getStatsSummary())).
 			filter(f -> (f.getStatsSummary().getSampleMedian() > 0.0
-					|| f.getStatsSummary().getPooledMedian() > 0.0)).collect(Collectors.toList());
+					|| f.getStatsSummary().getPooledMedian() > 0.0)).toList();
 	}
 
 	private Set<LibraryMsFeature> findMatchingFeaturesInQueryLibrary(LibraryMsFeature refFeature) {

@@ -38,7 +38,6 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.prefs.Preferences;
-import java.util.stream.Collectors;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
@@ -440,7 +439,7 @@ public class CompoundIdFilterDefinitionPanel extends JPanel
 				if(invalidEntries.size() < 20)
 					invalidEntriesMessage += StringUtils.join(invalidEntries, "\n");
 				else {
-					List<String> inv2print = invalidEntries.stream().limit(20).collect(Collectors.toList());
+					List<String> inv2print = invalidEntries.stream().limit(20).toList();
 					invalidEntriesMessage += StringUtils.join(inv2print, "\n");
 					invalidEntriesMessage += "\n\n" + (invalidEntries.size() - 20) + " more invalid entries ...";
 				}

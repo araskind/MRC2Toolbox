@@ -42,9 +42,10 @@ public class ExperimentalSampleFormatExtended extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof ExperimentalSample) {
+		sample = null;
+		if(obj instanceof ExperimentalSample es) {
 
-			sample = (ExperimentalSample)obj;
+			sample = es;
 			return toAppendTo.append(sample.getId() + " (" + sample.getName() + ")");
 		}
 		return toAppendTo;

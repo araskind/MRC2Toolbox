@@ -261,7 +261,7 @@ public class MSRTLibrarySearchTask  extends AbstractTask implements TaskListener
 		double expectedRefRt = ref.getPrimaryIdentity().getMsRtLibraryMatch().getExpectedRetention();		
 		MsFeatureIdentity currentPrimary = ambiguous.getPrimaryIdentity();
 		List<MsFeatureIdentity> candidateIds = ambiguous.getMSRTIdentifications().stream().
-				filter(i -> !Objects.equals(currentPrimary, i)).collect(Collectors.toList());
+				filter(i -> !Objects.equals(currentPrimary, i)).toList();
 		double deltaDiff = 1000000.0d;
 		for(MsFeatureIdentity candidate : candidateIds) {
 			

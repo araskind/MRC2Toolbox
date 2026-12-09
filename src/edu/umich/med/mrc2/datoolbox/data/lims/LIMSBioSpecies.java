@@ -32,10 +32,10 @@ public class LIMSBioSpecies  implements Serializable, Comparable<LIMSBioSpecies>
 	 * 
 	 */
 	private static final long serialVersionUID = -5230243438785602785L;
-	private Integer taxonomyId;
+	private final Integer taxonomyId;
 	private String speciesName;
 	public static final String PRIMARY_NAME_CLASS = "scientific name";
-	private Map<String,String>nameClassMap;
+	private final Map<String,String>nameClassMap;
 
 	public LIMSBioSpecies(Integer taxonomyId) {
 		super();
@@ -47,16 +47,10 @@ public class LIMSBioSpecies  implements Serializable, Comparable<LIMSBioSpecies>
 		nameClassMap.put(name, nameClass);
 	}
 
-	/**
-	 * @return the sampleTypeId
-	 */
 	public Integer getTaxonomyId() {
 		return taxonomyId;
 	}
 
-	/**
-	 * @return the sampleTypeName
-	 */
 	public String getSpeciesPrimaryName() {
 
 		if(speciesName == null) {
@@ -81,9 +75,6 @@ public class LIMSBioSpecies  implements Serializable, Comparable<LIMSBioSpecies>
 		return taxonomyId.compareTo(o.getTaxonomyId());
 	}
 
-	/**
-	 * @return the nameClassMap
-	 */
 	public Map<String, String> getNameClassMap() {
 		return nameClassMap;
 	}

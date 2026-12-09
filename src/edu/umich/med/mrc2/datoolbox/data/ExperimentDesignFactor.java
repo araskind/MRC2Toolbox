@@ -229,16 +229,10 @@ public class ExperimentDesignFactor implements Comparable<ExperimentDesignFactor
 		fireExperimentDesignFactorEvent(ParameterSetStatus.ADDED);
 	}
 
-	/**
-	 * @param suppressEvents the suppressEvents to set
-	 */
 	public void setSuppressEvents(boolean suppressEvents) {
 		this.suppressEvents = suppressEvents;
 	}
 
-	/**
-	 * @return the eventListeners
-	 */
 	public Set<ExperimentDesignFactorListener> getEventListeners() {
 		return eventListeners;
 	}

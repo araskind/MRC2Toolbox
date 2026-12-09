@@ -38,9 +38,10 @@ public class LIMSExperimentFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof LIMSExperiment) {
+		experiment = null;
+		if(obj instanceof LIMSExperiment exp) {
 
-			experiment = (LIMSExperiment)obj;
+			experiment = exp;
 			return toAppendTo.append(experiment.getId());
 		}
 		return toAppendTo;

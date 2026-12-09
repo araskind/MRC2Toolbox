@@ -385,7 +385,7 @@ public class RawDataExaminerPanel extends DockableMRC2ToolboxPanel
 		}
 		if(!filesWithMissingMSMSData.isEmpty()) {
 			List<String> fileNames = filesWithMissingMSMSData.stream().
-					map(f -> f.getBaseName()).collect(Collectors.toList());
+					map(f -> f.getBaseName()).toList();
 			
 			 MessageDialog.showErrorMsg("The following files have no extracted MSMS features:\n" + 
 					 StringUtils.join(fileNames, "\n"), 
@@ -1356,14 +1356,14 @@ public class RawDataExaminerPanel extends DockableMRC2ToolboxPanel
 		//	Show selected chromatograms
 		List<ExtractedChromatogram> chroms = 
 				selected.stream().filter(o -> (o instanceof ExtractedChromatogram)).
-				map(ExtractedChromatogram.class::cast).collect(Collectors.toList());
+				map(ExtractedChromatogram.class::cast).toList();
 		
 		if(!chroms.isEmpty())
 			showChromatograms(chroms);
 		
 		List<DataFile> files = 
 				selected.stream().filter(o -> (o instanceof DataFile)).
-				map(DataFile.class::cast).collect(Collectors.toList());
+				map(DataFile.class::cast).toList();
 		
 		if(!files.isEmpty())
 			showFiles(files);

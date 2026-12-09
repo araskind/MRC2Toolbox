@@ -308,7 +308,7 @@ public class FDRDataSetMatch {
 		for(Entry<String, List<PepSearchOutputObject>> pooListEntry : hitMap.entrySet()) {
 			
 			List<PepSearchOutputObject> featureHits = pooListEntry.getValue().stream().
-					sorted(pooSorter).collect(Collectors.toList());
+					sorted(pooSorter).toList();
 			
 			PepSearchOutputObject topHit = featureHits.get(0);
 			if(featureHits.size() > 1) {				

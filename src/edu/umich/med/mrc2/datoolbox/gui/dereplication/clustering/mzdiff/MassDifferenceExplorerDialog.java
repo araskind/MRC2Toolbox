@@ -202,9 +202,6 @@ public class MassDifferenceExplorerDialog extends JDialog implements ActionListe
 		}
 	}
 
-	/**
-	 * @return the layoutconfigfile
-	 */
 	public static File getLayoutconfigfile() {
 		return layoutConfigFile;
 	}

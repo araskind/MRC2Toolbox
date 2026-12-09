@@ -362,9 +362,6 @@ public class LabNoteEditor extends JDialog implements ActionListener, ItemListen
 		return rtfEditor.getDocument();
 	}
 
-	/**
-	 * @return the w_kit
-	 */
 	public AdvancedRTFEditorKit getRTFEditorKit() {
 		return rtfEditor.getRTFEditorKit();
 	}

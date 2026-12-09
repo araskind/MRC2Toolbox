@@ -34,7 +34,6 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import javax.swing.Icon;
 import javax.swing.JOptionPane;
@@ -369,7 +368,7 @@ public class IDTrackerLimsManagerPanel extends DockableMRC2ToolboxPanel implemen
 							(filePath,
 									fileAttr) -> (filePath.toString().endsWith(".CEF")
 											|| filePath.toString().endsWith("cef")) && fileAttr.isRegularFile())
-					.sorted().collect(Collectors.toList());
+					.sorted().toList();
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -383,7 +382,7 @@ public class IDTrackerLimsManagerPanel extends DockableMRC2ToolboxPanel implemen
 			MessageDialog.showErrorMsg("No CEF files found in specified directory.", cefMsMsPrescanSetupDialog);
 			return;
 		}
-		List<File> fileList = cefList.stream().map(p -> p.toFile()).collect(Collectors.toList());
+		List<File> fileList = cefList.stream().map(p -> p.toFile()).toList();
 		MSMSSearchResultsBatchPrescanTask task = new MSMSSearchResultsBatchPrescanTask(fileList, cpdFile);
 		task.addTaskListener(this);
 		MRC2ToolBoxCore.getTaskController().addTask(task);

@@ -34,7 +34,7 @@ public class SampleDataResultObjectFormat  extends Format {
 	 * 
 	 */
 	private static final long serialVersionUID = 6272941157267186017L;
-	private SortProperty field;
+	private final SortProperty field;
 	private SampleDataResultObject sdro;
 
 	public SampleDataResultObjectFormat(SortProperty field) {
@@ -44,9 +44,10 @@ public class SampleDataResultObjectFormat  extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof SampleDataResultObject) {
+		sdro = null;
+		if(obj instanceof SampleDataResultObject ro) {
 
-			sdro = (SampleDataResultObject)obj;
+			sdro = ro;
 			
 			if(field.equals(SortProperty.sample))
 				return toAppendTo.append(sdro.getSample().getId());

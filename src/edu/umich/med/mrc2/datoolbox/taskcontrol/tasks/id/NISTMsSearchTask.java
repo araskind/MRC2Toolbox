@@ -151,9 +151,6 @@ public class NISTMsSearchTask extends AbstractTask {
 		return new NISTMsSearchTask();
 	}
 
-	/**
-	 * @return the resultCopy
-	 */
 	public File getResultsFile() {
 		return resultCopy;
 	}

@@ -39,23 +39,14 @@ public class WrappedTask {
 		assignedTo = thread;
 	}
 
-	/**
-	 * @return Returns the task.
-	 */
 	public synchronized Task getActualTask() {
 		return task;
 	}
 
-	/**
-	 * @return Returns the priority.
-	 */
 	TaskPriority getPriority() {
 		return priority;
 	}
 
-	/**
-	 * @return Returns the assigned.
-	 */
 	boolean isAssigned() {
 		return assignedTo != null;
 	}

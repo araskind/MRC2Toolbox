@@ -42,9 +42,6 @@ public class StringSelectorEditor extends DefaultCellEditor {
 	 */
 	private static final long serialVersionUID = 5754878052726312789L;
 
-	/**
-	 * @param comboBox
-	 */
 	public StringSelectorEditor(Collection<String>items, JTable table) {
 
 		super(new JComboBox<String>());

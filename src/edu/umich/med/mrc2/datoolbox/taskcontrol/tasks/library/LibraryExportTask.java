@@ -183,7 +183,7 @@ public class LibraryExportTask extends CEFProcessingTask {
 			    	.filter(LibraryMsFeature.class::isInstance)
 			    	.map(LibraryMsFeature.class::cast)
 			    	.filter(f -> f.isActive())
-			    	.collect(Collectors.toList());
+			    	.toList();
 
 			libraryFeatureListForExport.addAll(features);
 		}

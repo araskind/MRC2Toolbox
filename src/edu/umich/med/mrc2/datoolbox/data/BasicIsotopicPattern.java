@@ -34,7 +34,7 @@ public class BasicIsotopicPattern implements Serializable {
 	 * 
 	 */
 	private static final long serialVersionUID = 6804885621035463705L;
-	private Set<MsPoint>dataPoints;
+	private final Set<MsPoint>dataPoints;
 	private int charge;
 
 	public int getCharge() {

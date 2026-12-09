@@ -36,7 +36,7 @@ public class IDTrackerOrganizationFormat extends Format {
 	private static final long serialVersionUID = -6058799690004557845L;
 	
 	private IdTrackerOrganization organization;
-	private SortProperty field;
+	private final SortProperty field;
 	
 	public IDTrackerOrganizationFormat(SortProperty field) {
 		this.field = field;
@@ -45,9 +45,10 @@ public class IDTrackerOrganizationFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 		
-		if(obj instanceof IdTrackerOrganization) {
+		organization = null;
+		if(obj instanceof IdTrackerOrganization org) {
 
-			organization = (IdTrackerOrganization)obj;
+			organization = org;
 			if(field.equals(SortProperty.Name))
 				return toAppendTo.append(organization.getName());
 

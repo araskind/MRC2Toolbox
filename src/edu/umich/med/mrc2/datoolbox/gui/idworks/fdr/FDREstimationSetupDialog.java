@@ -199,11 +199,11 @@ public class FDREstimationSetupDialog extends JDialog
 		List<String> availableDecoyNames = 
 				IDTDataCache.getReferenceMsMsLibraryList().stream().
 				filter(l -> l.isDecoy()).map(d -> d.getSearchOutputCode()).
-				sorted().collect(Collectors.toList());
+				sorted().toList();
 
 		return libFiles.stream().
 					filter(f -> availableDecoyNames.contains(FilenameUtils.getBaseName(f.getName()))).
-					sorted().collect(Collectors.toList());
+					sorted().toList();
 	}
 	
 	public Collection<String>validateParameters(){
@@ -219,7 +219,7 @@ public class FDREstimationSetupDialog extends JDialog
 			
 		List<ReferenceMsMsLibrary> availableDecoys = 
 				IDTDataCache.getReferenceMsMsLibraryList().stream().
-				filter(l -> l.isDecoy()).sorted().collect(Collectors.toList());
+				filter(l -> l.isDecoy()).sorted().toList();
 		
 		if(getSelectedDecoyLibraries().isEmpty()) {
 			errors.add("No decoy libraries selected.");

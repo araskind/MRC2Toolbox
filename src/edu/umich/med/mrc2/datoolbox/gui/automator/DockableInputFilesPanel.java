@@ -33,7 +33,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.prefs.Preferences;
-import java.util.stream.Collectors;
 
 import javax.swing.Icon;
 import javax.swing.JButton;
@@ -378,7 +377,7 @@ public class DockableInputFilesPanel extends DefaultSingleCDockable
 		prefs.put(NEGATIVE_MODE_BASE_DIR, negativeModeBaseDirectoryPath);
 		
 		List<String>recentFoldersPaths = 
-				recentFiles.stream().map(File::getAbsolutePath).collect(Collectors.toList());
+				recentFiles.stream().map(File::getAbsolutePath).toList();
 		
 		String recentFoldersString = 
 				TextUtils.trimAndJoinStringCollectionForPreferences(recentFoldersPaths, "|");		 

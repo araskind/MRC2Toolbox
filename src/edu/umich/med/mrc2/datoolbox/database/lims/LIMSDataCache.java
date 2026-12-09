@@ -277,9 +277,6 @@ public class LIMSDataCache {
 				findFirst().orElse(null);
 	}
 
-	/**
-	 * @return the experiments
-	 */
 	public static Collection<LIMSExperiment> getExperiments() {
 
 		if(experiments == null)

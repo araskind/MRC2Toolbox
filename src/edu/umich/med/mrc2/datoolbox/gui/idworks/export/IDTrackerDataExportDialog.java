@@ -39,7 +39,6 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.prefs.Preferences;
-import java.util.stream.Collectors;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.DefaultListModel;
@@ -689,28 +688,28 @@ public class IDTrackerDataExportDialog extends JDialog
 		
 		Collection<String> msOneFeatureProperties = 
 				Arrays.asList(selectedMsOneFeatureProperties).stream().
-				map(v -> v.name()).collect(Collectors.toList());
+				map(v -> v.name()).toList();
 		Collection<String> msTwoFeatureProperties = 
 				Arrays.asList(selectedMsTwoFeatureProperties).stream().
-				map(v -> v.name()).collect(Collectors.toList());
+				map(v -> v.name()).toList();
 		Collection<String> msOneIdentificationProperties = 
 				Arrays.asList(selectedMsOneIdentificationProperties).stream().
-				map(v -> v.name()).collect(Collectors.toList());
+				map(v -> v.name()).toList();
 		Collection<String> msTwoIdentificationProperties = 
 				Arrays.asList(selectedMsTwoIdentificationProperties).stream().
-				map(v -> v.name()).collect(Collectors.toList());
+				map(v -> v.name()).toList();
 		
 		if(depth.equals(MsDepth.MS1)) {
 			msOneFeatureProperties = featurePropertyList.getSelectedValuesList().stream().
-					map(v -> v.name()).collect(Collectors.toList());
+					map(v -> v.name()).toList();
 			msOneIdentificationProperties = identificationDetailsList.getSelectedValuesList().stream().
-					map(v -> v.name()).collect(Collectors.toList());
+					map(v -> v.name()).toList();
 		}
 		if(depth.equals(MsDepth.MS2)) {
 			msTwoFeatureProperties = featurePropertyList.getSelectedValuesList().stream().
-					map(v -> v.name()).collect(Collectors.toList());
+					map(v -> v.name()).toList();
 			msTwoIdentificationProperties = identificationDetailsList.getSelectedValuesList().stream().
-					map(v -> v.name()).collect(Collectors.toList());
+					map(v -> v.name()).toList();
 		}
 		preferences.put(MSONE_FEATURE_PROPERTIES, 
 				StringUtils.join(msOneFeatureProperties, PROPERTIES_DELIMITER));

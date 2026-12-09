@@ -23,9 +23,9 @@ package edu.umich.med.mrc2.datoolbox.data.thermo;
 
 public class ThermoCDSample implements Comparable<ThermoCDSample> {
 
-	private String id;
-	private String name;
-	private String fileSetId;
+	private final String id;
+	private final String name;
+	private final String fileSetId;
 	
 	public ThermoCDSample(String id, String name, String fileSetId) {
 		super();

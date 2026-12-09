@@ -43,8 +43,8 @@ public class ThermoCDWorkflow  implements Comparable<ThermoCDWorkflow> {
 	private String workflowType;
 	private String study;
 	private String analysisId;
-	private Map<ThermoCDRawDatFile,Integer>fileIdMap;
-	private Map<ThermoCDRawDatFile,Collection<ThermoMSFeature>>detectedFeatures;
+	private final Map<ThermoCDRawDatFile,Integer>fileIdMap;
+	private final Map<ThermoCDRawDatFile,Collection<ThermoMSFeature>>detectedFeatures;
 	
 	public ThermoCDWorkflow() {
 		super();

@@ -145,72 +145,42 @@ public class ReferenceMsMsLibraryMatch implements Serializable {
 		return 0.0d;
 	}
 
-	/**
-	 * @return the score
-	 */
 	public double getScore() {
 		return score;
 	}
 
-	/**
-	 * @return the forwardScore
-	 */
 	public double getForwardScore() {
 		return forwardScore;
 	}
 
-	/**
-	 * @return the reverseScore
-	 */
 	public double getReverseScore() {
 		return reverseScore;
 	}
 
-	/**
-	 * @return the probability
-	 */
 	public double getProbability() {
 		return probability;
 	}
 
-	/**
-	 * @return the dotProduct
-	 */
 	public double getDotProduct() {
 		return dotProduct;
 	}
 
-	/**
-	 * @param score the score to set
-	 */
 	public void setScore(double score) {
 		this.score = score;
 	}
 
-	/**
-	 * @param forwardScore the forwardScore to set
-	 */
 	public void setForwardScore(double forwardScore) {
 		this.forwardScore = forwardScore;
 	}
 
-	/**
-	 * @param reverseScore the reverseScore to set
-	 */
 	public void setReverseScore(double reverseScore) {
 		this.reverseScore = reverseScore;
 	}
 
-	/**
-	 * @param probability the probability to set
-	 */
 	public void setProbability(double probability) {
 		this.probability = probability;
 	}
 
-	/**
-	 * @param dotProduct the dotProduct to set
-	 */
 	public void setDotProduct(double dotProduct) {
 		this.dotProduct = dotProduct;
 	}
@@ -249,30 +219,18 @@ public class ReferenceMsMsLibraryMatch implements Serializable {
         return hash;
     }
 
-	/**
-	 * @return the matchedLibraryFeature
-	 */
 	public MsMsLibraryFeature getMatchedLibraryFeature() {
 		return matchedLibraryFeature;
 	}
 
-	/**
-	 * @param matchedLibraryFeature the matchedLibraryFeature to set
-	 */
 	public void setMatchedLibraryFeature(MsMsLibraryFeature matchedLibraryFeature) {
 		this.matchedLibraryFeature = matchedLibraryFeature;
 	}
 
-	/**
-	 * @return the searchParameterSetId
-	 */
 	public String getSearchParameterSetId() {
 		return searchParameterSetId;
 	}
 
-	/**
-	 * @param searchParameterSetId the searchParameterSetId to set
-	 */
 	public void setSearchParameterSetId(String searchParameterSetId) {
 		this.searchParameterSetId = searchParameterSetId;
 	}

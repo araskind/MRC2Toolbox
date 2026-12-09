@@ -115,23 +115,14 @@ public class LIMSProject implements Serializable, Comparable<LIMSProject>, XmlSt
         return hash;
     }
 
-	/**
-	 * @return the id
-	 */
 	public String getId() {
 		return id;
 	}
 
-	/**
-	 * @return the name
-	 */
 	public String getName() {
 		return name;
 	}
 
-	/**
-	 * @return the description
-	 */
 	public String getDescription() {
 		return description;
 	}
@@ -141,44 +132,26 @@ public class LIMSProject implements Serializable, Comparable<LIMSProject>, XmlSt
 		return id.compareTo(o.getId());
 	}
 
-	/**
-	 * @return the contactPerson
-	 */
 	public LIMSUser getContactPerson() {
 		return client.getContactPerson();
 	}
 
-	/**
-	 * @return the startDate
-	 */
 	public Date getStartDate() {
 		return startDate;
 	}
 
-	/**
-	 * @param startDate the startDate to set
-	 */
 	public void setStartDate(Date startDate) {
 		this.startDate = startDate;
 	}
 
-	/**
-	 * @return the organization
-	 */
 	public LIMSOrganization getOrganization() {
 		return client.getOrganization();
 	}
 
-	/**
-	 * @return the notes
-	 */
 	public String getNotes() {
 		return notes;
 	}
 
-	/**
-	 * @param notes the notes to set
-	 */
 	public void setNotes(String notes) {
 		this.notes = notes;
 	}
@@ -188,9 +161,6 @@ public class LIMSProject implements Serializable, Comparable<LIMSProject>, XmlSt
 		return name;
 	}
 
-	/**
-	 * @return the experiments
-	 */
 	public Set<LIMSExperiment> getExperiments() {
 		return experiments;
 	}	

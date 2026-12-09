@@ -34,7 +34,7 @@ public class ExperimentDesignLevelFormat extends Format {
 	 *
 	 */
 	private static final long serialVersionUID = -1444711571718369398L;
-	private SortProperty field;
+	private final SortProperty field;
 	private ExperimentDesignLevel level;
 
 	public ExperimentDesignLevelFormat(SortProperty field) {
@@ -44,9 +44,10 @@ public class ExperimentDesignLevelFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof ExperimentDesignLevel) {
+		level = null;
+		if(obj instanceof ExperimentDesignLevel edl) {
 
-			level = (ExperimentDesignLevel)obj;
+			level = edl;
 
 			if(field.equals(SortProperty.Description))
 				return toAppendTo.append(level.getLevelDescription());

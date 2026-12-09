@@ -149,7 +149,7 @@ public class RecentDataManager {
         		new Element(RECENT_EXPERIMENTS_ELEMENT);
         
         List<ExperimentPointer> experiments = recentExperimentsMap.values().stream().
-        		flatMap(v -> v.stream()).collect(Collectors.toList());
+        		flatMap(v -> v.stream()).toList();
         
         for(ExperimentPointer ep : experiments)
         	recentExperimentListElement.addContent(ep.getXmlElement());

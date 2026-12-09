@@ -180,9 +180,6 @@ public class ReferenceSampleEditorDialog extends JDialog {
 		return sampleNameTextField.getText().trim();
 	}
 
-	/**
-	 * @return the sample
-	 */
 	public ExperimentalSample getSample() {
 		return sample;
 	}

@@ -205,7 +205,7 @@ public class IDTrackerMSMSClusterIDSummaryExportTask extends IDTrackerMSMSCluste
 			
 			List<String>fragEnergies = 
 					ClusterUtils.getFragmentationEnergiesForCluster(cluster).
-						stream().map(e -> Double.toString(e)).collect(Collectors.toList());
+						stream().map(e -> Double.toString(e)).toList();
 			return StringUtils.join(fragEnergies, ",");
 		}
 		if(property.equals(SummaryIdentificationProperties.COLLISION_ENERGIES_NUMBER)){
@@ -216,7 +216,7 @@ public class IDTrackerMSMSClusterIDSummaryExportTask extends IDTrackerMSMSCluste
 			
 			List<String>collisionEnergies = 
 					ClusterUtils.getCollisionVoltagesForCluster(cluster).
-						stream().map(e -> Double.toString(e)).collect(Collectors.toList());
+						stream().map(e -> Double.toString(e)).toList();
 			return StringUtils.join(collisionEnergies, ",");
 		}
 		if(property.equals(SummaryIdentificationProperties.PARENT_IONS_NUMBER)){
@@ -228,7 +228,7 @@ public class IDTrackerMSMSClusterIDSummaryExportTask extends IDTrackerMSMSCluste
 			
 			List<String>parentIons = 
 					ClusterUtils.getBinnedParentIonsForCluster(cluster, redundantMzWindow, redMzErrorType).
-					stream().map(mzFormat::format).collect(Collectors.toList());
+					stream().map(mzFormat::format).toList();
 			return StringUtils.join(parentIons, ",");
 		}
 		if(property.equals(SummaryIdentificationProperties.LIB_ADDUCTS_NUMBER)){

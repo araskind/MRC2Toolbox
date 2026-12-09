@@ -160,9 +160,6 @@ return;
 				getExactMatch,  searchSynonyms, allowSpellingErrors);
 	}
 
-	/**
-	 * @return the cpdList
-	 */
 	public Collection<CompoundIdentity> getCompoundList() {
 
 		return cpdList;

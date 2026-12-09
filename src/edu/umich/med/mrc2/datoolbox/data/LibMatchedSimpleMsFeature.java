@@ -49,16 +49,10 @@ public class LibMatchedSimpleMsFeature extends SimpleMsFeature implements Serial
 		identity = feature.getPrimaryIdentity();
 	}
 
-	/**
-	 * @return the identity
-	 */
 	public MsFeatureIdentity getIdentity() {
 		return identity;
 	}
 
-	/**
-	 * @param identity the identity to set
-	 */
 	public void setIdentity(MsFeatureIdentity identity) {
 		this.identity = identity;
 	}

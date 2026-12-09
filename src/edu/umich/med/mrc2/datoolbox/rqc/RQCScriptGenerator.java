@@ -38,7 +38,6 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
-import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -446,7 +445,7 @@ public class RQCScriptGenerator {
 		
 		List<String>columnsToExclude = 
 				Arrays.asList(BinnerExportFields.values()).stream().
-				map(v -> v.getName()).collect(Collectors.toList());
+				map(v -> v.getName()).toList();
 		columnsToExclude.remove(BinnerExportFields.FEATURE_NAME.getName());
 		columnsToExclude.remove(BinnerExportFields.RT_OBSERVED.getName());
 		columnsToExclude.remove(BinnerExportFields.MZ.getName());

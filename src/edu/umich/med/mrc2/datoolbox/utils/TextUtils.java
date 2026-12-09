@@ -213,7 +213,7 @@ public class TextUtils {
 		List<String> list = new ArrayList<>();
 		try (BufferedReader br = Files.newBufferedReader(
 				Paths.get(filePath), StandardCharsets.UTF_8)) {
-			list = br.lines().collect(Collectors.toList());
+			list = br.lines().toList();
 		}
 		catch (IOException e) {
 			e.printStackTrace();

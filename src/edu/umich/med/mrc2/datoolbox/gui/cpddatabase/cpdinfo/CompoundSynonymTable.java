@@ -109,16 +109,10 @@ public class CompoundSynonymTable extends BasicTable {
 		return nameMap;
 	}
 
-	/**
-	 * @return the currentNameSet
-	 */
 	public CompoundNameSet getCurrentNameSet() {
 		return currentNameSet;
 	}
 
-	/**
-	 * @param modelListener the modelListener to set
-	 */
 	public void setSynonymsModelListener(SynonymTableModelListener modelListener) {
 		this.modelListener = modelListener;
 	}

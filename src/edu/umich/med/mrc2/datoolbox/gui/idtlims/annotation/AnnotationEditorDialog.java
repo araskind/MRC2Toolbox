@@ -151,9 +151,6 @@ public class AnnotationEditorDialog extends JDialog {
 		}
 	}
 
-	/**
-	 * @return the annotation
-	 */
 	public ObjectAnnotation getAnnotation() {
 		return annotation;
 	}

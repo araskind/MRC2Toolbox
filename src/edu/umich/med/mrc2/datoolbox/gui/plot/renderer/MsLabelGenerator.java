@@ -39,9 +39,6 @@ public class MsLabelGenerator implements XYItemLabelGenerator {
 
 	private ChartPanel plot;
 
-	/**
-	 * @param chartPanel
-	 */
 	public MsLabelGenerator(LCMSPlotPanel chartPanel) {
 
 		this.plot = chartPanel;

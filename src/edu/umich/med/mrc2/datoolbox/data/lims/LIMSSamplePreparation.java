@@ -92,58 +92,34 @@ public class LIMSSamplePreparation implements
 		assays.addAll(prep.getAssays());
 	}
 
-	/**
-	 * @return the name
-	 */
 	public String getName() {
 		return name;
 	}
 
-	/**
-	 * @return the prepDate
-	 */
 	public Date getPrepDate() {
 		return prepDate;
 	}
 
-	/**
-	 * @return the creator
-	 */
 	public LIMSUser getCreator() {
 		return creator;
 	}
 
-	/**
-	 * @return the protocol
-	 */
 	public Collection<LIMSProtocol> getProtocols() {
 		return protocols;
 	}
 
-	/**
-	 * @param name the name to set
-	 */
 	public void setName(String name) {
 		this.name = name;
 	}
 
-	/**
-	 * @param prepDate the prepDate to set
-	 */
 	public void setPrepDate(Date prepDate) {
 		this.prepDate = prepDate;
 	}
 
-	/**
-	 * @param creator the creator to set
-	 */
 	public void setCreator(LIMSUser creator) {
 		this.creator = creator;
 	}
 
-	/**
-	 * @param protocol the protocol to set
-	 */
 	public void addProtocol(LIMSProtocol protocol) {
 		protocols.add(protocol);
 	}
@@ -208,16 +184,10 @@ public class LIMSSamplePreparation implements
     		(prepItemMap.values().stream().distinct().count() != prepItemMap.size());
     }
 
-	/**
-	 * @return the prepItemMap
-	 */
 	public Map<String, String> getPrepItemMap() {
 		return prepItemMap;
 	}
 
-	/**
-	 * @return the assays
-	 */
 	public Set<DataAcquisitionMethod> getAssays() {
 		return assays;
 	}
@@ -283,7 +253,7 @@ public class LIMSSamplePreparation implements
 		String protocolIds = "";
 		if(!protocols.isEmpty()) {
 			List<String> protocolIdList = protocols.stream().
-					map(p -> p.getSopId()).collect(Collectors.toList());
+					map(p -> p.getSopId()).toList();
 			protocolIds = StringUtils.join(protocolIdList, ",");
 		}
 		Element protocolElement = 
@@ -293,7 +263,7 @@ public class LIMSSamplePreparation implements
 //		String documentIds = "";
 //		if(!protocols.isEmpty()) {
 //			List<String> protocolIdList = protocols.stream().
-//					map(p -> p.getSopId()).collect(Collectors.toList());
+//					map(p -> p.getSopId()).toList();
 //			documentIds = StringUtils.join(protocolIdList, ",");
 //		}
 //		Element documentsElement = 

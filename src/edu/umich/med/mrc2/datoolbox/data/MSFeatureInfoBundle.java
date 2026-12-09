@@ -25,7 +25,6 @@ import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;
 import java.util.TreeSet;
-import java.util.stream.Collectors;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang.StringUtils;
@@ -68,9 +67,6 @@ public class MSFeatureInfoBundle implements Serializable {
 		standadAnnotations = new TreeSet<>();
 	}
 
-	/**
-	 * @return the msFeature
-	 */
 	public MsFeature getMsFeature() {
 		return msFeature;
 	}
@@ -79,95 +75,56 @@ public class MSFeatureInfoBundle implements Serializable {
 		return msFeature.getId();
 	}
 
-	/**
-	 * @return the acquisitionMethod
-	 */
 	public DataAcquisitionMethod getAcquisitionMethod() {
 		return acquisitionMethod;
 	}
 
-	/**
-	 * @return the dataExtractionMethod
-	 */
 	public DataExtractionMethod getDataExtractionMethod() {
 		return dataExtractionMethod;
 	}
 
-	/**
-	 * @return the experiment
-	 */
 	public LIMSExperiment getExperiment() {
 		return experiment;
 	}
 
-	/**
-	 * @param acquisitionMethod the acquisitionMethod to set
-	 */
 	public void setAcquisitionMethod(DataAcquisitionMethod acquisitionMethod) {
 		this.acquisitionMethod = acquisitionMethod;
 	}
 
-	/**
-	 * @param dataExtractionMethod the dataExtractionMethod to set
-	 */
 	public void setDataExtractionMethod(DataExtractionMethod dataExtractionMethod) {
 		this.dataExtractionMethod = dataExtractionMethod;
 	}
 
-	/**
-	 * @param experiment the experiment to set
-	 */
 	public void setExperiment(LIMSExperiment experiment) {
 		this.experiment = experiment;
 	}
 
-	/**
-	 * @return the stockSample
-	 */
 	public StockSample getStockSample() {
 		return stockSample;
 	}
 
-	/**
-	 * @return the sample
-	 */
 	public IDTExperimentalSample getSample() {
 		return sample;
 	}
 
-	/**
-	 * @param stockSample the stockSample to set
-	 */
 	public void setStockSample(StockSample stockSample) {
 		this.stockSample = stockSample;
 	}
 
-	/**
-	 * @param sample the sample to set
-	 */
 	public void setSample(IDTExperimentalSample sample) {
 		this.sample = sample;
 		if(sample != null)
 			this.stockSample = sample.getParentStockSample();
 	}
 
-	/**
-	 * @return the injectionId
-	 */
 	public String getInjectionId() {
 		return injectionId;
 	}
 
-	/**
-	 * @param injectionId the injectionId to set
-	 */
 	public void setInjectionId(String injectionId) {
 		this.injectionId = injectionId;
 	}
 
-	/**
-	 * @return the idFollowupSteps
-	 */
 	public Collection<MSFeatureIdentificationFollowupStep> getIdFollowupSteps() {
 		return idFollowupSteps;
 	}
@@ -310,7 +267,7 @@ public class MSFeatureInfoBundle implements Serializable {
 		if(idFollowupSteps != null && !idFollowupSteps.isEmpty()) {
 			
 			List<String> fusList = idFollowupSteps.stream().
-					map(s -> s.getId()).collect(Collectors.toList());
+					map(s -> s.getId()).toList();
 			msFeatureInfoBundleElement.setAttribute(
 					MsFeatureInfoBundleFields.FUS.name(), 
 					StringUtils.join(fusList, "@"));
@@ -318,7 +275,7 @@ public class MSFeatureInfoBundle implements Serializable {
 		if(standadAnnotations != null && !standadAnnotations.isEmpty()) {
 			
 			List<String> stanList = standadAnnotations.stream().
-					map(s -> s.getId()).collect(Collectors.toList());
+					map(s -> s.getId()).toList();
 			msFeatureInfoBundleElement.setAttribute(
 					MsFeatureInfoBundleFields.StAn.name(), 
 					StringUtils.join(stanList, "@"));

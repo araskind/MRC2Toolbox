@@ -657,16 +657,10 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 				findFirst().orElse(null);
 	}
 
-	/**
-	 * @return the sampleTypeFactor
-	 */
 	public ExperimentDesignFactor getSampleTypeFactor() {
 		return getFactorByName(StandardFactors.SAMPLE_CONTROL_TYPE.getName());
 	}
 
-	/**
-	 * @param sampleTypeFactor the sampleTypeFactor to set
-	 */
 	public void setSampleTypeFactor(ExperimentDesignFactor sampleTypeFactor) {
 		this.sampleTypeFactor = sampleTypeFactor;
 	}

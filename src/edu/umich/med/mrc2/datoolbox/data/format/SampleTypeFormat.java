@@ -34,7 +34,7 @@ public class SampleTypeFormat extends Format {
 	 *
 	 */
 	private static final long serialVersionUID = -1444711571718369398L;
-	private SortProperty field;
+	private final SortProperty field;
 	private LIMSSampleType sampleType;
 
 	public SampleTypeFormat(SortProperty field) {
@@ -44,9 +44,10 @@ public class SampleTypeFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof LIMSSampleType) {
+		sampleType = null;
+		if(obj instanceof LIMSSampleType lst) {
 
-			sampleType = (LIMSSampleType)obj;
+			sampleType = lst;
 			if(field.equals(SortProperty.Name))
 				return toAppendTo.append(sampleType.getName());
 

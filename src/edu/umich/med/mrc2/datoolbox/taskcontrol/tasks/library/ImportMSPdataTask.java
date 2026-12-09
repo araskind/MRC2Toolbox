@@ -98,9 +98,6 @@ return;
 		return new ImportMSPdataTask(inputFile);
 	}
 
-	/**
-	 * @return the msmsDataSet
-	 */
 	public Collection<TandemMassSpectrum> getMsmsDataSet() {
 		return msmsDataSet;
 	}

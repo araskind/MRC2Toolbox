@@ -131,7 +131,7 @@ public class AgilentDataCompressionTask extends AbstractTask implements TaskList
 			List<Path> pathList = new ArrayList<>();
 			try (Stream<Path> stream = Files.find(sourcePath,
 					1, (filePath, fileAttr) -> (filePath.toString().toLowerCase().endsWith(".d")))){
-				pathList = stream.collect(Collectors.toList());
+				pathList = stream.toList();
 			} catch (IOException e2) {
 				// TODO Auto-generated catch block
 				e2.printStackTrace();

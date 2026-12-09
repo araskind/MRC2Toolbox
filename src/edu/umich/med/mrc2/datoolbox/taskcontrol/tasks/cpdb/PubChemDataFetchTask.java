@@ -260,16 +260,10 @@ return;
 		return new PubChemDataFetchTask(idList);
 	}
 
-	/**
-	 * @return the fetchLog
-	 */
 	public Collection<String> getFetchLog() {
 		return fetchLog;
 	}
 
-	/**
-	 * @return the importedIds
-	 */
 	public Collection<CompoundIdentity> getImportedIds() {
 		return importedIds;
 	}

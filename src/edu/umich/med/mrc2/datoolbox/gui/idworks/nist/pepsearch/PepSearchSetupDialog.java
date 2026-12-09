@@ -1918,16 +1918,10 @@ public class PepSearchSetupDialog extends JDialog implements ActionListener, Ite
 		chckbxLoadLibrariesInMemory.setEnabled(false);
 	}
 
-	/**
-	 * @return the resultFile
-	 */
 	public File getResultFile() {
 		return resultsFile;
 	}
 
-	/**
-	 * @return the tmpInputFile
-	 */
 	public File getTmpInputFile() {
 		return tmpInputFile;
 	}
@@ -1946,9 +1940,6 @@ public class PepSearchSetupDialog extends JDialog implements ActionListener, Ite
 		searchButton.setActionCommand(MainActionCommands.NIST_MS_OFFLINE_PEPSEARCH_RUN_COMMAND.getName());
 	}
 
-	/**
-	 * @return the pepSearchParameterObject
-	 */
 	public NISTPepSearchParameterObject getPepSearchParameterObject() {
 		createPepSearchParameterObject();
 		return pepSearchParameterObject;

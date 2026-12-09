@@ -66,51 +66,30 @@ public class IdTrackerOrganization extends LIMSOrganization implements Serializa
 		this.mailingAddress = mailingAddress;
 	}
 
-	/**
-	 * @return the department
-	 */
 	public String getDepartment() {
 		return department;
 	}
 
-	/**
-	 * @return the laboratory
-	 */
 	public String getLaboratory() {
 		return laboratory;
 	}
 
-	/**
-	 * @return the principalInvestigator
-	 */
 	public LIMSUser getPrincipalInvestigator() {
 		return principalInvestigator;
 	}
 
-	/**
-	 * @return the contactPerson
-	 */
 	public LIMSUser getContactPerson() {
 		return contactPerson;
 	}
 
-	/**
-	 * @return the mailingAddress
-	 */
 	public String getMailingAddress() {
 		return mailingAddress;
 	}
 
-	/**
-	 * @param principalInvestigator the principalInvestigator to set
-	 */
 	public void setPrincipalInvestigator(LIMSUser principalInvestigator) {
 		this.principalInvestigator = principalInvestigator;
 	}
 
-	/**
-	 * @param contactPerson the contactPerson to set
-	 */
 	public void setContactPerson(LIMSUser contactPerson) {
 		this.contactPerson = contactPerson;
 	}

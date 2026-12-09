@@ -298,16 +298,10 @@ public class MsMsChooserFilterDialog extends JDialog
 		dispose();
 	}
 
-	/**
-	 * @return the activeFeature
-	 */
 	public LibraryMsFeature getActiveFeature() {
 		return activeFeature;
 	}
 
-	/**
-	 * @param activeFeature the activeFeature to set
-	 */
 	public void setActiveFeature(LibraryMsFeature activeFeature) {
 		this.activeFeature = activeFeature;
 	}

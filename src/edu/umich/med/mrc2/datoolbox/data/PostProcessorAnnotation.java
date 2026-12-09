@@ -63,107 +63,62 @@ public class PostProcessorAnnotation implements Serializable {
 		synonyms.put(synonym, Objects.toString(type, ""));
 	}
 
-	/**
-	 * @return the cid
-	 */
 	public CompoundIdentity getCid() {
 		return cid;
 	}
 
-	/**
-	 * @return the ba
-	 */
 	public BinnerAnnotation getBa() {
 		return ba;
 	}
 
-	/**
-	 * @return the rtMatchEror
-	 */
 	public double getRtMatchEror() {
 		return rtMatchEror;
 	}
 
-	/**
-	 * @return the mzMatchEror
-	 */
 	public double getMzMatchEror() {
 		return mzMatchEror;
 	}
 
-	/**
-	 * @param rtMatchEror the rtMatchEror to set
-	 */
 	public void setRtMatchEror(double rtMatchEror) {
 		this.rtMatchEror = rtMatchEror;
 	}
 
-	/**
-	 * @param mzMatchEror the mzMatchEror to set
-	 */
 	public void setMzMatchEror(double mzMatchEror) {
 		this.mzMatchEror = mzMatchEror;
 	}
 
-	/**
-	 * @return the synonyms
-	 */
 	public Map<String,String> getSynonyms() {
 		return synonyms;
 	}
 
-	/**
-	 * @return the versionInfo
-	 */
 	public String getVersionInfo() {
 		return versionInfo;
 	}
 
-	/**
-	 * @param versionInfo the versionInfo to set
-	 */
 	public void setVersionInfo(String versionInfo) {
 		this.versionInfo = versionInfo;
 	}
 
-	/**
-	 * @return the note
-	 */
 	public String getNote() {
 		return note;
 	}
 
-	/**
-	 * @param note the note to set
-	 */
 	public void setNote(String note) {
 		this.note = note;
 	}
 
-	/**
-	 * @return the classifier
-	 */
 	public CompoundClassifier getClassifier() {
 		return classifier;
 	}
 
-	/**
-	 * @param classifier the classifier to set
-	 */
 	public void setClassifier(CompoundClassifier classifier) {
 		this.classifier = classifier;
 	}
 
-	/**
-	 * @return the idConfidence
-	 */
 	public CompoundIdentificationConfidence getIdConfidence() {
 		return idConfidence;
 	}
 
-	/**
-	 * @param idConfidence the idConfidence to set
-	 */
 	public void setIdConfidence(CompoundIdentificationConfidence idConfidence) {
 		this.idConfidence = idConfidence;
 	}

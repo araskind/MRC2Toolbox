@@ -255,9 +255,6 @@ public class IdLevelEditorDialog extends JDialog implements ActionListener{
 		}
 	}
 
-	/**
-	 * @return the levelColor
-	 */
 	public Color getLevelColor() {
 		return levelColor;
 	}

@@ -21,6 +21,8 @@
 
 package edu.umich.med.mrc2.datoolbox.utils.filter;
 
+import java.io.Serializable;
+
 import org.jdom2.Element;
 
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
@@ -31,8 +33,10 @@ import edu.umich.med.mrc2.datoolbox.project.store.SmoothingFilterFields;
  * x-values and y-values). All classes implementing a filter should inherit from
  * this interface as it can be used at various location like {@link peakml.math#Signal}.
  */
-public abstract class Filter
+public abstract class Filter implements Serializable
 {
+	private static final long serialVersionUID = 1L;
+
 	/**
 	 * With this method actual filtering is performed. The xvals and yvals arrays
 	 * should be of equal length, otherwise an IllegalArgumentException is thrown.

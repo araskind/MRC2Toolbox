@@ -300,9 +300,6 @@ public class DocumentAnnotationDialog extends JDialog implements ActionListener,
 		preferences.put(BASE_DIRECTORY, baseDirectory.getAbsolutePath());
 	}
 
-	/**
-	 * @return the currentAnnotation
-	 */
 	public ObjectAnnotation getAnnotation() {
 		return currentAnnotation;
 	}

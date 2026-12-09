@@ -1311,11 +1311,11 @@ public class RunContainer2 {
 		File dirToScan = new File(
 				"E:\\DataAnalysis\\METHODS\\Acquisition\\Uploaded\\AS_OF_20240618\\MSMS");		
 		Collection<File> methodFolders = Stream.of(dirToScan.listFiles()).
-				filter(file -> file.isDirectory()).collect(Collectors.toList());	      
+				filter(file -> file.isDirectory()).toList();	      
 		dirToScan = new File(
 				"E:\\DataAnalysis\\METHODS\\Acquisition\\Uploaded\\AS_OF_20240618\\MS1");
 		Collection<File> msOneMethodFolders = Stream.of(dirToScan.listFiles()).
-				filter(file -> file.isDirectory()).collect(Collectors.toList());		
+				filter(file -> file.isDirectory()).toList();		
 		methodFolders.addAll(msOneMethodFolders);
 		
 		//	Get all methods with un-assigned gradients from the database
@@ -1369,11 +1369,11 @@ public class RunContainer2 {
 		File dirToScan = new File(
 				"E:\\DataAnalysis\\METHODS\\Acquisition\\Uploaded\\AS_OF_20240618\\MSMS");		
 		Collection<File> methodFolders = Stream.of(dirToScan.listFiles()).
-				filter(file -> file.isDirectory()).collect(Collectors.toList());	      
+				filter(file -> file.isDirectory()).toList();	      
 		dirToScan = new File(
 				"E:\\DataAnalysis\\METHODS\\Acquisition\\Uploaded\\AS_OF_20240618\\MS1");
 		Collection<File> msOneMethodFolders = Stream.of(dirToScan.listFiles()).
-				filter(file -> file.isDirectory()).collect(Collectors.toList());		
+				filter(file -> file.isDirectory()).toList();		
 		methodFolders.addAll(msOneMethodFolders);
 		
 		//	Get all methods with un-assigned gradients from the database

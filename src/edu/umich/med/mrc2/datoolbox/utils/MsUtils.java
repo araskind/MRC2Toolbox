@@ -1015,14 +1015,14 @@ public class MsUtils {
 			calculatedPattern  =  isoPattern.getIsotopes().stream().
 				map(ic -> new MsPoint(ic.getMass(), ic.getIntensity() 
 						* SPECTRUM_NORMALIZATION_BASE_INTENSITY)).
-				sorted(mzSorter).collect(Collectors.toList());
+				sorted(mzSorter).toList();
 		}
 		else {
 			int charge = Math.abs(queryFormula.getCharge());
 			calculatedPattern =  isoPattern.getIsotopes().stream().
 				map(ic -> new MsPoint((ic.getMass() - MsUtils.ELECTRON_MASS * charge)/charge, ic.getIntensity() 
 						* SPECTRUM_NORMALIZATION_BASE_INTENSITY)).
-				sorted(mzSorter).collect(Collectors.toList());
+				sorted(mzSorter).toList();
 		}		
 		if(cleanup)
 			return cleanupIsotopicPattern(calculatedPattern, 100.0d, MassErrorType.mDa);
@@ -1145,7 +1145,7 @@ public class MsUtils {
 				msBins.add(new MsPointBucket(points[i], mzBinWidth, errorType));
 		}
 		return msBins.stream().map(b -> b.getMostIntensivePoint()).
-				sorted(mzSorter).collect(Collectors.toList());
+				sorted(mzSorter).toList();
 	}
 
 	public static Collection<MsPoint>calculateIsotopeDistributionOld(IMolecularFormula queryFormula, Adduct adduct) {
@@ -1227,7 +1227,7 @@ public class MsUtils {
 		double maxIntensity  = basePeak.getIntensity();
 		return pattern.stream()
 				.map(dp -> new MsPoint(dp.getMz(), dp.getIntensity()/maxIntensity * max))
-				.sorted(MsUtils.mzSorter).collect(Collectors.toList());
+				.sorted(MsUtils.mzSorter).toList();
 	}
 
 	public static MsPoint[] normalizeAndSortMsPattern(Collection<MsPoint>pattern) {
@@ -1726,7 +1726,7 @@ public class MsUtils {
 			List<MsPoint> normPoints = inputSpectrum.getMsPointsForAdduct(adduct).stream()
 				.map(dp -> new MsPoint(dp.getMz(), 
 						dp.getIntensity()/normValue * SPECTRUM_NORMALIZATION_BASE_INTENSITY))
-				.sorted(mzSorter).collect(Collectors.toList());
+				.sorted(mzSorter).toList();
 			if(!normPoints.isEmpty())
 				adductMsPointsMap.put(adduct, normPoints);
 		}

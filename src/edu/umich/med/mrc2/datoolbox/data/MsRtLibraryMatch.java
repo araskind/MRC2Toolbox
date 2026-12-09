@@ -151,30 +151,18 @@ public class MsRtLibraryMatch implements Serializable {
         return hash;
     }
 
-	/**
-	 * @return the librarySpectrum
-	 */
 	public MassSpectrum getLibrarySpectrum() {
 		return librarySpectrum;
 	}
 
-	/**
-	 * @param librarySpectrum the librarySpectrum to set
-	 */
 	public void setLibrarySpectrum(MassSpectrum librarySpectrum) {
 		this.librarySpectrum = librarySpectrum;
 	}
 
-	/**
-	 * @return the libraryId
-	 */
 	public String getLibraryId() {
 		return libraryId;
 	}
 
-	/**
-	 * @param libraryId the libraryId to set
-	 */
 	public void setLibraryId(String libraryId) {
 		this.libraryId = libraryId;
 	}

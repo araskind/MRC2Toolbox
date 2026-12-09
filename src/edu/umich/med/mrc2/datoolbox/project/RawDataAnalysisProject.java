@@ -258,7 +258,7 @@ public class RawDataAnalysisProject extends Project {
 		
 		return msmsDataFiles.stream().
 				filter(f -> f.getDataAcquisitionMethod().equals(method)).
-				sorted().collect(Collectors.toList());
+				sorted().toList();
 	}
 	
 	public File getRawDataDirectory() {
@@ -506,7 +506,7 @@ public class RawDataAnalysisProject extends Project {
 		Collection<LIMSWorklistItem>wklItems = 
 				worklist.getWorklistItems().stream().
 				filter(LIMSWorklistItem.class::isInstance).
-				map(LIMSWorklistItem.class::cast).collect(Collectors.toList());
+				map(LIMSWorklistItem.class::cast).toList();
 		
 		//	Data files
 		for(DataFile df : getDataFiles()) {

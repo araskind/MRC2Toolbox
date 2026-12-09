@@ -407,7 +407,7 @@ public class LibrarySearchSetupDialog extends JDialog implements BackedByPrefere
 	private void populateLibraryTable() {
 		
 		List<Polarity> polarityList = featuresToSearch.stream().
-				map(f -> f.getPolarity()).distinct().collect(Collectors.toList());
+				map(f -> f.getPolarity()).distinct().toList();
 
 		Collection<CompoundLibrary> allLibs = 
 				IDTDataCache.getMsRtLibraryList();

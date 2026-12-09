@@ -68,100 +68,58 @@ public class DataAcquisitionMethod extends AnalysisMethod implements Serializabl
 		this.createdOn = createdOn;
 	}
 
-	/**
-	 * @return the methodDescription
-	 */
 	public String getDescription() {
 		return description;
 	}
 
-	/**
-	 * @return the createdBy
-	 */
 	public LIMSUser getCreatedBy() {
 		return createdBy;
 	}
 
-	/**
-	 * @return the createdOn
-	 */
 	public Date getCreatedOn() {
 		return createdOn;
 	}
 
-	/**
-	 * @return the ionizationType
-	 */
 	public IonizationType getIonizationType() {
 		return ionizationType;
 	}
 
-	/**
-	 * @return the column
-	 */
 	public LIMSChromatographicColumn getColumn() {
 		return column;
 	}
 
-	/**
-	 * @param methodDescription the methodDescription to set
-	 */
 	public void setDescription(String methodDescription) {
 		this.description = methodDescription;
 	}
 
-	/**
-	 * @param createdBy the createdBy to set
-	 */
 	public void setCreatedBy(LIMSUser createdBy) {
 		this.createdBy = createdBy;
 	}
 
-	/**
-	 * @param createdOn the createdOn to set
-	 */
 	public void setCreatedOn(Date createdOn) {
 		this.createdOn = createdOn;
 	}
 
-	/**
-	 * @param column the column to set
-	 */
 	public void setColumn(LIMSChromatographicColumn column) {
 		this.column = column;
 	}
 
-	/**
-	 * @return the massAnalyzerType
-	 */
 	public MassAnalyzerType getMassAnalyzerType() {
 		return massAnalyzerType;
 	}
 
-	/**
-	 * @return the msType
-	 */
 	public MsType getMsType() {
 		return msType;
 	}
 
-	/**
-	 * @param ionizationType the ionizationType to set
-	 */
 	public void setIonizationType(IonizationType ionizationType) {
 		this.ionizationType = ionizationType;
 	}
 
-	/**
-	 * @param massAnalyzerType the massAnalyzerType to set
-	 */
 	public void setMassAnalyzerType(MassAnalyzerType massAnalyzerType) {
 		this.massAnalyzerType = massAnalyzerType;
 	}
 
-	/**
-	 * @param msType the msType to set
-	 */
 	public void setMsType(MsType msType) {
 		this.msType = msType;
 	}
@@ -194,9 +152,6 @@ public class DataAcquisitionMethod extends AnalysisMethod implements Serializabl
 		this.separationType = separationType;
 	}
 
-	/**
-	 * @return the chromatographicGradient
-	 */
 	public ChromatographicGradient getChromatographicGradient() {
 		
 		if(chromatographicGradient == null)
@@ -205,23 +160,14 @@ public class DataAcquisitionMethod extends AnalysisMethod implements Serializabl
 		return chromatographicGradient;
 	}
 
-	/**
-	 * @param chromatographicGradient the chromatographicGradient to set
-	 */
 	public void setChromatographicGradient(ChromatographicGradient chromatographicGradient) {
 		this.chromatographicGradient = chromatographicGradient;
 	}
-	
-	/**
-	 * @return the motrPacMsMode
-	 */
+
 	public String getMotrPacMsMode() {
 		return motrPacMsMode;
 	}
 
-	/**
-	 * @param motrPacMsMode the motrPacMsMode to set
-	 */
 	public void setMotrPacMsMode(String motrPacMsMode) {
 		this.motrPacMsMode = motrPacMsMode;
 	}

@@ -158,9 +158,6 @@ public class InstrumentSequenceImportDialog extends JDialog implements ActionLis
 		}
 	}
 
-	/**
-	 * @return the wkl
-	 */
 	public Worklist getWorklist() {
 
 		Worklist newWorklist = new Worklist();

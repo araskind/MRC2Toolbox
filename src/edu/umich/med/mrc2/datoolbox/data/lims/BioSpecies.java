@@ -32,8 +32,8 @@ public class BioSpecies implements Serializable, Comparable<BioSpecies>{
 	 * 
 	 */
 	private static final long serialVersionUID = 2451132253655810585L;
-	private int taxId;
-	private Map<String,String>nameMap;
+	private final int taxId;
+	private final Map<String,String>nameMap;
 
 	public static final String SCIENTIFIC_NAME = "scientific name";
 	public static final String COMMON_NAME = "common name";
@@ -70,9 +70,6 @@ public class BioSpecies implements Serializable, Comparable<BioSpecies>{
 		return nameMap.entrySet().iterator().next().getKey();
 	}
 
-	/**
-	 * @return the taxId
-	 */
 	public int getTaxId() {
 		return taxId;
 	}

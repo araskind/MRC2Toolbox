@@ -48,30 +48,18 @@ public class HMDBDesease implements Serializable{
 		references = new ArrayList<HMDBCitation>();
 	}
 
-	/**
-	 * @return the name
-	 */
 	public String getName() {
 		return name;
 	}
 
-	/**
-	 * @return the omimId
-	 */
 	public String getOmimId() {
 		return omimId;
 	}
 
-	/**
-	 * @return the references
-	 */
 	public Collection<HMDBCitation> getReferences() {
 		return references;
 	}
 
-	/**
-	 * @return the uniqueId
-	 */
 	public String getUniqueId() {
 		return uniqueId;
 	}

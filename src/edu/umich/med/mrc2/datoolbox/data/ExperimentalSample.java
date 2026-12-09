@@ -292,16 +292,10 @@ public class ExperimentalSample implements Comparable<ExperimentalSample>, Seria
 		dataFilesMap.get(newMethod).addAll(files);
 	}
 
-	/**
-	 * @return the limsSampleType
-	 */
 	public String getLimsSampleType() {
 		return limsSampleType;
 	}
 
-	/**
-	 * @param limsSampleType the limsSampleType to set
-	 */
 	public void setLimsSampleType(String limsSampleType) {
 		this.limsSampleType = limsSampleType;
 	}
@@ -338,16 +332,10 @@ public class ExperimentalSample implements Comparable<ExperimentalSample>, Seria
     	return dataFilesMap.remove(assay);
     }
 
-	/**
-	 * @return the lockedReference
-	 */
 	public boolean isLockedReference() {
 		return lockedReference;
 	}
 
-	/**
-	 * @param lockedReference the lockedReference to set
-	 */
 	public void setLockedReference(boolean lockedReference) {
 		this.lockedReference = lockedReference;
 	}
@@ -360,44 +348,26 @@ public class ExperimentalSample implements Comparable<ExperimentalSample>, Seria
 		dataFilesMap.clear();
 	}
 
-	/**
-	 * @return the moTrPACQCSampleType
-	 */
 	public MoTrPACQCSampleType getMoTrPACQCSampleType() {
 		return moTrPACQCSampleType;
 	}
 
-	/**
-	 * @param moTrPACQCSampleType the moTrPACQCSampleType to set
-	 */
 	public void setMoTrPACQCSampleType(MoTrPACQCSampleType moTrPACQCSampleType) {
 		this.moTrPACQCSampleType = moTrPACQCSampleType;
 	}
 
-	/**
-	 * @return the sampleIdDeprecated
-	 */
 	public String getSampleIdDeprecated() {
 		return sampleIdDeprecated;
 	}
 
-	/**
-	 * @return the sampleNameDeprecated
-	 */
 	public String getSampleNameDeprecated() {
 		return sampleNameDeprecated;
 	}
 
-	/**
-	 * @param sampleIdDeprecated the sampleIdDeprecated to set
-	 */
 	public void setSampleIdDeprecated(String sampleIdDeprecated) {
 		this.sampleIdDeprecated = sampleIdDeprecated;
 	}
 
-	/**
-	 * @param sampleNameDeprecated the sampleNameDeprecated to set
-	 */
 	public void setSampleNameDeprecated(String sampleNameDeprecated) {
 		this.sampleNameDeprecated = sampleNameDeprecated;
 	}
@@ -467,7 +437,7 @@ public class ExperimentalSample implements Comparable<ExperimentalSample>, Seria
 					dfme.getKey().getId());
 			
 			List<String> fNames = dfme.getValue().stream().
-					map(df -> df.getName()).collect(Collectors.toList());
+					map(df -> df.getName()).toList();
 			dataFileMapElement.setText(StringUtils.join(fNames, ","));
 			dataFileMapContainerElement.addContent(dataFileMapElement);
 		}

@@ -45,23 +45,14 @@ public class HMDBCitation implements Serializable{
 		this.pubmedId = pubmedId;
 	}
 
-	/**
-	 * @return the uniqueId
-	 */
 	public String getUniqueId() {
 		return uniqueId;
 	}
 
-	/**
-	 * @return the citationText
-	 */
 	public String getCitationText() {
 		return citationText;
 	}
 
-	/**
-	 * @return the pubmedId
-	 */
 	public String getPubmedId() {
 		return pubmedId;
 	}

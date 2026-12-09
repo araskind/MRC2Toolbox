@@ -100,93 +100,54 @@ public class HMDBRecord implements Record, Comparable<HMDBRecord>, Serializable 
 		this.name = name;
 	}
 
-	/**
-	 * @return the synonyms
-	 */
 	public Collection<String> getSynonyms() {
 		return synonyms;
 	}
 
-	/**
-	 * @return the compoundIdentity
-	 */
 	public CompoundIdentity getCompoundIdentity() {
 		return compoundIdentity;
 	}
 
-	/**
-	 * @return the dateCreated
-	 */
 	public Date getDateCreated() {
 		return dateCreated;
 	}
 
-	/**
-	 * @return the lastUpdated
-	 */
 	public Date getLastUpdated() {
 		return lastUpdated;
 	}
 
-	/**
-	 * @param dateCreated the dateCreated to set
-	 */
 	public void setDateCreated(Date dateCreated) {
 		this.dateCreated = dateCreated;
 	}
 
-	/**
-	 * @param lastUpdated the lastUpdated to set
-	 */
 	public void setLastUpdated(Date lastUpdated) {
 		this.lastUpdated = lastUpdated;
 	}
 
-	/**
-	 * @return the compoundProperties
-	 */
 	public Collection<CompoundProperty> getCompoundProperties() {
 		return compoundProperties;
 	}
 
-	/**
-	 * @return the biolocations
-	 */
 	public Collection<CompoundBioLocation> getBiolocations() {
 		return biolocations;
 	}
 
-	/**
-	 * @return the references
-	 */
 	public Collection<HMDBCitation> getReferences() {
 		return references;
 	}
 
-	/**
-	 * @return the concentrations
-	 */
 	public Collection<CompoundConcentration> getConcentrations() {
 		return concentrations;
 	}
 
-	/**
-	 * @return the deseases
-	 */
 	public Collection<HMDBDesease> getDeseases() {
 		return deseases;
 	}
 
-	/**
-	 * @return the pathways
-	 */
 	public Collection<HMDBPathway> getPathways() {
 		return pathways;
 	}
 
-	/**
-	 * @return the proteinAssociation
-	 */
 	public Collection<HMDBProteinAssociation> getProteinAssociations() {
 		return proteinAssociations;
 	}
@@ -199,30 +160,18 @@ public class HMDBRecord implements Record, Comparable<HMDBRecord>, Serializable 
 		this.csDescription = csDescription;
 	}
 
-	/**
-	 * @return the sysName
-	 */
 	public String getSysName() {
 		return sysName;
 	}
 
-	/**
-	 * @param sysName the sysName to set
-	 */
 	public void setSysName(String sysName) {
 		this.sysName = sysName;
 	}
 
-	/**
-	 * @return the aggregateState
-	 */
 	public String getAggregateState() {
 		return aggregateState;
 	}
 
-	/**
-	 * @param aggregateState the aggregateState to set
-	 */
 	public void setAggregateState(String aggregateState) {
 		this.aggregateState = aggregateState;
 	}

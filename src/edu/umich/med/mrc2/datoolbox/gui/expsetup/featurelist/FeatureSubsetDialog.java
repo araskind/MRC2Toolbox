@@ -40,7 +40,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.prefs.Preferences;
-import java.util.stream.Collectors;
 
 import javax.swing.ButtonGroup;
 import javax.swing.DefaultComboBoxModel;
@@ -347,7 +346,7 @@ public class FeatureSubsetDialog extends JDialog implements ItemListener, Action
 			return;
 
 		List<MsFeatureSet> sets = currentProject.getMsFeatureSetsForDataPipeline(activePipeline).stream()
-				.filter(s -> !s.equals(activeSet)).sorted().collect(Collectors.toList());
+				.filter(s -> !s.equals(activeSet)).sorted().toList();
 
 		DefaultComboBoxModel<MsFeatureSet> model = new DefaultComboBoxModel<MsFeatureSet>(
 				sets.toArray(new MsFeatureSet[sets.size()]));

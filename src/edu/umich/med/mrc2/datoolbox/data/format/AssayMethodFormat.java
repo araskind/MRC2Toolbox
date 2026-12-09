@@ -34,7 +34,7 @@ public class AssayMethodFormat extends Format {
 	 *
 	 */
 	private static final long serialVersionUID = -1444711571718369398L;
-	private SortProperty field;
+	private final SortProperty field;
 	private Assay assay;
 
 	public AssayMethodFormat(SortProperty field) {
@@ -44,9 +44,10 @@ public class AssayMethodFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof Assay) {
+		assay = null;
+		if(obj instanceof Assay as) {
 
-			assay = (Assay)obj;
+			assay = as;
 			if(field.equals(SortProperty.Name))
 				return toAppendTo.append(assay.getName());
 

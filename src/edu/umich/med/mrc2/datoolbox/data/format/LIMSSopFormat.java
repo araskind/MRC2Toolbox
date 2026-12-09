@@ -34,7 +34,7 @@ public class LIMSSopFormat extends Format {
 	 *
 	 */
 	private static final long serialVersionUID = -7957030029374233070L;
-	private SortProperty field;
+	private final SortProperty field;
 	private LIMSProtocol sop;
 
 	public LIMSSopFormat(SortProperty field) {
@@ -44,9 +44,10 @@ public class LIMSSopFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof LIMSProtocol) {
+		sop = null;
+		if(obj instanceof LIMSProtocol lp) {
 
-			sop = (LIMSProtocol)obj;
+			sop = lp;
 			if(field.equals(SortProperty.Name))
 				return toAppendTo.append(sop.getSopName());
 

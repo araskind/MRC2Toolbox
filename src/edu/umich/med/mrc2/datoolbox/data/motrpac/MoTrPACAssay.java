@@ -62,23 +62,14 @@ public class MoTrPACAssay implements Serializable, Comparable<MoTrPACAssay>, Xml
 		return description.compareTo(o.getDescription());
 	}
 
-	/**
-	 * @return the sampleType
-	 */
 	public String getCode() {
 		return code;
 	}
 
-	/**
-	 * @return the description
-	 */
 	public String getDescription() {
 		return description;
 	}
 
-	/**
-	 * @param description the description to set
-	 */
 	public void setDescription(String description) {
 		this.description = description;
 	}
@@ -116,51 +107,30 @@ public class MoTrPACAssay implements Serializable, Comparable<MoTrPACAssay>, Xml
         return hash;
     }
 
-	/**
-	 * @return the assayId
-	 */
 	public String getAssayId() {
 		return assayId;
 	}
 
-	/**
-	 * @return the polarity
-	 */
 	public String getPolarity() {
 		return polarity;
 	}
 
-	/**
-	 * @return the bucketCode
-	 */
 	public String getBucketCode() {
 		return bucketCode;
 	}
 
-	/**
-	 * @param assayId the assayId to set
-	 */
 	public void setAssayId(String assayId) {
 		this.assayId = assayId;
 	}
 
-	/**
-	 * @param code the code to set
-	 */
 	public void setCode(String code) {
 		this.code = code;
 	}
 
-	/**
-	 * @param polarity the polarity to set
-	 */
 	public void setPolarity(String polarity) {
 		this.polarity = polarity;
 	}
 
-	/**
-	 * @param bucketCode the bucketCode to set
-	 */
 	public void setBucketCode(String bucketCode) {
 		this.bucketCode = bucketCode;
 	}

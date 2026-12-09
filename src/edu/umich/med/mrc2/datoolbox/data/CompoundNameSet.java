@@ -25,7 +25,6 @@ import java.io.Serializable;
 import java.util.Collection;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.Optional;
 import java.util.TreeMap;
 
 import edu.umich.med.mrc2.datoolbox.data.enums.CompoundNameCategory;
@@ -36,8 +35,8 @@ public class CompoundNameSet implements Serializable {
 	 * 
 	 */
 	private static final long serialVersionUID = 7643108334066362805L;
-	private String compoundAccession;
-	private TreeMap<String, CompoundNameCategory>synonyms;
+	private final String compoundAccession;
+	private final Map<String, CompoundNameCategory>synonyms;
 	private String primaryName;
 	private String iupacName;
 
@@ -54,7 +53,7 @@ public class CompoundNameSet implements Serializable {
 	//	TODO update database table with new primary name
 	public void setPrimaryName(String primaryName) {
 
-		TreeMap<String, CompoundNameCategory> synonymsTmp = new TreeMap<String, CompoundNameCategory>();
+		Map<String, CompoundNameCategory> synonymsTmp = new TreeMap<>();
 		synonymsTmp.put(primaryName, CompoundNameCategory.PRI);
 
 		for (Entry<String, CompoundNameCategory> entry : synonyms.entrySet()) {
@@ -67,7 +66,8 @@ public class CompoundNameSet implements Serializable {
 					synonymsTmp.put(entry.getKey(), entry.getValue());
 			}
 		}
-		synonyms = synonymsTmp;
+		synonyms.clear();
+		synonyms.putAll(synonymsTmp);
 		this.primaryName = primaryName;
 	}
 
@@ -77,31 +77,31 @@ public class CompoundNameSet implements Serializable {
 	
 	public String getSystematicName() {
 		
-		Optional<Entry<String, CompoundNameCategory>> sysPair = 
+		Entry<String, CompoundNameCategory> sysPair = 
 				synonyms.entrySet().stream().
 				filter(e -> e.getValue().equals(CompoundNameCategory.SYS)).
-				findFirst();
-		if(sysPair.isPresent())
-			return sysPair.get().getKey();
+				findFirst().orElse(null);
+		if(sysPair != null)
+			return sysPair.getKey();
 		
 		return null;
 	}
 	
 	public String getBrandName() {
 		
-		Optional<Entry<String, CompoundNameCategory>> sysPair = 
+		Entry<String, CompoundNameCategory> sysPair = 
 				synonyms.entrySet().stream().
 				filter(e -> e.getValue().equals(CompoundNameCategory.BRN)).
-				findFirst();
-		if(sysPair.isPresent())
-			return sysPair.get().getKey();
+				findFirst().orElse(null);
+		if(sysPair != null)
+			return sysPair.getKey();
 		
 		return null;
 	}
 
 	public void setIupacName(String iupacName) {
 
-		TreeMap<String, CompoundNameCategory> synonymsTmp = new TreeMap<String, CompoundNameCategory>();
+		Map<String, CompoundNameCategory> synonymsTmp = new TreeMap<>();
 		synonymsTmp.put(iupacName, CompoundNameCategory.IUP);
 
 		for (Entry<String, CompoundNameCategory> entry : synonyms.entrySet()) {
@@ -114,7 +114,8 @@ public class CompoundNameSet implements Serializable {
 					synonymsTmp.put(entry.getKey(), entry.getValue());
 			}
 		}
-		synonyms = synonymsTmp;
+		synonyms.clear();
+		synonyms.putAll(synonymsTmp);
 		this.iupacName = iupacName;
 	}
 

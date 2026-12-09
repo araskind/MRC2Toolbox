@@ -83,86 +83,50 @@ public class LIMSChromatographicColumn implements Serializable, Comparable<LIMSC
         return hash;
     }
 
-	/**
-	 * @return the columnId
-	 */
 	public String getColumnId() {
 		return columnId;
 	}
 
-	/**
-	 * @return the separationType
-	 */
 	public ChromatographicSeparationType getSeparationType() {
 		return separationType;
 	}
 
-	/**
-	 * @return the columnName
-	 */
 	public String getColumnName() {
 		return columnName;
 	}
 
-	/**
-	 * @return the chemistry
-	 */
 	public String getChemistry() {
 		return chemistry;
 	}
 
-	/**
-	 * @return the manufacturer
-	 */
 	public Manufacturer getManufacturer() {
 		return manufacturer;
 	}
 
-	/**
-	 * @return the catalogNumber
-	 */
 	public String getCatalogNumber() {
 		return catalogNumber;
 	}
 
-	/**
-	 * @param columnId the columnId to set
-	 */
 	public void setColumnId(String columnId) {
 		this.columnId = columnId;
 	}
 
-	/**
-	 * @param separationType the separationType to set
-	 */
 	public void setSeparationType(ChromatographicSeparationType separationType) {
 		this.separationType = separationType;
 	}
 
-	/**
-	 * @param columnName the columnName to set
-	 */
 	public void setColumnName(String columnName) {
 		this.columnName = columnName;
 	}
 
-	/**
-	 * @param chemistry the chemistry to set
-	 */
 	public void setChemistry(String chemistry) {
 		this.chemistry = chemistry;
 	}
 
-	/**
-	 * @param manufacturer the manufacturer to set
-	 */
 	public void setManufacturer(Manufacturer manufacturer) {
 		this.manufacturer = manufacturer;
 	}
 
-	/**
-	 * @param catalogNumber the catalogNumber to set
-	 */
 	public void setCatalogNumber(String catalogNumber) {
 		this.catalogNumber = catalogNumber;
 	}

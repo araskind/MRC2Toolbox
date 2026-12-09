@@ -38,16 +38,10 @@ public class SQLParameter implements Serializable {
 		this.value = value;
 	}
 
-	/**
-	 * @return the clazz
-	 */
 	public Class getClazz() {
 		return clazz;
 	}
 
-	/**
-	 * @return the value
-	 */
 	public Object getValue() {
 		return value;
 	}

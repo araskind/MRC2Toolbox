@@ -49,6 +49,26 @@ public class AnalysisQcEventAnnotation implements Comparable<AnalysisQcEventAnno
 	private Assay assay;
 	private QcEventType qcEventType;
 
+
+	public AnalysisQcEventAnnotation(String text) {
+		super();
+		this.text = text;
+		dateCreated = new Date();
+		lastModified = new Date();
+		id = DataPrefix.ANNOTATION.getName() + UUID.randomUUID().toString();
+	}
+
+	public AnalysisQcEventAnnotation(
+			LIMSUser idTrackerUser, 
+			LIMSInstrument activeInstrument) {
+
+		createBy = idTrackerUser;
+		lastModifiedBy = idTrackerUser;
+		instrument = activeInstrument;
+		dateCreated = new Date();
+		lastModified = new Date();
+	}
+	
 	public AnalysisQcEventAnnotation(
 			String uniqueId,
 			String text,
@@ -61,9 +81,8 @@ public class AnalysisQcEventAnnotation implements Comparable<AnalysisQcEventAnno
 			ExperimentalSample sample,
 			Assay assay,
 			QcEventType qcEventType) {
-		super();
+		this(text);
 		this.id = uniqueId;
-		this.text = text;
 		this.dateCreated = dateCreated;
 		this.lastModified = lastModified;
 		this.createBy = createBy;
@@ -75,89 +94,38 @@ public class AnalysisQcEventAnnotation implements Comparable<AnalysisQcEventAnno
 		this.qcEventType = qcEventType;
 	}
 
-	public AnalysisQcEventAnnotation(String text) {
-		super();
-		this.text = text;
-		dateCreated = new Date();
-		lastModified = new Date();
-		id = DataPrefix.ANNOTATION.getName() + UUID.randomUUID().toString();
-	}
-
-	public AnalysisQcEventAnnotation(String uid, String contents) {
-
-		id = uid;
-		dateCreated = new Date();
-		lastModified = new Date();
-	}
-
-	public AnalysisQcEventAnnotation(LIMSUser idTrackerUser, LIMSInstrument activeInstrument) {
-
-		createBy = idTrackerUser;
-		lastModifiedBy = idTrackerUser;
-		instrument = activeInstrument;
-		dateCreated = new Date();
-		lastModified = new Date();
-	}
-
-	/**
-	 * @return the serialversionuid
-	 */
 	public static long getSerialversionuid() {
 		return serialVersionUID;
 	}
 
-	/**
-	 * @return the dateCreated
-	 */
 	public Date getDateCreated() {
 		return dateCreated;
 	}
 
-	/**
-	 * @return the lastModified
-	 */
 	public Date getLastModified() {
 		return lastModified;
 	}
 
-	/**
-	 * @return the createBy
-	 */
 	public LIMSUser getCreateBy() {
 		return createBy;
 	}
 
-	/**
-	 * @return the lastModifiedBy
-	 */
 	public LIMSUser getLastModifiedBy() {
 		return lastModifiedBy;
 	}
 
-	/**
-	 * @param dateCreated the dateCreated to set
-	 */
 	public void setDateCreated(Date dateCreated) {
 		this.dateCreated = dateCreated;
 	}
 
-	/**
-	 * @param lastModified the lastModified to set
-	 */
 	public void setLastModified(Date lastModified) {
 		this.lastModified = lastModified;
 	}
 
-	/**
-	 * @param createBy the createBy to set
-	 */
 	public void setCreateBy(LIMSUser createBy) {
 		this.createBy = createBy;
 	}
 
-	/**
-	 * @param lastModifiedBy the lastModifiedBy to set
-	 */
 	public void setLastModifiedBy(LIMSUser lastModifiedBy) {
 		this.lastModifiedBy = lastModifiedBy;
 	}
@@ -203,86 +171,50 @@ public class AnalysisQcEventAnnotation implements Comparable<AnalysisQcEventAnno
 		this.text = text;
 	}
 
-	/**
-	 * @return the uniqueId
-	 */
 	public String getId() {
 		return id;
 	}
 
-	/**
-	 * @param id the uniqueId to set
-	 */
 	public void setId(String id) {
 		this.id = id;
 	}
 
-	/**
-	 * @return the instrument
-	 */
 	public LIMSInstrument getInstrument() {
 		return instrument;
 	}
 
-	/**
-	 * @param instrument the instrument to set
-	 */
 	public void setInstrument(LIMSInstrument instrument) {
 		this.instrument = instrument;
 	}
 
-	/**
-	 * @return the experimet
-	 */
 	public LIMSExperiment getExperiment() {
 		return experiment;
 	}
 
-	/**
-	 * @return the sample
-	 */
 	public ExperimentalSample getSample() {
 		return sample;
 	}
 
-	/**
-	 * @return the assay
-	 */
 	public Assay getAssay() {
 		return assay;
 	}
 
-	/**
-	 * @return the qcEventType
-	 */
 	public QcEventType getQcEventType() {
 		return qcEventType;
 	}
 
-	/**
-	 * @param experimet the experimet to set
-	 */
 	public void setExperiment(LIMSExperiment experiment) {
 		this.experiment = experiment;
 	}
 
-	/**
-	 * @param sample the sample to set
-	 */
 	public void setSample(ExperimentalSample sample) {
 		this.sample = sample;
 	}
 
-	/**
-	 * @param assay the assay to set
-	 */
 	public void setAssay(Assay assay) {
 		this.assay = assay;
 	}
 
-	/**
-	 * @param qcEventType the qcEventType to set
-	 */
 	public void setQcEventType(QcEventType qcEventType) {
 		this.qcEventType = qcEventType;
 	}

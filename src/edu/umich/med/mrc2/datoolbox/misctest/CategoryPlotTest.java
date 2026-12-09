@@ -24,7 +24,6 @@ package edu.umich.med.mrc2.datoolbox.misctest;
 import java.awt.BorderLayout;
 import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import javax.swing.JFrame;
@@ -79,7 +78,7 @@ public class CategoryPlotTest extends ApplicationFrame{
 	   
 	   for(int i=0; i<4; i++) {
 		   
-		   List<Integer>seriesData = IntStream.rangeClosed((i+1), (i+1)*3).boxed().collect(Collectors.toList());	   
+		   List<Integer>seriesData = IntStream.rangeClosed((i+1), (i+1)*3).boxed().toList();	   
 		   Collections.shuffle(seriesData);
 		   dataset.add(seriesData, lang[i], year[i]);
 	   }	    

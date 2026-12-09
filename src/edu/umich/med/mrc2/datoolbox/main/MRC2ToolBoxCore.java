@@ -353,16 +353,10 @@ public final class MRC2ToolBoxCore {
 		rawDataMap.put(file, data);
 	}
 
-	/**
-	 * @return the idTrackerUser
-	 */
 	public static LIMSUser getIdTrackerUser() {
 		return idTrackerUser;
 	}
 
-	/**
-	 * @param idTrackerUser the idTrackerUser to set
-	 */
 	public static void setIdTrackerUser(LIMSUser idTrackerUser) {
 		MRC2ToolBoxCore.idTrackerUser = idTrackerUser;
 	}

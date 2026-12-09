@@ -682,23 +682,14 @@ public class MsFeature implements AnnotatedObject, Serializable, XmlStorable {
 		return screenName;
 	}
 
-	/**
-	 * @param uniqueId the uniqueId to set
-	 */
 	public void setId(String uniqueId) {
 		this.id = uniqueId;
 	}
 
-	/**
-	 * @return the rtRange
-	 */
 	public Range getRtRange() {
 		return rtRange;
 	}
 
-	/**
-	 * @param rtRange the rtRange to set
-	 */
 	public void setRtRange(Range rtRange) {
 		this.rtRange = rtRange;
 	}
@@ -765,9 +756,6 @@ public class MsFeature implements AnnotatedObject, Serializable, XmlStorable {
     			findFirst().orElse(null);
     }
 
-	/**
-	 * @param suppressEvents the suppressEvents to set
-	 */
 	public void setSuppressEvents(boolean suppressEvents) {
 		this.suppressEvents = suppressEvents;
 	}

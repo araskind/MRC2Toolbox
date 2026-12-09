@@ -81,44 +81,26 @@ public class MSFeatureIdentificationLevel implements Serializable, Comparable<MS
 		setColorCodeFromHex(colorCode);		
 	}
 
-	/**
-	 * @return the id
-	 */
 	public String getId() {
 		return id;
 	}
 
-	/**
-	 * @return the name
-	 */
 	public String getName() {
 		return name;
 	}
 
-	/**
-	 * @param id the id to set
-	 */
 	public void setId(String id) {
 		this.id = id;
 	}
 
-	/**
-	 * @param name the name to set
-	 */
 	public void setName(String name) {
 		this.name = name;
 	}
 
-	/**
-	 * @return the rank
-	 */
 	public int getRank() {
 		return rank;
 	}
 
-	/**
-	 * @param rank the rank to set
-	 */
 	public void setRank(int rank) {
 		this.rank = rank;
 	}
@@ -161,9 +143,6 @@ public class MSFeatureIdentificationLevel implements Serializable, Comparable<MS
 		return name;
 	}
 
-	/**
-	 * @return the colorCode
-	 */
 	public Color getColorCode() {
 		return colorCode;
 	}
@@ -172,9 +151,6 @@ public class MSFeatureIdentificationLevel implements Serializable, Comparable<MS
 		return ColorUtils.rgb2hex(colorCode);
 	}
 
-	/**
-	 * @param colorCode the colorCode to set
-	 */
 	public void setColorCode(Color colorCode) {
 		this.colorCode = colorCode;
 	}

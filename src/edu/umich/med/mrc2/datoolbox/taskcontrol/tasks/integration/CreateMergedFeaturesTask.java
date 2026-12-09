@@ -267,7 +267,7 @@ public class CreateMergedFeaturesTask extends AbstractTask {
 				flatMap(f -> f.getParentIdSet().stream()).collect(Collectors.toSet());
 		List<MsFeature>parentFeatures = 
 				currentExperiment.getMsFeaturesForDataPipeline(mergePipeline).stream().
-					filter(f -> parentFeatureIds.contains(f.getId())).collect(Collectors.toList());				
+					filter(f -> parentFeatureIds.contains(f.getId())).toList();				
 		Set<DataFile>activeFiles = 
 				DataSetUtils.getActiveFilesForPipelineAndDesignSubset(
 						currentExperiment, mergePipeline,
@@ -307,7 +307,7 @@ public class CreateMergedFeaturesTask extends AbstractTask {
 		Set<String> parentFeatureIds = mergedFeaturesMap.values().stream().
 				flatMap(f -> f.getParentIdSet().stream()).collect(Collectors.toSet());
 		List<MsFeature>parentFeatures = currentExperiment.getMsFeaturesForDataPipeline(mergePipeline).stream().
-				filter(f -> parentFeatureIds.contains(f.getId())).collect(Collectors.toList());
+				filter(f -> parentFeatureIds.contains(f.getId())).toList();
 		for(Entry<MsFeatureCluster, LibraryMsFeature> mfe : mergedFeaturesMap.entrySet()) {
 			
 			mergeDataCoordinates[1] = mergedFeaturesDataMatrix.getColumnForLabel(mfe.getValue());

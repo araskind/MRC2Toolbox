@@ -28,7 +28,7 @@ public class CompoundMultiplexMixture implements Comparable<CompoundMultiplexMix
 
 	private String id;
 	private String name;
-	private Collection<CompoundMultiplexMixtureComponent>components;
+	private final Collection<CompoundMultiplexMixtureComponent>components;
 
 	public CompoundMultiplexMixture(String id, String name) {
 		super();

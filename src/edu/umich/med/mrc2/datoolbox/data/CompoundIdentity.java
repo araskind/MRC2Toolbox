@@ -22,8 +22,6 @@
 package edu.umich.med.mrc2.datoolbox.data;
 
 import java.io.Serializable;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -51,7 +49,7 @@ public class CompoundIdentity implements Serializable, Comparable<CompoundIdenti
 	private String smiles;
 	private String inChi;
 	private String inChiKey;
-	private EnumMap<CompoundDatabaseEnum, String> dbIdMap;
+	private final EnumMap<CompoundDatabaseEnum, String> dbIdMap;
 	private CompoundDatabaseEnum primaryDatabase;	
 	private int charge;
 
@@ -73,14 +71,12 @@ public class CompoundIdentity implements Serializable, Comparable<CompoundIdenti
 			String formula,
 			double exactMass,
 			String smiles) {
+		this(dbSource, dbId);
 		this.commonName = commonName;
 		this.sysName = sysName;
 		this.formula = formula;
 		this.exactMass = exactMass;
 		this.smiles = smiles;
-		dbIdMap = new EnumMap<>(CompoundDatabaseEnum.class);
-		dbIdMap.put(dbSource, dbId);
-		primaryDatabase = dbSource;
 	}
 
 	public CompoundIdentity(
@@ -91,15 +87,12 @@ public class CompoundIdentity implements Serializable, Comparable<CompoundIdenti
 			double exactMass,
 			String smiles,
 			String inChiKey) {
+		this(dbSource, dbId);
 		this.commonName = commonName;
 		this.formula = formula;
 		this.exactMass = exactMass;
 		this.smiles = smiles;
 		this.inChiKey = inChiKey;
-
-		dbIdMap = new EnumMap<>(CompoundDatabaseEnum.class);
-		dbIdMap.put(dbSource, dbId);
-		primaryDatabase = dbSource;
 	}
 
 	public CompoundIdentity(
@@ -109,27 +102,12 @@ public class CompoundIdentity implements Serializable, Comparable<CompoundIdenti
 			String formula,
 			String smiles,
 			String inChiKey) {
+		this(dbSource, dbId);
 		this.commonName = commonName;
 		this.formula = formula;
 		this.smiles = smiles;
 		this.inChiKey = inChiKey;
 		this.exactMass = getExactMass();
-
-		dbIdMap = new EnumMap<>(CompoundDatabaseEnum.class);
-		dbIdMap.put(dbSource, dbId);
-		primaryDatabase = dbSource;
-	}
-
-	public CompoundIdentity(ResultSet rs, CompoundDatabaseEnum dbSource) throws SQLException {
-
-		this.commonName = rs.getString(3);
-		this.sysName = rs.getString(2);
-		this.formula = rs.getString(4);
-		this.exactMass = rs.getDouble(5);
-		this.smiles = rs.getString(6);
-		dbIdMap = new EnumMap<>(CompoundDatabaseEnum.class);
-		dbIdMap.put(dbSource, rs.getString(1));
-		primaryDatabase = dbSource;
 	}
 
 	public CompoundIdentity(String commonName, String formula) {
@@ -345,9 +323,6 @@ public class CompoundIdentity implements Serializable, Comparable<CompoundIdenti
 		this.sysName = sysName;
 	}
 
-	/**
-	 * @param primaryDatabase the primaryDatabase to set
-	 */
 	public void setPrimaryDatabase(CompoundDatabaseEnum newPrimaryDatabase) {
 
 		if(dbIdMap.containsKey(newPrimaryDatabase))

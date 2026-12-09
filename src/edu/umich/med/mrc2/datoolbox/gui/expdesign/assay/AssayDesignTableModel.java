@@ -23,7 +23,6 @@ package edu.umich.med.mrc2.datoolbox.gui.expdesign.assay;
 
 import java.util.List;
 import java.util.Vector;
-import java.util.stream.Collectors;
 
 import javax.swing.table.DefaultTableModel;
 
@@ -139,7 +138,7 @@ public class AssayDesignTableModel extends DefaultTableModel {
 
 		List<ExperimentalSample> sampleList = design.getSamples().stream().
 				filter(s -> !s.getDataFilesForMethod(activeDataPipeline.getAcquisitionMethod()).isEmpty()).
-				sorted().collect(Collectors.toList());
+				sorted().toList();
 
 		if(sampleList.isEmpty())
 			return;

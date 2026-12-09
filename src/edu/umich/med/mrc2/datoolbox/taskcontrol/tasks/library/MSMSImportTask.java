@@ -148,16 +148,10 @@ return;
 				maxPeaks);
 	}
 
-	/**
-	 * @return the activeFeature
-	 */
 	public LibraryMsFeature getActiveFeature() {
 		return activeFeature;
 	}
 
-	/**
-	 * @return the activeMsMs
-	 */
 	public TandemMassSpectrum getActiveMsMs() {
 		return activeMsMs;
 	}

@@ -444,7 +444,7 @@ return;
 //				}
 //			}
 //			msOneFiltered  = msOneFiltered.stream().
-//					sorted(MsUtils.mzSorter).collect(Collectors.toList());
+//					sorted(MsUtils.mzSorter).toList();
 //			feature.getSpectrum().replaceDataPoints(msOneFiltered);
 			
 			//	MS2
@@ -473,15 +473,15 @@ return;
 				if(maxFragmentsCutoff > 0) {
 					msmsFiltered  = msmsFiltered.stream().
 							sorted(MsUtils.reverseIntensitySorter).
-							limit(maxFragmentsCutoff).collect(Collectors.toList());
+							limit(maxFragmentsCutoff).toList();
 				}
 				msmsFiltered  = msmsFiltered.stream().
-						sorted(MsUtils.mzSorter).collect(Collectors.toList());
+						sorted(MsUtils.mzSorter).toList();
 				
 				if(removeAllMassesAboveParent) {
 					double precursorMz = msms.getParent().getMz() + 0.5d;
 					msmsFiltered  = msmsFiltered.stream().filter(p -> p.getMz() <= precursorMz).
-							sorted(MsUtils.mzSorter).collect(Collectors.toList());
+							sorted(MsUtils.mzSorter).toList();
 				}	
 				if(msmsFiltered.isEmpty()) {
 					discarded.add(feature);
@@ -707,7 +707,7 @@ return;
 				Collection<MsPoint>minorParentIons = spectrum.getMsPoints().stream().
 						filter(p -> !parentMzRange.contains(p.getMz())).
 						filter(p -> iw.contains(p.getMz())).
-						sorted(MsUtils.mzSorter).collect(Collectors.toList());
+						sorted(MsUtils.mzSorter).toList();
 				
 				if(!minorParentIons.isEmpty()) {
 					

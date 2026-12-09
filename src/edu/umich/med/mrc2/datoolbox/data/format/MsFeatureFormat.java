@@ -35,7 +35,7 @@ public class MsFeatureFormat  extends Format {
 	 */
 	private static final long serialVersionUID = 5953060305049806216L;
 
-	private SortProperty idField;
+	private final SortProperty idField;
 	private MsFeature msf;
 
 	public MsFeatureFormat(SortProperty idField) {
@@ -47,10 +47,10 @@ public class MsFeatureFormat  extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof MsFeature) {
+		msf = null;
+		if(obj instanceof MsFeature f) {
 
-			msf = (MsFeature)obj;
-
+			msf = f;
 			String text = "";
 
 			if (idField.equals(SortProperty.Name))

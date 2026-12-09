@@ -171,7 +171,7 @@ public class DockableBinnerAnnotationsEditor
 					collect(Collectors.toSet());
 			List<Adduct> availableAdducts = AdductManager.getAdductList().stream().
 					filter(a -> !usedAdducts.contains(a)).
-					sorted(AdductManager.adductTypeNameSorter).collect(Collectors.toList());
+					sorted(AdductManager.adductTypeNameSorter).toList();
 			
 			if(availableAdducts.isEmpty())
 				noDataMessage = "All defined charge carriers already assigned to Binner annotations.";
@@ -186,7 +186,7 @@ public class DockableBinnerAnnotationsEditor
 			List<AdductExchange> availableAdductExchanges = 
 					AdductManager.getAdductExchangeList().stream().
 					filter(a -> !usedAdductExchanges.contains(a)).
-					sorted().collect(Collectors.toList());
+					sorted().toList();
 			
 			if(availableAdductExchanges.isEmpty())
 				noDataMessage = "All defined adduct exchanges already assigned to Binner annotations.";
@@ -201,7 +201,7 @@ public class DockableBinnerAnnotationsEditor
 			List<BinnerNeutralMassDifference> availableBinnerNeutralMassDifferences = 
 					AdductManager.getBinnerNeutralMassDifferenceList().stream().
 					filter(a -> !usedBinnerNeutralMassDifferences.contains(a)).
-					sorted().collect(Collectors.toList());
+					sorted().toList();
 			
 			if(availableBinnerNeutralMassDifferences.isEmpty())
 				noDataMessage = "All defined mass differences already assigned to Binner annotations.";

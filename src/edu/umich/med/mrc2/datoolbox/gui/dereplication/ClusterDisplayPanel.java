@@ -30,7 +30,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 import javax.swing.Icon;
 import javax.swing.JOptionPane;
@@ -468,7 +467,7 @@ public abstract class ClusterDisplayPanel extends DockableMRC2ToolboxPanel
 		dataPlot.loadMultipleFeatureData(featureMap);		
 		featureIntensitiesTable.setTableModelFromFeatureMap(featureMap);
 		List<MsFeature>allFeatures =  featureMap.values().
-				stream().flatMap(c -> c.stream()).collect(Collectors.toList());
+				stream().flatMap(c -> c.stream()).toList();
 		
 		MsFeature firstSelected = allFeatures.get(0);	
 		spectrumPlot.showMsForFeatureList(allFeatures);

@@ -124,16 +124,10 @@ public class FeatureTextAnnotation implements Comparable<FeatureTextAnnotation>,
 		this.text = text;
 	}
 
-	/**
-	 * @return the uniqueId
-	 */
 	public String getUniqueId() {
 		return uniqueId;
 	}
 
-	/**
-	 * @param uniqueId the uniqueId to set
-	 */
 	public void setUniqueId(String uniqueId) {
 		this.uniqueId = uniqueId;
 	}

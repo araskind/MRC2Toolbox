@@ -215,9 +215,6 @@ public class MsFeatureIdentity implements Serializable {
         return hash;
     }
 
-	/**
-	 * @return the uniqueId
-	 */
 	public String getUniqueId() {
 
 		if(uniqueId == null)
@@ -226,9 +223,6 @@ public class MsFeatureIdentity implements Serializable {
 		return uniqueId;
 	}
 
-	/**
-	 * @param uniqueId the uniqueId to set
-	 */
 	public void setUniqueId(String uniqueId) {
 		this.uniqueId = uniqueId;
 	}

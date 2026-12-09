@@ -34,7 +34,7 @@ public class DataPipelineFormat extends Format {
 	 *
 	 */
 	private static final long serialVersionUID = -1444711571718369398L;
-	private SortProperty field;
+	private final SortProperty field;
 	private DataPipeline pl;
 
 	public DataPipelineFormat(SortProperty field) {
@@ -44,10 +44,10 @@ public class DataPipelineFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if (obj instanceof DataPipeline) {
-			
-			pl = (DataPipeline)obj;
+		pl = null;
+		if (obj instanceof DataPipeline dp) {
 
+			pl = dp;
 			if(field.equals(SortProperty.ID))
 				return toAppendTo.append(pl.getCode());
 

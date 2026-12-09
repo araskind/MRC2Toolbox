@@ -412,7 +412,7 @@ public class MSMSClusteringDBUtils {
 			Connection conn) throws SQLException{
 		Set<String> existingIds = dataSet.getClusterIds();
 		List<IMsFeatureInfoBundleCluster> clustersToAdd = newClusters.stream()
-				.filter(c -> !existingIds.contains(c.getId())).collect(Collectors.toList());
+				.filter(c -> !existingIds.contains(c.getId())).toList();
 		if (clustersToAdd.isEmpty())
 			return;
 

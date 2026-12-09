@@ -34,7 +34,7 @@ public class InstrumentFormat extends Format {
 	 *
 	 */
 	private static final long serialVersionUID = -1444711571718369398L;
-	private SortProperty field;
+	private final SortProperty field;
 	private LIMSInstrument instrument;
 
 	public InstrumentFormat(SortProperty field) {
@@ -44,9 +44,10 @@ public class InstrumentFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof LIMSInstrument) {
+		instrument = null;
+		if(obj instanceof LIMSInstrument inst) {
 
-			instrument = (LIMSInstrument)obj;
+			instrument = inst;
 			if(field.equals(SortProperty.Name))
 				return toAppendTo.append(instrument.getInstrumentName());
 

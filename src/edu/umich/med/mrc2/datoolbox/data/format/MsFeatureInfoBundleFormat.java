@@ -35,7 +35,7 @@ public class MsFeatureInfoBundleFormat  extends Format {
 	 */
 	private static final long serialVersionUID = 5953060305049806216L;
 
-	private SortProperty idField;
+	private final SortProperty idField;
 	private MSFeatureInfoBundle msf;
 
 	public MsFeatureInfoBundleFormat(SortProperty idField) {
@@ -47,10 +47,10 @@ public class MsFeatureInfoBundleFormat  extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof MSFeatureInfoBundle) {
+		msf = null;
+		if(obj instanceof MSFeatureInfoBundle fb) {
 
-			msf = (MSFeatureInfoBundle)obj;
-
+			msf = fb;
 			String text = "";
 
 			if (idField.equals(SortProperty.Name))

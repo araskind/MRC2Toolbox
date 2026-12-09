@@ -30,7 +30,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Date;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -281,16 +280,10 @@ public class IDTrackerExperimentDesignEditorPanel extends JPanel
 		expDesignTable.clearTable();
 	}
 
-	/**
-	 * @return the experimentDesign
-	 */
 	public ExperimentDesign getExperimentDesign() {
 		return experimentDesign;
 	}
 
-	/**
-	 * @param experimentDesign the experimentDesign to set
-	 */
 	public void setExperimentDesign(ExperimentDesign experimentDesign) {
 		this.experimentDesign = experimentDesign;
 	}
@@ -356,14 +349,11 @@ public class IDTrackerExperimentDesignEditorPanel extends JPanel
 
 		List<IDTExperimentalSample> sampleList = 
 				experimentDesign.getSamples().stream().filter(IDTExperimentalSample.class::isInstance)
-			    .map(IDTExperimentalSample.class::cast).collect(Collectors.toList());
+			    .map(IDTExperimentalSample.class::cast).toList();
 
 		expDesignTable.setTableModelFromSamples(sampleList);
 	}
 
-	/**
-	 * @return the experiment
-	 */
 	public LIMSExperiment getExperiment() {
 		return experiment;
 	}

@@ -34,7 +34,7 @@ public class MobilePhaseFormat extends Format {
 	 *
 	 */
 	private static final long serialVersionUID = -1444711571718369398L;
-	private SortProperty field;
+	private final SortProperty field;
 	private MobilePhase mobilePhase;
 
 	public MobilePhaseFormat(SortProperty field) {
@@ -44,9 +44,10 @@ public class MobilePhaseFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof MobilePhase) {
+		mobilePhase = null;
+		if(obj instanceof MobilePhase mp) {
 
-			mobilePhase = (MobilePhase)obj;
+			mobilePhase = mp;
 			if(field.equals(SortProperty.Name))
 				return toAppendTo.append(mobilePhase.getName());
 

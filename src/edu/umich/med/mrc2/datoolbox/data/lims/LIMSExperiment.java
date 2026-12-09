@@ -52,13 +52,20 @@ public class LIMSExperiment implements Serializable, Comparable<LIMSExperiment>,
 	private Date startDate;
 	private String nihGrant;
 	private ExperimentDesign design;
-	private Set<LIMSSamplePreparation>samplePreps;
 	private boolean isChear;
 	private boolean isMotrpac;
 	private LIMSUser creator;
+	private final Set<LIMSSamplePreparation>samplePreps;
 	
 	//	TODO add DataPipelines collection
 
+	public LIMSExperiment(String name, String description) {
+		super();
+		this.name = name;
+		this.description = description;
+		samplePreps = new TreeSet<>();
+	}
+	
 	public LIMSExperiment(
 			String experimentId, 
 			String name, 
@@ -66,15 +73,11 @@ public class LIMSExperiment implements Serializable, Comparable<LIMSExperiment>,
 			String notes, 
 			String serviceRequestId, 
 			Date startDate) {
-
-		super();
+		this(name, description);
 		this.id = experimentId;
-		this.name = name;
-		this.description = description;
 		this.notes = notes;
 		this.serviceRequestId = serviceRequestId;
-		this.startDate = startDate;
-		samplePreps = new TreeSet<>();
+		this.startDate = startDate;		
 	}
 
 	public LIMSExperiment(
@@ -82,29 +85,21 @@ public class LIMSExperiment implements Serializable, Comparable<LIMSExperiment>,
 			String description, 
 			String notes, 
 			LIMSProject parentProject) {
-
-		super();
-		this.name = name;
-		this.description = description;
+		this(name, description);
 		this.notes = notes;
-		this.project = parentProject;
-		samplePreps = new TreeSet<>();
+		this.project = parentProject;	
 	}
 	
 	public LIMSExperiment(LIMSExperiment experimentToCopy) {
 
-		super();
-		this.id = experimentToCopy.getId();
-		this.name = experimentToCopy.getName();
-		this.description = experimentToCopy.getDescription();
+		this(experimentToCopy.getName(), experimentToCopy.getDescription());
+		this.id = experimentToCopy.getId();	//	TODO change ID otherwise this is equal to source?
 		this.notes = experimentToCopy.getNotes();
 		this.serviceRequestId = experimentToCopy.getServiceRequestId();
 		this.startDate = experimentToCopy.getStartDate();
 		this.creator = experimentToCopy.getCreator();		
 		this.project = experimentToCopy.getProject();
-		samplePreps = new TreeSet<>();
-		for(LIMSSamplePreparation prep : experimentToCopy.getSamplePreps()) {
-			
+		for(LIMSSamplePreparation prep : experimentToCopy.getSamplePreps()) {			
 			LIMSSamplePreparation prepCopy = new LIMSSamplePreparation (prep);
 			samplePreps.add(prepCopy);
 		}
@@ -152,86 +147,50 @@ public class LIMSExperiment implements Serializable, Comparable<LIMSExperiment>,
         return hash;
     }
 
-	/**
-	 * @return the name
-	 */
 	public String getName() {
 		return name;
 	}
 
-	/**
-	 * @return the description
-	 */
 	public String getDescription() {
 		return description;
 	}
 
-	/**
-	 * @return the notes
-	 */
 	public String getNotes() {
 		return notes;
 	}
 
-	/**
-	 * @return the serviceRequestId
-	 */
 	public String getServiceRequestId() {
 		return serviceRequestId;
 	}
 
-	/**
-	 * @param name the name to set
-	 */
 	public void setName(String name) {
 		this.name = name;
 	}
 
-	/**
-	 * @param description the description to set
-	 */
 	public void setDescription(String description) {
 		this.description = description;
 	}
 
-	/**
-	 * @param notes the notes to set
-	 */
 	public void setNotes(String notes) {
 		this.notes = notes;
 	}
 
-	/**
-	 * @param serviceRequestId the serviceRequestId to set
-	 */
 	public void setServiceRequestId(String serviceRequestId) {
 		this.serviceRequestId = serviceRequestId;
 	}
 
-	/**
-	 * @return the startDate
-	 */
 	public Date getStartDate() {
 		return startDate;
 	}
 
-	/**
-	 * @param startDate the startDate to set
-	 */
 	public void setStartDate(Date startDate) {
 		this.startDate = startDate;
 	}
 
-	/**
-	 * @return the project
-	 */
 	public LIMSProject getProject() {
 		return project;
 	}
 
-	/**
-	 * @param project the project to set
-	 */
 	public void setProject(LIMSProject project) {
 		this.project = project;
 	}
@@ -249,30 +208,18 @@ public class LIMSExperiment implements Serializable, Comparable<LIMSExperiment>,
 			return id.compareTo(o.getId());
 	}
 
-	/**
-	 * @return the design
-	 */
 	public ExperimentDesign getExperimentDesign() {
 		return design;
 	}
 
-	/**
-	 * @param design the design to set
-	 */
 	public void setDesign(ExperimentDesign design) {
 		this.design = design;
 	}
 
-	/**
-	 * @return the nihGrant
-	 */
 	public String getNihGrant() {
 		return nihGrant;
 	}
 
-	/**
-	 * @param nihGrant the nihGrant to set
-	 */
 	public void setNihGrant(String nihGrant) {
 		this.nihGrant = nihGrant;
 	}
@@ -282,9 +229,6 @@ public class LIMSExperiment implements Serializable, Comparable<LIMSExperiment>,
 		return id + " (" + name +")";
 	}
 
-	/**
-	 * @return the samplePreps
-	 */
 	public Set<LIMSSamplePreparation> getSamplePreps() {
 		return samplePreps;
 	}

@@ -29,7 +29,6 @@ import java.awt.event.ActionListener;
 import java.lang.reflect.Array;
 import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import javax.swing.JTree;
 import javax.swing.tree.DefaultMutableTreeNode;
@@ -180,7 +179,7 @@ public class MsMsTree extends JTree implements ActionListener {
 	private void sortTreeByMz() {
 
 		List<MsMsCluster>sortedClusters = Arrays.asList(treeModel.getClusters()).stream().
-				sorted(new MsMsClusterComparator(SortProperty.MZ)).collect(Collectors.toList());
+				sorted(new MsMsClusterComparator(SortProperty.MZ)).toList();
 		treeModel.clearClusters();
 		sortedClusters.forEach(fc -> treeModel.addObject(fc));
 		expandClusterBranch();
@@ -189,7 +188,7 @@ public class MsMsTree extends JTree implements ActionListener {
 	private void sortTreeByRt() {
 
 		List<MsMsCluster>sortedClusters = Arrays.asList(treeModel.getClusters()).stream().
-				sorted(new MsMsClusterComparator(SortProperty.RT)).collect(Collectors.toList());
+				sorted(new MsMsClusterComparator(SortProperty.RT)).toList();
 		treeModel.clearClusters();
 		sortedClusters.forEach(fc -> treeModel.addObject(fc));
 		expandClusterBranch();

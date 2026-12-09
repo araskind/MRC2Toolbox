@@ -508,16 +508,10 @@ public class DockableObjectAnnotationPanel extends DefaultSingleCDockable
 		return objectAnnotationTable.getCurrentFeature();
 	}
 
-	/**
-	 * @return the currentObject
-	 */
 	public AnnotatedObject getCurrentObject() {
 		return currentObject;
 	}
 
-	/**
-	 * @param currentObject the currentObject to set
-	 */
 	public void setCurrentObject(AnnotatedObject currentObject) {
 		this.currentObject = currentObject;
 	}
@@ -540,9 +534,6 @@ public class DockableObjectAnnotationPanel extends DefaultSingleCDockable
 		preferences.put(BASE_DIRECTORY, baseDirectory.getAbsolutePath());
 	}
 
-	/**
-	 * @param msFeatureBundleDataUpdater the msFeatureBundleDataUpdater to set
-	 */
 	public void setMsFeatureBundleDataUpdater(MSFeatureBundleDataUpdater msFeatureBundleDataUpdater) {
 		this.msFeatureBundleDataUpdater = msFeatureBundleDataUpdater;
 	}

@@ -34,7 +34,7 @@ public class MsFeatureIdentityFormat extends Format {
 	 * 
 	 */
 	private static final long serialVersionUID = -7477732974384127162L;
-	private CompoundIdentityField idField;
+	private final CompoundIdentityField idField;
 	private MsFeatureIdentity msfid;
 
 	public MsFeatureIdentityFormat(CompoundIdentityField idField) {
@@ -45,10 +45,10 @@ public class MsFeatureIdentityFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof MsFeatureIdentity) {
+		msfid = null;
+		if(obj instanceof MsFeatureIdentity id) {
 
-			msfid = (MsFeatureIdentity)obj;
-
+			msfid = id;
 			String text = "";
 			if(msfid.getCompoundIdentity() == null) {
 				

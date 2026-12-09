@@ -67,58 +67,34 @@ public class MsMsLibraryFeature implements Serializable {
 		this.polarity = polarity;
 	}
 
-	/**
-	 * @return the uniqueId
-	 */
 	public String getUniqueId() {
 		return uniqueId;
 	}
 
-	/**
-	 * @return the msmsLibraryIdentifier
-	 */
 	public String getMsmsLibraryIdentifier() {
 		return msmsLibraryIdentifier;
 	}
 
-	/**
-	 * @return the parent
-	 */
 	public MsPoint getParent() {
 		return parent;
 	}
 
-	/**
-	 * @return the spectrum
-	 */
 	public Collection<MsPoint> getSpectrum() {
 		return spectrum;
 	}
 
-	/**
-	 * @return the massAnnotations
-	 */
 	public Map<MsPoint, String> getMassAnnotations() {
 		return massAnnotations;
 	}
 
-	/**
-	 * @return the spectrumSource
-	 */
 	public SpectrumSource getSpectrumSource() {
 		return spectrumSource;
 	}
 
-	/**
-	 * @return the compoundIdentity
-	 */
 	public CompoundIdentity getCompoundIdentity() {
 		return compoundIdentity;
 	}
 
-	/**
-	 * @return the properties
-	 */
 	public Map<String, String> getProperties() {
 		return properties;
 	}
@@ -137,80 +113,47 @@ public class MsMsLibraryFeature implements Serializable {
 		properties.put(propertyName, propertyValue);
 	}
 
-	/**
-	 * @param msmsLibraryIdentifier the msmsLibraryIdentifier to set
-	 */
 	public void setMsmsLibraryIdentifier(String msmsLibraryIdentifier) {
 		this.msmsLibraryIdentifier = msmsLibraryIdentifier;
 	}
 
-	/**
-	 * @param spectrum the spectrum to set
-	 */
 	public void setSpectrum(Collection<MsPoint> newSpectrum) {
 		spectrum.clear();
 		spectrum.addAll(newSpectrum);
 	}
 
-	/**
-	 * @param spectrumSource the spectrumSource to set
-	 */
 	public void setSpectrumSource(SpectrumSource spectrumSource) {
 		this.spectrumSource = spectrumSource;
 	}
 
-	/**
-	 * @param compoundIdentity the compoundIdentity to set
-	 */
 	public void setCompoundIdentity(CompoundIdentity compoundIdentity) {
 		this.compoundIdentity = compoundIdentity;
 	}
 
-	/**
-	 * @return the polarity
-	 */
 	public Polarity getPolarity() {
 		return polarity;
 	}
 
-	/**
-	 * @param polarity the polarity to set
-	 */
 	public void setPolarity(Polarity polarity) {
 		this.polarity = polarity;
 	}
 
-	/**
-	 * @return the ionizationType
-	 */
 	public IonizationType getIonizationType() {
 		return ionizationType;
 	}
 
-	/**
-	 * @param ionizationType the ionizationType to set
-	 */
 	public void setIonizationType(IonizationType ionizationType) {
 		this.ionizationType = ionizationType;
 	}
 
-	/**
-	 * @return the collisionEnergyValue
-	 */
 	public String getCollisionEnergyValue() {
 		return collisionEnergyValue;
 	}
 
-	/**
-	 * @param collisionEnergyValue the collisionEnergyValue to set
-	 */
 	public void setCollisionEnergyValue(String collisionEnergyValue) {
 		this.collisionEnergyValue = collisionEnergyValue;
 	}
 
-	/**
-	 * @param parent the parent to set
-	 */
 	public void setParent(MsPoint parent) {
 		this.parent = parent;
 	}

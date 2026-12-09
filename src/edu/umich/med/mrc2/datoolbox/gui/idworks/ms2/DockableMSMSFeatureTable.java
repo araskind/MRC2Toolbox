@@ -23,7 +23,6 @@ package edu.umich.med.mrc2.datoolbox.gui.idworks.ms2;
 
 import java.awt.event.ActionListener;
 import java.util.Collection;
-import java.util.stream.Collectors;
 
 import javax.swing.Icon;
 import javax.swing.JScrollPane;
@@ -115,9 +114,6 @@ public class DockableMSMSFeatureTable extends DefaultSingleCDockable {
 		intern().setActionOffers(actions);
 	}
 
-	/**
-	 * @return the libraryFeatureTable
-	 */
 	public MSMSFeatureTable getTable() {
 		return featureTable;
 	}
@@ -149,7 +145,7 @@ public class DockableMSMSFeatureTable extends DefaultSingleCDockable {
 		
 		Collection<MSFeatureInfoBundle>bundles = getBundles(subset);
 		return bundles.stream().
-				map(b -> b.getMsFeature()).collect(Collectors.toList());
+				map(b -> b.getMsFeature()).toList();
 	}
 	
 	public void selectFirstRow() {

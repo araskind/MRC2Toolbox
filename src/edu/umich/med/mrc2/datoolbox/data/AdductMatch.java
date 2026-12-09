@@ -29,10 +29,10 @@ public class AdductMatch implements Serializable, Comparable<AdductMatch> {
 	 * 
 	 */
 	private static final long serialVersionUID = 2942119307333672379L;
-	Adduct libraryMatch;
-	Adduct unknownMatch;
-	double dotProductScore;
-	double entropyScore;
+	private final Adduct libraryMatch;
+	private final Adduct unknownMatch;
+	private double dotProductScore;
+	private double entropyScore;
 
 	public AdductMatch(
 			Adduct libraryMatch, 

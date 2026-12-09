@@ -43,9 +43,10 @@ public class ReferenceMsMsLibraryMatchTypeFormat  extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof ReferenceMsMsLibraryMatch) {
+		match = null;
+		if(obj instanceof ReferenceMsMsLibraryMatch rlm) {
 
-			match = (ReferenceMsMsLibraryMatch)obj;
+			match = rlm;
 			String label = match.getMatchType().name();
 			if(match.isDecoyMatch())
 				label += " (decoy)";

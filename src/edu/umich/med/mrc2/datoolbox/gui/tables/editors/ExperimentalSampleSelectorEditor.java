@@ -44,9 +44,6 @@ public class ExperimentalSampleSelectorEditor extends DefaultCellEditor {
 	 */
 	private static final long serialVersionUID = 5754878052726312789L;
 
-	/**
-	 * @param comboBox
-	 */
 	@SuppressWarnings("unchecked")
 	public ExperimentalSampleSelectorEditor(Collection<? extends ExperimentalSample>samples, JTable table) {
 

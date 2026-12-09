@@ -110,129 +110,75 @@ public class MSDialMSMSRecord {
 		numPeaks = 0;
 		spectrum = new ArrayList<MsPoint>();
 	}
-	
-	/**
-	 * @return the name
-	 */
+
 	public String getName() {
 		return name;
 	}
 
-	/**
-	 * @return the adduct
-	 */
 	public String getAdduct() {
 		return adduct;
 	}
 
-	/**
-	 * @return the abbreviation
-	 */
 	public String getAbbreviation() {
 		return abbreviation;
 	}
 
-	/**
-	 * @return the exactMass
-	 */
 	public Double getExactMass() {
 		return exactMass;
 	}
 
-	/**
-	 * @return the precursorMz
-	 */
 	public Double getPrecursorMz() {
 		return precursorMz;
 	}
 
-	/**
-	 * @return the comment
-	 */
 	public String getComment() {
 		return comment;
 	}
 
-	/**
-	 * @return the numPeaks
-	 */
 	public int getNumPeaks() {
 		return numPeaks;
 	}
 
-	/**
-	 * @return the spectrum
-	 */
 	public Collection<MsPoint> getSpectrum() {
 		return spectrum;
 	}
 
-	/**
-	 * @param name the name to set
-	 */
 	public void setName(String name) {
 		this.name = name;
 	}
 
-	/**
-	 * @param adduct the adduct to set
-	 */
 	public void setAdduct(String adduct) {
 		this.adduct = adduct;
 	}
 
-	/**
-	 * @param abbreviation the abbreviation to set
-	 */
 	public void setAbbreviation(String abbreviation) {
 		this.abbreviation = abbreviation;
 	}
 
-	/**
-	 * @param exactMass the exactMass to set
-	 */
 	public void setExactMass(Double exactMass) {
 		this.exactMass = exactMass;
 	}
 
-	/**
-	 * @param precursorMz the precursorMz to set
-	 */
 	public void setPrecursorMz(Double precursorMz) {
 		this.precursorMz = precursorMz;
 	}
 
-	/**
-	 * @param comment the comment to set
-	 */
 	public void setComment(String comment) {
 		this.comment = comment;
 	}
 
-	/**
-	 * @param numPeaks the numPeaks to set
-	 */
 	public void setNumPeaks(int numPeaks) {
 		this.numPeaks = numPeaks;
 	}
 
-	/**
-	 * @param spectrum the spectrum to set
-	 */
 	public void setSpectrum(Collection<MsPoint> spectrum) {
 		this.spectrum = spectrum;
 	}
 
-	/**
-	 * @return the formula
-	 */
 	public String getFormula() {
 		return formula;
 	}
 
-	/**
-	 * @param formula the formula to set
-	 */
 	public void setFormula(String formula) {
 		this.formula = formula;
 	}

@@ -46,7 +46,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.prefs.Preferences;
-import java.util.stream.Collectors;
 
 import javax.swing.AbstractButton;
 import javax.swing.Icon;
@@ -475,12 +474,12 @@ public class MainWindow extends JFrame
 		
 		List<DataFile> msmsDataFiles = 
 				rawDataAnalysisExperimentSetupDialog.getMSMSDataFiles().stream().
-				map(f -> new DataFile(f)).collect(Collectors.toList());		
+				map(f -> new DataFile(f)).toList();		
 		newExperiment.addMSMSDataFiles(msmsDataFiles);
 		
 		List<DataFile> msOneDataFiles = 
 				rawDataAnalysisExperimentSetupDialog.getMSOneDataFiles().stream().
-				map(f -> new DataFile(f)).collect(Collectors.toList());		
+				map(f -> new DataFile(f)).toList();		
 		newExperiment.addMSOneDataFiles(msOneDataFiles);
 		
 		boolean copyDataToExperiment = 
@@ -1617,9 +1616,6 @@ public class MainWindow extends JFrame
 
 	}
 
-	/**
-	 * @return the mzRtPlotDialog
-	 */
 	public static DataExplorerPlotFrame getDataExplorerPlotDialog() {
 
 		if(dataExplorerPlotDialog == null)

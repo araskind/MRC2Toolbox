@@ -30,7 +30,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import javax.swing.DefaultListSelectionModel;
 import javax.swing.Icon;
@@ -268,11 +267,11 @@ public class CorrelationResultsPanel extends ClusterDisplayPanel implements Char
 		List<MsFeature> features = new ArrayList<>();
 		if(newFeatureSubsetFromClustersDialog.includeOnlyEnabled()) {
 			features = newFeatureSubsetFromClustersDialog.getActiveClusterSet().getClusters().
-				stream().flatMap(c -> c.getActiveFeatures().stream()).collect(Collectors.toList());
+				stream().flatMap(c -> c.getActiveFeatures().stream()).toList();
 		}
 		else {
 			features = newFeatureSubsetFromClustersDialog.getActiveClusterSet().getClusters().
-					stream().flatMap(c -> c.getFeatures().stream()).collect(Collectors.toList());
+					stream().flatMap(c -> c.getFeatures().stream()).toList();
 		}
 		MsFeatureSet clusterFeatureSet = new MsFeatureSet(
 				newFeatureSubsetFromClustersDialog.getFeatureSetName(), features);

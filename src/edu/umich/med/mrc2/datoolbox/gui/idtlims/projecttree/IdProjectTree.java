@@ -27,6 +27,7 @@ import java.util.Enumeration;
 import javax.swing.JTree;
 import javax.swing.SwingUtilities;
 import javax.swing.tree.DefaultMutableTreeNode;
+import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreeNode;
 import javax.swing.tree.TreePath;
 import javax.swing.tree.TreeSelectionModel;
@@ -40,16 +41,10 @@ import edu.umich.med.mrc2.datoolbox.database.idt.IDTDataCache;
 
 public class IdProjectTree extends JTree {
 
-	/**
-	 *
-	 */
 	private static final long serialVersionUID = -5067942612276317764L;
-	private IdProjectTreeModel treeModel;
 
 	public IdProjectTree(ActionListener popupListener) {
-		super();
-		treeModel = new IdProjectTreeModel();
-		setModel(treeModel);
+		super(new IdProjectTreeModel());
 		setRowHeight(0);
 		setCellRenderer(new IdProjectTreeRenderer());
 		addMouseListener(new IdProjectTreeMouseHandler(this, popupListener));
@@ -61,19 +56,15 @@ public class IdProjectTree extends JTree {
 
 	@Override
 	public IdProjectTreeModel getModel() {
-		return treeModel;
+		return (IdProjectTreeModel) treeModel;
 	}
 
 	public void loadIdTrackerData() {
 
-		Runnable swingCode = new Runnable() {
-
-			public void run() {
-
-				getModel().clearModel();
-				IDTDataCache.getProjects().stream().sorted().forEach(p -> getModel().addProject(p));
-				expandTreeUpToLevel(1);				
-			}
+		Runnable swingCode = () -> {
+			getModel().clearModel();
+			IDTDataCache.getProjects().stream().sorted().forEach(p -> getModel().addProject(p));
+			expandTreeUpToLevel(1);				
 		};
 		try {
 			if (SwingUtilities.isEventDispatchThread())
@@ -93,7 +84,7 @@ public class IdProjectTree extends JTree {
 			collapseRow(row);
 			row--;
 		}
-		DefaultMutableTreeNode currentTreeNode = (DefaultMutableTreeNode) getModel().getProjectsNode();
+		DefaultMutableTreeNode currentTreeNode = getModel().getProjectsNode();
 		while (currentTreeNode != null) {
 
 			if (currentTreeNode.getLevel() <= 1)
@@ -125,7 +116,7 @@ public class IdProjectTree extends JTree {
 	
 	public void expandNodeForObject(Object o) {
 		
-		DefaultMutableTreeNode node = treeModel.getNodeForObject(o);
+		DefaultMutableTreeNode node = ((IdProjectTreeModel) treeModel).getNodeForObject(o);
 		if(node != null)
 			expandPath(new TreePath(node.getPath()));
 	}
@@ -216,16 +207,16 @@ public class IdProjectTree extends JTree {
 
 	public void updateNodeForObject(Object o) {
 
-		DefaultMutableTreeNode ojectNode = treeModel.getNodeForObject(o);
+		DefaultMutableTreeNode ojectNode = ((IdProjectTreeModel) treeModel).getNodeForObject(o);
 		if(ojectNode != null) {
 			ojectNode.setUserObject(o);
-			treeModel.nodeChanged(ojectNode);
+			((DefaultTreeModel) treeModel).nodeChanged(ojectNode);
 		}
 	}
 
 	public Object getParentObject(Object o) {
 
-		DefaultMutableTreeNode ojectNode = treeModel.getNodeForObject(o);
+		DefaultMutableTreeNode ojectNode = ((IdProjectTreeModel) treeModel).getNodeForObject(o);
 		if(ojectNode != null)
 			return((DefaultMutableTreeNode)ojectNode.getParent()).getUserObject();
 
@@ -234,7 +225,7 @@ public class IdProjectTree extends JTree {
 	
 	public void selectNodeForObject(Object o) {
 		
-		DefaultMutableTreeNode objectNode = treeModel.getNodeForObject(o);
+		DefaultMutableTreeNode objectNode = ((IdProjectTreeModel) treeModel).getNodeForObject(o);
 		if(objectNode == null)
 			return;
 		

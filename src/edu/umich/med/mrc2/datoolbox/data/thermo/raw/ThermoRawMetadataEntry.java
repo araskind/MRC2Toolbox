@@ -23,8 +23,8 @@ package edu.umich.med.mrc2.datoolbox.data.thermo.raw;
 
 public class ThermoRawMetadataEntry {
 
-	private ThermoCvParams cvParam;
-	private String value;
+	private final ThermoCvParams cvParam;
+	private final String value;
 	
 	public ThermoRawMetadataEntry(ThermoCvParams cvParam, String value) {
 		super();

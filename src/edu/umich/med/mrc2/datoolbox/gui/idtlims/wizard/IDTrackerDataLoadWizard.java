@@ -617,7 +617,7 @@ public class IDTrackerDataLoadWizard extends JDialog implements ActionListener, 
 			
 		Collection<LIMSWorklistItem>wlItems = getWorklist().getWorklistItems().stream().
 			filter(LIMSWorklistItem.class::isInstance).
-			map(LIMSWorklistItem.class::cast).collect(Collectors.toList());
+			map(LIMSWorklistItem.class::cast).toList();
 			
 		fileNumber = fileDaMethodMap.size();
 		processedFiles = 0;

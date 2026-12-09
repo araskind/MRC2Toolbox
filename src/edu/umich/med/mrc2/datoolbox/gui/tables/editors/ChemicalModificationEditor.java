@@ -45,9 +45,6 @@ public class ChemicalModificationEditor extends DefaultCellEditor {
 	private JComboBox<Adduct> comboBox = new JComboBox<Adduct>();
 	private SortedComboBoxModel boxModel;
 
-	/**
-	 * @param comboBox
-	 */
 	public ChemicalModificationEditor() {
 		super(new JComboBox<>());
 	}

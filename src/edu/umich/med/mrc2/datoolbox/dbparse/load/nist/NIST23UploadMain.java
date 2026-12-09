@@ -41,7 +41,6 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.TreeMap;
 import java.util.TreeSet;
-import java.util.stream.Collectors;
 
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.FilenameUtils;
@@ -537,7 +536,7 @@ public class NIST23UploadMain {
 		File mspFile = new File("E:\\DataAnalysis\\Databases\\NIST\\NIST23\\ExportUpload\\_MISMATCHED\\MSP\\P1-1015001-1020000.MSP");
 		List<NISTTandemMassSpectrum>msmsList = NISTParserUtils.parseNISTmspFile(mspFile);
 		
-		List<Integer> idList = msmsList.stream().map(f -> f.getNistNum()).collect(Collectors.toList());
+		List<Integer> idList = msmsList.stream().map(f -> f.getNistNum()).toList();
 		try {
 			NISTParserUtils.clearDataForNISTIDs(idList);
 		} catch (Exception e) {
@@ -553,12 +552,12 @@ public class NIST23UploadMain {
 				new File("E:\\DataAnalysis\\Databases\\NIST\\NIST23\\ExportUpload\\_MISMATCHED\\MSP");
 		List<File>mspFiles = Files.find(mspDirectory.toPath(), 1,
 				(filePath, fileAttr) -> filePath.toString().toLowerCase().endsWith(".msp") && fileAttr.isRegularFile()).
-				map(p -> p.toFile()).collect(Collectors.toList());
+				map(p -> p.toFile()).toList();
 		File sdfDir = 
 				new File("E:\\DataAnalysis\\Databases\\NIST\\NIST23\\ExportUpload\\_MISMATCHED\\SDF_PUBCHEM");
 		List<File>sdfFiles = Files.find(sdfDir.toPath(), 1,
 				(filePath, fileAttr) -> filePath.toString().toLowerCase().endsWith(".sdf") && fileAttr.isRegularFile()).
-				map(p -> p.toFile()).collect(Collectors.toList());
+				map(p -> p.toFile()).toList();
 		
 		List<String>molErrorLog = new ArrayList<String>();
 		File logDir = 
@@ -668,7 +667,7 @@ public class NIST23UploadMain {
 		File mismatchedLogDir = new File("E:\\DataAnalysis\\Databases\\NIST\\NIST23\\ExportUpload\\_MISMATCHED");
 		List<File>mspFiles = Files.find(mspDirectory.toPath(), 1,
 				(filePath, fileAttr) -> filePath.toString().toLowerCase().endsWith(".msp") && fileAttr.isRegularFile()).
-				map(p -> p.toFile()).collect(Collectors.toList());
+				map(p -> p.toFile()).toList();
 		for(File mspFile : mspFiles) {
 			
 			System.out.println("Processing " + mspFile.getName());
@@ -749,10 +748,10 @@ public class NIST23UploadMain {
 		
 		List<File>mspFiles = Files.find(mspDirectory.toPath(), 1,
 				(filePath, fileAttr) -> filePath.toString().toLowerCase().endsWith(".msp") && fileAttr.isRegularFile()).
-				map(p -> p.toFile()).collect(Collectors.toList());
+				map(p -> p.toFile()).toList();
 		List<File>sdfFiles = Files.find(sdfDir.toPath(), 1,
 				(filePath, fileAttr) -> filePath.toString().toLowerCase().endsWith(".msp") && fileAttr.isRegularFile()).
-				map(p -> p.toFile()).collect(Collectors.toList());
+				map(p -> p.toFile()).toList();
 		
 		TreeSet<String>inchiKeys = new TreeSet<String>();
 		TreeSet<String>noInchiKeysInPubChem = new TreeSet<String>();
@@ -826,7 +825,7 @@ public class NIST23UploadMain {
 				new File("E:\\DataAnalysis\\Databases\\NIST\\NIST23\\ExportUpload\\_MISMATCHED\\SDF_PUBCHEM");
 		List<File>sdfFiles = Files.find(sdfDir.toPath(), 1,
 				(filePath, fileAttr) -> filePath.toString().toLowerCase().endsWith(".msp") && fileAttr.isRegularFile()).
-				map(p -> p.toFile()).collect(Collectors.toList());
+				map(p -> p.toFile()).toList();
 		
 		String[]keys = new String[] {
 				"CFHPTZFRFWGDPD-UHFFFAOYSA-N",

@@ -40,44 +40,26 @@ public class CompoundClassifier implements Serializable, Comparable<CompoundClas
 		subClass = "";
 	}
 
-	/**
-	 * @return the superClass
-	 */
 	public String getSuperClass() {
 		return superClass;
 	}
 
-	/**
-	 * @return the mainClass
-	 */
 	public String getMainClass() {
 		return mainClass;
 	}
 
-	/**
-	 * @return the subClass
-	 */
 	public String getSubClass() {
 		return subClass;
 	}
 
-	/**
-	 * @param superClass the superClass to set
-	 */
 	public void setSuperClass(String superClass) {
 		this.superClass = superClass;
 	}
 
-	/**
-	 * @param mainClass the mainClass to set
-	 */
 	public void setMainClass(String mainClass) {
 		this.mainClass = mainClass;
 	}
 
-	/**
-	 * @param subClass the subClass to set
-	 */
 	public void setSubClass(String subClass) {
 		this.subClass = subClass;
 	}

@@ -78,16 +78,10 @@ public class WorklistItem implements Comparable<WorklistItem>, Serializable, Xml
 		this.timeStamp = timeStamp;
 	}
 
-	/**
-	 * @return the properties
-	 */
 	public Map<String, String> getProperties() {
 		return properties;
 	}
 
-	/**
-	 * @param dataFile the dataFile to set
-	 */
 	public void setDataFile(DataFile dataFile) {
 		this.dataFile = dataFile;
 		this.dataFileName = dataFile.getName();

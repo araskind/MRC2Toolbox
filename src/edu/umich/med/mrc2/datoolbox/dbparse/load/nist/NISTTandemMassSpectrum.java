@@ -73,37 +73,22 @@ public class NISTTandemMassSpectrum extends TandemMassSpectrum {
 		precursors.add(precursor);
 	}
 
-	/**
-	 * @return the synonyms
-	 */
 	public Collection<String> getSynonyms() {
 		return synonyms;
 	}
 
-	/**
-	 * @return the dbnum
-	 */
 	public int getDbnum() {
 		return dbnum;
 	}
 
-	/**
-	 * @return the nistNum
-	 */
 	public int getNistNum() {
 		return nistNum;
 	}
 
-	/**
-	 * @return the exactMass
-	 */
 	public double getExactMass() {
 		return exactMass;
 	}
 
-	/**
-	 * @return the properties
-	 */
 	public Map<MSPField, String> getProperties() {
 		return properties;
 	}
@@ -112,72 +97,42 @@ public class NISTTandemMassSpectrum extends TandemMassSpectrum {
 		return properties.get(property);
 	}
 
-	/**
-	 * @param synonyms the synonyms to set
-	 */
 	public void addSynonym(String synonym) {
 		synonyms.add(synonym);
 	}
 
-	/**
-	 * @param dbnum the dbnum to set
-	 */
 	public void setDbnum(int dbnum) {
 		this.dbnum = dbnum;
 	}
 
-	/**
-	 * @param nistNum the nistNum to set
-	 */
 	public void setNistNum(int nistNum) {
 		this.nistNum = nistNum;
 	}
 
-	/**
-	 * @param exactMass the exactMass to set
-	 */
 	public void setExactMass(double exactMass) {
 		this.exactMass = exactMass;
 	}
 
-	/**
-	 * @param properties the properties to set
-	 */
 	public void addProperty(MSPField field,  String value) {
 		properties.put(field, value);
 	}
 
-	/**
-	 * @return the precursors
-	 */
 	public Collection<MsPoint> getPrecursors() {
 		return precursors;
 	}
 
-	/**
-	 * @return the peptideModifications
-	 */
 	public String getPeptideModifications() {
 		return peptideModifications;
 	}
 
-	/**
-	 * @param peptideModifications the peptideModifications to set
-	 */
 	public void setPeptideModifications(String peptideModifications) {
 		this.peptideModifications = peptideModifications;
 	}
 
-	/**
-	 * @return the peptideSequence
-	 */
 	public String getPeptideSequence() {
 		return peptideSequence;
 	}
 
-	/**
-	 * @param peptideSequence the peptideSequence to set
-	 */
 	public void setPeptideSequence(String peptideSequence) {
 		this.peptideSequence = peptideSequence;
 	}

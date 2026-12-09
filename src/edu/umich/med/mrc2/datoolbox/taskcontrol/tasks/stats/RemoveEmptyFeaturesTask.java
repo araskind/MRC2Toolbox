@@ -83,7 +83,7 @@ public class RemoveEmptyFeaturesTask extends FeatureSetAlteringTask {
 		}
 		List<Long> featureIndices = featuresToRemove.stream().
 				mapToLong(cf -> currentExperiment.getDataMatrixForDataPipeline(dataPipeline).getColumnForLabel(cf)).
-				boxed().collect(Collectors.toList());
+				boxed().toList();
 		
 		cleanAndSaveDataMatrix(currentExperiment, dataPipeline, featureIndices);
 		cleanAndSaveFeatureMatrix(currentExperiment, dataPipeline, featureIndices);

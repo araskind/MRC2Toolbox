@@ -100,10 +100,10 @@ public class CompoundMultiplexComponentsListingTableModel extends BasicTableMode
 					component.getConcentrationMkm(),
 					component.getXlogp(),
 					component.getAliquoteVolume(),
-					ccComp.getPrimary_formula(),
-					ccComp.getFormula_from_primary_smiles(),
-					ccComp.getCharge_from_primary_smiles(),
-					ccComp.getPrimary_formula_mass_conflict(),
+					ccComp.getPrimaryFormula(),
+					ccComp.getFormulaFromPrimarySmiles(),
+					ccComp.getChargeFromPrimarySmiles(),
+					ccComp.getPrimaryFormulaMassConflict(),
 					ccComp.hasConflict(),
 				};
 			rowData.add(obj);
@@ -135,10 +135,10 @@ public class CompoundMultiplexComponentsListingTableModel extends BasicTableMode
 						component.getConcentrationMkm(),
 						component.getXlogp(),
 						component.getAliquoteVolume(),
-						ccComp.getPrimary_formula(),
-						ccComp.getFormula_from_primary_smiles(),
-						ccComp.getCharge_from_primary_smiles(),
-						ccComp.getPrimary_formula_mass_conflict(),
+						ccComp.getPrimaryFormula(),
+						ccComp.getFormulaFromPrimarySmiles(),
+						ccComp.getChargeFromPrimarySmiles(),
+						ccComp.getPrimaryFormulaMassConflict(),
 						ccComp.hasConflict(),
 					};
 				rowData.add(obj);
@@ -168,10 +168,10 @@ public class CompoundMultiplexComponentsListingTableModel extends BasicTableMode
 				setValueAt(component.getConcentrationMkm(), i, getColumnIndex(CONCENTRATION_COLUMN));
 				setValueAt(component.getXlogp(), i, getColumnIndex(XLOGP_COLUMN));
 				setValueAt(component.getAliquoteVolume(), i, getColumnIndex(ALIQUOTE_VOLUME_COLUMN));
-				setValueAt(ccComp.getPrimary_formula(), i, getColumnIndex(FORMULA_COLUMN));
-				setValueAt(ccComp.getFormula_from_primary_smiles(), i, getColumnIndex(SMILES_FORMULA_COLUMN));
-				setValueAt(ccComp.getCharge_from_primary_smiles(), i, getColumnIndex(CHARGE_COLUMN));
-				setValueAt(ccComp.getPrimary_formula_mass_conflict(), i, getColumnIndex(FORMULAS_DELTA_MASS_COLUMN));
+				setValueAt(ccComp.getPrimaryFormula(), i, getColumnIndex(FORMULA_COLUMN));
+				setValueAt(ccComp.getFormulaFromPrimarySmiles(), i, getColumnIndex(SMILES_FORMULA_COLUMN));
+				setValueAt(ccComp.getChargeFromPrimarySmiles(), i, getColumnIndex(CHARGE_COLUMN));
+				setValueAt(ccComp.getPrimaryFormulaMassConflict(), i, getColumnIndex(FORMULAS_DELTA_MASS_COLUMN));
 				setValueAt(ccComp.hasConflict(), i, getColumnIndex(CONFLICT_COLUMN));
 				return;
 			}

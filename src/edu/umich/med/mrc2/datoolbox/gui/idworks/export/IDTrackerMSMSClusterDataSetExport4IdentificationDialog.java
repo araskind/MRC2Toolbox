@@ -39,7 +39,6 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.prefs.Preferences;
-import java.util.stream.Collectors;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.DefaultListModel;
@@ -501,12 +500,12 @@ public class IDTrackerMSMSClusterDataSetExport4IdentificationDialog extends JDia
 		preferences.put(BASE_DIR, baseDirectory.getAbsolutePath());
 
 		List<String> msTwoClusterProperties = clusterPropertyList.getSelectedValuesList().stream().
-				map(v -> v.name()).collect(Collectors.toList());
+				map(v -> v.name()).toList();
 		List<String> msTwoFeatureProperties = summaryIdentificationPropertyList.getSelectedValuesList().stream().
-				map(v -> v.name()).collect(Collectors.toList());
+				map(v -> v.name()).toList();
 		List<String> msTwoIdentificationProperties = 
 				identificationDetailsList.getSelectedValuesList().stream().
-				map(v -> v.name()).collect(Collectors.toList());
+				map(v -> v.name()).toList();
 
 		preferences.put(MSMS_CLUSTER_PROPERTIES, 
 				StringUtils.join(msTwoClusterProperties, PROPERTIES_DELIMITER));

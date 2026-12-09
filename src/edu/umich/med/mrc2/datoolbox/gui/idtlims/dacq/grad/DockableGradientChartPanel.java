@@ -44,9 +44,6 @@ public class DockableGradientChartPanel extends DefaultSingleCDockable {
 		add(gradientChartPanel, BorderLayout.CENTER);
 	}
 
-	/**
-	 * @return the gradientChartPanel
-	 */
 	public GradientChartPanel getGradientChartPanel() {
 		return gradientChartPanel;
 	}

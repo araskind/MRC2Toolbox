@@ -340,9 +340,6 @@ public class UserEditorDialog extends JDialog {
 		return chckbxActive.isSelected();
 	}
 
-	/**
-	 * @return the user
-	 */
 	public LIMSUser getUser() {
 		return user;
 	}

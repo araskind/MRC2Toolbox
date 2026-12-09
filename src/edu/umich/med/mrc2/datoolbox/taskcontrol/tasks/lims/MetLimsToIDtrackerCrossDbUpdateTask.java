@@ -554,7 +554,7 @@ return;
 		Collection<LIMSProject>existingLimsProjects = LIMSUtils.getLimsProjectList(idTrackerConn);
 		Collection<LIMSProject>metLimsProjects = getMetLimsProjectList(metlimsConn);
 		Collection<LIMSProject>newLMetlimsProjects = metLimsProjects.stream().
-				filter(p -> !existingLimsProjects.contains(p)).collect(Collectors.toList());
+				filter(p -> !existingLimsProjects.contains(p)).toList();
 		
 		if(newLMetlimsProjects.isEmpty())
 			return;

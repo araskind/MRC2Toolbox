@@ -85,30 +85,18 @@ public class SopCategory implements Serializable, Comparable<SopCategory>, XmlSt
         return hash;
     }
 
-	/**
-	 * @return the categoryId
-	 */
 	public String getCategoryId() {
 		return categoryId;
 	}
 
-	/**
-	 * @return the description
-	 */
 	public String getDescription() {
 		return description;
 	}
 
-	/**
-	 * @param categoryId the categoryId to set
-	 */
 	public void setCategoryId(String categoryId) {
 		this.categoryId = categoryId;
 	}
 
-	/**
-	 * @param description the description to set
-	 */
 	public void setDescription(String description) {
 		this.description = description;
 	}

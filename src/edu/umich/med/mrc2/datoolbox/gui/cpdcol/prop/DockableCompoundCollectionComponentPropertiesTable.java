@@ -42,9 +42,6 @@ public class DockableCompoundCollectionComponentPropertiesTable extends DefaultS
 		add(new JScrollPane(propertiesTable));		
 	}
 
-	/**
-	 * @return the libraryFeatureTable
-	 */
 	public CompoundCollectionComponentPropertiesTable getTable() {
 		return propertiesTable;
 	}

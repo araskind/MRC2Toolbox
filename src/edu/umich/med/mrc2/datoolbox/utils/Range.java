@@ -163,16 +163,10 @@ public class Range implements Serializable, Comparable<Range> {
 		return ((min + max) / 2);
 	}
 
-	/**
-	 * @return Range maximum
-	 */
 	public double getMax() {
 		return max;
 	}
 
-	/**
-	 * @return Range minimun
-	 */
 	public double getMin() {
 		return min;
 	}

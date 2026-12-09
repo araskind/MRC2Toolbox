@@ -23,7 +23,6 @@ package edu.umich.med.mrc2.datoolbox.gui.annotation;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import edu.umich.med.mrc2.datoolbox.data.AnnotatedObject;
 import edu.umich.med.mrc2.datoolbox.data.compare.ObjectAnnotationDateComparator;
@@ -64,7 +63,7 @@ public class ObjectAnnotationTableModel extends BasicTableModel {
 
 		List<ObjectAnnotation> sortedAnnotations =
 				feature.getAnnotations().stream().
-				sorted(dateSorter).collect(Collectors.toList());
+				sorted(dateSorter).toList();
 
 		List<Object[]>rowData = new ArrayList<Object[]>();		
 		for (ObjectAnnotation annotation : sortedAnnotations) {

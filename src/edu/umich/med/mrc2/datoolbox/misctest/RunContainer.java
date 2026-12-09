@@ -731,7 +731,7 @@ public class RunContainer {
 		try {
 			mspFiles = Files.find(Paths.get(mspDirectoryPath), 1,
 					(filePath, fileAttr) -> filePath.toString().toLowerCase().endsWith(".msp") && fileAttr.isRegularFile()).
-					map(p -> p.toFile()).collect(Collectors.toList());
+					map(p -> p.toFile()).toList();
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();

@@ -81,30 +81,18 @@ public class StockSample implements Serializable, Comparable<StockSample>{
 		this.dateCreated = new Date();
 	}
 
-	/**
-	 * @return the sampleId
-	 */
 	public String getSampleId() {
 		return sampleId;
 	}
 
-	/**
-	 * @return the sampleName
-	 */
 	public String getSampleName() {
 		return sampleName;
 	}
 
-	/**
-	 * @return the sampleDescription
-	 */
 	public String getSampleDescription() {
 		return sampleDescription;
 	}
 
-	/**
-	 * @return the limsSampleType
-	 */
 	public LIMSSampleType getLimsSampleType() {
 		return limsSampleType;
 	}
@@ -113,100 +101,58 @@ public class StockSample implements Serializable, Comparable<StockSample>{
 		return limsSampleType.getId();
 	}
 
-	/**
-	 * @return the dateCreated
-	 */
 	public Date getDateCreated() {
 		return dateCreated;
 	}
 
-	/**
-	 * @return the limsSampleId
-	 */
 	public String getLimsSampleId() {
 		return limsSampleId;
 	}
 
-	/**
-	 * @return the externalId
-	 */
 	public String getExternalId() {
 		return externalId;
 	}
 
-	/**
-	 * @return the externalSource
-	 */
 	public String getExternalSource() {
 		return externalSource;
 	}
 
-	/**
-	 * @return the species
-	 */
 	public LIMSBioSpecies getSpecies() {
 		return species;
 	}
 
-	/**
-	 * @param sampleId the sampleId to set
-	 */
 	public void setSampleId(String sampleId) {
 		this.sampleId = sampleId;
 	}
 
-	/**
-	 * @param sampleName the sampleName to set
-	 */
 	public void setSampleName(String sampleName) {
 		this.sampleName = sampleName;
 	}
 
-	/**
-	 * @param sampleDescription the sampleDescription to set
-	 */
 	public void setSampleDescription(String sampleDescription) {
 		this.sampleDescription = sampleDescription;
 	}
 
-	/**
-	 * @param limsSampleType the limsSampleType to set
-	 */
 	public void setLimsSampleType(LIMSSampleType limsSampleType) {
 		this.limsSampleType = limsSampleType;
 	}
 
-	/**
-	 * @param dateCreated the dateCreated to set
-	 */
 	public void setDateCreated(Date dateCreated) {
 		this.dateCreated = dateCreated;
 	}
 
-	/**
-	 * @param limsSampleId the limsSampleId to set
-	 */
 	public void setLimsSampleId(String limsSampleId) {
 		this.limsSampleId = limsSampleId;
 	}
 
-	/**
-	 * @param externalId the externalId to set
-	 */
 	public void setExternalId(String externalId) {
 		this.externalId = externalId;
 	}
 
-	/**
-	 * @param externalSource the externalSource to set
-	 */
 	public void setExternalSource(String externalSource) {
 		this.externalSource = externalSource;
 	}
 
-	/**
-	 * @param species the species to set
-	 */
 	public void setSpecies(LIMSBioSpecies species) {
 		this.species = species;
 	}
@@ -216,9 +162,6 @@ public class StockSample implements Serializable, Comparable<StockSample>{
 		return this.sampleId.compareTo(o.getSampleId());
 	}
 
-	/**
-	 * @return the taxonomyId
-	 */
 	public int getTaxonomyId() {
 		return species.getTaxonomyId();
 	}

@@ -35,7 +35,7 @@ public class LIMSSamplePreparationFormat  extends Format {
 	 */
 	private static final long serialVersionUID = 3497117664764449571L;
 	private LIMSSamplePreparation prep;
-	private SortProperty field;
+	private final SortProperty field;
 
 	public LIMSSamplePreparationFormat(SortProperty field) {
 		this.field = field;
@@ -44,9 +44,10 @@ public class LIMSSamplePreparationFormat  extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof LIMSSamplePreparation) {
+		prep = null;
+		if(obj instanceof LIMSSamplePreparation sp) {
 
-			prep = (LIMSSamplePreparation)obj;
+			prep = sp;
 
 			if(field.equals(SortProperty.Name))
 				return toAppendTo.append(prep.getName());

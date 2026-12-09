@@ -68,72 +68,42 @@ public class LIMSWorklistItem extends WorklistItem implements Serializable {
 		this.properties.putAll(item.getProperties());
 	}
 
-	/**
-	 * @return the acquisitionMethod
-	 */
 	public DataAcquisitionMethod getAcquisitionMethod() {
 		return acquisitionMethod;
 	}
 
-	/**
-	 * @return the sample
-	 */
 	public ExperimentalSample getSample() {
 		return sample;
 	}
 
-	/**
-	 * @return the samplePrep
-	 */
 	public LIMSSamplePreparation getSamplePrep() {
 		return samplePrep;
 	}
 
-	/**
-	 * @return the prepItemId
-	 */
 	public String getPrepItemId() {
 		return prepItemId;
 	}
 
-	/**
-	 * @param acquisitionMethod the acquisitionMethod to set
-	 */
 	public void setAcquisitionMethod(DataAcquisitionMethod acquisitionMethod) {
 		this.acquisitionMethod = acquisitionMethod;
 	}
 
-	/**
-	 * @param sample the sample to set
-	 */
 	public void setSample(ExperimentalSample sample) {
 		this.sample = sample;
 	}
 
-	/**
-	 * @param samplePrep the samplePrep to set
-	 */
 	public void setSamplePrep(LIMSSamplePreparation samplePrep) {
 		this.samplePrep = samplePrep;
 	}
 
-	/**
-	 * @param prepItemId the prepItemId to set
-	 */
 	public void setPrepItemId(String prepItemId) {
 		this.prepItemId = prepItemId;
 	}
 
-	/**
-	 * @return the injectionVolume
-	 */
 	public double getInjectionVolume() {
 		return injectionVolume;
 	}
 
-	/**
-	 * @param injectionVolume the injectionVolume to set
-	 */
 	public void setInjectionVolume(double injectionVolume) {
 		this.injectionVolume = injectionVolume;
 	}

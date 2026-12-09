@@ -35,7 +35,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
@@ -96,12 +95,12 @@ public class PropertySearchDialog extends JDialog {
 		List<CpdMetadataFieldCategory>categories =
 				fields.stream().
 				map(f -> f.getCategory()).distinct().
-				sorted().collect(Collectors.toList());
+				sorted().toList();
 		for(CpdMetadataFieldCategory category : categories) {
 			
 			Collection<CpdMetadataField>categoryFields = 
 					fields.stream().filter(c -> c.getCategory().equals(category)).
-					sorted().collect(Collectors.toList());
+					sorted().toList();
 			JPanel categoryPanel = createCategorySearchPanel(categoryFields);
 			
 			tabbedSearchPanel.addTab(category.getName(), new JScrollPane(categoryPanel));

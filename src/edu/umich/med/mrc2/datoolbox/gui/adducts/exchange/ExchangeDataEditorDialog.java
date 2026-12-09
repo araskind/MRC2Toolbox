@@ -229,9 +229,6 @@ public class ExchangeDataEditorDialog extends JDialog implements ItemListener, L
 			calculateMassDifference();		
 	}
 
-	/**
-	 * @return the activeExchange
-	 */
 	public AdductExchange getActiveExchange() {
 		return activeExchange;
 	}

@@ -24,7 +24,6 @@ package edu.umich.med.mrc2.datoolbox.gui.library;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.stream.Collectors;
 
 import javax.swing.Icon;
 import javax.swing.JScrollPane;
@@ -51,9 +50,6 @@ public class DockableLibraryFeatureTable extends DefaultSingleCDockable {
 		add(new JScrollPane(libraryFeatureTable));
 	}
 
-	/**
-	 * @return the libraryFeatureTable
-	 */
 	public LibraryFeatureTable getTable() {
 		return libraryFeatureTable;
 	}
@@ -68,6 +64,6 @@ public class DockableLibraryFeatureTable extends DefaultSingleCDockable {
 			LibraryMsFeature lt = (LibraryMsFeature) libraryFeatureTable.getValueAt(i, ltColumn);
 			filtered.add(lt);
 		}
-		return filtered.stream().sorted(new MsFeatureComparator(SortProperty.RT)).collect(Collectors.toList());
+		return filtered.stream().sorted(new MsFeatureComparator(SortProperty.RT)).toList();
 	}
 }

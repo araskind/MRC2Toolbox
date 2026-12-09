@@ -143,10 +143,6 @@ public final class GlassPane extends JPanel {
         });
     }
 
-
-    /**
-     * @return glass pane color.
-     */
     public Color getColor() {
         return color;
     }

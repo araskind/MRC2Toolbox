@@ -38,7 +38,7 @@ public class MoTrPACReport implements Comparable<MoTrPACReport>{
 	private String linkedDocumentId;
 	private String linkedDocumentName;
 	private DocumentFormat linkedDocumentFormat;
-	private Map<MoTrPACReportCodeBlock,MoTrPACReportCode>reportStage;
+	private final Map<MoTrPACReportCodeBlock,MoTrPACReportCode>reportStage;
 	private MoTrPACStudy study;
 	private LIMSExperiment experiment;
 	private MoTrPACAssay assay;
@@ -59,14 +59,12 @@ public class MoTrPACReport implements Comparable<MoTrPACReport>{
 			String linkedDocumentId,
 			String linkedDocumentName, 
 			DocumentFormat linkedDocumentFormat) {
-		super();
+		this(createBy);
 		this.id = id;
 		this.dateCreated = dateCreated;
-		this.createBy = createBy;
 		this.linkedDocumentId = linkedDocumentId;
 		this.linkedDocumentName = linkedDocumentName;
 		this.linkedDocumentFormat = linkedDocumentFormat;
-		reportStage = new TreeMap<MoTrPACReportCodeBlock,MoTrPACReportCode>();
 	}
 		
 	public void setReportStageBlock(MoTrPACReportCodeBlock block, MoTrPACReportCode code) {

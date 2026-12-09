@@ -33,8 +33,8 @@ import edu.umich.med.mrc2.datoolbox.gui.binner.control.CorrelationFunctionType;
 public class BinnerPreferencesObject {
 	
 	//	Input data
-	private DataPipeline dataPipeline;
-	private Set<DataFile>inputFiles;
+	private final DataPipeline dataPipeline;
+	private final Set<DataFile>inputFiles;
 	
 	//	Data cleaning
 	private double outlierSDdeviation;
@@ -79,7 +79,8 @@ public class BinnerPreferencesObject {
 	}
 
 	public void setInputFiles(Set<DataFile> inputFiles) {
-		this.inputFiles = inputFiles;
+		this.inputFiles.clear();
+		this.inputFiles.addAll(inputFiles);
 	}
 
 	public double getOutlierSDdeviation() {

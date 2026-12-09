@@ -189,16 +189,10 @@ return;
 				compressFiles);
 	}
 
-	/**
-	 * @return the fileSizeMap
-	 */
 	public Map<File, Long> getFileSizeMap() {
 		return fileSizeMap;
 	}
 
-	/**
-	 * @return the fileHashMap
-	 */
 	public Map<File, String> getFileHashMap() {
 		return fileHashMap;
 	}

@@ -163,14 +163,14 @@ public class IDTrackerMSMSClusterDataExportTask extends IDTrackerFeatureExportTa
 					flatMap(b -> b.getMsFeature().getIdentifications().stream()).				
 					filter(i -> Objects.nonNull(i.getCompoundIdentity())).
 					map(i -> i.getCompoundIdentity().getPrimaryDatabaseId()).
-					distinct().sorted().collect(Collectors.toList());
+					distinct().sorted().toList();
 		}
 		else {
 			accessions = msmsClusters.stream().
 					filter(f -> Objects.nonNull(f.getPrimaryIdentity())).
 					filter(f -> Objects.nonNull(f.getPrimaryIdentity().getCompoundIdentity())).
 					map(f -> f.getPrimaryIdentity().getCompoundIdentity().getPrimaryDatabaseId()).
-					distinct().sorted().collect(Collectors.toList());
+					distinct().sorted().toList();
 		}
 	}
 	

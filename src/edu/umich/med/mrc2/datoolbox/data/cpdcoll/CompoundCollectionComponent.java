@@ -34,15 +34,15 @@ public class CompoundCollectionComponent {
 	private Map<CpdMetadataField,String>metadata;
 	private CompoundIdentity cid;
 	
-	private String primary_smiles;
-	private String primary_formula;
-	private double primary_mass;
-	private String formula_from_primary_smiles;
-	private int charge_from_primary_smiles;
-	private double mass_from_primary_smiles;
-	private String primary_inchi_key_smiles_conflict;
-	private String primary_smiles_formula_conflict;
-	private double primary_formula_mass_conflict;
+	private String primarySmiles;
+	private String primaryFormula;
+	private double primaryMass;
+	private String formulaFromPrimarySmiles;
+	private int chargeFromPrimarySmiles;
+	private double massFromPrimarySmiles;
+	private String primaryInchiKeySmilesConflict;
+	private String primarySmilesFormulaConflict;
+	private double primaryFormulaMassConflict;
 	
 	private String msReadySmiles;
 	private String msReadyFormula;
@@ -120,76 +120,76 @@ public class CompoundCollectionComponent {
 		this.cid = cid;
 	}
 
-	public String getPrimary_smiles() {
-		return primary_smiles;
+	public String getPrimarySmiles() {
+		return primarySmiles;
 	}
 
-	public void setPrimary_smiles(String primary_smiles) {
-		this.primary_smiles = primary_smiles;
+	public void setPrimarySmiles(String primarySmiles) {
+		this.primarySmiles = primarySmiles;
 	}
 
-	public String getPrimary_formula() {
-		return primary_formula;
+	public String getPrimaryFormula() {
+		return primaryFormula;
 	}
 
-	public void setPrimary_formula(String primary_formula) {
-		this.primary_formula = primary_formula;
+	public void setPrimaryFormula(String primaryFormula) {
+		this.primaryFormula = primaryFormula;
 	}
 
-	public double getPrimary_mass() {
-		return primary_mass;
+	public double getPrimaryMass() {
+		return primaryMass;
 	}
 
-	public void setPrimary_mass(double primary_mass) {
-		this.primary_mass = primary_mass;
+	public void setPrimaryMass(double primaryMass) {
+		this.primaryMass = primaryMass;
 	}
 
-	public String getFormula_from_primary_smiles() {
-		return formula_from_primary_smiles;
+	public String getFormulaFromPrimarySmiles() {
+		return formulaFromPrimarySmiles;
 	}
 
-	public void setFormula_from_primary_smiles(String formula_from_primary_smiles) {
-		this.formula_from_primary_smiles = formula_from_primary_smiles;
+	public void setFormulaFromPrimarySmiles(String formulaFromPrimarySmiles) {
+		this.formulaFromPrimarySmiles = formulaFromPrimarySmiles;
 	}
 
-	public int getCharge_from_primary_smiles() {
-		return charge_from_primary_smiles;
+	public int getChargeFromPrimarySmiles() {
+		return chargeFromPrimarySmiles;
 	}
 
-	public void setCharge_from_primary_smiles(int charge_from_primary_smiles) {
-		this.charge_from_primary_smiles = charge_from_primary_smiles;
+	public void setChargeFromPrimarySmiles(int chargeFromPrimarySmiles) {
+		this.chargeFromPrimarySmiles = chargeFromPrimarySmiles;
 	}
 
-	public double getMass_from_primary_smiles() {
-		return mass_from_primary_smiles;
+	public double getMassFromPrimarySmiles() {
+		return massFromPrimarySmiles;
 	}
 
-	public void setMass_from_primary_smiles(double mass_from_primary_smiles) {
-		this.mass_from_primary_smiles = mass_from_primary_smiles;
+	public void setMassFromPrimarySmiles(double massFromPrimarySmiles) {		
+		this.massFromPrimarySmiles = massFromPrimarySmiles;
 	}
 
-	public String getPrimary_inchi_key_smiles_conflict() {
-		return primary_inchi_key_smiles_conflict;
+	public String getPrimaryInchiKeySmilesConflict() {
+		return primaryInchiKeySmilesConflict;
 	}
 
-	public void setPrimary_inchi_key_smiles_conflict(String primary_inchi_key_smiles_conflict) {
-		this.primary_inchi_key_smiles_conflict = primary_inchi_key_smiles_conflict;
+	public void setPrimaryInchiKeySmilesConflict(String primaryInchiKeySmilesConflict) {
+		this.primaryInchiKeySmilesConflict = primaryInchiKeySmilesConflict;
 	}
 
-	public String getPrimary_smiles_formula_conflict() {
-		return primary_smiles_formula_conflict;
+	public String getPrimarySmilesFormulaConflict() {
+		return primarySmilesFormulaConflict;
 	}
 
-	public void setPrimary_smiles_formula_conflict(String primary_smiles_formula_conflict) {
-		this.primary_smiles_formula_conflict = primary_smiles_formula_conflict;
+	public void setPrimarySmilesFormulaConflict(String primarySmilesFormulaConflict) {
+		this.primarySmilesFormulaConflict = primarySmilesFormulaConflict;
 	}
 
-	public double getPrimary_formula_mass_conflict() {
-		return primary_formula_mass_conflict;
+	public double getPrimaryFormulaMassConflict() {
+		return primaryFormulaMassConflict;
 	}
 
-	public void setPrimary_formula_mass_conflict(double primary_formula_mass_conflict) {
-		this.primary_formula_mass_conflict = primary_formula_mass_conflict;
+	public void setPrimaryFormulaMassConflict(double primaryFormulaMassConflict) {
+		this.primaryFormulaMassConflict = primaryFormulaMassConflict;
 	}
 
 	public void setCollectionId(String collectionId) {
@@ -206,11 +206,8 @@ public class CompoundCollectionComponent {
 	
 	public boolean hasConflict() {
 		
-		if(primary_inchi_key_smiles_conflict != null
-				|| primary_smiles_formula_conflict != null)
-			return true;
-		else
-			return false;
+		return (primaryInchiKeySmilesConflict != null
+				&& primarySmilesFormulaConflict != null);
 	}
 
 	public String getMsReadySmiles() {
@@ -229,11 +226,7 @@ public class CompoundCollectionComponent {
 		this.msReadyFormula = msReadyFormula;
 	}
 	
-	public boolean isMsReady() {
-		
-		if(msReadySmiles == null || msReadyFormula == null)
-			return false;		
-		else
-			return true;
+	public boolean isMsReady() {		
+		return (msReadySmiles != null && msReadyFormula != null);
 	}
 }

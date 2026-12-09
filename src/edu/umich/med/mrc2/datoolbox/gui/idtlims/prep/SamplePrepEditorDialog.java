@@ -161,9 +161,6 @@ public class SamplePrepEditorDialog extends JDialog {
 		return samplePrepEditorPanel.getPrepDate();
 	}
 
-	/**
-	 * @return the prepUser
-	 */
 	public LIMSUser getPrepUser() {
 		return samplePrepEditorPanel.getPrepUser();
 	}

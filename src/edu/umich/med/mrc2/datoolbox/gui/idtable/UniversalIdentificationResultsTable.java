@@ -334,9 +334,6 @@ public class UniversalIdentificationResultsTable extends BasicTable {
 		return idList;
 	}
 
-	/**
-	 * @param identificationTableModelListener the identificationTableModelListener to set
-	 */
 	public void setIdentificationTableModelListener(
 			TableModelListener identificationTableModelListener) {
 		

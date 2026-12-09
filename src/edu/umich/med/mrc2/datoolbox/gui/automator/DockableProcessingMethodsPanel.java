@@ -31,7 +31,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.prefs.Preferences;
-import java.util.stream.Collectors;
 
 import javax.swing.Icon;
 import javax.swing.JButton;
@@ -302,7 +301,7 @@ public class DockableProcessingMethodsPanel extends DefaultSingleCDockable
 		prefs.put(METHODS_DIR, methodsBaseDirectory.getAbsolutePath());
 		
 		List<String>recentMethodPaths = 
-				recentFiles.stream().map(File::getAbsolutePath).collect(Collectors.toList());		
+				recentFiles.stream().map(File::getAbsolutePath).toList();		
 		String recentMethodssString = 
 				TextUtils.trimAndJoinStringCollectionForPreferences(recentMethodPaths, "|");		 	
 		prefs.put(RECENT_METHODS, recentMethodssString);

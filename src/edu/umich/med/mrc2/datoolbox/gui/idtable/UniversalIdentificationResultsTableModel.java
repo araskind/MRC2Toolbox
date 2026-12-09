@@ -301,9 +301,6 @@ public class UniversalIdentificationResultsTableModel extends BasicTableModel {
 			addRows(rowData);
 	}	
 
-	/**
-	 * @param parentFeature the parentFeature to set
-	 */
 	public void setParentFeature(MsFeature parentFeature) {
 		this.parentFeature = parentFeature;
 	}

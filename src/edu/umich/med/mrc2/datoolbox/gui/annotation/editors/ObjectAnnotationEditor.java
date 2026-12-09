@@ -144,9 +144,6 @@ public class ObjectAnnotationEditor extends JDialog implements ActionListener, I
 		return rtfEditor.getDocument();
 	}
 
-	/**
-	 * @return the w_kit
-	 */
 	public AdvancedRTFEditorKit getRTFEditorKit() {
 		return rtfEditor.getRTFEditorKit();
 	}

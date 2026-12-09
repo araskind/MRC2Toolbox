@@ -46,9 +46,6 @@ public class DockableClusterFeatureSelectionTable extends DefaultSingleCDockable
 		clusterFeatureSelectionTable.addTablePopupMenu(new CorrelationClusterFeaturePopupMenu(parentPanel));
 	}
 
-	/**
-	 * @return the libraryFeatureTable
-	 */
 	public BasicFeatureTable getTable() {
 		return clusterFeatureSelectionTable;
 	}

@@ -45,58 +45,34 @@ public class T3DBTarget {
 		references = new ArrayList<HMDBCitation>();
 	}
 
-	/**
-	 * @return the targetId
-	 */
 	public String getTargetId() {
 		return targetId;
 	}
 
-	/**
-	 * @return the name
-	 */
 	public String getName() {
 		return name;
 	}
 
-	/**
-	 * @return the uniprotId
-	 */
 	public String getUniprotId() {
 		return uniprotId;
 	}
 
-	/**
-	 * @return the mechanismOfAction
-	 */
 	public String getMechanismOfAction() {
 		return mechanismOfAction;
 	}
 
-	/**
-	 * @return the references
-	 */
 	public Collection<HMDBCitation> getReferences() {
 		return references;
 	}
 
-	/**
-	 * @param uniprotId the uniprotId to set
-	 */
 	public void setUniprotId(String uniprotId) {
 		this.uniprotId = uniprotId;
 	}
 
-	/**
-	 * @param mechanismOfAction the mechanismOfAction to set
-	 */
 	public void setMechanismOfAction(String mechanismOfAction) {
 		this.mechanismOfAction = mechanismOfAction;
 	}
 
-	/**
-	 * @return the uniqueId
-	 */
 	public String getUniqueId() {
 		return uniqueId;
 	}

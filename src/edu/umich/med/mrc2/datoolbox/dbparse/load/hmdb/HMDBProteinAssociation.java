@@ -50,37 +50,22 @@ public class HMDBProteinAssociation implements Serializable{
 		this.proteinType = proteinType;
 	}
 
-	/**
-	 * @return the proteinAccession
-	 */
 	public String getProteinAccession() {
 		return proteinAccession;
 	}
 
-	/**
-	 * @return the name
-	 */
 	public String getName() {
 		return name;
 	}
 
-	/**
-	 * @return the uniprot
-	 */
 	public String getUniprot() {
 		return uniprot;
 	}
 
-	/**
-	 * @return the geneName
-	 */
 	public String getGeneName() {
 		return geneName;
 	}
 
-	/**
-	 * @return the proteinType
-	 */
 	public String getProteinType() {
 		return proteinType;
 	}

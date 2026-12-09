@@ -252,30 +252,18 @@ public class DataFile implements Comparable<DataFile>, Serializable {
         return hash;
     }
 
-	/**
-	 * @return the batchNumber
-	 */
 	public int getBatchNumber() {
 		return batchNumber;
 	}
 
-	/**
-	 * @param batchNumber the batchNumber to set
-	 */
 	public void setBatchNumber(int batchNumber) {
 		this.batchNumber = batchNumber;
 	}
 
-	/**
-	 * @return the injectionId
-	 */
 	public String getInjectionId() {
 		return injectionId;
 	}
 
-	/**
-	 * @param injectionId the injectionId to set
-	 */
 	public void setInjectionId(String injectionId) {
 		this.injectionId = injectionId;
 	}

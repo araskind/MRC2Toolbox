@@ -41,9 +41,6 @@ public class DockableFormulaResultTable extends DefaultSingleCDockable {
 		add(new JScrollPane(formulaResultTable));
 	}
 
-	/**
-	 * @return the elementSelectionTable
-	 */
 	public FormulaResultsTable getTable() {
 		return formulaResultTable;
 	}

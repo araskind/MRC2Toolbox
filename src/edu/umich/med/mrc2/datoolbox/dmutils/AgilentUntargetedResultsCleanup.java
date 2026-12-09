@@ -39,7 +39,6 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
@@ -241,7 +240,7 @@ public class AgilentUntargetedResultsCleanup extends JFrame implements ActionLis
 		try {
 			dDirs = Files.find(Paths.get(textField.getText().trim()), Integer.MAX_VALUE,
 					(filePath, fileAttr) -> (filePath.toString().toLowerCase().endsWith(".d")) && 
-					fileAttr.isDirectory()).collect(Collectors.toList());
+					fileAttr.isDirectory()).toList();
 
 		} catch (IOException e) {
 			// TODO Auto-generated catch block

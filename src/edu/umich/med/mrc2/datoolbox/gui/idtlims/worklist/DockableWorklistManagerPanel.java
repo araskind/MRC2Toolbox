@@ -466,16 +466,10 @@ public class DockableWorklistManagerPanel extends AbstractIDTrackerLimsPanel imp
 		instrumentSequenceImportDialog.setVisible(true);
 	}
 
-	/**
-	 * @return the activeSamplePrep
-	 */
 	public LIMSSamplePreparation getActiveSamplePrep() {
 		return activeSamplePrep;
 	}
 
-	/**
-	 * @param activeSamplePrep the activeSamplePrep to set
-	 */
 	public void setActiveSamplePrep(LIMSSamplePreparation activeSamplePrep) {
 		this.activeSamplePrep = activeSamplePrep;
 	}

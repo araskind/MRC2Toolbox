@@ -79,38 +79,22 @@ public class ExperimentalSubject extends ExperimentDesignLevel implements Serial
 		return subjectProperties.get(name);
 	}
 
-
-	/**
-	 * @return the subjectProperties
-	 */
 	public Map<String, String> getSubjectProperties() {
 		return subjectProperties;
 	}
 
-	/**
-	 * @return the subjectId
-	 */
 	public String getSubjectId() {
 		return subjectId;
 	}
 
-	/**
-	 * @return the userFriendlySubjectId
-	 */
 	public String getUserFriendlySubjectId() {
 		return userFriendlySubjectId;
 	}
 
-	/**
-	 * @return the taxonomyId
-	 */
 	public int getTaxonomyId() {
 		return taxonomyId;
 	}
 
-	/**
-	 * @return the taxonomyName
-	 */
 	public String getTaxonomyName() {
 		return taxonomyName;
 	}

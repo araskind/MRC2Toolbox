@@ -51,14 +51,13 @@ public class ChromatographicGradient implements Serializable, XmlStorable {
 	private double columnCompartmentTemperature;
 	private double stopTime;
 	
-	private Set<ChromatographicGradientStep>gradientSteps;
-	private MobilePhase[] mobilePhases;
+	private final Set<ChromatographicGradientStep>gradientSteps;
+	private final MobilePhase[] mobilePhases;
 	
 	public ChromatographicGradient() {
 		super();
 		id = DataPrefix.CROMATOGRAPHIC_GRADIENT.getName() + 
 				UUID.randomUUID().toString();
-		//.substring(0, 6); Probably doesn't matter since is replaced by sequenced ID in the database
 		mobilePhases = new MobilePhase[4];
 		gradientSteps = new TreeSet<ChromatographicGradientStep>();
 	}
@@ -69,15 +68,12 @@ public class ChromatographicGradient implements Serializable, XmlStorable {
 			String description, 
 			double columnCompartmentTemperature,
 			double stopTime) {
-		super();
+		this();
 		this.id = id;
 		this.name = name;
 		this.description = description;
 		this.columnCompartmentTemperature = columnCompartmentTemperature;
 		this.stopTime = stopTime;
-		
-		mobilePhases = new MobilePhase[4];
-		gradientSteps = new TreeSet<ChromatographicGradientStep>();
 	}
 	
 	public ChromatographicGradient(
@@ -100,37 +96,22 @@ public class ChromatographicGradient implements Serializable, XmlStorable {
 		gradientSteps.add(newStep);
 	}
 
-	/**
-	 * @return the id
-	 */
 	public String getId() {
 		return id;
 	}
 
-	/**
-	 * @return the name
-	 */
 	public String getName() {
 		return name;
 	}
 
-	/**
-	 * @return the description
-	 */
 	public String getDescription() {
 		return description;
 	}
 
-	/**
-	 * @return the columnCompartmentTemperature
-	 */
 	public double getColumnCompartmentTemperature() {
 		return columnCompartmentTemperature;
 	}
 
-	/**
-	 * @return the gradientSteps
-	 */
 	public Set<ChromatographicGradientStep> getGradientSteps() {
 		return gradientSteps;
 	}
@@ -140,51 +121,30 @@ public class ChromatographicGradient implements Serializable, XmlStorable {
 				new ChromatographicGradientStep[gradientSteps.size()]);
 	}
 
-	/**
-	 * @return the mobilePhases
-	 */
 	public MobilePhase[] getMobilePhases() {
 		return mobilePhases;
 	}
 
-	/**
-	 * @param name the name to set
-	 */
 	public void setName(String name) {
 		this.name = name;
 	}
 
-	/**
-	 * @param description the description to set
-	 */
 	public void setDescription(String description) {
 		this.description = description;
 	}
 
-	/**
-	 * @param columnCompartmentTemperature the columnCompartmentTemperature to set
-	 */
 	public void setColumnCompartmentTemperature(double columnCompartmentTemperature) {
 		this.columnCompartmentTemperature = columnCompartmentTemperature;
 	}
 
-	/**
-	 * @return the stopTime
-	 */
 	public double getStopTime() {
 		return stopTime;
 	}
 
-	/**
-	 * @param stopTime the stopTime to set
-	 */
 	public void setStopTime(double stopTime) {
 		this.stopTime = stopTime;
 	}
 
-	/**
-	 * @param id the id to set
-	 */
 	public void setId(String id) {
 		this.id = id;
 	}

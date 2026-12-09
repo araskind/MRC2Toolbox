@@ -66,114 +66,66 @@ public class LIMSProtocol implements Serializable, Comparable<LIMSProtocol>, Xml
 		this.createdBy = createdBy;
 	}
 
-	/**
-	 * @return the sopId
-	 */
 	public String getSopId() {
 		return sopId;
 	}
 
-	/**
-	 * @return the sopName
-	 */
 	public String getSopName() {
 		return sopName;
 	}
 
-	/**
-	 * @return the sopDescription
-	 */
 	public String getSopDescription() {
 		return sopDescription;
 	}
 
-	/**
-	 * @return the sopVersion
-	 */
 	public String getSopVersion() {
 		return sopVersion;
 	}
 
-	/**
-	 * @return the dateCrerated
-	 */
 	public Date getDateCrerated() {
 		return dateCrerated;
 	}
 
-	/**
-	 * @return the createdBy
-	 */
 	public LIMSUser getCreatedBy() {
 		return createdBy;
 	}
 
-	/**
-	 * @return the sopCategory
-	 */
 	public SopCategory getSopCategory() {
 		return sopCategory;
 	}
 
-	/**
-	 * @return the sopDetailLevel
-	 */
 	public String getSopDetailLevel() {
 		return sopDetailLevel;
 	}
 
-	/**
-	 * @param sopId the sopId to set
-	 */
 	public void setSopId(String sopId) {
 		this.sopId = sopId;
 	}
 
-	/**
-	 * @param sopName the sopName to set
-	 */
 	public void setSopName(String sopName) {
 		this.sopName = sopName;
 	}
 
-	/**
-	 * @param sopDescription the sopDescription to set
-	 */
 	public void setSopDescription(String sopDescription) {
 		this.sopDescription = sopDescription;
 	}
 
-	/**
-	 * @param sopVersion the sopVersion to set
-	 */
 	public void setSopVersion(String sopVersion) {
 		this.sopVersion = sopVersion;
 	}
 
-	/**
-	 * @param dateCrerated the dateCrerated to set
-	 */
 	public void setDateCrerated(Date dateCrerated) {
 		this.dateCrerated = dateCrerated;
 	}
 
-	/**
-	 * @param createdBy the createdBy to set
-	 */
 	public void setCreatedBy(LIMSUser createdBy) {
 		this.createdBy = createdBy;
 	}
 
-	/**
-	 * @param sopCategory the sopCategory to set
-	 */
 	public void setSopCategory(SopCategory sopCategory) {
 		this.sopCategory = sopCategory;
 	}
 
-	/**
-	 * @param sopDetailLevel the sopDetailLevel to set
-	 */
 	public void setSopDetailLevel(String sopDetailLevel) {
 		this.sopDetailLevel = sopDetailLevel;
 	}
@@ -216,16 +168,10 @@ public class LIMSProtocol implements Serializable, Comparable<LIMSProtocol>, Xml
         return hash;
     }
 
-	/**
-	 * @return the sopGroup
-	 */
 	public String getSopGroup() {
 		return sopGroup;
 	}
 
-	/**
-	 * @param sopGroup the sopGroup to set
-	 */
 	public void setSopGroup(String sopGroup) {
 		this.sopGroup = sopGroup;
 	}

@@ -48,9 +48,6 @@ public class DockableDataIntegrationFeatureSelectionTable extends DefaultSingleC
 		featureSelectionTable.addTablePopupMenu(new IntegrationFeaturePopupMenu(parentPanel));
 	}
 
-	/**
-	 * @return the libraryFeatureTable
-	 */
 	public BasicFeatureTable getTable() {
 		return featureSelectionTable;
 	}

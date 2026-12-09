@@ -122,23 +122,14 @@ public class DrugBankRecord implements Record {
 		return descriptiveFields.get(field);
 	}
 
-	/**
-	 * @return the unii
-	 */
 	public String getUnii() {
 		return unii;
 	}
 
-	/**
-	 * @return the compoundProperties
-	 */
 	public Collection<CompoundProperty> getCompoundProperties() {
 		return compoundProperties;
 	}
 
-	/**
-	 * @return the synonyms
-	 */
 	public Collection<String> getSynonyms() {
 		return synonyms;
 	}

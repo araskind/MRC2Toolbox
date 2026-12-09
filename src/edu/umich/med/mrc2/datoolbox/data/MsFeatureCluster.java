@@ -257,7 +257,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 
 		return clusterFeatures.values().stream().flatMap(c -> c.stream()).
 				sorted(new MsFeatureComparator(SortProperty.Name))
-				.collect(Collectors.toList());
+				.toList();
 	}
 
 	public Map<DataPipeline, Collection<MsFeature>>getFeatureMap(){
@@ -341,7 +341,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 		
 		MsFeature prim = null;
 		List<MsFeature> allFeatures = clusterFeatures.values().stream().
-			flatMap(c -> c.stream()).collect(Collectors.toList());
+			flatMap(c -> c.stream()).toList();
 		if(option.equals(PrimaryFeatureSelectionOption.MAX_AREA)) {
 			
 			double maxArea = 0.0d;
@@ -754,7 +754,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 			isolationWindow.extendRange(msmsList.get(i).getIsolationWindow());
 		
 		Collection<MsPoint>inputParentPoints = msmsList.stream().
-				map(s -> s.getParent()).collect(Collectors.toList());			
+				map(s -> s.getParent()).toList();			
 		MsPoint parent = MsUtils.getAveragePoint(inputParentPoints);
 		Collection<MsPoint>inputMS2Points = msmsList.stream().
 				flatMap(s -> s.getSpectrum().stream()).
@@ -783,7 +783,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 		Collection<MsPoint>minorParentIons = spectrum.getMsPoints().stream().
 				filter(p -> !parentMzRange.contains(p.getMz())).
 				filter(p -> iw.contains(p.getMz())).
-				sorted(MsUtils.mzSorter).collect(Collectors.toList());
+				sorted(MsUtils.mzSorter).toList();
 		
 		if(!minorParentIons.isEmpty()) {
 			
@@ -909,7 +909,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 			Element dpElement = new Element(ObjectNames.DataPipeline.name());
 			dpElement.setAttribute(CommonFields.Name.name(), mapEntry.getKey().getName());
 			List<String>featureIdList = mapEntry.getValue().stream().
-					map(f -> f.getId()).collect(Collectors.toList());
+					map(f -> f.getId()).toList();
 			dpElement.setText(StringUtils.join(featureIdList, ","));	
 			clusterFeaturesMapElement.addContent(dpElement);
 		}
@@ -921,7 +921,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 					new Element(MsFeatureClusterFields.disabledFeatures.name());
 			
 			List<String>featureIdList = disabledFeatures.stream().
-					map(f -> f.getId()).collect(Collectors.toList());
+					map(f -> f.getId()).toList();
 			disabledElement.setText(StringUtils.join(featureIdList, ","));	
 			msFeatureClusterElement.addContent(disabledElement);
 		}
@@ -931,7 +931,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 					new Element(MsFeatureClusterFields.markedForMerge.name());
 			
 			List<String>featureIdList = markedForMerge.stream().
-					map(f -> f.getId()).collect(Collectors.toList());
+					map(f -> f.getId()).toList();
 			markedForMergeElement.setText(StringUtils.join(featureIdList, ","));	
 			msFeatureClusterElement.addContent(markedForMergeElement);
 		}		
@@ -954,7 +954,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 						new Element(MsFeatureClusterFields.annotationMapEntry.name());
 				annotationMapEntryElement.setAttribute(CommonFields.Id.name(), mapEntry.getKey().getId());
 				List<String>adductList = mapEntry.getValue().stream().
-						map(Adduct::getId).collect(Collectors.toList());
+						map(Adduct::getId).toList();
 				annotationMapEntryElement.setText(StringUtils.join(adductList, ","));									
 				annotationMapElement.addContent(annotationMapEntryElement);
 			}		
@@ -1094,7 +1094,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 		return clusterFeatures.get(pipeline).stream().
 			filter(LibraryMsFeature.class::isInstance).
 			map(LibraryMsFeature.class::cast).
-			filter(f -> f.isMerged()).collect(Collectors.toList());
+			filter(f -> f.isMerged()).toList();
 	}
 	
 	public Set<Double>getMonoisotopicMzSet(DataPipeline pipeline){

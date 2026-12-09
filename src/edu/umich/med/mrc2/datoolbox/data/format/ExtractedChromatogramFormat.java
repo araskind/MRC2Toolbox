@@ -34,7 +34,7 @@ public class ExtractedChromatogramFormat extends Format {
 	 *
 	 */
 	private static final long serialVersionUID = -1444711571718369398L;
-	private SortProperty field;
+	private final SortProperty field;
 	private ExtractedChromatogram chromatogram;
 
 	public ExtractedChromatogramFormat(SortProperty field) {

@@ -164,9 +164,6 @@ public class LIMSWorklistImportTask extends WorklistTask {
 			sourceFileOrDirectory, importType, limsExperiment, samplePrep);
 	}
 
-	/**
-	 * @return the missingMethods
-	 */
 	public Collection<String> getMissingMethods() {
 		return missingMethods;
 	}

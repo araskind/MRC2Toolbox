@@ -56,9 +56,6 @@ public class DockableCompoundCollectionListingTable extends DefaultSingleCDockab
 		return compoundTable.getSelectedCompoundCollection();
 	}
 
-	/**
-	 * @return the compoundDatabaseTable
-	 */
 	public CompoundCollectionListingTable getTable() {
 		return compoundTable;
 	}

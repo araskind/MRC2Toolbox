@@ -77,23 +77,14 @@ public class MoTrPACStudy implements Serializable, Comparable<MoTrPACStudy>{
 		return id.compareTo(o.getId());
 	}
 
-	/**
-	 * @return the sampleType
-	 */
 	public String getCode() {
 		return code;
 	}
 
-	/**
-	 * @return the description
-	 */
 	public String getDescription() {
 		return description;
 	}
 
-	/**
-	 * @param description the description to set
-	 */
 	public void setDescription(String description) {
 		this.description = description;
 	}
@@ -131,16 +122,10 @@ public class MoTrPACStudy implements Serializable, Comparable<MoTrPACStudy>{
         return hash;
     }
 
-	/**
-	 * @return the subject
-	 */
 	public MotracSubjectType getSubjectType() {
 		return subjectType;
 	}
 
-	/**
-	 * @param subject the subject to set
-	 */
 	public void setSubjectType(MotracSubjectType subjectType) {
 		this.subjectType = subjectType;
 	}

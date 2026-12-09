@@ -27,7 +27,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
-import java.util.stream.Collectors;
 
 import org.ujmp.core.Matrix;
 
@@ -290,7 +289,7 @@ public class MergeDuplicateFeaturesTask extends FeatureSetAlteringTask implement
 				currentExperiment.getDataMatrixForDataPipeline(activeDataPipeline);		
 		List<Long> featureIndices = featuresToRemove.stream().
 				mapToLong(cf -> dataMatrix.getColumnForLabel(cf)).
-				boxed().collect(Collectors.toList());
+				boxed().toList();
 		
 		cleanAndSaveDataMatrix(currentExperiment, activeDataPipeline, featureIndices);
 		cleanAndSaveFeatureMatrix(currentExperiment, activeDataPipeline, featureIndices);

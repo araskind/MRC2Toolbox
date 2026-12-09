@@ -25,7 +25,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Date;
 import java.util.Objects;
-import java.util.stream.Collectors;
 
 import javax.swing.event.TableModelEvent;
 import javax.swing.event.TableModelListener;
@@ -126,7 +125,7 @@ public class AssayDesignTable extends BasicTable {
 			for (int i = 0; i < model.getRowCount(); i++)
 				files.add((DataFile) model.getValueAt(i, fileColumn));
 		}
-		return files.stream().filter(Objects::nonNull).collect(Collectors.toList());
+		return files.stream().filter(Objects::nonNull).toList();
 	}
 
 	public void setDataFileStatus(boolean enable, boolean selectedOnly) {

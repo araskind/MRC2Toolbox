@@ -34,7 +34,7 @@ public class MotrpacTissueCodeFormat extends Format {
 	 *
 	 */
 	private static final long serialVersionUID = -1444711571718369398L;
-	private SortProperty field;
+	private final SortProperty field;
 	private MoTrPACTissueCode code;
 
 	public MotrpacTissueCodeFormat(SortProperty field) {
@@ -44,9 +44,10 @@ public class MotrpacTissueCodeFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof MoTrPACTissueCode) {
+		code = null;
+		if(obj instanceof MoTrPACTissueCode tc) {
 
-			code = (MoTrPACTissueCode)obj;
+			code = tc;
 			if(field.equals(SortProperty.Name))
 				return toAppendTo.append(code.getDescription());
 

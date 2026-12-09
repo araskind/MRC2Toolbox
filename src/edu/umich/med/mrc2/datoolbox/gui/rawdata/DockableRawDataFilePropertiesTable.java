@@ -55,9 +55,6 @@ public class DockableRawDataFilePropertiesTable extends DefaultSingleCDockable {
 		add(new JScrollPane(propertiesTable));		
 	}
 
-	/**
-	 * @return the libraryFeatureTable
-	 */
 	public PropertiesTable getTable() {
 		return propertiesTable;
 	}

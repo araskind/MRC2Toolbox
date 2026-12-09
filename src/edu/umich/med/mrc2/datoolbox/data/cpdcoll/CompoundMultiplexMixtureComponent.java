@@ -37,19 +37,27 @@ public class CompoundMultiplexMixtureComponent {
 	private String cccid;
 	
 	public CompoundMultiplexMixtureComponent(
+			Double concentrationMkm, 
+			MobilePhase solvent, 
+			Double xlogp,
+			Double aliquoteVolume) {
+		super();
+		id = DataPrefix.COMPOUND_MULTIPLEX_MIXTURE_COMPONENT.getName() +
+				UUID.randomUUID().toString().substring(0, 12);
+		this.concentrationMkm = concentrationMkm;
+		this.solvent = solvent;
+		this.xlogp = xlogp;
+		this.aliquoteVolume = aliquoteVolume;
+	}
+
+	public CompoundMultiplexMixtureComponent(
 			String cccid, 
 			Double concentrationMkm, 
 			MobilePhase solvent,
 			Double xlogp, 
 			Double aliquoteVolume) {
-		super();
-		id = DataPrefix.COMPOUND_MULTIPLEX_MIXTURE_COMPONENT.getName() +
-				UUID.randomUUID().toString().substring(0, 12);
+		this(concentrationMkm, solvent, xlogp, aliquoteVolume);
 		this.cccid = cccid;
-		this.concentrationMkm = concentrationMkm;
-		this.solvent = solvent;
-		this.xlogp = xlogp;
-		this.aliquoteVolume = aliquoteVolume;
 	}
 	
 	public CompoundMultiplexMixtureComponent(
@@ -58,14 +66,8 @@ public class CompoundMultiplexMixtureComponent {
 			MobilePhase solvent,
 			Double xlogp, 
 			Double aliquoteVolume) {
-		super();
-		id = DataPrefix.COMPOUND_MULTIPLEX_MIXTURE_COMPONENT.getName() +
-				UUID.randomUUID().toString().substring(0, 12);
+		this(concentrationMkm, solvent, xlogp, aliquoteVolume);
 		this.component = component;
-		this.concentrationMkm = concentrationMkm;
-		this.solvent = solvent;
-		this.xlogp = xlogp;
-		this.aliquoteVolume = aliquoteVolume;
 	}
 
 	public Double getConcentrationMkm() {

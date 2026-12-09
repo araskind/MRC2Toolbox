@@ -367,7 +367,7 @@ public class IDTDataCache {
 			return ss.stream().
 					filter(s -> Objects.nonNull(s.getLimsExperiment())).
 					map(s -> s.getLimsExperiment()).
-					distinct().sorted().collect(Collectors.toList());
+					distinct().sorted().toList();
 		}
 	}
 
@@ -1221,7 +1221,7 @@ public class IDTDataCache {
 	public static Collection<ReferenceMsMsLibrary> getDecoyLibraries() {
 		
 		return getReferenceMsMsLibraryList().stream().
-				filter(l -> l.isDecoy()).sorted().collect(Collectors.toList());
+				filter(l -> l.isDecoy()).sorted().toList();
 	}
 	
 	public static Collection<NISTPepSearchParameterObject> getNISTPepSearchParameterObjecs() {

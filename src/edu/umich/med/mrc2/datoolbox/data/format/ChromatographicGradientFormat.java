@@ -34,7 +34,7 @@ public class ChromatographicGradientFormat extends Format {
 	 *
 	 */
 	private static final long serialVersionUID = -1444711571718369398L;
-	private SortProperty field;
+	private final SortProperty field;
 	private ChromatographicGradient gradient;
 
 	public ChromatographicGradientFormat(SortProperty field) {
@@ -44,9 +44,10 @@ public class ChromatographicGradientFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof ChromatographicGradient) {
+		gradient = null;
+		if(obj instanceof ChromatographicGradient cg) {
 
-			gradient = (ChromatographicGradient)obj;
+			gradient = cg;
 			if(field.equals(SortProperty.Name))
 				return toAppendTo.append(gradient.getName());
 
@@ -60,5 +61,4 @@ public class ChromatographicGradientFormat extends Format {
 	public Object parseObject(String source, ParsePosition pos) {
 		return gradient;
 	}
-
 }

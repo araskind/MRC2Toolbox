@@ -38,9 +38,10 @@ public class LIMSUserFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof LIMSUser) {
+		user = null;
+		if(obj instanceof LIMSUser lu) {
 
-			user = (LIMSUser)obj;
+			user = lu;
 			return toAppendTo.append(user.getFullName());
 		}
 		return toAppendTo;

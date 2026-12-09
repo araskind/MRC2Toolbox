@@ -53,9 +53,6 @@ public class DockableFeatureDataTable extends DefaultSingleCDockable{
 		add(new JScrollPane(featureDataTable));
 	}
 
-	/**
-	 * @return the libraryFeatureTable
-	 */
 	public FeatureDataTable getTable() {
 		return featureDataTable;
 	}

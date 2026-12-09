@@ -38,9 +38,10 @@ public class CompoundIdentificationConfidenceFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof CompoundIdentificationConfidence) {
+		idc = null;
+		if(obj instanceof CompoundIdentificationConfidence ic) {
 
-			idc = (CompoundIdentificationConfidence)obj;
+			idc = ic;
 				return toAppendTo.append(idc.getLevelId());
 		}
 		return toAppendTo;
@@ -50,5 +51,4 @@ public class CompoundIdentificationConfidenceFormat extends Format {
 	public Object parseObject(String source, ParsePosition pos) {
 		return idc;
 	}
-
 }

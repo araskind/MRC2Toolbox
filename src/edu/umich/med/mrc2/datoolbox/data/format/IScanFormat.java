@@ -35,7 +35,7 @@ public class IScanFormat extends Format {
 	 *
 	 */
 	private static final long serialVersionUID = -1444711571718369398L;
-	private SortProperty field;
+	private final SortProperty field;
 	private IScan scan;
 
 	public IScanFormat(SortProperty field) {
@@ -45,9 +45,10 @@ public class IScanFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof IScan) {
+		scan = null;
+		if(obj instanceof IScan sc) {
 
-			scan = (IScan)obj;
+			scan = sc;
 			if(field.equals(SortProperty.RT))
 				return toAppendTo.append(
 						MRC2ToolBoxConfiguration.getRtFormat().format(scan.getRt()));

@@ -34,7 +34,6 @@ import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import org.apache.commons.codec.digest.DigestUtils;
@@ -123,7 +122,7 @@ public class FIOUtils {
 		List<Path> result = null;
 		try (Stream<Path> walk = Files.walk(path)) {
 			result = walk.filter(p -> !Files.isDirectory(p)).filter(p -> p.toString().toLowerCase().endsWith(ext))
-					.collect(Collectors.toList());
+					.toList();
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
@@ -138,7 +137,7 @@ public class FIOUtils {
 		List<Path> result = null;
 		try (Stream<Path> walk = Files.walk(path)) {
 			result = walk.filter(p -> Files.isDirectory(p)).filter(p -> p.getFileName().toString().equals(dirName))
-					.collect(Collectors.toList());
+					.toList();
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
@@ -159,7 +158,7 @@ public class FIOUtils {
 		List<Path> result = new ArrayList<>();
 		try {
 			result = Files.find(startPath, 1, (path, attr) -> path.toString().toLowerCase().endsWith(finalExt) 
-					&& attr.isDirectory()).collect(Collectors.toList());
+					&& attr.isDirectory()).toList();
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -176,7 +175,7 @@ public class FIOUtils {
 		List<Path> result = null;
 		try (Stream<Path> walk = Files.walk(path)) {
 			result = walk.filter(Files::isDirectory).filter(p -> p.toString().toLowerCase().endsWith(ext))
-					.collect(Collectors.toList());
+					.toList();
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
@@ -192,7 +191,7 @@ public class FIOUtils {
 		try (Stream<Path> walk = Files.walk(path)) {
 			result = walk.filter(p -> !Files.isDirectory(p))
 					.filter(p -> p.getName(p.getNameCount() - 1).toString().toLowerCase().equalsIgnoreCase(fileName))
-					.collect(Collectors.toList());
+					.toList();
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
@@ -209,7 +208,7 @@ public class FIOUtils {
 		try (Stream<Path> walk = Files.walk(path)) {
 			result = walk.filter(p -> !Files.isDirectory(p))
 					.filter(p -> p.getName(p.getNameCount() - 1).toString().toLowerCase().startsWith(nameStartSearch))
-					.collect(Collectors.toList());
+					.toList();
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
@@ -226,7 +225,7 @@ public class FIOUtils {
 		try (Stream<Path> walk = Files.walk(path)) {
 			result = walk.filter(p -> !Files.isDirectory(p))
 					.filter(p -> p.getName(p.getNameCount() - 1).toString().toLowerCase().contains(substringSearch))
-					.collect(Collectors.toList());
+					.toList();
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
@@ -243,7 +242,7 @@ public class FIOUtils {
 		try (Stream<Path> walk = Files.walk(path)) {
 			result = walk.filter(p -> Files.isDirectory(p))
 					.filter(p -> p.getName(p.getNameCount() - 1).toString().toLowerCase().startsWith(nameStartSearch))
-					.collect(Collectors.toList());
+					.toList();
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
@@ -255,7 +254,7 @@ public class FIOUtils {
 			throw new IllegalArgumentException("Path must be a directory!");
 		}
 		try (Stream<Path> walk = Files.walk(root)) {
-			return walk.filter(Files::isDirectory).collect(Collectors.toList());
+			return walk.filter(Files::isDirectory).toList();
 		} catch (IOException e) {
 			e.printStackTrace();
 			return null;
@@ -272,7 +271,7 @@ public class FIOUtils {
 	                    return false;
 	                }
 	            })
-	            .collect(Collectors.toList());
+	            .toList();
 	    }
 	}
 

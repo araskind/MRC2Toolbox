@@ -45,49 +45,7 @@ public class LIMSInstrument implements Serializable, Comparable<LIMSInstrument>{
 	private String serialNumber;
 	private ChromatographicSeparationType chromatographicSeparationType;
 	private InstrumentPlatform instrumentPlatform;
-	private Map<String,String>properties;
-
-	public LIMSInstrument(
-			String instrumentId,
-			String instrumentName,
-			String description,
-			MassAnalyzerType massAnalyzerType,
-			ChromatographicSeparationType chromatographicSeparationType,
-			String manufacturer,
-			String model,
-			String serialNumber) {
-		super();
-		this.instrumentId = instrumentId;
-		this.instrumentName = instrumentName;
-		this.description = description;
-		this.massAnalyzerType = massAnalyzerType;
-		this.chromatographicSeparationType = chromatographicSeparationType;
-		this.manufacturer = manufacturer;
-		this.model = model;
-		this.serialNumber = serialNumber;
-		
-		properties = new TreeMap<String,String>();
-	}
-	
-	public LIMSInstrument(
-			String instrumentName,
-			String description,
-			MassAnalyzerType massAnalyzerType,
-			ChromatographicSeparationType chromatographicSeparationType,
-			String manufacturer,
-			String model,
-			String serialNumber) {
-		super();
-		this.instrumentName = instrumentName;
-		this.description = description;
-		this.massAnalyzerType = massAnalyzerType;
-		this.chromatographicSeparationType = chromatographicSeparationType;
-		this.manufacturer = manufacturer;
-		this.model = model;
-		this.serialNumber = serialNumber;
-		
-		properties = new TreeMap<String,String>();
-	}
+	private final Map<String,String>properties;
 
 	public LIMSInstrument(
 			String instrumentName, 
@@ -101,18 +59,43 @@ public class LIMSInstrument implements Serializable, Comparable<LIMSInstrument>{
 		this.manufacturer = manufacturer;
 		this.model = model;
 		this.serialNumber = serialNumber;
+		properties = new TreeMap<String,String>();
+	}
+	
+	public LIMSInstrument(
+			String instrumentName,
+			String description,
+			MassAnalyzerType massAnalyzerType,
+			ChromatographicSeparationType chromatographicSeparationType,
+			String manufacturer,
+			String model,
+			String serialNumber) {
+		this(instrumentName, manufacturer, model, serialNumber);
+		this.description = description;
+		this.massAnalyzerType = massAnalyzerType;
+		this.chromatographicSeparationType = chromatographicSeparationType;
+	}
+	
+	public LIMSInstrument(
+			String instrumentId,
+			String instrumentName,
+			String description,
+			MassAnalyzerType massAnalyzerType,
+			ChromatographicSeparationType chromatographicSeparationType,
+			String manufacturer,
+			String model,
+			String serialNumber) {
+		this(instrumentName, manufacturer, model, serialNumber);
+		this.instrumentId = instrumentId;
+		this.description = description;
+		this.massAnalyzerType = massAnalyzerType;
+		this.chromatographicSeparationType = chromatographicSeparationType;
 	}
 
-	/**
-	 * @return the instrumentId
-	 */
 	public String getInstrumentId() {
 		return instrumentId;
 	}
 
-	/**
-	 * @return the instrumentName
-	 */
 	public String getInstrumentName() {
 		return instrumentName;
 	}
@@ -121,86 +104,50 @@ public class LIMSInstrument implements Serializable, Comparable<LIMSInstrument>{
 		return instrumentName + " (" + instrumentId + ")";
 	}
 
-	/**
-	 * @return the description
-	 */
 	public String getDescription() {
 		return description;
 	}
 
-	/**
-	 * @return the instrumentType
-	 */
 	public MassAnalyzerType getMassAnalyzerType() {
 		return massAnalyzerType;
 	}
 
-	/**
-	 * @return the manufacturer
-	 */
 	public String getManufacturer() {
 		return manufacturer;
 	}
 
-	/**
-	 * @return the model
-	 */
 	public String getModel() {
 		return model;
 	}
 
-	/**
-	 * @return the serialNumber
-	 */
 	public String getSerialNumber() {
 		return serialNumber;
 	}
 
-	/**
-	 * @param instrumentId the instrumentId to set
-	 */
 	public void setInstrumentId(String instrumentId) {
 		this.instrumentId = instrumentId;
 	}
 
-	/**
-	 * @param instrumentName the instrumentName to set
-	 */
 	public void setInstrumentName(String instrumentName) {
 		this.instrumentName = instrumentName;
 	}
 
-	/**
-	 * @param description the description to set
-	 */
 	public void setDescription(String description) {
 		this.description = description;
 	}
 
-	/**
-	 * @param instrumentType the instrumentType to set
-	 */
 	public void setMassAnalyzerType(MassAnalyzerType massAnalyzerType) {
 		this.massAnalyzerType = massAnalyzerType;
 	}
 
-	/**
-	 * @param manufacturer the manufacturer to set
-	 */
 	public void setManufacturer(String manufacturer) {
 		this.manufacturer = manufacturer;
 	}
 
-	/**
-	 * @param model the model to set
-	 */
 	public void setModel(String model) {
 		this.model = model;
 	}
 
-	/**
-	 * @param serialNumber the serialNumber to set
-	 */
 	public void setSerialNumber(String serialNumber) {
 		this.serialNumber = serialNumber;
 	}
@@ -238,16 +185,10 @@ public class LIMSInstrument implements Serializable, Comparable<LIMSInstrument>{
         return hash;
     }
 
-	/**
-	 * @return the chromatographicSeparationType
-	 */
 	public ChromatographicSeparationType getChromatographicSeparationType() {
 		return chromatographicSeparationType;
 	}
 
-	/**
-	 * @param chromatographicSeparationType the chromatographicSeparationType to set
-	 */
 	public void setChromatographicSeparationType(ChromatographicSeparationType chromatographicSeparationType) {
 		this.chromatographicSeparationType = chromatographicSeparationType;
 	}

@@ -103,9 +103,6 @@ public class TaskControllerImpl implements TaskController, Runnable {
 		}
 	}
 
-	/**
-	 * @return the runningThreads
-	 */
 	public Vector<WorkerThread> getRunningThreads() {
 		return runningThreads;
 	}

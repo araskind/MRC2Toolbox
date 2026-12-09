@@ -76,16 +76,10 @@ public enum NISTMSSearchType {
 		return typesForGroup.toArray(new NISTMSSearchType[typesForGroup.size()]);
 	}
 
-	/**
-	 * @return the group
-	 */
 	public NISTMSSearchTypeGroup getGroup() {
 		return group;
 	}
 
-	/**
-	 * @return the code
-	 */
 	public Integer getCode() {
 		return code;
 	}

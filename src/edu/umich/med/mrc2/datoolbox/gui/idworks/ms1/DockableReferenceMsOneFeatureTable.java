@@ -22,7 +22,6 @@
 package edu.umich.med.mrc2.datoolbox.gui.idworks.ms1;
 
 import java.util.Collection;
-import java.util.stream.Collectors;
 
 import javax.swing.Icon;
 import javax.swing.JScrollPane;
@@ -50,9 +49,6 @@ public class DockableReferenceMsOneFeatureTable extends DefaultSingleCDockable {
 
 	}
 
-	/**
-	 * @return the libraryFeatureTable
-	 */
 	public ReferenceMsOneFeatureTable getTable() {
 		return featureTable;
 	}
@@ -79,7 +75,7 @@ public class DockableReferenceMsOneFeatureTable extends DefaultSingleCDockable {
 		
 		Collection<MSFeatureInfoBundle>bundles = getBundles(subset);
 		return bundles.stream().
-				map(b -> b.getMsFeature()).collect(Collectors.toList());
+				map(b -> b.getMsFeature()).toList();
 	}
 
 	public void selectBundle(MSFeatureInfoBundle toSelect) {

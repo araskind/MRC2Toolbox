@@ -26,7 +26,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.TreeSet;
-import java.util.stream.Collectors;
 
 import edu.umich.med.mrc2.datoolbox.data.DataFile;
 import edu.umich.med.mrc2.datoolbox.gui.plot.lcms.chromatogram.ChromatogramPlotMode;
@@ -78,7 +77,7 @@ public class RawDataLoadForInjectionsTask extends AbstractTask implements TaskLi
 			setStatus(TaskStatus.FINISHED);
 			return;
 		}
-		injectionIds = injectionsToLoad.stream().sorted().collect(Collectors.toList());
+		injectionIds = injectionsToLoad.stream().sorted().toList();
 		taskDescription = "Opening selected raw data files ...";
 		total = injectionIds.size();
 		processed = 0;		

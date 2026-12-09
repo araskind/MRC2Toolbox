@@ -380,7 +380,7 @@ public class MultiCefDataAddTask extends AbstractTask implements TaskListener{
 //
 //			List<Long> rem = featuresToRemove.stream().
 //					mapToLong(cf -> addedDataMatrix.getColumnForLabel(cf)).
-//					boxed().collect(Collectors.toList());
+//					boxed().toList();
 //
 //			processed = 50;
 //
@@ -396,10 +396,7 @@ public class MultiCefDataAddTask extends AbstractTask implements TaskListener{
 //		processed = 100;
 //		setStatus(TaskStatus.FINISHED);
 //	}
-	
-	/**
-	 * @return the method
-	 */
+
 	public DataPipeline getDataPipeline() {
 		return dataPipeline;
 	}

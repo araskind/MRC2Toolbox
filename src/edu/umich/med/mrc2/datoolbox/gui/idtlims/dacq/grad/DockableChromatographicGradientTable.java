@@ -46,9 +46,6 @@ public class DockableChromatographicGradientTable extends DefaultSingleCDockable
 		add(new JScrollPane(gradientTable), BorderLayout.CENTER);
 	}
 
-	/**
-	 * @return the gradientTable
-	 */
 	public ChromatographicGradientTable getGradientTable() {
 		return gradientTable;
 	}

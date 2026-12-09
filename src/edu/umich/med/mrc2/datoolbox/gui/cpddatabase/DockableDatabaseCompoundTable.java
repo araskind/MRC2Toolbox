@@ -63,9 +63,6 @@ public class DockableDatabaseCompoundTable extends DefaultSingleCDockable{
 		databaseCompoundTable.updateCidData(id);
 	}
 
-	/**
-	 * @return the compoundDatabaseTable
-	 */
 	public DatabaseCompoundTable getTable() {
 		return databaseCompoundTable;
 	}

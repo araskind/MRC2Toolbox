@@ -275,23 +275,14 @@ public class Dockable3DChartPanel  extends DefaultSingleCDockable implements Act
         chartPanel.repaint();
     }
 
-	/**
-	 * @return the zoomMultiplier
-	 */
 	public double getZoomMultiplier() {
 		return zoomMultiplier;
 	}
 
-	/**
-	 * @param zoomMultiplier the zoomMultiplier to set
-	 */
 	public void setZoomMultiplier(double zoomMultiplier) {
 		this.zoomMultiplier = zoomMultiplier;
 	}
 
-	/**
-	 * @return the chartPanel
-	 */
 	public Chart3DPanel getChartPanel() {
 		return chartPanel;
 	}

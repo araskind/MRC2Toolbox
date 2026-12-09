@@ -35,7 +35,7 @@ public class BinnerAdductList implements Comparable<BinnerAdductList>{
 	private LIMSUser owner;
 	private Date dateCreated;
 	private Date lastModified;
-	private Map<BinnerAdduct,Integer>components;
+	private final Map<BinnerAdduct,Integer>components;
 	
 	public BinnerAdductList(
 			String id,

@@ -65,135 +65,78 @@ public class PepSearchOutputObject implements Serializable {
 		this.msmsFeatureId = msmsFeatureId;
 	}
 
-	/**
-	 * @return the msmsParentFeatureId
-	 */
 	public String getMsmsFeatureId() {
 		return msmsFeatureId;
 	}
 
-	/**
-	 * @return the libraryName
-	 */
 	public String getLibraryName() {
 		return libraryName;
 	}
 
-	/**
-	 * @return the libraryMatchId
-	 */
 	public String getDatabaseNumber() {
 		return databaseNumber;
 	}
 
-	/**
-	 * @return the matchRank
-	 */
 	public int getMatchRank() {
 		return matchRank;
 	}
 
-	/**
-	 * @return the deltaMz
-	 */
 	public double getDeltaMz() {
 		return deltaMz;
 	}
 
-	/**
-	 * @return the score
-	 */
 	public double getScore() {
 		return score;
 	}
 
-	/**
-	 * @return the dotProduct
-	 */
 	public double getDotProduct() {
 		return dotProduct;
 	}
 
-	/**
-	 * @return the probablility
-	 */
 	public double getProbablility() {
 		return probablility;
 	}
 
-	/**
-	 * @param libraryName the libraryName to set
-	 */
 	public void setLibraryName(String libraryName) {
 		this.libraryName = libraryName;
 	}
 
-	/**
-	 * @param libraryMatchId the libraryMatchId to set
-	 */
 	public void setDatabaseNumber(String databaseNumber) {
 		this.databaseNumber = databaseNumber;
 	}
 
-	/**
-	 * @param matchRank the matchRank to set
-	 */
 	public void setMatchRank(int matchRank) {
 		this.matchRank = matchRank;
 	}
 
-	/**
-	 * @param deltaMz the deltaMz to set
-	 */
 	public void setDeltaMz(double deltaMz) {
 		this.deltaMz = deltaMz;
 	}
 
-	/**
-	 * @param score the score to set
-	 */
 	public void setScore(double score) {
 		this.score = score;
 	}
 
-	/**
-	 * @param dotProduct the dotProduct to set
-	 */
 	public void setDotProduct(double dotProduct) {
 		this.dotProduct = dotProduct;
 	}
 
-	/**
-	 * @param probablility the probablility to set
-	 */
 	public void setProbablility(double probablility) {
 		this.probablility = probablility;
 	}
 
-	/**
-	 * @return the nistRegId
-	 */
 	public String getNistRegId() {
 		return nistRegId;
 	}
 
-	/**
-	 * @return the peptide
-	 */
 	public String getPeptide() {
 		return peptide;
 	}
 
-	/**
-	 * @param nistRegId the nistRegId to set
-	 */
 	public void setNistRegId(String nistRegId) {
 		this.nistRegId = nistRegId;
 	}
 
-	/**
-	 * @param peptide the peptide to set
-	 */
 	public void setPeptide(String peptide) {
 		this.peptide = peptide;
 	}

@@ -335,7 +335,7 @@ public class CoreDataBackupUtils {
 		try {
 			expDirs = Files.list(Paths.get("Y:\\DataAnalysis\\_Reports"))
 			        .map(Path::toFile).filter(f -> f.getName().startsWith("EX"))
-			        .collect(Collectors.toList());
+			        .toList();
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -375,7 +375,7 @@ public class CoreDataBackupUtils {
 		try {
 			expDirs = Files.list(Paths.get(sourceDir.getAbsolutePath()))
 			        .map(Path::toFile).filter(f -> f.getName().startsWith("EX"))
-			        .collect(Collectors.toList());
+			        .toList();
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -384,7 +384,7 @@ public class CoreDataBackupUtils {
 		try {
 			dirsToUpdate = Files.list(Paths.get(destinationDir.getAbsolutePath()))
 			        .map(Path::toFile).filter(f -> f.getName().startsWith("EX"))
-			        .collect(Collectors.toList());
+			        .toList();
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -444,7 +444,7 @@ public class CoreDataBackupUtils {
 		try {
 			expDirs = Files.list(Paths.get("Y:\\DataAnalysis\\_Reports"))
 			        .map(Path::toFile).filter(f -> f.getName().startsWith("EX"))
-			        .collect(Collectors.toList());
+			        .toList();
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();

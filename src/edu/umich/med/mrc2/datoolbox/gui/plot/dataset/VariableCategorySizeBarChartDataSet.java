@@ -31,7 +31,6 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
 import java.util.TreeMap;
-import java.util.stream.Collectors;
 
 import org.jfree.data.category.CategoryDataset;
 import org.jfree.data.general.AbstractDataset;
@@ -126,8 +125,8 @@ public class VariableCategorySizeBarChartDataSet extends AbstractDataset impleme
 			}
 			columnCount++;
 		}
-		rowKeys = rowMap.keySet().stream().collect(Collectors.toList());
-		columnKeys = columnMap.keySet().stream().collect(Collectors.toList());
+		rowKeys = rowMap.keySet().stream().toList();
+		columnKeys = columnMap.keySet().stream().toList();
 	}
 	
 	public VariableCategorySizeBarChartDataSet(
@@ -195,8 +194,8 @@ public class VariableCategorySizeBarChartDataSet extends AbstractDataset impleme
 			categoryItemCount[columnCount] = itemCount;
 			columnCount++;
 		}
-		rowKeys = rowMap.keySet().stream().collect(Collectors.toList());
-		columnKeys = columnMap.keySet().stream().collect(Collectors.toList());
+		rowKeys = rowMap.keySet().stream().toList();
+		columnKeys = columnMap.keySet().stream().toList();
 	}
 		
 	private Map<String,Paint> createSeriesPaintMap(

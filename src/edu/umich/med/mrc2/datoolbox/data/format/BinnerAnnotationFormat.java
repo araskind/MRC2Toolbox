@@ -38,9 +38,10 @@ public class BinnerAnnotationFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof BinnerAnnotation) {
+		annotation = null;
+		if(obj instanceof BinnerAnnotation ba) {
 
-			annotation = (BinnerAnnotation)obj;
+			annotation = ba;
 			return toAppendTo.append(annotation.getAnnotation());
 		}
 		return toAppendTo;

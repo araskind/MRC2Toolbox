@@ -25,7 +25,6 @@ import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;
 import java.util.TreeSet;
-import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.StringUtils;
 import org.jdom2.Element;
@@ -42,10 +41,10 @@ public class AverageMassSpectrum implements Serializable, Comparable<AverageMass
 	 */
 	private static final long serialVersionUID = 5389615971414831904L;
 	private MassSpectrum masSpectrum;
-	private DataFile dataFile;
+	private final DataFile dataFile;
 	private int msLevel;
 	private Range rtRange;
-	private Collection<Integer>scanNumbers;
+	private final Collection<Integer>scanNumbers;
 	
 	public AverageMassSpectrum(
 			DataFile dataFile, 
@@ -111,8 +110,7 @@ public class AverageMassSpectrum implements Serializable, Comparable<AverageMass
 			}
 			else {
 				List<String> stringList = scanNumbers.stream().
-						map(mz -> Integer.toString(mz)).
-						collect(Collectors.toList());
+						map(mz -> Integer.toString(mz)).toList();
 				avgMsElement.setAttribute(
 						AvgMSFields.ScanList.name(), 
 						StringUtils.join(stringList, " "));

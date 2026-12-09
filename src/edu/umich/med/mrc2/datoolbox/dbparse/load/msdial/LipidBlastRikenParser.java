@@ -39,7 +39,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import edu.umich.med.mrc2.datoolbox.data.MsPoint;
@@ -274,7 +273,7 @@ public class LipidBlastRikenParser {
 				"FirstAbbreviationPath.txt");
 		
 		List<String> unprocessedIds = unprocessed.stream().distinct().
-				sorted().collect(Collectors.toList());
+				sorted().toList();
 	    try {
 			Files.write(logPath, 
 					unprocessedIds,
@@ -353,7 +352,7 @@ public class LipidBlastRikenParser {
 				"EtherAbbreviationPath.txt");
 		
 		List<String> unprocessedIds = unprocessed.stream().distinct().
-				sorted().collect(Collectors.toList());
+				sorted().toList();
 	    try {
 			Files.write(logPath, 
 					unprocessedIds,
@@ -470,7 +469,7 @@ public class LipidBlastRikenParser {
 				"E:\\DataAnalysis\\Databases\\MSDIAL\\Lipidomics-V68\\Naming", 
 				"GroupsAbbreviationPath.txt");		
 		List<String> unprocessedIds = unprocessed.stream().distinct().
-				sorted().collect(Collectors.toList());
+				sorted().toList();
 	    try {
 			Files.write(logPath, 
 					unprocessedIds,

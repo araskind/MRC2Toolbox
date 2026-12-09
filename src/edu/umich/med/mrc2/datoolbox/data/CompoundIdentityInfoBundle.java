@@ -29,7 +29,7 @@ public class CompoundIdentityInfoBundle implements Serializable, Comparable<Comp
 	 * 
 	 */
 	private static final long serialVersionUID = -8597119254058275525L;
-	private CompoundIdentity compoundIdentity;
+	private final CompoundIdentity compoundIdentity;
 	private CompoundNameSet nameSet;
 	private String compoundNarrative;
 	

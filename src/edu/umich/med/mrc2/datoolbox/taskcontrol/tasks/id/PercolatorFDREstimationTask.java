@@ -297,7 +297,7 @@ return;
 			Collection<PepSearchOutputObject> mergedData) throws Exception {
 
 		List<PepSearchOutputObject> decoyHits = mergedData.stream().
-				filter(p -> p.isDecoy()).collect(Collectors.toList());
+				filter(p -> p.isDecoy()).toList();
 		taskDescription = "Mapping decoy hits ...";
 		total = decoyHits.size();
 		processed = 0;		

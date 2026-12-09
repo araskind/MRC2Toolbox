@@ -51,30 +51,18 @@ public class ChromatographicSeparationType implements Serializable,
 		return this.id.compareTo(o.getId());
 	}
 
-	/**
-	 * @return the name
-	 */
 	public String getId() {
 		return id;
 	}
 
-	/**
-	 * @return the description
-	 */
 	public String getDescription() {
 		return description;
 	}
 
-	/**
-	 * @param name the name to set
-	 */
 	public void setId(String name) {
 		this.id = name;
 	}
 
-	/**
-	 * @param description the description to set
-	 */
 	public void setDescription(String description) {
 		this.description = description;
 	}

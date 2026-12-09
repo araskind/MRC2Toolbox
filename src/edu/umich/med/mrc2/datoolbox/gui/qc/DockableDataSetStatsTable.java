@@ -44,9 +44,6 @@ public class DockableDataSetStatsTable extends DefaultSingleCDockable{
 		add(new JScrollPane(dataSetStatsTable));
 	}
 
-	/**
-	 * @return the libraryFeatureTable
-	 */
 	public DataSetStatsTable getTable() {
 		return dataSetStatsTable;
 	}

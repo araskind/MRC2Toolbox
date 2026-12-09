@@ -43,7 +43,6 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.prefs.Preferences;
-import java.util.stream.Collectors;
 
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
@@ -592,7 +591,7 @@ public class FileToolsDialog extends JDialog
 		try {
 			dDirs = Files.find(Paths.get(rawDataFolderForCleanupTextField.getText().trim()), Integer.MAX_VALUE,
 					(filePath, fileAttr) -> (filePath.toString().toLowerCase().endsWith(".d")) && 
-					fileAttr.isDirectory()).collect(Collectors.toList());
+					fileAttr.isDirectory()).toList();
 
 		} catch (IOException e) {
 			// TODO Auto-generated catch block

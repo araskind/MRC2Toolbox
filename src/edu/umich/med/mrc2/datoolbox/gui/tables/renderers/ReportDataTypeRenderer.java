@@ -38,10 +38,6 @@ public class ReportDataTypeRenderer extends DefaultTableCellRenderer {
 	private static final long serialVersionUID = -6292735841674485351L;
 	private JComboBox<ReportDataType> comboBox = new JComboBox<ReportDataType>();
 
-
-	/**
-	 * @param comboBox
-	 */
 	public ReportDataTypeRenderer() {
 
 		super();

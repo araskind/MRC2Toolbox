@@ -454,8 +454,8 @@ public class MsLibraryPanel extends DockableMRC2ToolboxPanel implements ItemList
 			MessageDialog.showErrorMsg(StringUtils.join(errors, "\n"), libraryRtImportDialog);
 			return;
 		}
-		List<MsFeature> withRt = currentLibrary.getFeatures().stream().
-				filter(f -> f.getRetentionTime() > 0.0d).collect(Collectors.toList());
+		List<LibraryMsFeature> withRt = currentLibrary.getFeatures().stream().
+				filter(f -> f.getRetentionTime() > 0.0d).toList();
 
 		int result = JOptionPane.YES_OPTION;
 		boolean replaceExistingRts = true;
@@ -478,14 +478,14 @@ public class MsLibraryPanel extends DockableMRC2ToolboxPanel implements ItemList
 		// Dry run to find unmatched compounds
 		Map<LibraryMsFeature,Double>rtMap = new HashMap<LibraryMsFeature,Double>();
 		ArrayList<Integer>unmatched = new ArrayList<Integer>();
-		Map<Integer,Collection<MsFeature>>ambiguous = new TreeMap<Integer,Collection<MsFeature>>();
+		Map<Integer,Collection<LibraryMsFeature>>ambiguous = new TreeMap<Integer,Collection<LibraryMsFeature>>();
 		Collection<LibraryMsFeature> libFeatures = currentLibrary.getFeatures();
-		List<MsFeature> matches;
+		List<LibraryMsFeature> matches;
 
 		for(int j=1; j<inputData.length; j++) {
 
 			boolean matched = false;
-			matches = new ArrayList<MsFeature>();
+			matches = new ArrayList<LibraryMsFeature>();
 			double rt = Double.parseDouble(inputData[j][rtColumn]);
 
 			//	Match on feature name
@@ -493,7 +493,7 @@ public class MsLibraryPanel extends DockableMRC2ToolboxPanel implements ItemList
 
 				String compoundName = inputData[j][nameColumn].trim();
 				matches = libFeatures.stream().
-					filter(f -> f.getName().equalsIgnoreCase(compoundName)).collect(Collectors.toList());
+					filter(f -> f.getName().equalsIgnoreCase(compoundName)).toList();
 
 				if(!matches.isEmpty()) {
 
@@ -561,7 +561,7 @@ public class MsLibraryPanel extends DockableMRC2ToolboxPanel implements ItemList
 		rtMap.forEach((k,v) -> System.out.println(k.getName() + " ~ " + MRC2ToolBoxConfiguration.getRtFormat().format(v)));
 
 		System.out.println("********************************\nMatched ambiguous\n********************************");
-		for (Entry<Integer, Collection<MsFeature>> entry : ambiguous.entrySet()) {
+		for (Entry<Integer, Collection<LibraryMsFeature>> entry : ambiguous.entrySet()) {
 
 			System.out.println(StringUtils.join(inputData[entry.getKey()], MRC2ToolBoxConfiguration.getTabDelimiter()));
 			for(MsFeature f : entry.getValue())

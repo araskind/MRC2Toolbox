@@ -35,7 +35,6 @@ import java.io.IOException;
 import java.util.Collection;
 import java.util.List;
 import java.util.TreeSet;
-import java.util.stream.Collectors;
 
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
@@ -169,7 +168,7 @@ public class DatasetSummaryDialog extends JDialog
 		List<LIMSExperiment> experiments = 
 				featureCollection.getFeatures().stream().
 				map(b -> b.getExperiment()).distinct().
-				sorted().collect(Collectors.toList());
+				sorted().toList();
 		experimentsTable.setTableModelFromExperimentList(experiments);
 	}
 	

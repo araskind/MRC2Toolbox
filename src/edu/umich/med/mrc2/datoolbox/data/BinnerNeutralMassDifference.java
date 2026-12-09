@@ -24,7 +24,8 @@ package edu.umich.med.mrc2.datoolbox.data;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.function.Function;
@@ -39,8 +40,8 @@ public class BinnerNeutralMassDifference implements Serializable, Comparable<Bin
 	 */
 	private static final long serialVersionUID = 1236657935347735006L;
 	private String id;
-	private Collection<SimpleAdduct>neutralAdducts;
-	private Collection<SimpleAdduct>neutralLosses;
+	private final List<SimpleAdduct>neutralAdducts;
+	private final List<SimpleAdduct>neutralLosses;
 	private String binnerName;
 	private double massCorrection;
 	
@@ -58,25 +59,25 @@ public class BinnerNeutralMassDifference implements Serializable, Comparable<Bin
 	
 	public void addNeutralAdduct(SimpleAdduct neutralAdduct) {
 		neutralAdducts.add(neutralAdduct);
-		Collections.sort((ArrayList<SimpleAdduct>)neutralAdducts);
+		neutralAdducts.sort(Comparator.naturalOrder());
 		calculateMassCorrection();
 	}
 	
 	public void removeNeutralAdduct(SimpleAdduct neutralAdduct) {
 		neutralAdducts.remove(neutralAdduct);
-		Collections.sort((ArrayList<SimpleAdduct>)neutralAdducts);
+		neutralAdducts.sort(Comparator.naturalOrder());
 		calculateMassCorrection();
 	}
 	
 	public void addNeutralLoss(SimpleAdduct neutralLoss) {
 		neutralLosses.add(neutralLoss);
-		Collections.sort((ArrayList<SimpleAdduct>)neutralLosses);
+		neutralLosses.sort(Comparator.naturalOrder());
 		calculateMassCorrection();
 	}
 	
 	public void removeNeutralLoss(SimpleAdduct neutralLoss) {
 		neutralLosses.remove(neutralLoss);
-		Collections.sort((ArrayList<SimpleAdduct>)neutralLosses);
+		neutralLosses.sort(Comparator.naturalOrder());
 		calculateMassCorrection();
 	}
 	

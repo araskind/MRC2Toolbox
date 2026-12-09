@@ -35,7 +35,7 @@ public class MsFeatureInformationBundleCollectionFormat extends Format {
 	 */
 	private static final long serialVersionUID = -6058799690004557845L;
 	private MsFeatureInfoBundleCollection featureCollection;
-	private SortProperty field;
+	private final SortProperty field;
 
 	public MsFeatureInformationBundleCollectionFormat(SortProperty field) {
 		super();
@@ -45,9 +45,10 @@ public class MsFeatureInformationBundleCollectionFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof MsFeatureInfoBundleCollection) {
+		featureCollection = null;
+		if(obj instanceof MsFeatureInfoBundleCollection bc) {
 
-			featureCollection = (MsFeatureInfoBundleCollection)obj;
+			featureCollection = bc;
 			if(field.equals(SortProperty.Name))
 				return toAppendTo.append(featureCollection.getName());
 

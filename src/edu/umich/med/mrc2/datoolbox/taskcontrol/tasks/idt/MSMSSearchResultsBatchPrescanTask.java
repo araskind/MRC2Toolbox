@@ -33,7 +33,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.StringUtils;
 import org.openscience.cdk.DefaultChemObjectBuilder;
@@ -184,7 +183,7 @@ public class MSMSSearchResultsBatchPrescanTask extends AbstractTask implements T
 		
 		List<CompoundDatabaseEnum> dbList = missingIdentities.stream().
 				flatMap(id -> id.getDbIdMap().keySet().stream()).
-				distinct().sorted().collect(Collectors.toList());
+				distinct().sorted().toList();
 
 		ArrayList<String>headerChunks = new ArrayList<String>();
 		headerChunks.add("Name");
@@ -233,7 +232,7 @@ public class MSMSSearchResultsBatchPrescanTask extends AbstractTask implements T
 				+ "to the local compound database:\n*************************\n");
 		List<CompoundDatabaseEnum> dbList = missingIdentities.stream().
 				flatMap(id -> id.getDbIdMap().keySet().stream()).
-				distinct().sorted().collect(Collectors.toList());
+				distinct().sorted().toList();
 
 		ArrayList<String>headerChunks = new ArrayList<String>();
 		headerChunks.add("Name");
@@ -321,9 +320,6 @@ public class MSMSSearchResultsBatchPrescanTask extends AbstractTask implements T
 				inputCefFiles, missingCompoundsListFile);
 	}
 
-	/**
-	 * @return the missingCompoundsListFile
-	 */
 	public File getMissingCompoundsListFile() {
 		return missingCompoundsListFile;
 	}

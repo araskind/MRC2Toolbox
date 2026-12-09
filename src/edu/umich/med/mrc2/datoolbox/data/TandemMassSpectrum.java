@@ -203,30 +203,18 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 			findFirst().get();
 	}
 
-	/**
-	 * @return the fragmenterVoltage
-	 */
 	public double getFragmenterVoltage() {
 		return fragmenterVoltage;
 	}
 
-	/**
-	 * @return the cidLevel
-	 */
 	public double getCidLevel() {
 		return cidLevel;
 	}
 
-	/**
-	 * @param fragmenterVoltage the fragmenterVoltage to set
-	 */
 	public void setFragmenterVoltage(double fragmenterVoltage) {
 		this.fragmenterVoltage = fragmenterVoltage;
 	}
 
-	/**
-	 * @param cidLevel the cidLevel to set
-	 */
 	public void setCidLevel(double cidLevel) {
 		this.cidLevel = cidLevel;
 	}
@@ -257,9 +245,6 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 		return getUserFriendlyId();
 	}
 
-	/**
-	 * @return the uniqueId
-	 */
 	public String getId() {
 		return uniqueId;
 	}
@@ -277,9 +262,6 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 		annotations.remove(annotation);
 	}
 
-	/**
-	 * @return the annotations
-	 */
 	@Override
 	public Collection<ObjectAnnotation> getAnnotations() {
 		return annotations;
@@ -290,100 +272,58 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 		this.uniqueId = uniqueId;
 	}
 
-	/**
-	 * @return the scanNumber
-	 */
 	public int getScanNumber() {
 		return scanNumber;
 	}
 
-	/**
-	 * @return the parentScanNumber
-	 */
 	public int getParentScanNumber() {
 		return parentScanNumber;
 	}
 
-	/**
-	 * @return the isolationWindow
-	 */
 	public Range getIsolationWindow() {
 		return isolationWindow;
 	}
 
-	/**
-	 * @param scanNumber the scanNumber to set
-	 */
 	public void setScanNumber(int scanNumber) {
 		this.scanNumber = scanNumber;
 	}
 
-	/**
-	 * @param parentScanNumber the parentScanNumber to set
-	 */
 	public void setParentScanNumber(int parentScanNumber) {
 		this.parentScanNumber = parentScanNumber;
 	}
 
-	/**
-	 * @param isolationWindow the isolationWindow to set
-	 */
 	public void setIsolationWindow(Range isolationWindow) {
 		this.isolationWindow = isolationWindow;
 	}
 
-	/**
-	 * @return the ionisationType
-	 */
 	public String getIonisationType() {
 		return ionisationType;
 	}
 
-	/**
-	 * @param ionisationType the ionisationType to set
-	 */
 	public void setIonisationType(String ionisationType) {
 		this.ionisationType = ionisationType;
 	}
 
-	/**
-	 * @return the detectionAlgorithm
-	 */
 	public String getDetectionAlgorithm() {
 		return detectionAlgorithm;
 	}
 
-	/**
-	 * @param detectionAlgorithm the detectionAlgorithm to set
-	 */
 	public void setDetectionAlgorithm(String detectionAlgorithm) {
 		this.detectionAlgorithm = detectionAlgorithm;
 	}
 
-	/**
-	 * @return the spectrumSource
-	 */
 	public SpectrumSource getSpectrumSource() {
 		return spectrumSource;
 	}
 
-	/**
-	 * @param spectrumSource the spectrumSource to set
-	 */
 	public void setSpectrumSource(SpectrumSource spectrumSource) {
 		this.spectrumSource = spectrumSource;
 	}
 
-	/**
-	 * @return the polarity
-	 */
 	public Polarity getPolarity() {
 		return polarity;
 	}
 
-	/**
-	 * @param polarity the polarity to set
-	 */
 	public void setPolarity(Polarity polarity) {
 		this.polarity = polarity;
 	}
@@ -457,16 +397,10 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
         return MsUtils.calculateSpectrumHash(spectrum).hashCode();
     }
 
-	/**
-	 * @return the description
-	 */
 	public String getDescription() {
 		return description;
 	}
 
-	/**
-	 * @param description the description to set
-	 */
 	public void setDescription(String description) {
 		this.description = description;
 	}
@@ -638,7 +572,7 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 		
 		if(minorParentIons != null && !minorParentIons.isEmpty()) {			
 			List<String>mpList = minorParentIons.stream().
-					map(p -> p.toString()).collect(Collectors.toList());
+					map(p -> p.toString()).toList();
 			msmsElement.setAttribute(
 					TandemMassSpectrumFields.MinorParents.name(), 
 					StringUtils.join(mpList, ";"));

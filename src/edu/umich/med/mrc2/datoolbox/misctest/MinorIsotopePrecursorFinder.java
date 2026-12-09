@@ -271,7 +271,7 @@ public class MinorIsotopePrecursorFinder {
 			
 		List<String> result = new ArrayList<String>();
 		try (Stream<String> lines = Files.lines(filePath)) {
-				result = lines.collect(Collectors.toList());
+				result = lines.toList();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

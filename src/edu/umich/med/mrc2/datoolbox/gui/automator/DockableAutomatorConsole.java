@@ -55,9 +55,6 @@ public class DockableAutomatorConsole  extends DefaultSingleCDockable{
 		consoleTextArea.setText(string);
 	}
 
-	/**
-	 * @return the consoleTextArea
-	 */
 	public JTextArea getConsoleTextArea() {
 		return consoleTextArea;
 	}

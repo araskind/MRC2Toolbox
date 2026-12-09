@@ -34,7 +34,7 @@ public class ReferenceMsMsLibraryFormat extends Format {
 	 *
 	 */
 	private static final long serialVersionUID = 4707940554382351592L;
-	private SortProperty field;
+	private final SortProperty field;
 	private ReferenceMsMsLibrary library;
 
 	public ReferenceMsMsLibraryFormat(SortProperty field) {
@@ -45,9 +45,10 @@ public class ReferenceMsMsLibraryFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof ReferenceMsMsLibrary) {
+		library = null;
+		if(obj instanceof ReferenceMsMsLibrary rl) {
 
-			library = (ReferenceMsMsLibrary)obj;
+			library = rl;
 			if(field.equals(SortProperty.Name))
 				return toAppendTo.append(library.getName());
 

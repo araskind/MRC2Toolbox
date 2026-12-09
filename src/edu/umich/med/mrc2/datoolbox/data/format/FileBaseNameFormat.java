@@ -40,8 +40,9 @@ public class FileBaseNameFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof File) {
-			file = (File)obj;
+		file = null;
+		if(obj instanceof File f) {
+			file = f;
 			return toAppendTo.append(PathUtils.getBaseName(file.toPath()));
 		}
 		else

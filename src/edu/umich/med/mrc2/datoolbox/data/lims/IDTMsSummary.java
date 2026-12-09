@@ -50,100 +50,58 @@ public class IDTMsSummary implements Serializable {
 		this.featureCount = featureCount;
 	}
 
-	/**
-	 * @return the dataBundleId
-	 */
 	public String getDataBundleId() {
 		return dataBundleId;
 	}
 
-	/**
-	 * @return the experiment
-	 */
 	public LIMSExperiment getExperiment() {
 		return experiment;
 	}
 
-	/**
-	 * @return the sample
-	 */
 	public IDTExperimentalSample getSample() {
 		return sample;
 	}
 
-	/**
-	 * @return the acquisitionMethod
-	 */
 	public DataAcquisitionMethod getAcquisitionMethod() {
 		return acquisitionMethod;
 	}
 
-	/**
-	 * @return the dataExtractionMethod
-	 */
 	public DataExtractionMethod getDataExtractionMethod() {
 		return dataExtractionMethod;
 	}
 
-	/**
-	 * @return the featureCount
-	 */
 	public int getFeatureCount() {
 		return featureCount;
 	}
 
-	/**
-	 * @param dataBundleId the dataBundleId to set
-	 */
 	public void setDataBundleId(String dataBundleId) {
 		this.dataBundleId = dataBundleId;
 	}
 
-	/**
-	 * @param experiment the experiment to set
-	 */
 	public void setExperiment(LIMSExperiment experiment) {
 		this.experiment = experiment;
 	}
 
-	/**
-	 * @param sample the sample to set
-	 */
 	public void setSample(IDTExperimentalSample sample) {
 		this.sample = sample;
 	}
 
-	/**
-	 * @param acquisitionMethod the acquisitionMethod to set
-	 */
 	public void setAcquisitionMethod(DataAcquisitionMethod acquisitionMethod) {
 		this.acquisitionMethod = acquisitionMethod;
 	}
 
-	/**
-	 * @param dataExtractionMethod the dataExtractionMethod to set
-	 */
 	public void setDataExtractionMethod(DataExtractionMethod dataExtractionMethod) {
 		this.dataExtractionMethod = dataExtractionMethod;
 	}
 
-	/**
-	 * @param featureCount the featureCount to set
-	 */
 	public void setFeatureCount(int featureCount) {
 		this.featureCount = featureCount;
 	}
 
-	/**
-	 * @return the collisionEnergy
-	 */
 	public double getCollisionEnergy() {
 		return collisionEnergy;
 	}
 
-	/**
-	 * @param collisionEnergy the collisionEnergy to set
-	 */
 	public void setCollisionEnergy(double collisionEnergy) {
 		this.collisionEnergy = collisionEnergy;
 	}

@@ -240,408 +240,234 @@ public class NISTPepSearchParameterObject implements Serializable, Comparable<NI
 		return null;
 	}
 
-	/**
-	 * @return the libraryFiles
-	 */
 	public Set<File> getLibraryFiles() {
 		return libraryFiles;
 	}
 
-	/**
-	 * @return the preSearchType
-	 */
 	public PreSearchType getPreSearchType() {
 		return preSearchType;
 	}
 
-	/**
-	 * @return the hiResSearchType
-	 */
 	public HiResSearchType getHiResSearchType() {
 		return hiResSearchType;
 	}
 
-	/**
-	 * @return the hiResSearchOption
-	 */
 	public HiResSearchOption getHiResSearchOption() {
 		return hiResSearchOption;
 	}
 
-	/**
-	 * @return the hitRejectionOption
-	 */
 	public HitRejectionOption getHitRejectionOption() {
 		return hitRejectionOption;
 	}
 
-	/**
-	 * @return the enableReverseSearch
-	 */
 	public boolean isEnableReverseSearch() {
 		return enableReverseSearch;
 	}
 
-	/**
-	 * @return the enableAlternativePeakMatching
-	 */
 	public boolean isEnableAlternativePeakMatching() {
 		return enableAlternativePeakMatching;
 	}
 
-	/**
-	 * @return the ignoreAroundPrecursor
-	 */
 	public boolean isIgnorePeaksAroundPrecursor() {
 		return ignorePeaksAroundPrecursor;
 	}
 
-	/**
-	 * @return the ignoreAroundPrecursorWindow
-	 */
 	public double getIgnorePeaksAroundPrecursorWindow() {
 		return ignoreAroundPrecursorWindow;
 	}
 
-	/**
-	 * @return the ignoreAroundPrecursorAccuracyUnits
-	 */
 	public MassErrorType getIgnorePeaksAroundPrecursorAccuracyUnits() {
 		return ignoreAroundPrecursorAccuracyUnits;
 	}
 
-	/**
-	 * @return the hiResSearchThreshold
-	 */
 	public HiResSearchThreshold getHiResSearchThreshold() {
 		return hiResSearchThreshold;
 	}
 
-	/**
-	 * @return the peptideScoreOption
-	 */
 	public PeptideScoreOption getPeptideScoreOption() {
 		return peptideScoreOption;
 	}
 
-	/**
-	 * @return the precursorMzErrorValue
-	 */
 	public double getPrecursorMzErrorValue() {
 		return precursorMzErrorValue;
 	}
 
-	/**
-	 * @return the precursorMzErrorType
-	 */
 	public MassErrorType getPrecursorMzErrorType() {
 		return precursorMzErrorType;
 	}
 
-	/**
-	 * @return the fragmentMzErrorValue
-	 */
 	public double getFragmentMzErrorValue() {
 		return fragmentMzErrorValue;
 	}
 
-	/**
-	 * @return the fragmentMzErrorType
-	 */
 	public MassErrorType getFragmentMzErrorType() {
 		return fragmentMzErrorType;
 	}
 
-	/**
-	 * @return the mzRange
-	 */
 	public Range getMzRange() {
 		return mzRange;
 	}
 
-	/**
-	 * @return the minimumIntensityCutoff
-	 */
 	public int getMinimumIntensityCutoff() {
 		return minimumIntensityCutoff;
 	}
 
-	/**
-	 * @return the hybridSearchMassLoss
-	 */
 	public double getHybridSearchMassLoss() {
 		return hybridSearchMassLoss;
 	}
 
-	/**
-	 * @return the matchPolarity
-	 */
 	public boolean isMatchPolarity() {
 		return matchPolarity;
 	}
 
-	/**
-	 * @return the matchCharge
-	 */
 	public boolean isMatchCharge() {
 		return matchCharge;
 	}
 
-	/**
-	 * @return the setHighExecutionPriority
-	 */
 	public boolean isHighExecutionPriority() {
 		return highExecutionPriority;
 	}
 
-	/**
-	 * @return the loadLibrariesInMemory
-	 */
 	public boolean isLoadLibrariesInMemory() {
 		return loadLibrariesInMemory;
 	}
 
-	/**
-	 * @return the minMatchFactor
-	 */
 	public int getMinMatchFactor() {
 		return minMatchFactor;
 	}
 
-	/**
-	 * @return the maxNumberOfHits
-	 */
 	public int getMaxNumberOfHits() {
 		return maxNumberOfHits;
 	}
 
-	/**
-	 * @return the outputInclusionOption
-	 */
 	public OutputInclusionOption getOutputInclusionOption() {
 		return outputInclusionOption;
 	}
 
-	/**
-	 * @return the outputColumns
-	 */
 	public Map<String, Boolean> getOutputColumns() {
 		return outputColumns;
 	}
 
-	/**
-	 * @param preSearchType the preSearchType to set
-	 */
 	public void setPreSearchType(PreSearchType preSearchType) {
 		this.preSearchType = preSearchType;
 	}
 
-	/**
-	 * @param hiResSearchType the hiResSearchType to set
-	 */
 	public void setHiResSearchType(HiResSearchType hiResSearchType) {
 		this.hiResSearchType = hiResSearchType;
 	}
 
-	/**
-	 * @param hiResSearchOption the hiResSearchOption to set
-	 */
 	public void setHiResSearchOption(HiResSearchOption hiResSearchOption) {
 		this.hiResSearchOption = hiResSearchOption;
 	}
 
-	/**
-	 * @param hitRejectionOption the hitRejectionOption to set
-	 */
 	public void setHitRejectionOption(HitRejectionOption hitRejectionOption) {
 		this.hitRejectionOption = hitRejectionOption;
 	}
 
-	/**
-	 * @param enableReverseSearch the enableReverseSearch to set
-	 */
 	public void setEnableReverseSearch(boolean enableReverseSearch) {
 		this.enableReverseSearch = enableReverseSearch;
 	}
 
-	/**
-	 * @param enableAlternativePeakMatching the enableAlternativePeakMatching to set
-	 */
 	public void setEnableAlternativePeakMatching(boolean enableAlternativePeakMatching) {
 		this.enableAlternativePeakMatching = enableAlternativePeakMatching;
 	}
 
-	/**
-	 * @param ignoreAroundPrecursor the ignoreAroundPrecursor to set
-	 */
 	public void setIgnorePeaksAroundPrecursor(boolean ignoreAroundPrecursor) {
 		this.ignorePeaksAroundPrecursor = ignoreAroundPrecursor;
 	}
 
-	/**
-	 * @param ignoreAroundPrecursorWindow the ignoreAroundPrecursorWindow to set
-	 */
 	public void setIgnorePeaksAroundPrecursorWindow(double ignoreAroundPrecursorWindow) {
 		this.ignoreAroundPrecursorWindow = ignoreAroundPrecursorWindow;
 	}
 
-	/**
-	 * @param ignoreAroundPrecursorAccuracyUnits the ignoreAroundPrecursorAccuracyUnits to set
-	 */
 	public void setIgnorePeaksAroundPrecursorAccuracyUnits(MassErrorType ignoreAroundPrecursorAccuracyUnits) {
 		this.ignoreAroundPrecursorAccuracyUnits = ignoreAroundPrecursorAccuracyUnits;
 	}
 
-	/**
-	 * @param hiResSearchThreshold the hiResSearchThreshold to set
-	 */
 	public void setHiResSearchThreshold(HiResSearchThreshold hiResSearchThreshold) {
 		this.hiResSearchThreshold = hiResSearchThreshold;
 	}
 
-	/**
-	 * @param peptideScoreOption the peptideScoreOption to set
-	 */
 	public void setPeptideScoreOption(PeptideScoreOption peptideScoreOption) {
 		this.peptideScoreOption = peptideScoreOption;
 	}
 
-	/**
-	 * @param precursorMzErrorValue the precursorMzErrorValue to set
-	 */
 	public void setPrecursorMzErrorValue(double precursorMzErrorValue) {
 		this.precursorMzErrorValue = precursorMzErrorValue;
 	}
 
-	/**
-	 * @param precursorMzErrorType the precursorMzErrorType to set
-	 */
 	public void setPrecursorMzErrorType(MassErrorType precursorMzErrorType) {
 		this.precursorMzErrorType = precursorMzErrorType;
 	}
 
-	/**
-	 * @param fragmentMzErrorValue the fragmentMzErrorValue to set
-	 */
 	public void setFragmentMzErrorValue(double fragmentMzErrorValue) {
 		this.fragmentMzErrorValue = fragmentMzErrorValue;
 	}
 
-	/**
-	 * @param fragmentMzErrorType the fragmentMzErrorType to set
-	 */
 	public void setFragmentMzErrorType(MassErrorType fragmentMzErrorType) {
 		this.fragmentMzErrorType = fragmentMzErrorType;
 	}
 
-	/**
-	 * @param mzRange the mzRange to set
-	 */
 	public void setMzRange(Range mzRange) {
 		this.mzRange = mzRange;
 	}
 
-	/**
-	 * @param minimumIntensityCutoff the minimumIntensityCutoff to set
-	 */
 	public void setMinimumIntensityCutoff(int minimumIntensityCutoff) {
 		this.minimumIntensityCutoff = minimumIntensityCutoff;
 	}
 
-	/**
-	 * @param hybridSearchMassLoss the hybridSearchMassLoss to set
-	 */
 	public void setHybridSearchMassLoss(double hybridSearchMassLoss) {
 		this.hybridSearchMassLoss = hybridSearchMassLoss;
 	}
 
-	/**
-	 * @param matchPolarity the matchPolarity to set
-	 */
 	public void setMatchPolarity(boolean matchPolarity) {
 		this.matchPolarity = matchPolarity;
 	}
 
-	/**
-	 * @param matchCharge the matchCharge to set
-	 */
 	public void setMatchCharge(boolean matchCharge) {
 		this.matchCharge = matchCharge;
 	}
 
-	/**
-	 * @param setHighExecutionPriority the setHighExecutionPriority to set
-	 */
 	public void setHighExecutionPriority(boolean setHighExecutionPriority) {
 		this.highExecutionPriority = setHighExecutionPriority;
 	}
 
-	/**
-	 * @param loadLibrariesInMemory the loadLibrariesInMemory to set
-	 */
 	public void setLoadLibrariesInMemory(boolean loadLibrariesInMemory) {
 		this.loadLibrariesInMemory = loadLibrariesInMemory;
 	}
 
-	/**
-	 * @param minMatchFactor the minMatchFactor to set
-	 */
 	public void setMinMatchFactor(int minMatchFactor) {
 		this.minMatchFactor = minMatchFactor;
 	}
 
-	/**
-	 * @param maxNumberOfHits the maxNumberOfHits to set
-	 */
 	public void setMaxNumberOfHits(int maxNumberOfHits) {
 		this.maxNumberOfHits = maxNumberOfHits;
 	}
 
-	/**
-	 * @param outputInclusionOption the outputInclusionOption to set
-	 */
 	public void setOutputInclusionOption(OutputInclusionOption outputInclusionOption) {
 		this.outputInclusionOption = outputInclusionOption;
 	}
 
-	/**
-	 * @return the libraryDirectory
-	 */
 	public File getLibraryDirectory() {
 		return libraryDirectory;
 	}
 
-	/**
-	 * @param libraryDirectory the libraryDirectory to set
-	 */
 	public void setLibraryDirectory(File libraryDirectory) {
 		this.libraryDirectory = libraryDirectory;
 	}
 
-	/**
-	 * @return the useInputFile
-	 */
 	public boolean isUseInputFile() {
 		return useInputFile;
 	}
 
-	/**
-	 * @param useInputFile the useInputFile to set
-	 */
 	public void setUseInputFile(boolean useInputFile) {
 		this.useInputFile = useInputFile;
 	}
 
-	/**
-	 * @return the id
-	 */
 	public String getId() {
 		return id;
 	}
 
-	/**
-	 * @param id the id to set
-	 */
 	public void setId(String id) {
 		this.id = id;
 	}

@@ -325,7 +325,7 @@ public class ProjectUtils {
 		root.addContent(orderedFileListElement);
 		
 		List<String>featureIdList = mergedFeatures.stream().
-				map(f -> f.getId()).collect(Collectors.toList());	
+				map(f -> f.getId()).toList();	
 		Element orderedFeatureListElement = 
     			new Element(MetabolomicsProjectFields.MSFeatureIdList.name());
 		orderedFeatureListElement.setText(StringUtils.join(featureIdList, ","));

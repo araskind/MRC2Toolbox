@@ -37,7 +37,6 @@ import java.time.ZoneId;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.Icon;
@@ -325,7 +324,7 @@ public class DockableLabNoteSearchForm extends DefaultSingleCDockable
 		assayComboBox.setSelectedIndex(-1);
 		
 		List<LIMSUser> staff = LIMSDataCache.getUsers().stream().filter(u -> u.getAffiliation().equals("STAFF"))
-				.collect(Collectors.toList());
+				.toList();
 		SortedComboBoxModel<LIMSUser> userModel = new SortedComboBoxModel<LIMSUser>(staff);
 		userComboBox.setModel(userModel);
 		userComboBox.setSelectedIndex(-1);

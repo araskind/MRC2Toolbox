@@ -914,7 +914,7 @@ public class DataExportTask extends AbstractTask {
 		
 		taskDescription = "Writing data export file for feature statistics ...";
 		List<MsFeature> featureList = msFeatureSet4export.stream().
-				sorted(new MsFeatureComparator(SortProperty.RT)).collect(Collectors.toList());
+				sorted(new MsFeatureComparator(SortProperty.RT)).toList();
 		total = featureList.size();
 		processed = 0;
 				

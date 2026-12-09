@@ -36,7 +36,7 @@ public class ContactInfo implements Serializable {
 	private String email;
 	private String phone;
 	private String fax;
-	private Collection<String>textFields;
+	private final Collection<String>textFields;
 
 	public ContactInfo(String firstName, String lastName, String email) {
 		super();
@@ -46,37 +46,22 @@ public class ContactInfo implements Serializable {
 		textFields = new ArrayList<String>();
 	}
 
-	/**
-	 * @param firstName the firstName to set
-	 */
 	public void setFirstName(String firstName) {
 		this.firstName = firstName;
 	}
 
-	/**
-	 * @param lastName the lastName to set
-	 */
 	public void setLastName(String lastName) {
 		this.lastName = lastName;
 	}
 
-	/**
-	 * @param email the email to set
-	 */
 	public void setEmail(String email) {
 		this.email = email;
 	}
 
-	/**
-	 * @param phone the phone to set
-	 */
 	public void setPhone(String phone) {
 		this.phone = phone;
 	}
 
-	/**
-	 * @param fax the fax to set
-	 */
 	public void setFax(String fax) {
 		this.fax = fax;
 	}
@@ -85,44 +70,26 @@ public class ContactInfo implements Serializable {
 		textFields.add(text);
 	}
 
-	/**
-	 * @return the textFields
-	 */
 	public Collection<String> getTextFields() {
 		return textFields;
 	}
 
-	/**
-	 * @return the firstName
-	 */
 	public String getFirstName() {
 		return firstName;
 	}
 
-	/**
-	 * @return the lastName
-	 */
 	public String getLastName() {
 		return lastName;
 	}
 
-	/**
-	 * @return the email
-	 */
 	public String getEmail() {
 		return email;
 	}
 
-	/**
-	 * @return the phone
-	 */
 	public String getPhone() {
 		return phone;
 	}
 
-	/**
-	 * @return the fax
-	 */
 	public String getFax() {
 		return fax;
 	}

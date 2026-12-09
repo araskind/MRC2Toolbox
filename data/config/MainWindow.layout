@@ -257,7 +257,6 @@
 														<placeholder>dock.single.AutomatorPanel</placeholder>
 														<placeholder>dock.single.QCPanel</placeholder>
 														<placeholder>dock.single.DataIntegratorPanelClusterDisplayPanel</placeholder>
-														<placeholder>dock.single.CompoundCollectionsPanel</placeholder>
 														<placeholder>dock.single.RawDataExaminerPanel</placeholder>
 														<placeholder>dock.single.FeatureDataPanel</placeholder>
 														<placeholder>dock.single.METLIMSPanel</placeholder>
@@ -344,7 +343,7 @@
 							<children ignore="false">
 								<child>
 									<layout factory="delegate_StackDockStationFactory">
-										<selected>5</selected>
+										<selected>10</selected>
 										<placeholders>
 											<version>0</version>
 											<format>dock.PlaceholderList</format>
@@ -506,6 +505,15 @@
 												<key shared="false">
 													<placeholder>dock.single.CompoundCollectionsPanel</placeholder>
 												</key>
+												<item key="convert" type="b">true</item>
+												<item key="convert-keys" type="a">
+													<item type="s">index</item>
+													<item type="s">id</item>
+													<item type="s">placeholder</item>
+												</item>
+												<item key="dock.index" type="i">11</item>
+												<item key="dock.id" type="i">11</item>
+												<item key="dock.placeholder" type="s">dock.single.CompoundCollectionsPanel</item>
 											</entry>
 											<entry>
 												<key shared="false">
@@ -527,8 +535,8 @@
 													<item type="s">id</item>
 													<item type="s">placeholder</item>
 												</item>
-												<item key="dock.index" type="i">11</item>
-												<item key="dock.id" type="i">11</item>
+												<item key="dock.index" type="i">12</item>
+												<item key="dock.id" type="i">12</item>
 												<item key="dock.placeholder" type="s">dock.single.MoTrPACDataTrackingPanel</item>
 											</entry>
 											<entry>
@@ -541,8 +549,8 @@
 													<item type="s">id</item>
 													<item type="s">placeholder</item>
 												</item>
-												<item key="dock.index" type="i">12</item>
-												<item key="dock.id" type="i">12</item>
+												<item key="dock.index" type="i">13</item>
+												<item key="dock.id" type="i">13</item>
 												<item key="dock.placeholder" type="s">dock.single.METLIMSPanel</item>
 											</entry>
 											<entry>
@@ -555,8 +563,8 @@
 													<item type="s">id</item>
 													<item type="s">placeholder</item>
 												</item>
-												<item key="dock.index" type="i">13</item>
-												<item key="dock.id" type="i">13</item>
+												<item key="dock.index" type="i">14</item>
+												<item key="dock.id" type="i">14</item>
 												<item key="dock.placeholder" type="s">dock.single.RawDataExaminerPanel</item>
 											</entry>
 											<entry>
@@ -678,6 +686,16 @@
 											<children ignore="false"/>
 										</child>
 										<child>
+											<layout factory="predefined" placeholder="dock.single.CompoundCollectionsPanel">
+												<replacement id="dockablesingle CompoundCollectionsPanel"/>
+												<delegate id="delegate_ccontrol backup factory id">
+													<id>CompoundCollectionsPanel</id>
+													<area/>
+												</delegate>
+											</layout>
+											<children ignore="false"/>
+										</child>
+										<child>
 											<layout factory="predefined" placeholder="dock.single.MoTrPACDataTrackingPanel">
 												<replacement id="dockablesingle MoTrPACDataTrackingPanel"/>
 												<delegate id="delegate_ccontrol backup factory id">
@@ -788,32 +806,6 @@
 									<replacement id="dockablesingle AutomatorPanel"/>
 									<delegate id="delegate_ccontrol backup factory id">
 										<id>AutomatorPanel</id>
-										<area/>
-									</delegate>
-								</layout>
-								<children ignore="false"/>
-							</layout>
-						</child>
-						<child key="single CompoundCollectionsPanel" root="ccontrol center" location="true">
-							<location>
-								<property factory="SplitDockPlaceholderProperty">
-									<placeholder>dock.single.CompoundCollectionsPanel</placeholder>
-									<backup-path>
-										<node location="RIGHT" size="0.7217529039070749" id="1672779742083"/>
-										<node location="RIGHT" size="0.8171774768353528" id="1676064563113"/>
-										<leaf id="1672779039466"/>
-									</backup-path>
-								</property>
-								<property factory="StackDockPropertyFactory">
-									<index>9</index>
-									<placeholder>dock.single.CompoundCollectionsPanel</placeholder>
-								</property>
-							</location>
-							<layout>
-								<layout factory="predefined" placeholder="dock.single.CompoundCollectionsPanel">
-									<replacement id="dockablesingle CompoundCollectionsPanel"/>
-									<delegate id="delegate_ccontrol backup factory id">
-										<id>CompoundCollectionsPanel</id>
 										<area/>
 									</delegate>
 								</layout>
@@ -984,7 +976,7 @@
 								</property>
 							</properties>
 						</entry>
-						<entry id="single CompoundCollectionsPanel">
+						<entry id="single CompoundCollectionsPanel" current="dock.mode.normal">
 							<history>
 								<mode>dock.mode.minimized</mode>
 								<mode>dock.mode.normal</mode>

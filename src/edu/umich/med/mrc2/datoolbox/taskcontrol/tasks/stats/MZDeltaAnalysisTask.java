@@ -153,14 +153,14 @@ public class MZDeltaAnalysisTask extends AbstractTask {
 				features = parameters.getFeatureSet().getFeatures().stream().
 						filter(f -> f.getRetentionTime() < rtc).
 						filter(f -> !assignedFeatures.contains(f)).
-						sorted(rtSorter).collect(Collectors.toList());
+						sorted(rtSorter).toList();
 			}
 			else {
 				double rtc = rtCutoff + deltaRt;
 				features = parameters.getFeatureSet().getFeatures().stream().
 						filter(f -> f.getRetentionTime() > rtc).
 						filter(f -> !assignedFeatures.contains(f)).
-						sorted(rtSorter).collect(Collectors.toList());
+						sorted(rtSorter).toList();
 			}
 			Collection<MsFeatureCluster> newClusterSubset = findMsFeatureCluster(features, lookupMassRangeSet);
 			if(!newClusterSubset.isEmpty()) {

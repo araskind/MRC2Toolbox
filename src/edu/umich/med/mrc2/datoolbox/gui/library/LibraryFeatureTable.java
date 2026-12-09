@@ -26,7 +26,6 @@ import java.awt.Point;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
 import java.util.Collection;
-import java.util.stream.Collectors;
 
 import javax.swing.DefaultCellEditor;
 import javax.swing.JCheckBox;
@@ -133,7 +132,7 @@ public class LibraryFeatureTable extends BasicTable {
 		Collection<LibraryMsFeature> features =	library.getFeatures().stream()
 	    	.filter(LibraryMsFeature.class::isInstance)
 	    	.map(LibraryMsFeature.class::cast)
-	    	.sorted(new MsFeatureComparator(SortProperty.Name)).collect(Collectors.toList());
+	    	.sorted(new MsFeatureComparator(SortProperty.Name)).toList();
 
 		thf.setTable(null);
 		((LibraryFeatureTableModel)model).setTableModelFromFeatureList(features);

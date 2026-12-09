@@ -151,7 +151,7 @@ return;
 				collect(Collectors.toList());
 		List<String> ccidList = compList.stream().
 				map(c -> c.getCccid()).distinct().
-				sorted().collect(Collectors.toList());
+				sorted().toList();
 		total = ccidList.size();
 		processed = 0;
 		Connection conn = ConnectionManager.getConnection();
@@ -188,24 +188,24 @@ return;
 				cid.setCommonName(rs.getString("NAME"));			
 				component.setCid(cid);
 				
-				component.setPrimary_smiles(rs.getString("PRIMARY_SMILES"));
-				component.setPrimary_formula(rs.getString("PRIMARY_FORMULA"));
+				component.setPrimarySmiles(rs.getString("PRIMARY_SMILES"));
+				component.setPrimaryFormula(rs.getString("PRIMARY_FORMULA"));
 				if(rs.getString("PRIMARY_MASS") != null)
-					component.setPrimary_mass(Double.valueOf(rs.getString("PRIMARY_MASS")));
+					component.setPrimaryMass(Double.valueOf(rs.getString("PRIMARY_MASS")));
 				else {
 					System.err.println("Component "+ component.getId() + " has no primary mass");
 				}
-				component.setFormula_from_primary_smiles(rs.getString("FORMULA_FROM_PRIMARY_SMILES"));
-				component.setCharge_from_primary_smiles(Integer.valueOf(rs.getString("CHARGE_FROM_PRIMARY_SMILES")));
-				component.setMass_from_primary_smiles(Double.valueOf(rs.getString("MASS_FROM_PRIMARY_SMILES")));
+				component.setFormulaFromPrimarySmiles(rs.getString("FORMULA_FROM_PRIMARY_SMILES"));
+				component.setChargeFromPrimarySmiles(Integer.valueOf(rs.getString("CHARGE_FROM_PRIMARY_SMILES")));
+				component.setMassFromPrimarySmiles(Double.valueOf(rs.getString("MASS_FROM_PRIMARY_SMILES")));
 				
 				if(rs.getString("PRIMARY_FORMULA_MASS_CONFLICT") != null)
-					component.setPrimary_formula_mass_conflict(Double.valueOf(rs.getString("PRIMARY_FORMULA_MASS_CONFLICT")));
+					component.setPrimaryFormulaMassConflict(Double.valueOf(rs.getString("PRIMARY_FORMULA_MASS_CONFLICT")));
 				else {
 					System.err.println("Component "+ component.getId() + " has no primary formula mass conflict mass");
 				}
-				component.setPrimary_inchi_key_smiles_conflict(rs.getString("PRIMARY_INCHI_KEY_SMILES_CONFLICT"));
-				component.setPrimary_smiles_formula_conflict(rs.getString("PRIMARY_SMILES_FORMULA_CONFLICT"));	
+				component.setPrimaryInchiKeySmilesConflict(rs.getString("PRIMARY_INCHI_KEY_SMILES_CONFLICT"));
+				component.setPrimarySmilesFormulaConflict(rs.getString("PRIMARY_SMILES_FORMULA_CONFLICT"));	
 				component.setMsReadySmiles(rs.getString("MS_READY_SMILES"));
 				component.setMsReadyFormula(rs.getString("MS_READY_FORMULA"));
 				

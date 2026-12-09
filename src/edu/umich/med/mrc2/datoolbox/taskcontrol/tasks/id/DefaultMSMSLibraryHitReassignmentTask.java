@@ -170,7 +170,7 @@ public class DefaultMSMSLibraryHitReassignmentTask extends AbstractTask {
 				filter(id -> Objects.nonNull(id.getReferenceMsMsLibraryMatch())).
 				filter(id -> id.getReferenceMsMsLibraryMatch()
 						.getMatchedLibraryFeature().getMsmsLibraryIdentifier().equals(metlinLibId)).
-				sorted(NISTPepSearchUtils.idScoreComparator).collect(Collectors.toList());		
+				sorted(NISTPepSearchUtils.idScoreComparator).toList();		
 		idsToRank.addAll(metlinHits);
 				
 		if(idsToRank.isEmpty()) {

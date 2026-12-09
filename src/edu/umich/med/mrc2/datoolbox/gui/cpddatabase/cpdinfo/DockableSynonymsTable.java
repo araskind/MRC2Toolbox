@@ -97,9 +97,6 @@ public class DockableSynonymsTable   extends DefaultSingleCDockable {
 		return compoundSynonymsTable.getCurrentNameSet();
 	}
 
-	/**
-	 * @return the nameSet
-	 */
 	public CompoundNameSet getNameSet() {
 		return nameSet;
 	}

@@ -57,30 +57,18 @@ public class Manufacturer implements Serializable, Comparable<Manufacturer>,XmlS
 		return this.name.compareTo(o.getName());
 	}
 
-	/**
-	 * @return the name
-	 */
 	public String getName() {
 		return name;
 	}
 
-	/**
-	 * @return the description
-	 */
 	public String getCatalogWebAddress() {
 		return catalogWebAddress;
 	}
 
-	/**
-	 * @param name the name to set
-	 */
 	public void setName(String name) {
 		this.name = name;
 	}
 
-	/**
-	 * @param description the description to set
-	 */
 	public void setCatalogWebAddress(String catalogWebAddress) {
 		this.catalogWebAddress = catalogWebAddress;
 	}

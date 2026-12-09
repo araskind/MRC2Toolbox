@@ -519,7 +519,7 @@ public class CompoundMatchDataExtractor {
 		
 		List<CompoundMatchGroupObject>filteredList = new ArrayList<>();
 		List<CompoundMatchGroupObject> manualPicks = matchGroupsList.stream().
-				filter(f -> Objects.isNull(f.getUnknownName())).collect(Collectors.toList());
+				filter(f -> Objects.isNull(f.getUnknownName())).toList();
 		filteredList.addAll(manualPicks);
 		
 		Set<String> manualPickNames = manualPicks.stream().

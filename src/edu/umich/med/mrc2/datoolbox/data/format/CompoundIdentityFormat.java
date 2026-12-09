@@ -26,7 +26,6 @@ import java.text.Format;
 import java.text.ParsePosition;
 
 import edu.umich.med.mrc2.datoolbox.data.CompoundIdentity;
-import edu.umich.med.mrc2.datoolbox.data.MsFeatureIdentity;
 import edu.umich.med.mrc2.datoolbox.data.enums.CompoundIdentityField;
 
 public class CompoundIdentityFormat extends Format {
@@ -35,7 +34,7 @@ public class CompoundIdentityFormat extends Format {
 	 *
 	 */
 	private static final long serialVersionUID = 9182311196668041506L;
-	private CompoundIdentityField idField;
+	private final CompoundIdentityField idField;
 	private CompoundIdentity cid;
 
 	public CompoundIdentityFormat(CompoundIdentityField idField) {
@@ -48,10 +47,11 @@ public class CompoundIdentityFormat extends Format {
 
 		if(obj == null)
 			return toAppendTo;
-				
-		if(obj instanceof MsFeatureIdentity) {
+		
+		cid = null;
+		if(obj instanceof CompoundIdentity fi) {
 
-			cid = (CompoundIdentity)obj;
+			cid = fi;
 
 			String text = "";
 			if (idField.equals(CompoundIdentityField.DB_ID))

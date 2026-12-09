@@ -24,7 +24,6 @@ package edu.umich.med.mrc2.datoolbox.utils;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import org.apache.commons.collections4.ListUtils;
 
@@ -56,7 +55,7 @@ public class PartitionUtils {
 	
 	public static <T> List<List<T>> partition(Collection<T> list, int size){
 		
-		List<T>inputList = list.stream().collect(Collectors.toList());
+		List<T>inputList = list.stream().toList();
 		return ListUtils.partition(inputList, size);
 	}
 }

@@ -1660,7 +1660,7 @@ public class IDTUtils {
 
 		List<LIMSWorklistItem> items = wkl.getTimeSortedWorklistItems().stream().
 			filter(LIMSWorklistItem.class::isInstance).
-			map(LIMSWorklistItem.class::cast).collect(Collectors.toList());
+			map(LIMSWorklistItem.class::cast).toList();
 
 		if(items.isEmpty())
 			return;

@@ -139,14 +139,14 @@ public abstract class IDTrackerFeatureExportTask extends AbstractTask {
 							getPrimaryIdentity().getCompoundIdentity())).
 					map(f -> f.getMsFeature().getPrimaryIdentity().
 							getCompoundIdentity().getPrimaryDatabaseId()).
-					distinct().sorted().collect(Collectors.toList());
+					distinct().sorted().toList();
 		}
 		else {
 			return features.stream().
 				flatMap(f -> f.getMsFeature().getIdentifications().stream()).
 				filter(i -> Objects.nonNull(i.getCompoundIdentity())).
 				map(i -> i.getCompoundIdentity().getPrimaryDatabaseId()).
-				distinct().sorted().collect(Collectors.toList());
+				distinct().sorted().toList();
 		}	
 	}
 	

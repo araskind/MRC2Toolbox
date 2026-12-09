@@ -25,7 +25,6 @@ import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;
 import java.util.TreeSet;
-import java.util.stream.Collectors;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -41,115 +40,25 @@ import edu.umich.med.mrc2.datoolbox.utils.ChromatogramUtils;
 import edu.umich.med.mrc2.datoolbox.utils.Range;
 import edu.umich.med.mrc2.datoolbox.utils.filter.Filter;
 import edu.umich.med.mrc2.datoolbox.utils.filter.FilterFactory;
-import edu.umich.med.mrc2.datoolbox.utils.filter.SavitzkyGolayFilter;
-import edu.umich.med.mrc2.datoolbox.utils.filter.SavitzkyGolayWidth;
 
-public class ChromatogramDefinition  implements Serializable, Cloneable{
+public class ChromatogramDefinition implements Serializable {
 
 	/**
 	 * 
 	 */
 	private static final long serialVersionUID = -8498214730121164940L;
 	
-	private ChromatogramPlotMode mode;
-	private Polarity polarity;
-	private int msLevel;
-	private Collection<Double>mzList;
+	private ChromatogramPlotMode mode;	
+	private final int msLevel;
+	private final Collection<Double>mzList;
 	private boolean sumAllMassChromatograms;
-	private Double mzWindowValue;
-	private MassErrorType massErrorType;
+	private final Double mzWindowValue;
+	private final MassErrorType massErrorType;
+	private Filter smoothingFilter;	
+
 	private Range rtRange;
-	private boolean doSmooth; 
-	private SavitzkyGolayWidth filterWidth;
-	private Filter smoothingFilter;
+	private Polarity polarity;
 	
-	public ChromatogramDefinition(
-			ChromatogramPlotMode mode, 
-			Polarity polarity, 
-			int msLevel, 
-			Collection<Double> mzList,
-			boolean sumAllMassChromatograms, 
-			Double mzWindowValue, 
-			MassErrorType massErrorType, 
-			Range rtRange,
-			Filter smoothingFilter) {
-		super();
-		this.mode = mode;
-		this.polarity = polarity;
-		this.msLevel = msLevel;
-		this.mzList = new TreeSet<Double>();
-		if(mzList != null)
-			this.mzList.addAll(mzList);
-		
-		this.sumAllMassChromatograms = sumAllMassChromatograms;
-		this.mzWindowValue = mzWindowValue;
-		this.massErrorType = massErrorType;		
-		if(rtRange!= null)
-			this.rtRange = new Range(rtRange);
-		
-		this.smoothingFilter = smoothingFilter;
-		if(smoothingFilter != null)
-			doSmooth = true;
-	}
-
-	public ChromatogramDefinition(
-			ChromatogramPlotMode mode, 
-			Polarity polarity, 
-			int msLevel, 
-			Collection<Double> mzList,
-			boolean sumAllMassChromatograms, 
-			Double mzWindowValue, 
-			MassErrorType massErrorType, 
-			Range rtRange) {
-		super();
-		this.mode = mode;
-		this.polarity = polarity;
-		this.msLevel = msLevel;
-		this.mzList = new TreeSet<Double>();
-		if(mzList != null)
-			this.mzList.addAll(mzList);
-		
-		this.sumAllMassChromatograms = sumAllMassChromatograms;
-		this.mzWindowValue = mzWindowValue;
-		this.massErrorType = massErrorType;
-		if(rtRange!= null)
-			this.rtRange = new Range(rtRange);
-		
-		this.doSmooth = false;
-		this.filterWidth = SavitzkyGolayWidth.NINE;
-	}
-	
-	public ChromatogramDefinition(
-			ChromatogramPlotMode mode, 
-			Polarity polarity, 
-			int msLevel, 
-			Collection<Double> mzList,
-			boolean sumAllMassChromatograms, 
-			Double mzWindowValue, 
-			MassErrorType massErrorType, 
-			Range rtRange, 
-			boolean doSmooth, 
-			SavitzkyGolayWidth filterWidth) {
-		super();
-		this.mode = mode;
-		this.polarity = polarity;
-		this.msLevel = msLevel;
-		this.mzList = new TreeSet<Double>();
-		if(mzList != null)
-			this.mzList.addAll(mzList);
-		
-		this.sumAllMassChromatograms = sumAllMassChromatograms;
-		this.mzWindowValue = mzWindowValue;
-		this.massErrorType = massErrorType;
-		if(rtRange!= null)
-			this.rtRange = new Range(rtRange);
-		
-		this.doSmooth = doSmooth;
-		this.filterWidth = filterWidth;
-		if(doSmooth)
-			smoothingFilter = new SavitzkyGolayFilter(filterWidth.getWidth());
-	}
-
 	public ChromatogramDefinition(
 			Polarity polarity, 
 			int msLevel, 
@@ -170,11 +79,24 @@ public class ChromatogramDefinition  implements Serializable, Cloneable{
 		this.massErrorType = massErrorType;
 		if(rtRange!= null)
 			this.rtRange = new Range(rtRange);
-		
-		this.doSmooth = false;
 	}
 	
-
+	public ChromatogramDefinition(
+			ChromatogramPlotMode mode, 
+			Polarity polarity, 
+			int msLevel, 
+			Collection<Double> mzList,
+			boolean sumAllMassChromatograms, 
+			Double mzWindowValue, 
+			MassErrorType massErrorType, 
+			Range rtRange,
+			Filter smoothingFilter) {
+		this(polarity, msLevel, mzList, mzWindowValue, massErrorType, rtRange);		
+		this.mode = mode;
+		this.sumAllMassChromatograms = sumAllMassChromatograms;
+		this.smoothingFilter = smoothingFilter;
+	}
+	
 	public ChromatogramDefinition(ChromatogramDefinition source) {
 
 		this.mode = source.getMode();
@@ -193,6 +115,7 @@ public class ChromatogramDefinition  implements Serializable, Cloneable{
 	}
 	
 	public Polarity getPolarity() {
+		
 		return polarity;
 	}
 	
@@ -210,8 +133,7 @@ public class ChromatogramDefinition  implements Serializable, Cloneable{
 			return null;
 		
 		List<String> stringList = mzList.stream().
-				map(mz -> MRC2ToolBoxConfiguration.getMzFormat().format(mz)).
-				collect(Collectors.toList());
+				map(mz -> MRC2ToolBoxConfiguration.getMzFormat().format(mz)).toList();
 		
 		return StringUtils.join(stringList, ", ");
 	}
@@ -243,13 +165,9 @@ public class ChromatogramDefinition  implements Serializable, Cloneable{
 	}
 	
 	public boolean isDoSmooth() {
-		return doSmooth;
+		return smoothingFilter != null;
 	}
-
-	public SavitzkyGolayWidth getFilterWidth() {
-		return filterWidth;
-	}
-
+	
 	public Filter getSmoothingFilter() {
 		return smoothingFilter;
 	}
@@ -327,8 +245,7 @@ public class ChromatogramDefinition  implements Serializable, Cloneable{
 			}
 			else {
 				List<String> stringList = mzList.stream().
-						map(mz -> Double.toString(mz)).
-						collect(Collectors.toList());
+						map(mz -> Double.toString(mz)).toList();
 				chromatogramDefinitionElement.setAttribute(
 						XICDefinitionFields.MZList.name(), 
 						StringUtils.join(stringList, " "));
@@ -350,11 +267,7 @@ public class ChromatogramDefinition  implements Serializable, Cloneable{
 					XICDefinitionFields.RTRange.name(), rtRange.getStorableString());	
 
 		if(smoothingFilter != null)
-			chromatogramDefinitionElement.addContent(smoothingFilter.getXmlElement());				
-		
-		chromatogramDefinitionElement.setAttribute(
-				XICDefinitionFields.Smooth.name(), 
-				Boolean.toString(doSmooth));
+			chromatogramDefinitionElement.addContent(smoothingFilter.getXmlElement());
 		
 		return chromatogramDefinitionElement;
 	}
@@ -390,19 +303,21 @@ public class ChromatogramDefinition  implements Serializable, Cloneable{
 				cdElement.getAttributeValue(XICDefinitionFields.METype.name());
 		if(massErrorTypeString != null)
 			massErrorType = MassErrorType.getTypeByName(massErrorTypeString);
+		else
+			massErrorType = MassErrorType.ppm;
 		
 		String rtRangeString = cdElement.getAttributeValue(XICDefinitionFields.RTRange.name());
 		if(rtRangeString != null)
 			rtRange = new Range(rtRangeString);
-		
-		doSmooth = Boolean.parseBoolean(
-				cdElement.getAttributeValue(XICDefinitionFields.Smooth.name()));
-		smoothingFilter = 
-				FilterFactory.getFilter(cdElement.getChild(ObjectNames.Filter.name()));		
+
+		Element filterElement = cdElement.getChild(ObjectNames.Filter.name());
+		if(filterElement != null)
+			smoothingFilter =  FilterFactory.getFilter(filterElement);		
 	}
 
 	public void setMzList(Collection<Double> mzList) {
-		this.mzList = mzList;
+		this.mzList.clear();
+		this.mzList.addAll(mzList);
 	}
 
 	public void setPolarity(Polarity polarity) {

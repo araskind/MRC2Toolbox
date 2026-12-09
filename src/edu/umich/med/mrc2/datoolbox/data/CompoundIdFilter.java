@@ -35,8 +35,8 @@ public class CompoundIdFilter {
 
 	private String id;
 	private String name;
-	private CompoundIdFilterType filterType;
-	private Set<String>filterComponents;
+	private final CompoundIdFilterType filterType;
+	private final Set<String>filterComponents;
 	private boolean matchAllSmarts;
 		
 	public CompoundIdFilter(
@@ -93,7 +93,7 @@ public class CompoundIdFilter {
 		if(filterComponents.isEmpty())
 			return idsToFilter;
 		
-		Collection<MsFeatureIdentity>filteredIds = new HashSet<MsFeatureIdentity>();
+		Collection<MsFeatureIdentity>filteredIds = new HashSet<>();
 		for(MsFeatureIdentity mfid : idsToFilter){
 			
 			CompoundIdentity cid = mfid.getCompoundIdentity();

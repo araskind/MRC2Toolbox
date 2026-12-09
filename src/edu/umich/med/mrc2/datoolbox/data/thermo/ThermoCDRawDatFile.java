@@ -25,9 +25,9 @@ import java.util.Date;
 
 public class ThermoCDRawDatFile  implements Comparable<ThermoCDRawDatFile> {
 
-	private String name;
-	private Date dateCreated;
-	private int size;
+	private final String name;
+	private final Date dateCreated;
+	private final int size;
 
 	public ThermoCDRawDatFile(String name, Date dateCreated, int size) {
 		super();

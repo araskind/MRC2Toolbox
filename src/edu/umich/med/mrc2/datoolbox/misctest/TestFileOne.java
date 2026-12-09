@@ -36,7 +36,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.TreeMap;
-import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -85,7 +84,7 @@ public class TestFileOne {
 		contents.add("<base target=\"_blank\">");
 		contents.add("<H1>" + assay + " - analysis QCaNVaS processing results</H1>");
 		try {
-			dirPathList = Files.find(basePath, 8, (p, bfa) -> bfa.isDirectory()).collect(Collectors.toList());
+			dirPathList = Files.find(basePath, 8, (p, bfa) -> bfa.isDirectory()).toList();
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -107,7 +106,7 @@ public class TestFileOne {
 				
 				List<Path> plotList = new ArrayList<Path>();
 				try {
-					plotList = Files.list(dp).collect(Collectors.toList());
+					plotList = Files.list(dp).toList();
 				} catch (IOException e) {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
@@ -130,7 +129,7 @@ public class TestFileOne {
 							missingListHeader = "<H6>" + pp.getName(8) + "</H6>";
 							List<Path> missingPlotList = new ArrayList<Path>();
 							try {
-								missingPlotList = Files.list(pp).collect(Collectors.toList());
+								missingPlotList = Files.list(pp).toList();
 							} catch (IOException e) {
 								// TODO Auto-generated catch block
 								e.printStackTrace();

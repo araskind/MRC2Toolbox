@@ -32,7 +32,6 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.stream.Collectors;
 
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
@@ -350,10 +349,10 @@ public class BinnerNeutralMassDifferenceEditorDialog extends JDialog
 		
 		Collection<SimpleAdduct> losses = compositAdductComponentsTable.getAllAdducts().
 				stream().filter(a -> a.getModificationType().equals(ModificationType.LOSS)).
-				sorted().collect(Collectors.toList());
+				sorted().toList();
 		Collection<SimpleAdduct> repeats = compositAdductComponentsTable.getAllAdducts().
 				stream().filter(a -> a.getModificationType().equals(ModificationType.REPEAT)).
-				sorted().collect(Collectors.toList());
+				sorted().toList();
 		
 		//	If creating new difference 
 		if(binnerNeutralMassDifference == null) {	

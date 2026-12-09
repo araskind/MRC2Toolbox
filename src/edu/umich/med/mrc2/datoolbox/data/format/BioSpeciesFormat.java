@@ -34,7 +34,7 @@ public class BioSpeciesFormat extends Format {
 	 *
 	 */
 	private static final long serialVersionUID = -1444711571718369398L;
-	private SortProperty field;
+	private final SortProperty field;
 	private LIMSBioSpecies species;
 
 	public BioSpeciesFormat(SortProperty field) {
@@ -44,9 +44,10 @@ public class BioSpeciesFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof LIMSBioSpecies) {
+		species = null;
+		if(obj instanceof LIMSBioSpecies bs) {
 
-			species = (LIMSBioSpecies)obj;
+			species = bs;
 			if(field.equals(SortProperty.Name))
 				return toAppendTo.append(species.getSpeciesPrimaryName());
 

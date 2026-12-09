@@ -32,7 +32,6 @@ import java.util.Map.Entry;
 import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
-import java.util.stream.Collectors;
 
 import javax.xml.bind.DatatypeConverter;
 
@@ -126,7 +125,7 @@ public class MSMSClusteringUtils {
 		Map<String,HiResSearchOption>searchTypeMap = 
 				NISTPepSearchUtils.getSearchTypeMap(clusterComponents);	
 		List<MsFeature> msFeatures = clusterComponents.stream().
-				map(b -> b.getMsFeature()).collect(Collectors.toList());
+				map(b -> b.getMsFeature()).toList();
 		
 		for(MsFeature msf : msFeatures) {
 			
@@ -141,7 +140,7 @@ public class MSMSClusteringUtils {
 				filter(id -> Objects.nonNull(id.getReferenceMsMsLibraryMatch())).
 				filter(id -> id.getReferenceMsMsLibraryMatch()
 						.getMatchedLibraryFeature().getMsmsLibraryIdentifier().equals(metlinLibId)).
-				sorted(NISTPepSearchUtils.idScoreComparator).collect(Collectors.toList());		
+				sorted(NISTPepSearchUtils.idScoreComparator).toList();		
 		idsToRank.addAll(metlinHits);
 		
 		if(idsToRank.isEmpty())

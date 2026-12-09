@@ -29,7 +29,6 @@ import java.util.Collection;
 import java.util.Map;
 import java.util.Objects;
 import java.util.TreeMap;
-import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -338,6 +337,6 @@ public class PCDLTextLibraryImportTask extends AbstractTask {
 
 	public Collection<CompoundIdentity> getUnmatchedIdList() {
 		return Arrays.asList(unmatchedIdArray).stream().
-				filter(id -> Objects.nonNull(id)).collect(Collectors.toList());
+				filter(id -> Objects.nonNull(id)).toList();
 	}
 }

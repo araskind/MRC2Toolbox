@@ -140,7 +140,7 @@ public class MSMSExportUtils {
 		List<String> injIds = msmsFeatures.stream().
 				filter(f -> Objects.nonNull(f.getInjectionId())).
 				map(f -> f.getInjectionId()).distinct().
-				sorted().collect(Collectors.toList());
+				sorted().toList();
 
 		if(injIds.isEmpty())
 			return injectionMap;

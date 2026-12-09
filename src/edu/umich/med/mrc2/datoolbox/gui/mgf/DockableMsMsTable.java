@@ -44,9 +44,6 @@ public class DockableMsMsTable   extends DefaultSingleCDockable {
 		add(new JScrollPane(msMsTable));
 	}
 
-	/**
-	 * @return the libraryFeatureTable
-	 */
 	public MsMsTable getTable() {
 		return msMsTable;
 	}

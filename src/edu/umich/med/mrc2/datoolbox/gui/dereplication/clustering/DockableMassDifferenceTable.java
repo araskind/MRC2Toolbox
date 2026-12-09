@@ -51,9 +51,6 @@ public class DockableMassDifferenceTable extends DefaultSingleCDockable {
 		massDifferenceTable.getSelectionModel().addListSelectionListener(parentPanel);
 	}
 
-	/**
-	 * @return the libraryFeatureTable
-	 */
 	public MassDifferenceTable getTable() {
 		return massDifferenceTable;
 	}

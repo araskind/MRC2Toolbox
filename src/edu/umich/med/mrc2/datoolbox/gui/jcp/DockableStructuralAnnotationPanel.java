@@ -56,9 +56,6 @@ public class DockableStructuralAnnotationPanel extends DefaultSingleCDockable {
 		add(jcPanel, BorderLayout.CENTER);
 	}
 
-	/**
-	 * @return the jcPanel
-	 */
 	public JChemPaintPanel getJcPanel() {
 		return jcPanel;
 	}

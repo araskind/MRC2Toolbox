@@ -41,7 +41,7 @@ public class ChromatographicGradientStep implements Serializable, Comparable<Chr
 	
 	private double startTime;
 	private double flowRate;
-	private double[] mobilePhaseStartingPercent;
+	private final double[] mobilePhaseStartingPercent;
 	
 	public ChromatographicGradientStep(double startTime, double flowRate) {
 		this(startTime, 
@@ -82,30 +82,18 @@ public class ChromatographicGradientStep implements Serializable, Comparable<Chr
 			};
 	}
 
-	/**
-	 * @return the startTime
-	 */
 	public double getStartTime() {
 		return startTime;
 	}
 
-	/**
-	 * @return the flowRate
-	 */
 	public double getFlowRate() {
 		return flowRate;
 	}
 
-	/**
-	 * @param startTime the startTime to set
-	 */
 	public void setStartTime(double startTime) {
 		this.startTime = startTime;
 	}
-	
-	/**
-	 * @param flowRate the flowRate to set
-	 */
+
 	public void setFlowRate(double flowRate) {
 		this.flowRate = flowRate;
 	}
@@ -115,9 +103,6 @@ public class ChromatographicGradientStep implements Serializable, Comparable<Chr
 		return Double.compare(startTime, o.getStartTime());
 	}
 
-	/**
-	 * @return the mobilePhaseStertingPercent
-	 */
 	public double[] getMobilePhaseStartingPercent() {
 		return mobilePhaseStartingPercent;
 	}

@@ -72,9 +72,6 @@ public class DockableLabNotesTable extends DefaultSingleCDockable {
 		labNotesTable.removeAnnotations(annotations);
 	}
 
-	/**
-	 * @return the labNotesTable
-	 */
 	public LabNotesTable getLabNotesTable() {
 		return labNotesTable;
 	}

@@ -34,7 +34,7 @@ public class RangeFormat extends Format {
 	 * 
 	 */
 	private static final long serialVersionUID = 4893015840101007976L;
-	private NumberFormat numFormat;
+	private final NumberFormat numFormat;
 	private Range range;
 
 	public RangeFormat(NumberFormat numFormat) {

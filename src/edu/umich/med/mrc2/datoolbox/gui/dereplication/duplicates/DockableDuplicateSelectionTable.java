@@ -46,9 +46,6 @@ public class DockableDuplicateSelectionTable extends DefaultSingleCDockable {
 		duplicateSelectionTable.addTablePopupMenu(new DuplicateFeaturePopupMenu(parentPanel));
 	}
 
-	/**
-	 * @return the libraryFeatureTable
-	 */
 	public BasicFeatureTable getTable() {
 		return duplicateSelectionTable;
 	}

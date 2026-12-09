@@ -29,19 +29,20 @@ public class LIMSAcquisitionDetails implements Serializable {
 	 * 
 	 */
 	private static final long serialVersionUID = 13350866688921077L;
-	private String polarity;
-	private String methodName;
-	private String ionization_Type;
-	private String massAnalyzer;
-	private String msType;
-	private String columnName;
-	private String columnChemistry;
-	private String instrument;
+	
+	private final String polarity;
+	private final String methodName;
+	private final String ionizationType;
+	private final String massAnalyzer;
+	private final String msType;
+	private final String columnName;
+	private final String columnChemistry;
+	private final String instrument;
 
 	public LIMSAcquisitionDetails(
 			String polarity,
 			String methodName,
-			String ionization_Type,
+			String ionizationType,
 			String massAnalyzer,
 			String msType,
 			String columnName,
@@ -50,7 +51,7 @@ public class LIMSAcquisitionDetails implements Serializable {
 		super();
 		this.polarity = polarity;
 		this.methodName = methodName;
-		this.ionization_Type = ionization_Type;
+		this.ionizationType = ionizationType;
 		this.massAnalyzer = massAnalyzer;
 		this.msType = msType;
 		this.columnName = columnName;
@@ -58,58 +59,34 @@ public class LIMSAcquisitionDetails implements Serializable {
 		this.instrument = instrument;
 	}
 
-	/**
-	 * @return the polarity
-	 */
 	public String getPolarity() {
 		return polarity;
 	}
 
-	/**
-	 * @return the methodName
-	 */
 	public String getMethodName() {
 		return methodName;
 	}
 
-	/**
-	 * @return the ionization_Type
-	 */
-	public String getIonization_Type() {
-		return ionization_Type;
+	public String getIonizationType() {
+		return ionizationType;
 	}
 
-	/**
-	 * @return the massAnalyzer
-	 */
 	public String getMassAnalyzer() {
 		return massAnalyzer;
 	}
 
-	/**
-	 * @return the msType
-	 */
 	public String getMsType() {
 		return msType;
 	}
 
-	/**
-	 * @return the columnName
-	 */
 	public String getColumnName() {
 		return columnName;
 	}
 
-	/**
-	 * @return the columnChemistry
-	 */
 	public String getColumnChemistry() {
 		return columnChemistry;
 	}
 
-	/**
-	 * @return the instrument
-	 */
 	public String getInstrument() {
 		return instrument;
 	}

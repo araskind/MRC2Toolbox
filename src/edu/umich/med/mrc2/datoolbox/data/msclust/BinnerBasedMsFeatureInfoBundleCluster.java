@@ -31,7 +31,6 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 import org.jdom2.Element;
 
@@ -91,7 +90,7 @@ public class BinnerBasedMsFeatureInfoBundleCluster implements IMsFeatureInfoBund
 	
 	public Collection<MSFeatureInfoBundle>getComponents(){
 		return componentMap.values().stream().
-				flatMap(v -> v.stream()).collect(Collectors.toList());
+				flatMap(v -> v.stream()).toList();
 	}
 	
 	public long getFeatureNumber() {		
@@ -366,8 +365,7 @@ public class BinnerBasedMsFeatureInfoBundleCluster implements IMsFeatureInfoBund
 		MsFeatureIdentity bestId = null;
 		List<MsFeatureIdentity> allIds =  getComponents().stream().
 				flatMap(c -> c.getMsFeature().getIdentifications().stream()).
-				filter(cid -> Objects.nonNull(cid.getReferenceMsMsLibraryMatch())).
-				collect(Collectors.toList());
+				filter(cid -> Objects.nonNull(cid.getReferenceMsMsLibraryMatch())).toList();
 		if(includeInSourceHits) {
 			bestId = allIds.stream().
 				filter(cid -> !cid.getReferenceMsMsLibraryMatch().getMatchType().equals(MSMSMatchType.Hybrid)).
@@ -507,8 +505,7 @@ public class BinnerBasedMsFeatureInfoBundleCluster implements IMsFeatureInfoBund
 
 		return getComponents().stream().
 				filter(f -> rtRange.contains(f.getRetentionTime())).
-				filter(f -> mzRange.contains(f.getPrecursorMz())).
-				collect(Collectors.toList());
+				filter(f -> mzRange.contains(f.getPrecursorMz())).toList();
 	}
 	
 	@Override

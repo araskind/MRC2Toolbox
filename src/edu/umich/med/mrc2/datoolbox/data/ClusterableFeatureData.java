@@ -25,8 +25,8 @@ import org.apache.commons.math3.ml.clustering.Clusterable;
 
 public class ClusterableFeatureData implements Clusterable {
 	
-	private MsFeature feature;
-	private double[] values;
+	private final MsFeature feature;
+	private final double[] values;
 
 	public ClusterableFeatureData(MsFeature feature, double[] values) {
 		super();

@@ -45,44 +45,26 @@ public class MINETandemMassSpectrum extends TandemMassSpectrum {
 			properties.put(field, "");
 	}
 
-	/**
-	 * @return the properties
-	 */
 	public Map<MINEMSPFields, String> getProperties() {
 		return properties;
 	}
 
-	/**
-	 * @param properties the properties to set
-	 */
 	public void addProperty(MINEMSPFields field,  String value) {
 		properties.put(field, value);
 	}
 
-	/**
-	 * @return the id
-	 */
 	public String getSpectrumId() {
 		return mineSpectrumId;
 	}
 
-	/**
-	 * @return the mineId
-	 */
 	public String getMineId() {
 		return mineId;
 	}
 
-	/**
-	 * @param id the id to set
-	 */
 	public void setSpectrumId(String id) {
 		this.mineSpectrumId = id;
 	}
 
-	/**
-	 * @param mineId the mineId to set
-	 */
 	public void setMineId(String mineId) {
 		this.mineId = mineId;
 	}

@@ -42,58 +42,34 @@ public class ExternalDatabase implements Serializable {
 		this.webLinkSuffix = webLinkSuffix;
 	}
 
-	/**
-	 * @return the id
-	 */
 	public String getId() {
 		return id;
 	}
 
-	/**
-	 * @return the name
-	 */
 	public String getName() {
 		return name;
 	}
 
-	/**
-	 * @return the webLinkPrefix
-	 */
 	public String getWebLinkPrefix() {
 		return webLinkPrefix;
 	}
 
-	/**
-	 * @return the webLinkSuffix
-	 */
 	public String getWebLinkSuffix() {
 		return webLinkSuffix;
 	}
 
-	/**
-	 * @param id the id to set
-	 */
 	public void setId(String id) {
 		this.id = id;
 	}
 
-	/**
-	 * @param name the name to set
-	 */
 	public void setName(String name) {
 		this.name = name;
 	}
 
-	/**
-	 * @param webLinkPrefix the webLinkPrefix to set
-	 */
 	public void setWebLinkPrefix(String webLinkPrefix) {
 		this.webLinkPrefix = webLinkPrefix;
 	}
 
-	/**
-	 * @param webLinkSuffix the webLinkSuffix to set
-	 */
 	public void setWebLinkSuffix(String webLinkSuffix) {
 		this.webLinkSuffix = webLinkSuffix;
 	}

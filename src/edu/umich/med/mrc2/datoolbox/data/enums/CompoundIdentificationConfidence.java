@@ -79,9 +79,6 @@ public enum CompoundIdentificationConfidence {
 		return levelId;
 	}
 
-	/**
-	 * @return the levelId
-	 */
 	public String getLevelId() {
 		return levelId;
 	}

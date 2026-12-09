@@ -204,16 +204,10 @@ public class DockableLIMSDesignEditorPanel  extends DefaultSingleCDockable imple
 		expDesignTable.clearTable();
 	}
 
-	/**
-	 * @return the experimentDesign
-	 */
 	public ExperimentDesign getExperimentDesign() {
 		return experimentDesign;
 	}
 
-	/**
-	 * @param experimentDesign the experimentDesign to set
-	 */
 	public void setExperimentDesign(ExperimentDesign experimentDesign) {
 		this.experimentDesign = experimentDesign;
 	}

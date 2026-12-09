@@ -43,7 +43,6 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.FilenameUtils;
@@ -191,7 +190,7 @@ public class NISTParserUtils {
 		
 		List<Path> pathList = Files.find(sdfDirectory.toPath(), 1,
 				(filePath, fileAttr) -> filePath.toString().toLowerCase().endsWith(".sdf") 
-					&& fileAttr.isRegularFile()).collect(Collectors.toList());
+					&& fileAttr.isRegularFile()).toList();
 		
 		for(Path sdfPath : pathList) {
 			

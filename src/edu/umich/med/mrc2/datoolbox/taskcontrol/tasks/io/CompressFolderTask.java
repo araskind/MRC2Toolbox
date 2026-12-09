@@ -76,9 +76,6 @@ return;
 		return new CompressFolderTask(directoryToCompress, destinationFile);
 	}
 
-	/**
-	 * @return the destinationFile
-	 */
 	public File getDestinationFile() {
 		return destinationFile;
 	}

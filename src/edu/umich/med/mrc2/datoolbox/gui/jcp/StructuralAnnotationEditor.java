@@ -243,9 +243,6 @@ public class StructuralAnnotationEditor extends JDialog implements ActionListene
 		}
 	}
 
-	/**
-	 * @return the jcPanel
-	 */
 	public JChemPaintPanel getJcPanel() {
 		return jcpPanel;
 	}

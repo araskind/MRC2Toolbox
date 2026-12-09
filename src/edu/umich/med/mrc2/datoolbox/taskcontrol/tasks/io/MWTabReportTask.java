@@ -457,7 +457,7 @@ return;
 		if(acquisitionDetails != null) {
 			appendDataBlock("MS:INSTRUMENT_TYPE", 33, acquisitionDetails.getMassAnalyzer(), 80, TAB, writer);
 			appendDataBlock("MS:INSTRUMENT_NAME", 33, acquisitionDetails.getInstrument(), 80, TAB, writer);
-			appendDataBlock("MS:MS_TYPE", 33, acquisitionDetails.getIonization_Type(), 80, TAB, writer);
+			appendDataBlock("MS:MS_TYPE", 33, acquisitionDetails.getIonizationType(), 80, TAB, writer);
 			String methodPolarity = null;
 			Polarity p = Polarity.getPolarityByCode(acquisitionDetails.getPolarity());
 			if(p != null)

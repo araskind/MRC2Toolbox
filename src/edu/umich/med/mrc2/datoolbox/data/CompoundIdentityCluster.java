@@ -38,16 +38,15 @@ public class CompoundIdentityCluster implements Serializable {
 	 */
 	private static final long serialVersionUID = -266161926739380097L;
 
-	private String clusterId;
-	private Map<CompoundIdentity, CompoundIdentityInfoBundle>idList;
+	private final String clusterId;
+	private final Map<CompoundIdentity, CompoundIdentityInfoBundle>idList;
 	private CompoundIdentity primaryIdentity;
 	
 	public CompoundIdentityCluster() {
 		super();
 		clusterId = 
 				DataPrefix.COMPOUND_ID_CLUSTER.getName() + UUID.randomUUID().toString();
-		idList = new TreeMap<CompoundIdentity,CompoundIdentityInfoBundle>(
-				new CompoundIdentityComparator(SortProperty.NameAndId));
+		idList = new TreeMap<>(new CompoundIdentityComparator(SortProperty.NameAndId));
 		primaryIdentity = null;
 	}
 

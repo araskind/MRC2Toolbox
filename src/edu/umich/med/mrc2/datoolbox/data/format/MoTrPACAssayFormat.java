@@ -34,7 +34,7 @@ public class MoTrPACAssayFormat extends Format {
 	 *
 	 */
 	private static final long serialVersionUID = -1444711571718369398L;
-	private SortProperty field;
+	private final SortProperty field;
 	private MoTrPACAssay assay;
 
 	public MoTrPACAssayFormat(SortProperty field) {
@@ -44,9 +44,10 @@ public class MoTrPACAssayFormat extends Format {
 	@Override
 	public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
 
-		if(obj instanceof MoTrPACAssay) {
+		assay = null;
+		if(obj instanceof MoTrPACAssay ma) {
 
-			assay = (MoTrPACAssay)obj;
+			assay = ma;
 			if(field.equals(SortProperty.ID))
 				return toAppendTo.append(assay.getAssayId());
 			

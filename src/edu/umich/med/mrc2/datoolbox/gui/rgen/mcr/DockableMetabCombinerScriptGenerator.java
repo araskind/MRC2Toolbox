@@ -1673,7 +1673,7 @@ public class DockableMetabCombinerScriptGenerator extends DefaultSingleCDockable
 		}
 		List<String> inPeakAreasButNotInDesign = dataFilesFromPeakAreaFiles.stream()
 			    .filter(element -> !filesFromDesign.contains(element))
-			    .collect(Collectors.toList());
+			    .toList();
 		if(!inPeakAreasButNotInDesign.isEmpty()) {
             
             errors.add("The following files are listed in peak areas files but are absent from experiment design file " + designFile.getName() + ":\n");
@@ -1735,10 +1735,10 @@ public class DockableMetabCombinerScriptGenerator extends DefaultSingleCDockable
 		
 		List<String> inPeakAreasButNotInManifest = fileNamesFromPeakAreasFile.stream()
 			    .filter(element -> !fileNamesFromManifest.contains(element))
-			    .collect(Collectors.toList());
+			    .toList();
 		List<String> inManifestButNotInPeakAreas = fileNamesFromManifest.stream()
 			    .filter(element -> !fileNamesFromPeakAreasFile.contains(element))
-			    .collect(Collectors.toList());
+			    .toList();
 		
 		if(!inPeakAreasButNotInManifest.isEmpty()) {
 			
@@ -1767,7 +1767,7 @@ public class DockableMetabCombinerScriptGenerator extends DefaultSingleCDockable
 		}
 		//	Check for duplicate file names		
 		rawFileNames = parser.getHeaderNames().stream().
-				filter(h -> fileNamePattern.matcher(h).matches()).collect(Collectors.toList());
+				filter(h -> fileNamePattern.matcher(h).matches()).toList();
 		Set<String> duplicates = TextUtils.findDuplicateNames(rawFileNames);
 		if(!duplicates.isEmpty()) {
 			errors.add("Duplicate file names found in peak areas file " + peakAreasFile.getName());
@@ -1776,7 +1776,7 @@ public class DockableMetabCombinerScriptGenerator extends DefaultSingleCDockable
 		//	Check for duplicate sample IDs
 		List<String>sampleIds =  rawFileNames.stream().
 				map(this::getCoreSampleIdFromFileName).
-				filter(Objects::nonNull).collect(Collectors.toList());
+				filter(Objects::nonNull).toList();
 		Set<String> sampleDuplicates = TextUtils.findDuplicateNames(sampleIds);
 		if(!sampleDuplicates.isEmpty()) {
 			errors.add("Duplicate core sample IDs found in peak areas file " + peakAreasFile.getName());
@@ -1802,7 +1802,7 @@ public class DockableMetabCombinerScriptGenerator extends DefaultSingleCDockable
 		//	Check for duplicate sample IDs
 		List<String>sampleIds =  rawFileNames.stream().
 				map(this::getCoreSampleIdFromFileName).
-				filter(Objects::nonNull).collect(Collectors.toList());
+				filter(Objects::nonNull).toList();
 		Set<String> sampleDuplicates = TextUtils.findDuplicateNames(sampleIds);
 		if(!sampleDuplicates.isEmpty()) {
 			errors.add("Duplicate core sample IDs found in manifest file " + manifestFile.getName());

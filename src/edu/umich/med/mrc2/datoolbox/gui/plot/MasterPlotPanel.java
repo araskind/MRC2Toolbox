@@ -253,9 +253,6 @@ public abstract class MasterPlotPanel extends ChartPanel{
 		return dataPointsVisible;
 	}
 
-	/**
-	 * @return the legend
-	 */
 	public LegendTitle getLegend() {
 		return legend;
 	}

@@ -183,12 +183,12 @@ public class WorklistPanel extends DockableMRC2ToolboxPanel implements BackedByP
 				map(i -> i.getDataFile()).collect(Collectors.toSet());
 		
 		List<DataFile> missingFiles = allDataFiles.stream().filter(f -> !worklistDataFiles.contains(f)).
-			sorted().collect(Collectors.toList());
+			sorted().toList();
 		
 		if(!missingFiles.isEmpty()) {
 			
 			List<String> fileNames = missingFiles.stream().
-					map(f -> f.getName()).sorted().collect(Collectors.toList());
+					map(f -> f.getName()).sorted().toList();
 			
 			MessageDialog.showWarningMsg(
 					"Worklist data missing for:\n" + StringUtils.join(fileNames, "\n"), 
@@ -575,7 +575,7 @@ public class WorklistPanel extends DockableMRC2ToolboxPanel implements BackedByP
 		if(!missingInWorklist.isEmpty()) {
 			
 			List<String> fileNames = missingInWorklist.stream().
-					map(f -> f.getName()).collect(Collectors.toList());
+					map(f -> f.getName()).toList();
 			
 			MessageDialog.showWarningMsg(
 					"Worklist data missing for:\n" + StringUtils.join(fileNames, "\n"), 

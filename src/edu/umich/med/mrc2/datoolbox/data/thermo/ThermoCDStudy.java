@@ -38,8 +38,8 @@ public class ThermoCDStudy implements Comparable<ThermoCDStudy> {
 	private LIMSUser owner;
 	private Date dateCreated;
 	private Date lastModified;
-	private Map<ThermoCDSample, Collection<ThermoCDRawDatFile>>sampleFileMap;
-	private Collection<ThermoCDWorkflow>workflows;
+	private final Map<ThermoCDSample, Collection<ThermoCDRawDatFile>>sampleFileMap;
+	private final Collection<ThermoCDWorkflow>workflows;
 	
 	public ThermoCDStudy(String name) {
 		super();

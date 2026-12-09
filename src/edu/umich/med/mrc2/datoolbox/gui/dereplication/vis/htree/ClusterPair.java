@@ -101,9 +101,6 @@ public class ClusterPair implements Comparable<ClusterPair> {
 		return rCluster;
 	}
 
-	/**
-	 * @return a new ClusterPair with the two left/right inverted
-	 */
 	public ClusterPair reverse() {
 		return new ClusterPair(getrCluster(), getlCluster(), getLinkageDistance());
 	}

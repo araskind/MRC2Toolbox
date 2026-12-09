@@ -29,7 +29,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
-import java.util.stream.Collectors;
 
 import javax.swing.DefaultListSelectionModel;
 import javax.swing.Icon;
@@ -237,7 +236,7 @@ public class DuplicatesPanel extends ClusterDisplayPanel {
 			return;
 		
 		List<MsFeatureCluster> problemClusters = allClusters.stream().
-				filter(c -> c.hasChargeMismatch()).collect(Collectors.toList());
+				filter(c -> c.hasChargeMismatch()).toList();
 		loadFeatureClusters(problemClusters);
 		clusterTree.showOnlyProblemClusters(true);		
 	}

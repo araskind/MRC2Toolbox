@@ -224,7 +224,7 @@ public class PeakQualityImportDialog extends JDialog implements ActionListener, 
 		List<File>cefFiles = cefPaths.stream().
 				filter(p -> toImport.contains(FileNameUtils.getBaseName(p))).
 				map(p -> p.toFile()).
-				sorted().collect(Collectors.toList());
+				sorted().toList();
 		
 		dataFileTable.setModelFromDataFiles(cefFiles);
 	}

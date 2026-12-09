@@ -74,9 +74,6 @@ public class DockableCompoundMultiplexComponentsListingTable
 			setTableModelFromCompoundMultiplexMixtures(mixtures);
 	}
 
-	/**
-	 * @return the compoundDatabaseTable
-	 */
 	public CompoundMultiplexComponentsListingTable getTable() {
 		return multiplexComponentsListingTable;
 	}

@@ -30,7 +30,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.prefs.Preferences;
-import java.util.stream.Collectors;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
@@ -182,7 +181,7 @@ public class RDPMsDataVerifierPanel extends RDPMetadataWizardPanel
 			return;
 
 		List<File> fileList = dataFileSampleMatchTable.getDataFiles().stream().
-				map(f -> new File(f.getFullPath())).collect(Collectors.toList());
+				map(f -> new File(f.getFullPath())).toList();
 		MSMSSearchResultsBatchPrescanTask task = new MSMSSearchResultsBatchPrescanTask(fileList, null);
 		task.addTaskListener(this);
 		MRC2ToolBoxCore.getTaskController().addTask(task);
@@ -269,7 +268,7 @@ public class RDPMsDataVerifierPanel extends RDPMetadataWizardPanel
 		
 		List<CompoundDatabaseEnum> dbList = missingIdentities.stream().
 				flatMap(id -> id.getDbIdMap().keySet().stream()).
-				distinct().sorted().collect(Collectors.toList());
+				distinct().sorted().toList();
 
 		ArrayList<String>headerChunks = new ArrayList<String>();
 		headerChunks.add("Name");

@@ -50,9 +50,6 @@ public class DockableWorklistTable extends DefaultSingleCDockable {
 		add(new JScrollPane(worklistTable));
 	}
 
-	/**
-	 * @return the libraryFeatureTable
-	 */
 	public WorklistTable getTable() {
 		return worklistTable;
 	}

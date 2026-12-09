@@ -827,9 +827,6 @@ public class SamplePrepEditorPanel extends JPanel
 		return Date.from(datePicker.getDate().atStartOfDay(ZoneId.systemDefault()).toInstant());
 	}
 
-	/**
-	 * @return the prepUser
-	 */
 	public LIMSUser getPrepUser() {
 		return prepUser;
 	}

@@ -22,20 +22,20 @@
 package edu.umich.med.mrc2.datoolbox.gui.idtlims.projecttree;
 
 import java.util.Collection;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.Enumeration;
 import java.util.Hashtable;
 import java.util.List;
 import java.util.Map.Entry;
-import java.util.stream.Collectors;
 
 import javax.swing.SwingUtilities;
 import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeModel;
+import javax.swing.tree.TreeNode;
 
 import edu.umich.med.mrc2.datoolbox.data.compare.AnalysisMethodComparator;
 import edu.umich.med.mrc2.datoolbox.data.compare.SortProperty;
+import edu.umich.med.mrc2.datoolbox.data.lims.AnalysisMethod;
 import edu.umich.med.mrc2.datoolbox.data.lims.DataAcquisitionMethod;
 import edu.umich.med.mrc2.datoolbox.data.lims.DataExtractionMethod;
 import edu.umich.med.mrc2.datoolbox.data.lims.DataPipeline;
@@ -51,17 +51,16 @@ public class IdProjectTreeModel extends DefaultTreeModel {
 	 */
 	private static final long serialVersionUID = 5902763319823797973L;
 	public static final String projectNodeName = "Projects";
-	public final DefaultMutableTreeNode projectsNode = 
-			new DefaultMutableTreeNode(projectNodeName);
-	private Hashtable<Object, DefaultMutableTreeNode> treeObjects = 
-			new Hashtable<Object, DefaultMutableTreeNode>();
-	private DefaultMutableTreeNode rootNode;
-	private static final Comparator assayNameComparator = 
+	public final DefaultMutableTreeNode projectsNode =  new DefaultMutableTreeNode(projectNodeName);
+	private transient final Hashtable<Object, DefaultMutableTreeNode> treeObjects;
+	private final DefaultMutableTreeNode rootNode;
+	private static final Comparator<AnalysisMethod> assayNameComparator = 
 			new AnalysisMethodComparator(SortProperty.Name);
 
 	public IdProjectTreeModel() {
 
 		super(new DefaultMutableTreeNode("ID tracker"));
+		treeObjects = new Hashtable<Object, DefaultMutableTreeNode>();
 		rootNode = (DefaultMutableTreeNode) super.getRoot();
 		insertNodeInto(projectsNode, rootNode, 0);
 	}
@@ -77,7 +76,6 @@ public class IdProjectTreeModel extends DefaultTreeModel {
 		treeObjects.clear();
 	}
 
-	@SuppressWarnings("unchecked")
 	public void addProject(LIMSProject project) {
 
 		if (!SwingUtilities.isEventDispatchThread())
@@ -113,8 +111,7 @@ public class IdProjectTreeModel extends DefaultTreeModel {
 						List<DataExtractionMethod> dataExtractionMethods = dataPipelines.stream().
 								filter(p -> p.getAcquisitionMethod().equals(acqMethod)).
 								map(p -> p.getDataExtractionMethod()).
-								distinct().collect(Collectors.toList());
-						Collections.sort(dataExtractionMethods, assayNameComparator);
+								distinct().sorted(assayNameComparator).toList();
 						for(DataExtractionMethod daMethod : dataExtractionMethods) {	
 							final DefaultMutableTreeNode daNode = new DefaultMutableTreeNode(daMethod);
 							insertNodeInto(daNode, assayNode, getChildCount(assayNode));
@@ -154,17 +151,16 @@ public class IdProjectTreeModel extends DefaultTreeModel {
 			int childCount = getChildCount(projectsNode);
 			insertNodeInto(newNode, projectsNode, childCount);
 		}
-		if (object instanceof LIMSExperiment) {
-			LIMSExperiment experiment = (LIMSExperiment)object;
+		if (object instanceof LIMSExperiment experiment) {
+
 			DefaultMutableTreeNode projectNode = treeObjects.get(experiment.getProject());
 			if(projectNode != null) {
 				int childCount = getChildCount(projectNode);
 				insertNodeInto(newNode, projectNode, childCount);
 			}
 		}
-		if (object instanceof LIMSSamplePreparation) {
+		if (object instanceof LIMSSamplePreparation prep) {
 
-			LIMSSamplePreparation prep = (LIMSSamplePreparation)object;
 			for (Entry<LIMSExperiment, Collection<LIMSSamplePreparation>> entry :
 					IDTDataCache.getExperimentSamplePrepMap().entrySet()) {
 
@@ -205,7 +201,7 @@ public class IdProjectTreeModel extends DefaultTreeModel {
 
 	public DefaultMutableTreeNode findNodeForObject(Object nodeObject) {
 
-		Enumeration e = rootNode.breadthFirstEnumeration();
+		Enumeration<TreeNode> e = rootNode.breadthFirstEnumeration();
 		while (e.hasMoreElements()) {
 
 			DefaultMutableTreeNode element = (DefaultMutableTreeNode) e.nextElement();
@@ -227,7 +223,7 @@ public class IdProjectTreeModel extends DefaultTreeModel {
 		if (node != null) {
 
 			// Remove all children from treeObjects
-			Enumeration e = node.depthFirstEnumeration();
+			Enumeration<TreeNode> e = node.depthFirstEnumeration();
 			while (e.hasMoreElements()) {
 				DefaultMutableTreeNode childNode = (DefaultMutableTreeNode) e.nextElement();
 				Object nodeObject = childNode.getUserObject();

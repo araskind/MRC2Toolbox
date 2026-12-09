@@ -442,7 +442,7 @@ public class DataAnalysisProject extends Project {
 			String featureName, DataPipeline pipeline, double mz, double rt) {
 
 		List<MsFeature> matchedByName = featureMap.get(pipeline).stream().
-				filter(f -> f.getName().contains(featureName)).collect(Collectors.toList());
+				filter(f -> f.getName().contains(featureName)).toList();
 
 		if(matchedByName.size() == 1)
 			return matchedByName.get(0);

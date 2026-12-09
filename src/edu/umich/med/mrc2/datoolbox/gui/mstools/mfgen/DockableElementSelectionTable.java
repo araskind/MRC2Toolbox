@@ -70,9 +70,6 @@ public class DockableElementSelectionTable  extends DefaultSingleCDockable imple
 		add(buttonPanel, BorderLayout.SOUTH);
 	}
 
-	/**
-	 * @return the elementSelectionTable
-	 */
 	public ElementSelectionTable getTable() {
 		return elementSelectionTable;
 	}

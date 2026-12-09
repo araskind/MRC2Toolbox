@@ -122,7 +122,7 @@ public class ManualIntegrationWindow extends JFrame
 //		}
 //		Polarity polarity = refFeature.getPolarity();
 //		Collection<Double> mzList = Arrays.stream(parentBin.getIsotopicPattern()).
-//				mapToDouble(p -> p.getMz()).boxed().collect(Collectors.toList());
+//				mapToDouble(p -> p.getMz()).boxed().toList();
 		
 //		PeakReintegrationTask task = new PeakReintegrationTask(
 //				rtRangeMap,

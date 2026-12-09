@@ -957,7 +957,7 @@ public class RegexTest {
 		
 		List<File> methodFiles = Files.find(Paths.get("C:\\Users\\Sasha\\Downloads\\MSMSMethods\\AcqReports"), 1,
 				(filePath, fileAttr) -> filePath.toString().toLowerCase().endsWith(".xls") && fileAttr.isRegularFile()).
-				map(p -> p.toFile()).collect(Collectors.toList());
+				map(p -> p.toFile()).toList();
 		
 		String mn = "Method Name";
 		String iw = "Isolation Width MS/MS";
@@ -1063,7 +1063,7 @@ public class RegexTest {
 			
 			List<File> dataFiles = Files.find(Paths.get(dirPath, naming, "DataRenamed"), 1,
 					(filePath, fileAttr) -> filePath.toString().toLowerCase().endsWith(".txt") && fileAttr.isRegularFile()).
-					map(p -> p.toFile()).collect(Collectors.toList());
+					map(p -> p.toFile()).toList();
 			
 			scriptLines.add("#################################################");
 			scriptLines.add("# " + naming + "##########");
@@ -1133,7 +1133,7 @@ public class RegexTest {
 			
 			List<File> dataFiles = Files.find(Paths.get(dirPath, naming), 1,
 					(filePath, fileAttr) -> filePath.toString().toLowerCase().endsWith(".txt") && fileAttr.isRegularFile()).
-					map(p -> p.toFile()).collect(Collectors.toList());
+					map(p -> p.toFile()).toList();
 			
 			scriptLines.add("#################################################");
 			scriptLines.add("# " + naming + "##########");
@@ -1653,10 +1653,10 @@ public class RegexTest {
 		
 		List<File> sdfFiles = Files.find(Paths.get(nist17SdfDir.getAbsolutePath()), 1,
 				(filePath, fileAttr) -> filePath.toString().toLowerCase().endsWith(".sdf") && fileAttr.isRegularFile()).
-				map(p -> p.toFile()).collect(Collectors.toList());
+				map(p -> p.toFile()).toList();
 		List<File> sdfFiles2 = Files.find(Paths.get(nist20SdfDir.getAbsolutePath()), 1,
 				(filePath, fileAttr) -> filePath.toString().toLowerCase().endsWith(".sdf") && fileAttr.isRegularFile()).
-				map(p -> p.toFile()).collect(Collectors.toList());
+				map(p -> p.toFile()).toList();
 		sdfFiles.addAll(sdfFiles2);
 		ArrayList<String>libInfoLines = new ArrayList<String>();
 		ArrayList<String>molErrorLog = new ArrayList<String>();
@@ -1799,7 +1799,7 @@ public class RegexTest {
 			//	"Y:\\Sasha\\MSMS-decoys\\Passatutto-old\\NIST_NEG_DECOY_CONDITIONAL"
 			decoys = Files.list(Paths.get("Y:\\Sasha\\MSMS-decoys\\Passatutto-old\\NIST_NEG_DECOY_CONDITIONAL"))
                         .map(Path::toFile).filter(f -> f.getName().endsWith(".txt"))
-                        .collect(Collectors.toList());
+                        .toList();
         } catch (IOException e) {
             // Error while reading the directory
         }	
@@ -2217,9 +2217,9 @@ public class RegexTest {
 		DoubleSummaryStatistics sumStats = 
 				mergedData.stream().mapToDouble(o -> o.getScore()).summaryStatistics();
 		Collection<PepSearchOutputObject>libHits = 
-				mergedData.stream().filter(h -> !h.isDecoy()).collect(Collectors.toList());
+				mergedData.stream().filter(h -> !h.isDecoy()).toList();
 		Collection<PepSearchOutputObject>decoyHits = 
-				mergedData.stream().filter(h -> h.isDecoy()).collect(Collectors.toList());
+				mergedData.stream().filter(h -> h.isDecoy()).toList();
 
 		for(PepSearchOutputObject poo : libHits) {
 			
@@ -2552,7 +2552,7 @@ public class RegexTest {
 		try {
 			inputFiles = Files.list(Paths.get(inputDir)).
 				filter(file -> !Files.isDirectory(file)).
-				map(p -> p.toFile()).collect(Collectors.toList());
+				map(p -> p.toFile()).toList();
 		} catch (IOException e1) {
 			// TODO Auto-generated catch block
 			e1.printStackTrace();
@@ -5531,7 +5531,7 @@ public class RegexTest {
 		List<Path> cefList = Files.find(Paths.get(cefDir.getAbsolutePath()), Integer.MAX_VALUE,
 				(filePath, fileAttr) -> (filePath.toString().endsWith(".CEF") ||
 						filePath.toString().endsWith("cef")) && fileAttr.isRegularFile()).
-			sorted().collect(Collectors.toList());
+			sorted().toList();
 
 		Connection conn = ConnectionManager.getConnection();
 		String idQuery =

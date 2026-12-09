@@ -94,9 +94,6 @@ public class ImportMinimalMSOneFeaturesFromCefTask  extends CEFProcessingTask {
 		return dataFile;
 	}
 
-	/**
-	 * @return the unmatchedAdducts
-	 */
 	public Set<String> getUnmatchedAdducts() {
 		return unmatchedAdducts;
 	}

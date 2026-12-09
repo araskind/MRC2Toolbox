@@ -375,16 +375,10 @@ public class ManualIdentificationDialog extends JDialog
 		synonymsTable.loadCompoundData(cpd);
 	}
 
-	/**
-	 * @return the activeFeature
-	 */
 	public MsFeature getActiveFeature() {
 		return activeFeature;
 	}
 
-	/**
-	 * @param activeFeature the activeFeature to set
-	 */
 	public void setActiveFeature(MsFeature activeFeature) {
 		
 		clearResults();

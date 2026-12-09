@@ -56,44 +56,26 @@ public class MassBankTandemMassSpectrum extends TandemMassSpectrum {
 		return notes;
 	}
 
-	/**
-	 * @return the synonyms
-	 */
 	public Collection<String> getSynonyms() {
 		return synonyms;
 	}
 
-	/**
-	 * @return the exactMass
-	 */
 	public double getExactMass() {
 		return exactMass;
 	}
 
-	/**
-	 * @return the properties
-	 */
 	public Map<MassBankDataField, String> getProperties() {
 		return properties;
 	}
 
-	/**
-	 * @param synonyms the synonyms to set
-	 */
 	public void addSynonym(String synonym) {
 		synonyms.add(synonym);
 	}
 
-	/**
-	 * @param exactMass the exactMass to set
-	 */
 	public void setExactMass(double exactMass) {
 		this.exactMass = exactMass;
 	}
 
-	/**
-	 * @param properties the properties to set
-	 */
 	public void addProperty(MassBankDataField field,  String value) {
 		properties.put(field, value);
 	}

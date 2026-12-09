@@ -39,9 +39,6 @@ public class ExternalDatabasesManager {
 
 	}
 
-	/**
-	 * @return the externalDatabases
-	 */
 	public static Collection<ExternalDatabase> getExternalDatabases() {
 		
 		if(externalDatabases == null || externalDatabases.isEmpty()) {

@@ -93,11 +93,11 @@ public class MsFeatureComparator extends ObjectCompatrator<MsFeature> {
 			case RTmedObserved:
 				
 				double rt1 = o1.getRetentionTime();				
-				if(o1.getMedianObservedRetention() > 0)
+				if(Double.compare(o1.getMedianObservedRetention(), 0.0)  > 0)
 					rt1 = o1.getMedianObservedRetention();
 				
 				double rt2 = o2.getRetentionTime();				
-				if(o2.getMedianObservedRetention() > 0)
+				if(Double.compare(o2.getMedianObservedRetention(), 0.0) > 0)
 					rt2 = o2.getMedianObservedRetention();
 				
 				result = Double.compare(rt1, rt2);

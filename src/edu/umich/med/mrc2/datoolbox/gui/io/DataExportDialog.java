@@ -38,7 +38,6 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.prefs.Preferences;
-import java.util.stream.Collectors;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.Icon;
@@ -469,7 +468,7 @@ public class DataExportDialog extends JDialog
 	
 	public static Collection<String>getExportTypes(){
 		return Arrays.asList(exportTypes).stream().
-				map(e -> e.getName()).collect(Collectors.toList());
+				map(e -> e.getName()).toList();
 	}
 	
 	public static MainActionCommands getExportTypeByName(String name) {

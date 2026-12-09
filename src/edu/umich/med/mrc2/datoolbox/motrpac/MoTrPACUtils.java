@@ -148,7 +148,7 @@ public class MoTrPACUtils {
 		}
         final List<String>cfiles = commonFiles;
 		worklistItems = worklistItems.stream().filter(wi -> cfiles.contains(wi.getDataFileName()))
-				.collect(Collectors.toList());
+				.toList();
 		
 		//	Read individual batch manifests and assign batch and extraction dates
 		List<WorklistItem>wklWithExtractionDates = parseBatchManifests(
@@ -441,7 +441,7 @@ public class MoTrPACUtils {
 			pathList.addAll(FIOUtils.findFilesByNameStartingWith(rootFolder.toPath(), lookupName)) ;
 		
 		List<String>pathnameList = pathList.stream().
-				map(p -> p.toString()).collect(Collectors.toList());
+				map(p -> p.toString()).toList();
 		Path output = Paths.get(rootFolder.getAbsolutePath(), "PathList.txt");
 		try {
 		    Files.write(output, 

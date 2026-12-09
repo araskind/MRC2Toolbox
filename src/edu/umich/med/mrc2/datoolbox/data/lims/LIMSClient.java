@@ -45,7 +45,11 @@ public class LIMSClient implements Serializable, Comparable<LIMSClient>, XmlStor
 	private LIMSUser contactPerson;
 	private String mailingAddress;
 
-	public LIMSClient(String id, String department, String laboratory, String mailingAddress) {
+	public LIMSClient(
+			String id, 
+			String department, 
+			String laboratory,
+			String mailingAddress) {
 		super();
 		this.id = id;
 		this.department = department;
@@ -81,72 +85,42 @@ public class LIMSClient implements Serializable, Comparable<LIMSClient>, XmlStor
         return hash;
     }
 
-	/**
-	 * @return the id
-	 */
 	public String getId() {
 		return id;
 	}
 
-	/**
-	 * @return the department
-	 */
 	public String getDepartment() {
 		return department;
 	}
 
-	/**
-	 * @return the laboratory
-	 */
 	public String getLaboratory() {
 		return laboratory;
 	}
 
-	/**
-	 * @return the organization
-	 */
 	public LIMSOrganization getOrganization() {
 		return organization;
 	}
 
-	/**
-	 * @return the principalInvestigator
-	 */
 	public LIMSUser getPrincipalInvestigator() {
 		return principalInvestigator;
 	}
 
-	/**
-	 * @return the contactPerson
-	 */
 	public LIMSUser getContactPerson() {
 		return contactPerson;
 	}
 
-	/**
-	 * @return the mailingAddress
-	 */
 	public String getMailingAddress() {
 		return mailingAddress;
 	}
 
-	/**
-	 * @param organization the organization to set
-	 */
 	public void setOrganization(LIMSOrganization organization) {
 		this.organization = organization;
 	}
 
-	/**
-	 * @param principalInvestigator the principalInvestigator to set
-	 */
 	public void setPrincipalInvestigator(LIMSUser principalInvestigator) {
 		this.principalInvestigator = principalInvestigator;
 	}
 
-	/**
-	 * @param contactPerson the contactPerson to set
-	 */
 	public void setContactPerson(LIMSUser contactPerson) {
 		this.contactPerson = contactPerson;
 	}

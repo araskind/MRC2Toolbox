@@ -32,7 +32,6 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 import org.jdom2.Element;
 
@@ -60,7 +59,7 @@ public class CompoundLibrary implements Serializable, Comparable<CompoundLibrary
 	private boolean enabled;
 	private Polarity polarity;
 
-	private Set<LibraryMsFeature> libraryFeatures;
+	private final Set<LibraryMsFeature> libraryFeatures;
 	
 	public CompoundLibrary(
 			String id, 
@@ -168,7 +167,7 @@ public class CompoundLibrary implements Serializable, Comparable<CompoundLibrary
 	
 	public List<LibraryMsFeature>getSortedFeatures(Comparator<MsFeature>sorter) {
 		return libraryFeatures.stream().
-				sorted(sorter).collect(Collectors.toList());
+				sorted(sorter).toList();
 	}
 
 	public DataPipeline getDataPipeline() {
@@ -225,7 +224,7 @@ public class CompoundLibrary implements Serializable, Comparable<CompoundLibrary
 	
 	public List<LibraryMsFeature> getFeaturesByIds(Collection<String> targetIds) {
 		return libraryFeatures.stream().
-				filter(f -> targetIds.contains(f.getId())).collect(Collectors.toList());
+				filter(f -> targetIds.contains(f.getId())).toList();
 	}
 
 	public Date getLastModified() {

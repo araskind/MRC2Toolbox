@@ -764,7 +764,7 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 			return;
 			
 		List<MsFeature>selectedFeatures = selectedFeaturesMap.values().
-				stream().flatMap(c -> c.stream()).collect(Collectors.toList());
+				stream().flatMap(c -> c.stream()).toList();
 		selectedFeatures.forEach(f -> f.clearIdentification());
 
 
@@ -936,7 +936,7 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 			return;
 
 		List<String> featureNames = selected.stream().			
-				map(f -> f.getName()).collect(Collectors.toList());
+				map(f -> f.getName()).toList();
 		String yesNoQuestion = "Do you want yo merge:\n " + 
 				StringUtils.join(featureNames, "\n")
 				+ "\ninto a single feature?";
@@ -1602,7 +1602,7 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 		List<MsFeature> sorted = 
 				currentExperiment.getActiveFeatureSetForDataPipeline(activeDataPipeline).
 				getFeatures().stream().filter(f -> f.isIdentified()).
-				sorted(new MsFeatureComparator(SortProperty.Name)).collect(Collectors.toList());
+				sorted(new MsFeatureComparator(SortProperty.Name)).toList();
 
 		setTableModelFromFeatureMap(Collections.singletonMap(activeDataPipeline, sorted));
 		activeFeatureFilter = FeatureFilter.IDENTIFIED_ONLY;
@@ -1613,7 +1613,7 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 		List<MsFeature> sorted = 
 				currentExperiment.getActiveFeatureSetForDataPipeline(activeDataPipeline).
 				getFeatures().stream().filter(f -> !f.isIdentified()).
-				sorted(new MsFeatureComparator(SortProperty.Name)).collect(Collectors.toList());
+				sorted(new MsFeatureComparator(SortProperty.Name)).toList();
 
 		setTableModelFromFeatureMap(Collections.singletonMap(activeDataPipeline, sorted));
 		activeFeatureFilter = FeatureFilter.UNKNOWN_ONLY;
@@ -1624,7 +1624,7 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 		List<MsFeature> sorted = 
 				currentExperiment.getActiveFeatureSetForDataPipeline(activeDataPipeline).
 				getFeatures().stream().filter(f -> f.isQcStandard()).
-				sorted(new MsFeatureComparator(SortProperty.Name)).collect(Collectors.toList());
+				sorted(new MsFeatureComparator(SortProperty.Name)).toList();
 
 		setTableModelFromFeatureMap(Collections.singletonMap(activeDataPipeline, sorted));
 		activeFeatureFilter = FeatureFilter.QC_ONLY;
@@ -2200,7 +2200,7 @@ public class FeatureDataPanel extends DockableMRC2ToolboxPanel implements ListSe
 			return;
 		
 		List<MsFeature> allSelected = selectedFeaturesMap.values().stream().
-			flatMap(c -> c.stream()).collect(Collectors.toList());
+			flatMap(c -> c.stream()).toList();
 
 		allSelected.forEach(f -> f.addListener(this));
 		MsFeature firstSelected = allSelected.get(0);	

@@ -573,7 +573,7 @@ public class TestClass {
 		try {
 			dirList = Files.find(Paths.get(fDir.getAbsolutePath()), 2,
 					(filePath, fileAttr) -> (filePath.toString().contains("_DECOYS") && fileAttr.isDirectory())).
-					sorted().collect(Collectors.toList());
+					sorted().toList();
 		} catch (IOException e2) {
 			// TODO Auto-generated catch block
 			e2.printStackTrace();
@@ -585,7 +585,7 @@ public class TestClass {
 				decoyList = Files
 					.find(dirPath, 3, (filePath, fileAttr) -> (filePath.toString().contains(File.separator + "decoys" + File.separator)
 							&& filePath.toString().endsWith(".tsv")) && fileAttr.isRegularFile())
-					.sorted().collect(Collectors.toList());
+					.sorted().toList();
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
