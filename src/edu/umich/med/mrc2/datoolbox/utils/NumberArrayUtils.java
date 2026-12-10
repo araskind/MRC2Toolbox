@@ -27,7 +27,6 @@ package edu.umich.med.mrc2.datoolbox.utils;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.io.UnsupportedEncodingException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
@@ -41,10 +40,14 @@ import java.util.zip.Inflater;
 
 import org.apache.commons.codec.binary.Base64;
 import org.apache.commons.math3.stat.descriptive.DescriptiveStatistics;
+import org.apache.log4j.LogManager;
+import org.apache.log4j.Logger;
 
 import edu.umich.med.mrc2.datoolbox.data.MsPoint;
 
 public class NumberArrayUtils {
+	
+	private static final Logger logger = LogManager.getLogger(NumberArrayUtils.class);
 	
     public static final int BYTES_64_PRECISION = 8;
     public static final int BYTES_32_PRECISION = 4;
@@ -82,7 +85,7 @@ public class NumberArrayUtils {
         NTSTRING
     }
     
-    public static String encodeNumberArray(double[] value) throws UnsupportedEncodingException {
+    public static String encodeNumberArray(double[] value) {
     	
         ByteBuffer buffer = ByteBuffer.allocate(value.length * BYTES_64_PRECISION);
         buffer.order(ByteOrder.LITTLE_ENDIAN);
@@ -93,14 +96,27 @@ public class NumberArrayUtils {
         byte[] compressed = gzipCompress(data);
         byte[] binArray = null;
 
-		binArray = new Base64().encode(compressed);
+		binArray = base64.encode(compressed);
         return new String(binArray, StandardCharsets.US_ASCII);
     }
     
-    public static double[] decodeNumberArray(String encodedValues) throws UnsupportedEncodingException {
+    public static String encodeNumberArrayWithPrecision(double[] value, int decimals) {
+    	
+    	long multiplier = (long) Math.pow(10, decimals);
+		double[]newValues = new double[value.length];
+		for(int i=0; i<value.length; i++)
+			newValues[i] =  Math.floor(value[i] * multiplier) / multiplier;
+		
+		return encodeNumberArray(newValues);
+    }
+    
+    public static double[] decodeNumberArray(String encodedValues) {
+    	
+    	if(encodedValues == null || encodedValues.isBlank())
+    		return new double[0];
     	
     	byte[] compressed = encodedValues.getBytes(StandardCharsets.US_ASCII);
-    	byte[]decoded = new Base64().decode(compressed); 	
+    	byte[]decoded = base64.decode(compressed); 	
     	byte[] uncompressed = gzipUncompress(decoded);   	
     	Number[]dataArray = convertData(uncompressed, Precision.FLOAT64BIT);
         return Arrays.asList(dataArray).stream().
@@ -110,12 +126,10 @@ public class NumberArrayUtils {
     private static Number[] convertData(byte[] data, Precision prec) {
         int step;
         switch (prec) {
-            case FLOAT64BIT: // fall through
-            case INT64BIT:
+            case FLOAT64BIT, INT64BIT:
                 step = 8;
                 break;
-            case FLOAT32BIT: // fall through
-            case INT32BIT:
+            case FLOAT32BIT, INT32BIT:
                 step = 4;
                 break;
             default:
@@ -153,12 +167,10 @@ public class NumberArrayUtils {
     }
     
 	private static byte[] gzipCompress(byte[] uncompressedData) {
-        byte[] result = new byte[]{};
+        byte[] result = {};
         try (ByteArrayOutputStream bos = new ByteArrayOutputStream(uncompressedData.length);
              GZIPOutputStream gzipOS = new GZIPOutputStream(bos)) {
             gzipOS.write(uncompressedData);
-            // You need to close it before using bos
-            gzipOS.close();
             result = bos.toByteArray();
         } catch (IOException e) {
             e.printStackTrace();
@@ -167,7 +179,7 @@ public class NumberArrayUtils {
     }
 
 	private static byte[] gzipUncompress(byte[] compressedData) {
-        byte[] result = new byte[]{};
+        byte[] result = {};
         try (ByteArrayInputStream bis = new ByteArrayInputStream(compressedData);
              ByteArrayOutputStream bos = new ByteArrayOutputStream();
              GZIPInputStream gzipIS = new GZIPInputStream(bis)) {
@@ -178,113 +190,79 @@ public class NumberArrayUtils {
             }
             result = bos.toByteArray();
         } catch (IOException e) {
-            e.printStackTrace();
+        	logger.error("Failed to uncompress the data using gZip", e);
         }
         return result;
     }
 	
-    private static byte[] compress(byte[] uncompressedData) {
-        byte[] data; // Decompress the data
-
-        // create a temporary byte array big enough to hold the compressed data
-        // with the worst compression (the length of the initial (uncompressed) data)
-        // EDIT: if it turns out this byte array was not big enough, then double its size and try again.
+    public static byte[] compress(byte[] uncompressedData) {
+    	
         byte[] temp = new byte[uncompressedData.length / 2];
         int compressedBytes = temp.length;
         while (compressedBytes == temp.length) {
-            // compress
             temp = new byte[temp.length * 2];
-            Deflater compresser = new Deflater();
-            compresser.setInput(uncompressedData);
-            compresser.finish();
-            compressedBytes = compresser.deflate(temp);
-        }      
-        
-        // create a new array with the size of the compressed data (compressedBytes)        
-        data = new byte[compressedBytes];
+            try(Deflater compresser = new Deflater()) {
+	            compresser.setInput(uncompressedData);
+	            compresser.finish();
+	            compressedBytes = compresser.deflate(temp);
+            }
+        }           
+        byte[] data = new byte[compressedBytes];
         System.arraycopy(temp, 0, data, 0, compressedBytes);
-
         return data;
     }
     
-    private static byte[] decompress(byte[] compressedData) {
-    	
-        byte[] decompressedData;
+    public static byte[] decompress(byte[] compressedData) {
 
-        // using a ByteArrayOutputStream to not having to define the result array size beforehand
-        Inflater decompressor = new Inflater();
-
-        decompressor.setInput(compressedData);
-        // Create an expandable byte array to hold the decompressed data
-        ByteArrayOutputStream bos = new ByteArrayOutputStream(compressedData.length);
-        byte[] buf = new byte[1024];
-        while (!decompressor.finished()) {
-            try {
-                int count = decompressor.inflate(buf);
-                if (count == 0 && decompressor.needsInput()) {
-                    break;
-                }
-                bos.write(buf, 0, count);
-            } catch (DataFormatException e) {
-                throw new IllegalStateException("Encountered wrong data format " +
-                        "while trying to decompress binary data!", e);
-            }
-        }
-        try {
-            bos.close();
-        } catch (IOException e) {
-            // ToDo: add logging
-            e.printStackTrace();
-        }
-        // Get the decompressed data
-        decompressedData = bos.toByteArray();
-
-        if (decompressedData == null) {
-            throw new IllegalStateException("Decompression of binary data produced no result (null)!");
-        }
-        return decompressedData;
+		byte[] decompressedData = null;
+		try(Inflater decompressor = new Inflater()){
+			
+			decompressor.setInput(compressedData);
+			try (ByteArrayOutputStream bos = new ByteArrayOutputStream(compressedData.length)) {
+				runDecompressor(decompressor, bos, new byte[1024]);
+				decompressedData = bos.toByteArray();
+			} catch (IOException e) {
+				logger.error("Failed to uncompress the data using ZLIB", e);
+			}
+		}
+		if (decompressedData == null) {
+			throw new IllegalStateException("Decompression of binary data produced no result (null)!");
+		}
+		return decompressedData;
+    }
+    
+    private static void runDecompressor(
+    		Inflater decompressor, 
+    		ByteArrayOutputStream bos,
+    		byte[] buf) {
+    	while (!decompressor.finished()) {
+			try {
+				int count = decompressor.inflate(buf);
+				if (count == 0 && decompressor.needsInput()) {
+					break;
+				}
+				bos.write(buf, 0, count);
+			} catch (DataFormatException e) {
+				throw new IllegalStateException(
+						"Encountered wrong data format while trying to decompress binary data!", e);
+			}
+    	}
     }
     
 	public static String encodeStatValues(DescriptiveStatistics stats) {
-		
-		String valueString = null;
-		if(stats != null && stats.getN() > 0) {
-			
-			try {
-				valueString = encodeNumberArray(stats.getValues());
-			} catch (UnsupportedEncodingException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-		}
-		return valueString;
+
+		if(stats != null && stats.getN() > 0)
+			return encodeNumberArray(stats.getValues());
+		else
+			return null;
 	}
 	
 	public static double[] decodeValueString(String encodedValues) {
 		
-		if(encodedValues == null || encodedValues.isBlank())
-			return null;
-		
-		double[] values = null;
-		try {
-			values = NumberArrayUtils.decodeNumberArray(encodedValues);
-		} catch (UnsupportedEncodingException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		return values;
-	}
-	
-	public static String encodeValues(double[]values) {
-		
-		String encoded = null;
-		try {
-			encoded = encodeNumberArray(values);
-		} catch (UnsupportedEncodingException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		return encoded;
+		if(encodedValues != null && !encodedValues.isBlank())
+			return NumberArrayUtils.decodeNumberArray(encodedValues);
+		else
+			return new double[0];
 	}
 	
 	/**
@@ -296,14 +274,12 @@ public class NumberArrayUtils {
 	public static String[]encodeMsPoints(Collection<MsPoint>msPoints){
 		
 		String[]encoded = new String[2];
-//		double[]mzValues = msPoints.stream().
-//				mapToDouble(p -> Math.floor(p.getMz() * 1000000) / 1000000).toArray();
-		double[]mzValues = msPoints.stream().mapToDouble(p -> p.getMz()).toArray();
-		encoded[0] = NumberArrayUtils.encodeValues(mzValues);
+		double[]mzValues = msPoints.stream().mapToDouble(MsPoint::getMz).toArray();
+		encoded[0] = encodeNumberArray(mzValues);
 		
 		double[]intensityValues = msPoints.stream().
 				mapToDouble(p -> Math.floor(p.getIntensity() * 100) / 100).toArray();
-		encoded[1] =  NumberArrayUtils.encodeValues(intensityValues);
+		encoded[1] =  encodeNumberArray(intensityValues);
 		
 		return encoded;
 	}

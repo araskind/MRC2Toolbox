@@ -60,7 +60,7 @@ public class DataExportUtils {
 				new ExperimentalSampleComparator(SortProperty.Name, SortDirection.ASC);
 
 		Map<ExperimentalSample, Map<DataPipeline, Set<DataFile>>> sampleFileMap = new TreeMap<>();
-		TreeSet<ExperimentalSample> activeSamples =
+		Set<ExperimentalSample> activeSamples =
 				currentExperiment.getExperimentDesign().getActiveSamplesForDesignSubset(design);
 
 		for (ExperimentalSample s : activeSamples) {

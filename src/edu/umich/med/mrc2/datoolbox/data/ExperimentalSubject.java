@@ -21,11 +21,10 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.Map;
 import java.util.TreeMap;
 
-public class ExperimentalSubject extends ExperimentDesignLevel implements Serializable {
+public class ExperimentalSubject extends ExperimentDesignLevel {
 
 
 	/**

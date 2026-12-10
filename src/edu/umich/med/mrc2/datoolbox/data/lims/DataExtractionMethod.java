@@ -21,8 +21,8 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
 import java.util.Date;
+import java.util.Objects;
 
 import org.jdom2.Element;
 
@@ -30,12 +30,8 @@ import edu.umich.med.mrc2.datoolbox.project.store.CommonFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 
-public class DataExtractionMethod extends AnalysisMethod implements Serializable {
+public class DataExtractionMethod extends AnalysisMethod {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -6671825494245194136L;
 	private String description;
 	private LIMSUser createdBy;
 	private Date createdOn;	
@@ -80,21 +76,14 @@ public class DataExtractionMethod extends AnalysisMethod implements Serializable
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
+		if (obj == null || !obj.getClass().equals(DataExtractionMethod.class))
 			return false;
 		
 		if (obj == this)
 			return true;
 
-        if (!DataExtractionMethod.class.isAssignableFrom(obj.getClass()))
-            return false;
-
         final DataExtractionMethod other = (DataExtractionMethod) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+        return Objects.equals(this.id, other.getId());
     }
     
 	public DataExtractionMethod(Element dataExtractionMethodElement) {

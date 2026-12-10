@@ -30,6 +30,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.NavigableSet;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
@@ -354,7 +355,7 @@ public class PlotDataSetUtils {
 		
 		ExperimentDesignFactor stf = experiment.getExperimentDesign().getSampleTypeFactor();
 		Collection<ExperimentDesignLevel> sampleTypes = activeDesign.getLevelsForFactor(stf);
-		TreeSet<ExperimentalSample> activeSamples = 
+		NavigableSet<ExperimentalSample> activeSamples = 
 				experiment.getExperimentDesign().getActiveSamplesForDesignSubset(activeDesign);
 		DataAcquisitionMethod acqMethod = pipeline.getAcquisitionMethod();
 		ObjectCompatrator<DataFile>sorter = new DataFileComparator(sortingOrder);
@@ -390,7 +391,7 @@ public class PlotDataSetUtils {
 		
 		ExperimentDesignFactor stf = experiment.getExperimentDesign().getSampleTypeFactor();
 		Collection<ExperimentDesignLevel> sampleTypes = activeDesign.getLevelsForFactor(stf);
-		TreeSet<ExperimentalSample> activeSamples = 
+		NavigableSet<ExperimentalSample> activeSamples = 
 				experiment.getExperimentDesign().getActiveSamplesForDesignSubset(activeDesign);
 		DataAcquisitionMethod acqMethod = pipeline.getAcquisitionMethod();
 		

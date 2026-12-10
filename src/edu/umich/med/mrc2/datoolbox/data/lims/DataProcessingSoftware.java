@@ -21,7 +21,7 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
+import java.util.Objects;
 
 import org.jdom2.Element;
 
@@ -34,12 +34,7 @@ import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
-public class DataProcessingSoftware implements Serializable, Comparable<DataProcessingSoftware>, XmlStorable{
-
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1559675727554482728L;
+public class DataProcessingSoftware implements Comparable<DataProcessingSoftware>, XmlStorable{
 	
 	private String id;
 	private String name;
@@ -107,21 +102,14 @@ public class DataProcessingSoftware implements Serializable, Comparable<DataProc
     @Override
     public boolean equals(Object obj) {
 
-        if (obj == null)
+        if (obj == null || !obj.getClass().equals(DataProcessingSoftware.class))
             return false;
 
 		if (obj == this)
 			return true;
-		
-        if (!DataProcessingSoftware.class.isAssignableFrom(obj.getClass()))
-            return false;
 
         final DataProcessingSoftware other = (DataProcessingSoftware) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+        return Objects.equals(this.id, other.getId());
     }
 
     @Override

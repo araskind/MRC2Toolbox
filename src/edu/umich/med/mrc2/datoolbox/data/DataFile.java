@@ -314,14 +314,13 @@ public class DataFile implements Comparable<DataFile>, Serializable {
 		if(acquisitionMethod != null)
 			acquisitionMethodId = acquisitionMethod.getId();
 		
-		Injection inj = new Injection(
+		return new Injection(
 				injectionId,
 				name, 
 				injectionTime, 
 				prepItemId,
 				acquisitionMethodId,
 				injectionVolume);
-		return inj;
 	}
 	
 	public DataFile(Element fileElement) {

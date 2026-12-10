@@ -23,10 +23,10 @@ package edu.umich.med.mrc2.datoolbox.cpdmatch;
 
 public class CompoundMatcherMapping {
 
-	private String unknownFeature;
-	private double mz;
-	private double rt;
-	private double correlation;
+	private final String unknownFeature;
+	private final double mz;
+	private final double rt;
+	private final double correlation;
 	
 	public CompoundMatcherMapping(String unknownFeature, double mz, double rt, double correlation) {
 		super();

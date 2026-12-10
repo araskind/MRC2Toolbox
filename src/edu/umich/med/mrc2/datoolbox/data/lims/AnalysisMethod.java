@@ -21,7 +21,7 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
+import java.util.Objects;
 
 import org.jdom2.Element;
 
@@ -30,12 +30,8 @@ import edu.umich.med.mrc2.datoolbox.project.store.CommonFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
-public class AnalysisMethod implements Serializable, Comparable<AnalysisMethod>, XmlStorable{
+public class AnalysisMethod implements Comparable<AnalysisMethod>, XmlStorable{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -4868124576297836544L;
 	protected String id;
 	protected String name;
 	protected DataProcessingSoftware software;
@@ -84,21 +80,14 @@ public class AnalysisMethod implements Serializable, Comparable<AnalysisMethod>,
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
+		if (obj == null || !obj.getClass().equals(AnalysisMethod.class))
 			return false;
 		
 		if (obj == this)
 			return true;
 
-        if (!AnalysisMethod.class.isAssignableFrom(obj.getClass()))
-            return false;
-
         final AnalysisMethod other = (AnalysisMethod) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+        return Objects.equals(this.id, other.getId());
     }
     
     @Override

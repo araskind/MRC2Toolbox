@@ -21,7 +21,6 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;
 import java.util.Set;
@@ -40,19 +39,15 @@ import edu.umich.med.mrc2.datoolbox.project.store.ExperimentDesignFactorFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 
-public class ExperimentDesignFactor implements Comparable<ExperimentDesignFactor>, Serializable, Renamable {
+public class ExperimentDesignFactor implements Comparable<ExperimentDesignFactor>, Renamable {
 
-	/**
-	 *
-	 */
-	private static final long serialVersionUID = -1305079422724830005L;
 	private String factorName;
 	private String factorDescription;
 	private String factorId;
-	private Set<ExperimentDesignLevel> factorLevels;
+	private final Set<ExperimentDesignLevel> factorLevels;
 	private boolean enabled;
 	private boolean nameIsValid;
-	private Set<ExperimentDesignFactorListener> eventListeners;
+	private final Set<ExperimentDesignFactorListener> eventListeners;
 	private boolean suppressEvents;
 
 	public ExperimentDesignFactor(String factorName) {
@@ -66,13 +61,9 @@ public class ExperimentDesignFactor implements Comparable<ExperimentDesignFactor
 	}
 
 	public ExperimentDesignFactor(String factorName, String factorId) {
-		super();
+		this(factorName);
 		this.factorName = factorName;
 		this.factorId = factorId;
-		factorLevels = new TreeSet<ExperimentDesignLevel>();
-		enabled = true;
-		suppressEvents = false;
-		eventListeners = ConcurrentHashMap.newKeySet();
 	}
 
 	//	For LIMS copy
@@ -80,41 +71,24 @@ public class ExperimentDesignFactor implements Comparable<ExperimentDesignFactor
 			String factorId,
 			String factorName, 
 			String factorDescription) {
-		super();
-		this.factorId = factorId;
-		this.factorName = factorName;
+		this(factorName, factorId);
 		this.factorDescription = factorDescription;	
-		factorLevels = new TreeSet<ExperimentDesignLevel>();
-		enabled = true;
-		suppressEvents = true;
 	}
 
 	public void addListener(ExperimentDesignFactorListener listener) {
-
-		if(eventListeners == null)
-			eventListeners = ConcurrentHashMap.newKeySet();
-
 		eventListeners.add(listener);
 	}
 
 	public void removeListener(ExperimentDesignFactorListener listener) {
-
-		if(eventListeners == null)
-			eventListeners = ConcurrentHashMap.newKeySet();
-
 		eventListeners.remove(listener);
 	}
 
 	public void removeAllListeners() {
-		eventListeners = ConcurrentHashMap.newKeySet();
+		eventListeners.clear();
 	}
 
 	public void fireExperimentDesignFactorEvent(ParameterSetStatus newStatus) {
-
-		if(eventListeners == null){
-			eventListeners = ConcurrentHashMap.newKeySet();
-			return;
-		}
+		
 		if(!suppressEvents) {
 
 			ExperimentDesignFactorEvent event = new ExperimentDesignFactorEvent(this, newStatus);

@@ -24,6 +24,7 @@ package edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.io;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.NavigableSet;
 import java.util.TreeSet;
 
 import org.apache.commons.io.FilenameUtils;
@@ -107,7 +108,7 @@ public class LIMSWorklistImportTask extends WorklistTask {
 		
 		Collection<DataAcquisitionMethod> methods = 
 				IDTDataCache.getAcquisitionMethods();
-		TreeSet<ExperimentalSample> samples = 
+		NavigableSet<ExperimentalSample> samples = 
 				limsExperiment.getExperimentDesign().getSamples();
 		
 		Collection<LIMSWorklistItem>lwItems = new ArrayList<>();

@@ -61,7 +61,7 @@ public class WorklistUtils {
 		Worklist worklist = currentExperiment.getWorklistForDataAcquisitionMethod(
 				activeDataPipeline.getAcquisitionMethod());
 		ExperimentDesign design = currentExperiment.getExperimentDesign();
-		TreeSet<ExperimentalSample> activeSamples = 
+		Set<ExperimentalSample> activeSamples = 
 				design.getActiveSamplesForDesignSubset(design.getActiveDesignSubset());
 		DataAcquisitionMethod acquisitionMethod  = activeDataPipeline.getAcquisitionMethod();
 		Set<DataFile> activeFiles = activeSamples.stream().
@@ -70,8 +70,7 @@ public class WorklistUtils {
 		
 		List<? extends WorklistItem> items = worklist.getTimeSortedWorklistItems().stream().
 				filter(i -> activeFiles.contains(i.getDataFile())).
-				sorted(new WorklistItemComparator(SortProperty.injectionTime)).
-				collect(Collectors.toList());
+				sorted(new WorklistItemComparator(SortProperty.injectionTime)).toList();
 
 		//	Create header
 		List<String>columnNames = createManifestColumns(worklist);

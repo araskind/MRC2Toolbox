@@ -22,8 +22,6 @@
 package edu.umich.med.mrc2.datoolbox.data;
 
 import java.awt.Color;
-import java.io.Serializable;
-import java.io.UnsupportedEncodingException;
 import java.util.Collection;
 
 import org.jdom2.Element;
@@ -35,14 +33,10 @@ import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.XICFields;
 import edu.umich.med.mrc2.datoolbox.utils.NumberArrayUtils;
 
-public class ExtractedChromatogram implements Comparable<ExtractedChromatogram>, Serializable {
+public class ExtractedChromatogram implements Comparable<ExtractedChromatogram> {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 5312501886305484043L;
-	private DataFile dataFile;
-	private ChromatogramDefinition definition;
+	private final DataFile dataFile;
+	private final ChromatogramDefinition definition;
 	private double[] timeValues;
 	private double[] intensityValues;
 	private String note;
@@ -140,25 +134,14 @@ public class ExtractedChromatogram implements Comparable<ExtractedChromatogram>,
 
 	public Element getXmlElement(DataFile dataFile) {
 
-		Element extractedChromatogramElement = new Element(ObjectNames.XIC.name());		
-		String time = "";
-		try {
-			time = NumberArrayUtils.encodeNumberArray(timeValues);
-		} catch (UnsupportedEncodingException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		Element extractedChromatogramElement = new Element(ObjectNames.XIC.name());	
+		
+		String time = NumberArrayUtils.encodeNumberArray(timeValues);		
 		Element  timeElement = 
 				new Element (XICFields.Time.name()).setText(time);		
 		extractedChromatogramElement.addContent(timeElement);
 		
-		String intensity = "";
-		try {
-			intensity = NumberArrayUtils.encodeNumberArray(intensityValues);
-		} catch (UnsupportedEncodingException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		String intensity = NumberArrayUtils.encodeNumberArray(intensityValues);
 		Element  intensityElement = 
 				new Element (XICFields.Intensity.name()).setText(intensity);		
 		extractedChromatogramElement.addContent(intensityElement);
@@ -180,20 +163,12 @@ public class ExtractedChromatogram implements Comparable<ExtractedChromatogram>,
 		this.dataFile = dataFile2;
 		String timeText =  
 				xicElement.getChild(XICFields.Time.name()).getText();
-		try {
-			timeValues = NumberArrayUtils.decodeNumberArray(timeText);
-		} catch (UnsupportedEncodingException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		timeValues = NumberArrayUtils.decodeNumberArray(timeText);
+
 		String intensityText =  
 				xicElement.getChild(XICFields.Intensity.name()).getText();
-		try {
-			intensityValues = NumberArrayUtils.decodeNumberArray(intensityText);
-		} catch (UnsupportedEncodingException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		intensityValues = NumberArrayUtils.decodeNumberArray(intensityText);
+
 		String colorCode = xicElement.getAttributeValue(XICFields.Color.name());
 		if(colorCode == null)
 			color = Color.BLACK;

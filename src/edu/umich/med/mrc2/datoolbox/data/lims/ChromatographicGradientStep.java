@@ -21,10 +21,10 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
 import java.text.NumberFormat;
 import java.util.List;
 
+import org.apache.commons.math3.util.Precision;
 import org.jdom2.Element;
 
 import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
@@ -32,12 +32,7 @@ import edu.umich.med.mrc2.datoolbox.project.store.ChromatographicGradientStepFie
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
-public class ChromatographicGradientStep implements Serializable, Comparable<ChromatographicGradientStep>, XmlStorable{
-
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -7515195422493600374L;
+public class ChromatographicGradientStep implements Comparable<ChromatographicGradientStep>, XmlStorable{
 	
 	private double startTime;
 	private double flowRate;
@@ -107,6 +102,38 @@ public class ChromatographicGradientStep implements Serializable, Comparable<Chr
 		return mobilePhaseStartingPercent;
 	}
 	
+    @Override
+    public boolean equals(Object obj) {
+
+        if (obj == null || !obj.getClass().equals(ChromatographicGradientStep.class))
+            return false;
+        
+		if (obj == this)
+			return true;
+
+        final ChromatographicGradientStep other = (ChromatographicGradientStep) obj;
+        if(!Precision.equals(this.startTime, other.getStartTime()) || !Precision.equals(this.flowRate, other.getFlowRate()))
+        	 return false;
+        
+        for(int i=0; i<mobilePhaseStartingPercent.length; i++) {
+        	
+        	if(!Precision.equals(this.mobilePhaseStartingPercent[i], other.getMobilePhaseStartingPercent()[i])) {
+				return false;    
+        	}
+        }
+        return true;
+    }
+    
+    @Override
+	public int hashCode() {
+
+		String toHash = Double.toString(startTime) + Double.toString(flowRate);
+		for (int i = 0; i < mobilePhaseStartingPercent.length; i++)
+			toHash += Double.toString(mobilePhaseStartingPercent[i]);
+
+		return toHash.hashCode();
+	}
+    
 	public ChromatographicGradientStep(Element gradientStepElement) {
 		
 		this(0.0, 0.0);

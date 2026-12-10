@@ -44,8 +44,8 @@ public class DataFileStatisticalSummary implements Serializable {
 	 * 
 	 */
 	private static final long serialVersionUID = -383674273020565936L;
-	private DataFile file;
-	private TreeMap<DataSetQcField, Number> properties;
+	private final DataFile file;
+	private final TreeMap<DataSetQcField, Number> properties;
 	private BoxAndWhiskerItem boxplotItem;
 
 	public DataFileStatisticalSummary(DataFile datafile) {
@@ -60,11 +60,10 @@ public class DataFileStatisticalSummary implements Serializable {
 				.getDataMatrixForDataPipeline(MRC2ToolBoxCore.getActiveMetabolomicsExperiment().getActiveDataPipeline());
 		Matrix featureRows = datamatrix.selectRows(Ret.LINK, datamatrix.getRowForLabel(file));
 		double[] fValues = StreamSupport.stream(featureRows.allValues().spliterator(), false).
-				filter(o -> Objects.nonNull(o)).
+				filter(Objects::nonNull).
 				filter(o -> Double.valueOf((double)o) > 0.0d).
 				map(Double.class::cast).mapToDouble(Double::valueOf).toArray();
-		int totalFeatureCount = 
-				Long.valueOf(datamatrix.getMetaDataDimensionMatrix(0).getValueCount()).intValue();
+		long totalFeatureCount = datamatrix.getMetaDataDimensionMatrix(0).getValueCount();
 		
 		DescriptiveStatistics stats = new DescriptiveStatistics(fValues);
 		

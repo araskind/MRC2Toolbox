@@ -58,7 +58,6 @@ public class IDTrackerDataExportParameters {
 	
 	public IDTrackerDataExportParameters() {
 		super();
-		// TODO Auto-generated constructor stub
 	}
 
 	//	For feature export

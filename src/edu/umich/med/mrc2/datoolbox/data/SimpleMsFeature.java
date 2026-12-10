@@ -43,7 +43,9 @@ public class SimpleMsFeature implements Serializable {
 	protected double retentionTime;
 	protected double neutralMass;
 	protected double qualityScore;
-	protected double area, height, volume;
+	protected double area;
+	protected double height;
+	protected double volume;
 	protected DataPipeline dataPipeline;	
 	protected Polarity polarity;
 	protected Range rtRange;

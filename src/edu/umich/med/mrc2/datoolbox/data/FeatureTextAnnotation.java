@@ -21,21 +21,14 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.Date;
 import java.util.UUID;
 
 import edu.umich.med.mrc2.datoolbox.data.enums.DataPrefix;
 
-public class FeatureTextAnnotation implements Comparable<FeatureTextAnnotation>, Serializable {
+public class FeatureTextAnnotation implements Comparable<FeatureTextAnnotation> {
 
-	/**
-	 *
-	 */
-	private static final long serialVersionUID = 8777382205431963L;
-	private Date dateCreated;
+	private final Date dateCreated;
 	private Date dateModified;
 	private String text;
 	private String uniqueId;
@@ -48,27 +41,9 @@ public class FeatureTextAnnotation implements Comparable<FeatureTextAnnotation>,
 		uniqueId = DataPrefix.ANNOTATION.getName() + UUID.randomUUID().toString();
 	}
 
-	public FeatureTextAnnotation(ResultSet anrs) throws SQLException {
-
-		this.text = anrs.getString(1);
-		dateCreated = new Date(anrs.getDate(2).getTime());
-		dateModified = new Date(anrs.getDate(3).getTime());
-	}
-
-	public FeatureTextAnnotation(String uid, String contents, long created, long modified) {
-
-		uniqueId = uid;
-		text = contents;
-		dateCreated = new Date(created);
-		dateModified = new Date(modified);
-	}
-
 	public FeatureTextAnnotation(String uid, String contents) {
-
 		uniqueId = uid;
-		text = contents;
-		dateCreated = new Date();
-		dateModified = new Date();
+		this(contents);
 	}
 
 	@Override

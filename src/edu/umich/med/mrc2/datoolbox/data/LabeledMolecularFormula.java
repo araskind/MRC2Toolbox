@@ -21,7 +21,6 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Hashtable;
 import java.util.Iterator;
@@ -35,19 +34,9 @@ import org.openscience.cdk.interfaces.IIsotope;
 import org.openscience.cdk.interfaces.IMolecularFormula;
 import org.openscience.cdk.silent.SilentChemObjectBuilder;
 
-public class LabeledMolecularFormula implements IMolecularFormula, Serializable {
-	
-	/**
-     * Determines if a de-serialized object is compatible with this class.
-     *
-     * This value must only be changed if and only if the new version
-     * of this class is imcompatible with the old version. See Sun docs
-     * for <a href=http://java.sun.com/products/jdk/1.1/docs/guide
-     * /serialization/spec/version.doc.html>details</a>.
-     */
-    private static final long serialVersionUID = -2011407700837295287L;
+public class LabeledMolecularFormula implements IMolecularFormula {
 
-    private Map<IIsotope, Integer> isotopes;
+    private final Map<IIsotope, Integer> isotopes;
     /**
      *  The partial charge of the molecularFormula. The default value is Double.NaN.
      */
@@ -88,11 +77,12 @@ public class LabeledMolecularFormula implements IMolecularFormula, Serializable 
         for (IIsotope newIsotope : formula.isotopes()) {
             addIsotope(newIsotope, formula.getIsotopeCount(newIsotope));
         }
-        if (formula.getCharge() != null)
+        if (formula.getCharge() != null) {
             if (charge != null)
                 charge += formula.getCharge();
             else
                 charge = formula.getCharge();
+        }
         return this;
     }
 
@@ -167,7 +157,7 @@ public class LabeledMolecularFormula implements IMolecularFormula, Serializable 
      */
     @Override
     public int getIsotopeCount(IIsotope isotope) {
-        return !contains(isotope) ? 0 : isotopes.get(getIsotope(isotope));
+        return contains(isotope) ? isotopes.get(getIsotope(isotope)) : 0;
     }
 
     /**
@@ -209,20 +199,20 @@ public class LabeledMolecularFormula implements IMolecularFormula, Serializable 
     	
         for (IIsotope thisIsotope : isotopes()) {
         	
-        	if(thisIsotope.getSymbol().equals(isotope.getSymbol())) {
-        		if(thisIsotope.getMassNumber() == null && isotope.getMassNumber() != null)
-        			return thisIsotope;
-        	}
+        	if(thisIsotope.getSymbol().equals(isotope.getSymbol()) 
+        			&& thisIsotope.getMassNumber() == null 
+        			&& isotope.getMassNumber() != null)
+        		return thisIsotope;      	
         }
         for (IIsotope thisIsotope : isotopes()) {
         	
-        	if(thisIsotope.getSymbol().equals(isotope.getSymbol())) {
-        		if(thisIsotope.getMassNumber() != null 
-        				&& isotope.getMassNumber() != null
-        				&& thisIsotope.getMassNumber() != isotope.getMassNumber()) {
-        			return thisIsotope;
-        		}     			
-        	}
+        	if(thisIsotope.getSymbol().equals(isotope.getSymbol()) 
+        			&& thisIsotope.getMassNumber() != null 
+        			&& isotope.getMassNumber() != null 
+        			&& !thisIsotope.getMassNumber().equals(isotope.getMassNumber())) {
+        		return thisIsotope;
+        	}     			
+        	
         }
         return null;
     }  
@@ -303,55 +293,7 @@ public class LabeledMolecularFormula implements IMolecularFormula, Serializable 
 			}
 		}
 	}
-   
-    public void removeIsotopeOld(IIsotope isotope, int countToReemove) throws Exception {
-    	
-    	IIsotope currentIso = getIsotope(isotope);
-    	if(currentIso != null) { 
-    		
-        	int currentCount = getIsotopeCount(currentIso);
-        	if(countToReemove > currentCount) {
-        		throw new IllegalArgumentException(
-        				"Can't remove more atoms of the element than present in the molecule!");
-        	}
-        	if(countToReemove == currentCount) {
-        		isotopes.remove(currentIso);
-        	}
-        	if(countToReemove < currentCount) {       		
-        		isotopes.put(currentIso, currentCount - countToReemove);
-        	} 
-        	//	TODO - deal with partially labeled when removed more than unlabeled
-    	}
-    	else {	//	Fully labeled
-    		// Deuterated
-    		if(isotope.getSymbol().equals("H") && isotope.getMassNumber() == null) {   			
-    			IIsotope hydrogen =  getIsotopeElement(isotope);
-    			if(hydrogen == null) {
-            		throw new IllegalArgumentException(
-            				"Molecule doesn't contain hydrogen atoms!");
-    			}
-            	int hydrogenCount = getIsotopeCount(hydrogen);
-            	if(countToReemove > hydrogenCount) {
-            		throw new IllegalArgumentException(
-            				"Can't remove more hydrogenCount atoms than present in the molecule!");
-            	}
-            	if(countToReemove == hydrogenCount) {
-            		isotopes.remove(hydrogen);
-            	}
-            	if(countToReemove < hydrogenCount) {       		
-            		isotopes.put(hydrogen, hydrogenCount - countToReemove);
-            	} 
-    		}
-    		else {
-        		throw new IllegalArgumentException(
-        				"This function can only handle the loss of labeled hydrogen atoms!");
-    		}
-    	}
-     	//	C13
-    	
-    	//	N15   	
-    }
-
+	
     /**
      * Clones this MolecularFormula object and its content. I should
      * integrate into ChemObject.
@@ -360,9 +302,7 @@ public class LabeledMolecularFormula implements IMolecularFormula, Serializable 
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-
-    	LabeledMolecularFormula clone = new LabeledMolecularFormula(this);
-        return clone;
+        return new LabeledMolecularFormula(this);
     }
 
     /**

@@ -32,7 +32,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
-import java.io.UnsupportedEncodingException;
 import java.io.Writer;
 import java.lang.ProcessBuilder.Redirect;
 import java.net.URLEncoder;
@@ -795,21 +794,9 @@ public class RegexTest {
 				11.55090632, 11.67783936, 11.8047724, 11.93170543, 12.05863847, 12.1855715, 12.31250454, 
 				12.43943758, 12.56637061};
 		
-		String enc = "";
-		try {
-			enc = NumberArrayUtils.encodeNumberArray(x);
-		} catch (UnsupportedEncodingException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		System.err.println(enc);
-		double[] decoded = null;		
-		try {
-			decoded = NumberArrayUtils.decodeNumberArray(enc);
-		} catch (UnsupportedEncodingException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		String enc = NumberArrayUtils.encodeNumberArray(x);
+		double[] decoded = NumberArrayUtils.decodeNumberArray(enc);
+
 		System.err.println(x.length);
 		System.err.println(decoded.length);
 	}

@@ -21,15 +21,12 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
-import java.io.UnsupportedEncodingException;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
 import org.jdom2.Element;
@@ -51,7 +48,7 @@ import edu.umich.med.mrc2.datoolbox.utils.Range;
  * @author Sasha
  *
  */
-public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlStorable {
+public class TandemMassSpectrum implements AnnotatedObject, XmlStorable {
 
 	/**
 	 *
@@ -63,7 +60,6 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 	protected String detectionAlgorithm;
 	protected int depth;
 	protected MsPoint parent;
-	protected Collection<MsPoint>spectrum;
 	protected double fragmenterVoltage;
 	protected double cidLevel;
 	protected String ionisationType;
@@ -74,60 +70,18 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 	protected Polarity polarity;
 	protected String description;
 	protected AnnotatedObjectType annotatedObjectType;
-	protected double totalIntensity;
 	protected double entropy;
-	protected Collection<MsPoint>minorParentIons;
-	protected Map<Integer,Integer>averagedScanNumbers;
-	protected Map<Integer,Double>scanRtMap;
 	protected boolean parentIonIsMinorIsotope;
 	protected double parentIonPurity = 1.0d;
 	protected boolean hasScans;
-
-	public TandemMassSpectrum(
-			int depth,
-			MsPoint parent,
-			Collection<MsPoint> spectrum,
-			Polarity polarity) {
-		super();
-		initSpectrum();
-		this.depth = depth;
-		this.parent = parent;
-		this.spectrum = spectrum;
-		this.polarity = polarity;
-	}
-
-	public TandemMassSpectrum(int depth, MsPoint parent, Polarity polarity) {
-		super();
-		initSpectrum();
-		this.depth = depth;
-		this.parent = parent;
-		this.polarity = polarity;
-	}	
-
-	public TandemMassSpectrum(
-			String uniqueId,
-			int depth,
-			double fragmenterVoltage,
-			double cidLevel,
-			Polarity polarity) {
-		super();
-		initSpectrum();
-		this.uniqueId = uniqueId;
-		this.depth = depth;
-		this.fragmenterVoltage = fragmenterVoltage;
-		this.cidLevel = cidLevel;
-		this.polarity = polarity;
-	}
-
-	public TandemMassSpectrum(Polarity polarity) {
-		super();
-		initSpectrum();
-		this.depth = 2;
-		this.polarity = polarity;		
-	}
 	
-	private void initSpectrum() {
-		
+	protected final Collection<MsPoint>spectrum;
+	protected final Collection<MsPoint>minorParentIons;
+	protected final Map<Integer,Integer>averagedScanNumbers;
+	protected final Map<Integer,Double>scanRtMap;
+	
+	public TandemMassSpectrum() {
+		super();
 		this.uniqueId = DataPrefix.MSMS_SPECTRUM.getName() + 
 				UUID.randomUUID().toString().substring(0, 12);
 		spectrum = new TreeSet<MsPoint>(MsUtils.mzSorter);
@@ -137,30 +91,68 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 		scanRtMap = new TreeMap<Integer,Double>();
 	}
 
+	public TandemMassSpectrum(Polarity polarity) {
+		this();
+		this.depth = 2;
+		this.polarity = polarity;		
+	}
+
+	public TandemMassSpectrum(
+			int depth, 
+			MsPoint parent, 
+			Polarity polarity) {
+		this(polarity);
+		this.depth = depth;
+		this.parent = parent;
+	}
+	
+	public TandemMassSpectrum(
+			int depth,
+			MsPoint parent,
+			Collection<MsPoint> spectrum,
+			Polarity polarity) {
+		this(depth, parent, polarity);		
+		this.spectrum.addAll(spectrum);
+	}
+
+	public TandemMassSpectrum(
+			String uniqueId,
+			int depth,
+			double fragmenterVoltage,
+			double cidLevel,
+			Polarity polarity) {
+		this(depth, null, polarity);
+		this.uniqueId = uniqueId;
+		this.fragmenterVoltage = fragmenterVoltage;
+		this.cidLevel = cidLevel;
+	}
+
 	public TandemMassSpectrum(TandemMassSpectrum source) {
-		super();
+		this();
 		depth = source.getDepth();
 		parent = new MsPoint(source.getParent());
 		polarity = source.getPolarity();
-		spectrum = new TreeSet<MsPoint>(MsUtils.mzSorter);
 		source.getSpectrum().forEach(dp -> spectrum.add(new MsPoint(dp)));
 		fragmenterVoltage = source.getFragmenterVoltage();
 		cidLevel = source.getCidLevel();
 		uniqueId = source.getId();
-		annotations = new TreeSet<ObjectAnnotation>();
 		annotations.addAll(source.getAnnotations());
 		description = source.getDescription();
 		scanNumber = source.getScanNumber();
 		parentScanNumber = source.getParentScanNumber();
-		
-		minorParentIons = new TreeSet<MsPoint>(MsUtils.mzSorter);
 		minorParentIons.addAll(source.getMinorParentIons());
-		averagedScanNumbers = new TreeMap<Integer,Integer>();
 		averagedScanNumbers.putAll(source.getAveragedScanNumbers());		
-		scanRtMap = new TreeMap<Integer,Double>();
-		scanRtMap.putAll(source.getScanRtMap());
+		scanRtMap.putAll(source.getScanRtMap());	
+		spectrumSource = source.getSpectrumSource();
+		detectionAlgorithm = source.getDetectionAlgorithm();
+		ionisationType = source.getIonisationType();
+		isolationWindow = source.getIsolationWindow();
+		annotatedObjectType = source.getAnnotatedObjectType();
+		entropy = source.getEntropy();
+		parentIonIsMinorIsotope = source.isParentIonMinorIsotope();
+		parentIonPurity = source.getParentIonPurity();
+		hasScans = source.getHasScans();
 	}
-
 
 	public int getDepth() {
 		return depth;
@@ -226,10 +218,8 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 
 		Range parentRange = new Range(
 				parent.getMz() - 0.1, parent.getMz() + 0.1);
-		MsPoint actualParent = 
-				spectrum.stream().filter(dp -> parentRange.contains(dp.getMz())).
+		return spectrum.stream().filter(dp -> parentRange.contains(dp.getMz())).
 				sorted(MsUtils.reverseIntensitySorter).findFirst().orElse(null);
-		return actualParent;
 	}
 
 	public String getUserFriendlyId() {
@@ -368,11 +358,11 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 
         if ((this.ionisationType == null) ? (other.getIonisationType() != null) :
     		!this.ionisationType.equals(other.getIonisationType()))
-        return false;
+        	return false;
 
         if ((this.isolationWindow == null) ? (other.getIsolationWindow() != null) :
     		!this.isolationWindow.equals(other.getIsolationWindow()))
-        return false;
+        	return false;
 
         String spectrumHash = MsUtils.calculateSpectrumHash(spectrum);
         String otherHash = MsUtils.calculateSpectrumHash(other.getSpectrum());
@@ -384,16 +374,6 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 
     @Override
     public int hashCode() {
-
-//        int hash =  MsUtils.calculateSpectrumHash(spectrum).hashCode();
-//        hash = 53 * hash +
-//        		spectrumSource.name().hashCode() +
-//        		polarity.name().hashCode() +	//	TODO make sure polarity is always present
-//        		Double.toString(cidLevel).hashCode() +
-//        		Double.toString(parent.getMz()).hashCode();
-//        if(ionisationType != null)
-//        	hash += ionisationType.hashCode();
-
         return MsUtils.calculateSpectrumHash(spectrum).hashCode();
     }
 
@@ -416,7 +396,7 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 	}
 
 	public double getTotalIntensity() {
-		return spectrum.stream().mapToDouble(p -> p.getIntensity()).sum();
+		return spectrum.stream().mapToDouble(MsPoint::getIntensity).sum();
 	}
 
 	public double getEntropy() {
@@ -471,7 +451,7 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 			parentIonPurity = 1.0;
 		else
 			parentIonPurity = msOneParent.getIntensity() / (minorParentIons.stream().
-				mapToDouble(p -> p.getIntensity()).sum() + msOneParent.getIntensity());
+				mapToDouble(MsPoint::getIntensity).sum() + msOneParent.getIntensity());
 	}
 
 	public boolean isParentIonMinorIsotope() {
@@ -504,27 +484,13 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 		
 		if(spectrum != null && !spectrum.isEmpty()) {
 			
-			double[]mzValues = spectrum.stream().
-					mapToDouble(p -> p.getMz()).toArray();
-			String mz = "";
-			try {
-				mz = NumberArrayUtils.encodeNumberArray(mzValues);
-			} catch (UnsupportedEncodingException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
+			double[]mzValues = spectrum.stream().mapToDouble(MsPoint::getMz).toArray();
+			String mz = NumberArrayUtils.encodeNumberArray(mzValues);
 			Element mzElement = new Element(CommonFields.MZ.name()).setText(mz);			
 			msmsElement.addContent(mzElement);
 			
-			double[]intensityValues = spectrum.stream().
-					mapToDouble(p -> p.getIntensity()).toArray();
-			String intensity = "";
-			try {
-				intensity = NumberArrayUtils.encodeNumberArray(intensityValues);
-			} catch (UnsupportedEncodingException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
+			double[]intensityValues = spectrum.stream().mapToDouble(MsPoint::getIntensity).toArray();
+			String intensity = NumberArrayUtils.encodeNumberArray(intensityValues);
 			Element intensityElement = 
 					new Element(TandemMassSpectrumFields.Intensity.name()).
 					setText(intensity);			
@@ -572,7 +538,7 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 		
 		if(minorParentIons != null && !minorParentIons.isEmpty()) {			
 			List<String>mpList = minorParentIons.stream().
-					map(p -> p.toString()).toList();
+					map(MsPoint::toString).toList();
 			msmsElement.setAttribute(
 					TandemMassSpectrumFields.MinorParents.name(), 
 					StringUtils.join(mpList, ";"));
@@ -580,8 +546,7 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 		if(averagedScanNumbers != null && !averagedScanNumbers.isEmpty()) {
 			
 			List<String>asList = averagedScanNumbers.entrySet().stream().
-				map(e -> Integer.toString(e.getKey()) + "_" + Integer.toString(e.getValue())).
-						collect(Collectors.toList());
+				map(e -> Integer.toString(e.getKey()) + "_" + Integer.toString(e.getValue())).toList();
 			msmsElement.setAttribute(
 					TandemMassSpectrumFields.AvgScans.name(), 
 					StringUtils.join(asList, ";"));
@@ -592,8 +557,7 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 		if(scanRtMap != null && !scanRtMap.isEmpty()) {
 			
 			List<String>asList = scanRtMap.entrySet().stream().
-				map(e -> Integer.toString(e.getKey()) + "_" + Double.toString(e.getValue())).
-						collect(Collectors.toList());
+				map(e -> Integer.toString(e.getKey()) + "_" + Double.toString(e.getValue())).toList();
 			msmsElement.setAttribute(
 					TandemMassSpectrumFields.ScanRtMap.name(), 
 					StringUtils.join(asList, ";"));
@@ -603,12 +567,7 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 	
 	public TandemMassSpectrum(Element msmsElement) {		
 		
-		spectrum = new TreeSet<MsPoint>(MsUtils.mzSorter);
-		annotations = new TreeSet<ObjectAnnotation>();
-		minorParentIons = new TreeSet<MsPoint>(MsUtils.mzSorter);
-		averagedScanNumbers = new TreeMap<Integer,Integer>();
-		scanRtMap = new TreeMap<Integer,Double>();
-		
+		this();		
 		uniqueId = 
 				msmsElement.getAttributeValue(CommonFields.Id.name());
 		String sourceString = 
@@ -704,26 +663,15 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 				String[]parts = srtChunk.split("_");
 				scanRtMap.put(Integer.parseInt(parts[0]), Double.parseDouble(parts[1]));
 			}
-		}	
-		double[] mzValues = null;
-		double[] intensityValues = null;
+		}			
 		String mzText =  
 				msmsElement.getChild(CommonFields.MZ.name()).getContent().get(0).getValue();
-		try {
-			mzValues = NumberArrayUtils.decodeNumberArray(mzText);
-		} catch (UnsupportedEncodingException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		double[] mzValues = NumberArrayUtils.decodeNumberArray(mzText);
 		String intensityText =  
 				msmsElement.getChild(TandemMassSpectrumFields.Intensity.name()).getContent().get(0).getValue();
-		try {
-			intensityValues = NumberArrayUtils.decodeNumberArray(intensityText);
-		} catch (UnsupportedEncodingException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		if(mzValues != null && intensityValues != null) {
+		double[] intensityValues = NumberArrayUtils.decodeNumberArray(intensityText);
+
+		if(mzValues.length > 0 && intensityValues.length > 0) {
 			
 			for(int i=0; i<mzValues.length; i++)
 				spectrum.add(new MsPoint(mzValues[i], intensityValues[i]));
@@ -765,8 +713,7 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 		
 		List<MsPoint> pointsInRange = spectrum.stream().
 				filter(p -> mzRange.contains(p.getMz())).
-				sorted(MsUtils.reverseIntensitySorter).				
-				collect(Collectors.toList());
+				sorted(MsUtils.reverseIntensitySorter).toList();
 		if(!pointsInRange.isEmpty())
 			return pointsInRange.get(0).getIntensity();
 		
@@ -779,8 +726,7 @@ public class TandemMassSpectrum implements AnnotatedObject, Serializable, XmlSto
 			return 0.0d;
 		
 		return  spectrum.stream().
-			sorted(MsUtils.reverseIntensitySorter).
-			collect(Collectors.toList()).get(0).getIntensity();
+			sorted(MsUtils.reverseIntensitySorter).toList().get(0).getIntensity();
 	}
 		
 	public double getParentScanRetentionTime() {

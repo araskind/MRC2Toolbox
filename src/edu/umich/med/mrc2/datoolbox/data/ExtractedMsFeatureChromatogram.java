@@ -27,7 +27,7 @@ public class ExtractedMsFeatureChromatogram extends ExtractedChromatogram {
 	 * 
 	 */
 	private static final long serialVersionUID = 1096295455391249246L;
-	private MsFeature parentFeature;
+	private final MsFeature parentFeature;
 	
 	public ExtractedMsFeatureChromatogram(
 			DataFile dataFile, 

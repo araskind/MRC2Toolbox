@@ -21,7 +21,6 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.Date;
 import java.util.Set;
 
@@ -32,7 +31,7 @@ import edu.umich.med.mrc2.datoolbox.project.Project;
 import edu.umich.med.mrc2.datoolbox.project.store.IDTExperimentalSampleFields;
 import edu.umich.med.mrc2.datoolbox.utils.ProjectUtils;
 
-public class IDTExperimentalSample extends ExperimentalSample implements Serializable {
+public class IDTExperimentalSample extends ExperimentalSample  {
 
 	/**
 	 * 

@@ -22,6 +22,7 @@
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
 public class CompoundMultiplexMixture implements Comparable<CompoundMultiplexMixture> {
@@ -102,21 +103,14 @@ public class CompoundMultiplexMixture implements Comparable<CompoundMultiplexMix
 	@Override
 	public boolean equals(Object obj) {
 
-		if (obj == null)
+		if (obj == null || !obj.getClass().equals(CompoundMultiplexMixture.class))
 			return false;
 		
 		if (obj == this)
 			return true;
 
-		if (!CompoundMultiplexMixture.class.isAssignableFrom(obj.getClass()))
-			return false;
-
 		final CompoundMultiplexMixture other = (CompoundMultiplexMixture) obj;
-
-		if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-			return false;
-
-		return true;
+		return Objects.equals(this.id, other.getId());
 	}
 	
     @Override

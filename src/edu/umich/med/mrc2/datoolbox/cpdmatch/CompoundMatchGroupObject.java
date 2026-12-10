@@ -36,17 +36,17 @@ import edu.umich.med.mrc2.datoolbox.utils.StringProcessingUtils;
 
 public class CompoundMatchGroupObject {
 
-	private int groupId;
+	private final int groupId;
+	private final List<String>featureNames;
+	private final List<Double>mzValues;
+	private final List<Double>rtValues;
+	private final Map<String,Double>peakAreas;
+	private boolean hasMzOutliers;	
+	private boolean hasRTOutliers;
 	private String feature;
 	private String unknownName;
 	private double mz;
 	private double rt;
-	private List<String>featureNames;
-	private List<Double>mzValues;
-	private List<Double>rtValues;
-	private Map<String,Double>peakAreas;
-	private boolean hasMzOutliers;	
-	private boolean hasRTOutliers;
 	
 	private static final String nameSuffixPattern = "-[PN]-$";
 	

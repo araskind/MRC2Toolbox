@@ -32,8 +32,9 @@ import edu.umich.med.mrc2.datoolbox.utils.Range;
 
 public class CompoundMatcherMappingGroupObject {
 
-	private LibraryMsFeature libraryMatch;
-	private Map<Adduct,Set<CompoundMatcherMapping>>mappings;
+	private final LibraryMsFeature libraryMatch;
+	private final Map<Adduct,Set<CompoundMatcherMapping>>mappings;
+	
 	public CompoundMatcherMappingGroupObject(LibraryMsFeature libraryMatch) {
 		super();
 		this.libraryMatch = libraryMatch;

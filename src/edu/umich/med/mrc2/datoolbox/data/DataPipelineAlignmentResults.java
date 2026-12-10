@@ -38,7 +38,6 @@ import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 public class DataPipelineAlignmentResults extends MsFeatureClusterSet {
 
 	private static final long serialVersionUID = -3271646008576341113L;
-	private final DataPipelineAlignmentParametersObject alignmentSettings;
 	private final Collection<LibraryMsFeature>unmatchedReferenceFeatures;
 
 	public DataPipelineAlignmentResults(
@@ -46,13 +45,13 @@ public class DataPipelineAlignmentResults extends MsFeatureClusterSet {
 			Set<MsFeatureCluster> clusterSet, 
 			Collection<LibraryMsFeature> unmatchedReferenceFeatures) {
 		super(alignmentSettings.getName(), clusterSet);
-		this.alignmentSettings = alignmentSettings;
 		properties.put(FeatureSetProperties.DATA_PIPELINE_ALIGNMENT_PARAMETERS, alignmentSettings);
 		this.unmatchedReferenceFeatures = unmatchedReferenceFeatures;
 	}
 
 	public DataPipelineAlignmentParametersObject getAlignmentSettings() {
-		return alignmentSettings;
+		return (DataPipelineAlignmentParametersObject) properties.get(
+				FeatureSetProperties.DATA_PIPELINE_ALIGNMENT_PARAMETERS);
 	}
 
 	public Collection<LibraryMsFeature> getUnmatchedReferenceFeatures() {
@@ -66,11 +65,8 @@ public class DataPipelineAlignmentResults extends MsFeatureClusterSet {
 	
 	public boolean includesPipeline(DataPipeline dp) {
 		
-		if(alignmentSettings.getReferencePipeline().equals(dp) 
-				|| alignmentSettings.getQueryPipeline().equals(dp))
-			return true;
-		else
-			return false;
+		return (getAlignmentSettings().getReferencePipeline().equals(dp) 
+				|| getAlignmentSettings().getQueryPipeline().equals(dp));
 	}
 	
 	@Override
@@ -79,11 +75,11 @@ public class DataPipelineAlignmentResults extends MsFeatureClusterSet {
 		Element dataPipelineAlignmentResults = super.getXmlElement();
 		dataPipelineAlignmentResults.setName(ObjectNames.DataPipelineAlignmentResults.name());
 		
-		dataPipelineAlignmentResults.addContent(alignmentSettings.getXmlElement());
+		dataPipelineAlignmentResults.addContent(getAlignmentSettings().getXmlElement());
 		Element unmatchedReferenceFeaturesElement = 
 				new Element(DataPipelineAlignmentResultsFields.unmatchedReferenceFeatures.name());
 		unmatchedReferenceFeaturesElement.setAttribute(ObjectNames.DataPipeline.name(), 
-				alignmentSettings.getReferencePipeline().getName());
+				getAlignmentSettings().getReferencePipeline().getName());
 		List<String>unmatchedIds = unmatchedReferenceFeatures.stream().
 				map(f -> f.getId()).toList();
 		unmatchedReferenceFeaturesElement.setText(StringUtils.join(unmatchedIds, ","));
@@ -100,8 +96,9 @@ public class DataPipelineAlignmentResults extends MsFeatureClusterSet {
 		Element alignmentSettingsElement = 
 				dataPipelineAlignmentResults.getChild(
 						ObjectNames.DataPipelineAlignmentParametersObject.name());
-		alignmentSettings = 
+		DataPipelineAlignmentParametersObject alignmentSettings = 
 				new DataPipelineAlignmentParametersObject(alignmentSettingsElement, project);
+		properties.put(FeatureSetProperties.DATA_PIPELINE_ALIGNMENT_PARAMETERS, alignmentSettings);
 		Element unmatchedFeaturesElement = dataPipelineAlignmentResults.getChild(
 				DataPipelineAlignmentResultsFields.unmatchedReferenceFeatures.name());
 		unmatchedReferenceFeatures = new ArrayList<>();

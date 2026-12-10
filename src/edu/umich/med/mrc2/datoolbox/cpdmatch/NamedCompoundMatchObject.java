@@ -37,34 +37,33 @@ import edu.umich.med.mrc2.datoolbox.main.config.DefaultFormatStore;
 
 public class NamedCompoundMatchObject {
 
-	private int groupId;
+	private final int groupId;
+	private final Map<Integer,String>batchFeatureMap;
+	private final Map<Integer,String>batchAdductMap;
+	private final List<Double>mzValues;
+	private final List<Double>rtValues;
+	private final List<Double>medianAreaValues;
+		
 	private double mz;
 	private double rt;
 	private String compoundName;
 	private String unknownName;
-	private Map<Integer,String>batchFeatureMap;
-	private Map<Integer,String>batchAdductMap;
-	private boolean autoPick;
-	private List<Double>mzValues;
-	private List<Double>rtValues;
-	private List<Double>medianAreaValues;
 	private int missingBatchesCount;
+	private boolean autoPick;
 	
-	public NamedCompoundMatchObject(int groupId, String compoundName, Set<Integer>batchNumbers ) {
-		super();
-		this.groupId = groupId;
+	public NamedCompoundMatchObject(
+			int groupId, 
+			String compoundName, 
+			Set<Integer>batchNumbers ) {
+		
+		this(groupId);
 		this.compoundName = compoundName;
-		batchFeatureMap = new TreeMap<>();
+		
 		for(Integer batch : batchNumbers)
 			batchFeatureMap.put(batch, null);
-		
-		batchAdductMap = new TreeMap<>();
+
 		for(Integer batch : batchNumbers)
 			batchAdductMap.put(batch, null);
-		
-		mzValues = new ArrayList<>();
-		rtValues = new ArrayList<>();
-		medianAreaValues = new ArrayList<>();
 	}
 	
 	public NamedCompoundMatchObject(int groupId) {

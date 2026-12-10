@@ -21,7 +21,6 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.UUID;
 
 import org.jdom2.Element;
@@ -31,12 +30,8 @@ import edu.umich.med.mrc2.datoolbox.project.store.CommonFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 
-public class ExperimentDesignLevel implements Comparable<ExperimentDesignLevel>, Serializable, Renamable {
+public class ExperimentDesignLevel implements Comparable<ExperimentDesignLevel>, Renamable {
 
-	/**
-	 *
-	 */
-	private static final long serialVersionUID = 6652398772144696241L;
 	private String levelName;
 	private String levelDescription;
 	private String levelId;
@@ -56,35 +51,23 @@ public class ExperimentDesignLevel implements Comparable<ExperimentDesignLevel>,
 	public ExperimentDesignLevel(
 			String levelName, 
 			String levelId) {
-		super();
-		this.levelName = levelName;
-		this.parentFactor = null;
-		this.levelId = levelId;
-		this.enabled = true;
+		this(levelName);
+		this.levelId = levelId;	
 	}
 
 	public ExperimentDesignLevel(
 			String levelName, 
 			ExperimentDesignFactor parent) {
-		super();
-		this.levelName = levelName;
+		this(levelName);
 		this.parentFactor = parent;
-		this.levelId = DataPrefix.EXPERIMENTAL_FACTOR_LEVEL.getName() 
-				+ UUID.randomUUID().toString();
-		this.enabled = true;
 	}
-
 	
 	public ExperimentDesignLevel(
 			String levelId,
 			String levelName, 
 			String levelDescription) {
-		super();
-		this.levelId = levelId;
-		this.levelName = levelName;
+		this(levelName, levelId);
 		this.levelDescription = levelDescription;
-	
-		enabled = true;
 	}
 
 	@Override

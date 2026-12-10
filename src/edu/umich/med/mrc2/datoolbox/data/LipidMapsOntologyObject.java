@@ -21,41 +21,35 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
+public class LipidMapsOntologyObject  {
 
-public class LipidMapsOntologyObject implements Serializable {
-
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -9075763023697719155L;
-	private String lmid;
-	private int carbons;
-	private int doublebonds;
-	private int triplebonds;
-	private int rings;
-	private int nh2;
-	private int oh;
-	private int ooh;
-	private int ketones;
-	private int epoxides;
-	private int cooh;
-	private int methyls;
-	private int sh;
-	private int br;
-	private int cl;
-	private int f;
-	private int methylenes;
-	private int cho;
-	private int ome;
-	private int oac;
-	private int et;
-	private int pr;
-	private int coome;
-	private int no2;
-	private int ester;
-	private int ether;
-	private int amides;
+	private final String lmid;
+	private final int carbons;
+	private final int doublebonds;
+	private final int triplebonds;
+	private final int rings;
+	private final int nh2;
+	private final int oh;
+	private final int ooh;
+	private final int ketones;
+	private final int epoxides;
+	private final int cooh;
+	private final int methyls;
+	private final int sh;
+	private final int br;
+	private final int cl;
+	private final int f;
+	private final int methylenes;
+	private final int cho;
+	private final int ome;
+	private final int oac;
+	private final int et;
+	private final int pr;
+	private final int coome;
+	private final int no2;
+	private final int ester;
+	private final int ether;
+	private final int amides;
 	private String fingerprint;
 	
 	public LipidMapsOntologyObject(String lmid, int carbons, int doublebonds, int triplebonds, int rings, int nh2,
@@ -169,10 +163,7 @@ public class LipidMapsOntologyObject implements Serializable {
 		if(this.ester != otherOntology.getEster())
 			return false;
 
-		if(this.ether != otherOntology.getEther())
-			return false;
-		
-		return true;
+		return (this.ether == otherOntology.getEther());
 	}
 	
 	public boolean equivalentExceptCarbonsAndDoubleBonds(LipidMapsOntologyObject otherOntology) {
@@ -243,10 +234,7 @@ public class LipidMapsOntologyObject implements Serializable {
 		if(this.ester != otherOntology.getEster())
 			return false;
 
-		if(this.ether != otherOntology.getEther())
-			return false;
-		
-		return true;
+		return this.ether == otherOntology.getEther();
 	}
 
 	public String getFingerprint() {

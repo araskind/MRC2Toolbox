@@ -21,17 +21,13 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.TreeMap;
 
-public class BioSpecies implements Serializable, Comparable<BioSpecies>{
+public class BioSpecies implements Comparable<BioSpecies>{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 2451132253655810585L;
 	private final int taxId;
 	private final Map<String,String>nameMap;
 
@@ -78,6 +74,24 @@ public class BioSpecies implements Serializable, Comparable<BioSpecies>{
 	public int compareTo(BioSpecies o) {
 		return Integer.compare(taxId, o.getTaxId());
 	}
+	
+    @Override
+    public boolean equals(Object obj) {
+    	
+		if (obj == null || !obj.getClass().equals(BioSpecies.class))
+			return false;
+		
+		if (obj == this)
+			return true;
+
+        final BioSpecies other = (BioSpecies) obj;
+        return Objects.equals(this.taxId, other.getTaxId());
+    }
+
+    @Override
+    public int hashCode() {
+        return taxId;
+    }
 }
 
 

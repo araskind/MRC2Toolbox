@@ -21,8 +21,8 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
 import java.util.Date;
+import java.util.Objects;
 
 import org.jdom2.Element;
 
@@ -35,12 +35,7 @@ import edu.umich.med.mrc2.datoolbox.project.store.DataAcquisitionMethodFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 
-public class DataAcquisitionMethod extends AnalysisMethod implements Serializable {
-
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -2933812231905650460L;
+public class DataAcquisitionMethod extends AnalysisMethod {
 	
 	private String description;
 	private LIMSUser createdBy;
@@ -127,21 +122,14 @@ public class DataAcquisitionMethod extends AnalysisMethod implements Serializabl
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
+		if (obj == null || !obj.getClass().equals(DataAcquisitionMethod.class))
 			return false;
 		
 		if (obj == this)
 			return true;
 
-        if (!DataAcquisitionMethod.class.isAssignableFrom(obj.getClass()))
-            return false;
-
         final DataAcquisitionMethod other = (DataAcquisitionMethod) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+        return Objects.equals(this.id, other.getId());
     }
 
 	public ChromatographicSeparationType getSeparationType() {

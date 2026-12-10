@@ -21,16 +21,12 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
+import java.util.Objects;
 
 import edu.umich.med.mrc2.datoolbox.data.enums.Polarity;
 
-public class LibraryEntrySource implements Serializable {
+public class LibraryEntrySource {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 5566596535147341907L;
 	String bulkId;
 	double rt;
 	Polarity polarity;
@@ -63,30 +59,24 @@ public class LibraryEntrySource implements Serializable {
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
+		if (obj == null || !obj.getClass().equals(LibraryEntrySource.class))
 			return false;
 		
 		if (obj == this)
 			return true;
 
-        if (!LibraryEntrySource.class.isAssignableFrom(obj.getClass()))
-            return false;
-
         final LibraryEntrySource other = (LibraryEntrySource) obj;
 
-        if ((this.bulkId == null) ? (other.getBulkId() != null) : !this.bulkId.equals(other.getBulkId()))
+        if(!Objects.equals(this.bulkId, other.getBulkId()))
             return false;
 
         if (this.rt != other.getRt())
             return false;
 
-        if ((this.adduct == null) ? (other.getAdduct() != null) : !this.adduct.equals(other.getAdduct()))
+        if(!Objects.equals(this.adduct, other.getAdduct()))
             return false;
 
-        if ((this.polarity == null) ? (other.getPolarity() != null) : !this.polarity.equals(other.getPolarity()))
-            return false;
-
-        return true;
+        return Objects.equals(this.polarity, other.getPolarity());
     }
 
     @Override

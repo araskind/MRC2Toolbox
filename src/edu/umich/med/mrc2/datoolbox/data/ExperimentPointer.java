@@ -47,13 +47,13 @@ public class ExperimentPointer {
 	public static final String LIMS_EXPERIMENT = "limsExperiment";
 	public static final String CREATED_BY = "createdBy";
 	
-	private ProjectType projectType;
-	private String id;
-	private String name;
+	private final ProjectType projectType;
+	private final String id;
+	private final String name;
+	private final Date dateCreated;
+	private final Date lastModified;
 	private String description;
 	private File experimentFile;
-	private Date dateCreated;
-	private Date lastModified;	
 	protected LIMSUser createdBy;
 	protected LIMSExperiment limsExperiment;
 	

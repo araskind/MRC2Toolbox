@@ -21,7 +21,7 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
+import java.util.Objects;
 
 import org.jdom2.Element;
 
@@ -30,13 +30,9 @@ import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
-public class ChromatographicSeparationType implements Serializable, 
+public class ChromatographicSeparationType implements 
 	Comparable<ChromatographicSeparationType>, XmlStorable{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 5672011245435671668L;
 	private String id;
 	private String description;
 
@@ -75,21 +71,14 @@ public class ChromatographicSeparationType implements Serializable,
     @Override
     public boolean equals(Object obj) {
 
-        if (obj == null)
+        if (obj == null || !obj.getClass().equals(ChromatographicSeparationType.class))
             return false;
         
 		if (obj == this)
 			return true;
 
-        if (!ChromatographicSeparationType.class.isAssignableFrom(obj.getClass()))
-            return false;
-
         final ChromatographicSeparationType other = (ChromatographicSeparationType) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+        return Objects.equals(this.id, other.getId());
     }
 
     @Override

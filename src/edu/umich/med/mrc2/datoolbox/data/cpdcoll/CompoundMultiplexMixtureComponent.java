@@ -21,6 +21,7 @@
 
 package edu.umich.med.mrc2.datoolbox.data.cpdcoll;
 
+import java.util.Objects;
 import java.util.UUID;
 
 import edu.umich.med.mrc2.datoolbox.data.enums.DataPrefix;
@@ -28,12 +29,13 @@ import edu.umich.med.mrc2.datoolbox.data.lims.MobilePhase;
 
 public class CompoundMultiplexMixtureComponent {
 
-	private String id;
+	private final String id;
+	private final Double concentrationMkm;
+	private final MobilePhase solvent;
+	private final Double xlogp;
+	private final Double aliquoteVolume;
+	
 	private CompoundCollectionComponent component;
-	private Double concentrationMkm;
-	private MobilePhase solvent;
-	private Double xlogp;
-	private Double aliquoteVolume;
 	private String cccid;
 	
 	public CompoundMultiplexMixtureComponent(
@@ -113,21 +115,14 @@ public class CompoundMultiplexMixtureComponent {
 	@Override
 	public boolean equals(Object obj) {
 
-		if (obj == null)
+		if (obj == null || !obj.getClass().equals(CompoundMultiplexMixtureComponent.class))
 			return false;
 		
 		if (obj == this)
 			return true;
 
-		if (!CompoundMultiplexMixtureComponent.class.isAssignableFrom(obj.getClass()))
-			return false;
-
 		final CompoundMultiplexMixtureComponent other = (CompoundMultiplexMixtureComponent) obj;
-
-		if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-			return false;
-
-		return true;
+		return Objects.equals(this.id, other.getId());
 	}
 
 	@Override

@@ -21,9 +21,6 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
-import java.io.UnsupportedEncodingException;
-
 import org.jdom2.Element;
 
 import edu.umich.med.mrc2.datoolbox.main.AdductManager;
@@ -33,12 +30,8 @@ import edu.umich.med.mrc2.datoolbox.project.store.ExtractedIonDataFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.utils.NumberArrayUtils;
 
-public class ExtractedIonData implements Serializable{
+public class ExtractedIonData {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -4203747109582512528L;
 	protected String name;
 	protected double extractedMass;
 	protected double[] timeValues;
@@ -112,35 +105,11 @@ public class ExtractedIonData implements Serializable{
 	}
 	
 	public String getEncodedTimeString() {
-		
-		double[]times = new double[timeValues.length];
-		for(int i=0; i<timeValues.length; i++)
-			times[i] =  Math.floor(timeValues[i] * 1000) / 1000;
-		
-		String timeString = "";
-		try {
-			timeString = NumberArrayUtils.encodeNumberArray(times);
-		} catch (UnsupportedEncodingException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		return timeString;
+		return  NumberArrayUtils.encodeNumberArrayWithPrecision(timeValues, 3);
 	}
 	
 	public String getEncodedIntensityString() {
-		
-		double[]intensities = new double[intensityValues.length];
-		for(int i=0; i<intensityValues.length; i++)
-			intensities[i] =  Math.floor(intensityValues[i] * 100) / 100;
-
-		String intensityString = "";
-		try {
-			intensityString = NumberArrayUtils.encodeNumberArray(intensities);
-		} catch (UnsupportedEncodingException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		return intensityString;
+		return NumberArrayUtils.encodeNumberArrayWithPrecision(intensityValues, 2);
 	}
 
 	public Element getXmlElement() {
@@ -190,21 +159,12 @@ public class ExtractedIonData implements Serializable{
 		String timeText =  
 				xicElement.getChild(ExtractedIonDataFields.Time.name()).
 					getContent().get(0).getValue();
-		try {
-			timeValues = NumberArrayUtils.decodeNumberArray(timeText);
-		} catch (UnsupportedEncodingException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		timeValues = NumberArrayUtils.decodeNumberArray(timeText);
+
 		String intensityText =  
 				xicElement.getChild(ExtractedIonDataFields.Intensity.name()).
 					getContent().get(0).getValue();
-		try {
-			intensityValues = NumberArrayUtils.decodeNumberArray(intensityText);
-		} catch (UnsupportedEncodingException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		intensityValues = NumberArrayUtils.decodeNumberArray(intensityText);
 	}
 }
 

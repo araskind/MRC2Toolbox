@@ -21,6 +21,8 @@
 
 package edu.umich.med.mrc2.datoolbox.data.cpdcoll;
 
+import java.util.Objects;
+
 public class CpdMetadataField implements Comparable<CpdMetadataField>{
 
 	private String id;
@@ -64,21 +66,14 @@ public class CpdMetadataField implements Comparable<CpdMetadataField>{
     @Override
     public boolean equals(Object obj) {
     	
-		if (obj == null)
+		if (obj == null || !obj.getClass().equals(CpdMetadataField.class))
 			return false;
 		
 		if (obj == this)
 			return true;
 
-        if (!CpdMetadataField.class.isAssignableFrom(obj.getClass()))
-            return false;
-
         final CpdMetadataField other = (CpdMetadataField) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+        return Objects.equals(this.id, other.getId());
     }
     
     @Override

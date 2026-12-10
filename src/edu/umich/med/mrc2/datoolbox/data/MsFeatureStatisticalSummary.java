@@ -22,7 +22,6 @@
 package edu.umich.med.mrc2.datoolbox.data;
 
 import java.io.Serializable;
-import java.io.UnsupportedEncodingException;
 
 import org.apache.commons.math3.stat.descriptive.DescriptiveStatistics;
 import org.jdom2.Element;
@@ -379,14 +378,8 @@ public class MsFeatureStatisticalSummary implements Serializable, XmlStorable {
 				MsFeatureStatisticalSummaryFields.rtStatistics.name());
 		if(rtValuesElement != null && !rtValuesElement.getText().isEmpty()) {
 			
-			double[] rtValues = null;
-			try {
-				rtValues = NumberArrayUtils.decodeNumberArray(rtValuesElement.getText());
-			} catch (UnsupportedEncodingException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-			if(rtValues != null)
+			double[] rtValues = NumberArrayUtils.decodeNumberArray(rtValuesElement.getText());
+			if(rtValues.length > 0)
 				rtStatistics = new DescriptiveStatistics(rtValues);
 		}
 		Element  mzValuesElement = msfStatSummaryElement.getChild(
@@ -394,7 +387,7 @@ public class MsFeatureStatisticalSummary implements Serializable, XmlStorable {
 		if(mzValuesElement != null) {
 			
 			double[] mzValues = NumberArrayUtils.decodeValueString(mzValuesElement.getText());
-			if(mzValues != null)
+			if(mzValues.length > 0)
 				mzStatistics = new DescriptiveStatistics(mzValues);
 		}
 		Element  pwValuesElement = msfStatSummaryElement.getChild(
@@ -402,7 +395,7 @@ public class MsFeatureStatisticalSummary implements Serializable, XmlStorable {
 		if(pwValuesElement != null) {
 			
 			double[] pwValues = NumberArrayUtils.decodeValueString(pwValuesElement.getText());
-			if(pwValues != null)
+			if(pwValues.length > 0)
 				peakWidthStatistics = new DescriptiveStatistics(pwValues);
 		}
 	}

@@ -21,7 +21,7 @@
 
 package edu.umich.med.mrc2.datoolbox.gui.plot.dataset;
 
-import java.util.TreeSet;
+import java.util.NavigableSet;
 
 import org.jfree.data.xy.XYSeriesCollection;
 import org.ujmp.core.Matrix;
@@ -90,7 +90,7 @@ public class FeatureCorrelationPlotDataSet extends XYSeriesCollection {
 			if(coordinatesTwo[1] == -1)
 				return;
 		}
-		TreeSet<ExperimentalSample> samples =
+		NavigableSet<ExperimentalSample> samples =
 				experiment.getExperimentDesign().getActiveSamplesForDesignSubset(
 						experiment.getExperimentDesign().getActiveDesignSubset());
 		DataFile[] filesOne;

@@ -34,8 +34,8 @@ public class DoubleValueBin implements Serializable, Comparable<DoubleValueBin>{
 	 */
 	private static final long serialVersionUID = -3056734259431827963L;
 	private Range limits;
-	private DescriptiveStatistics stats;
-	private double window;
+	private final DescriptiveStatistics stats;
+	private final double window;
 
 	public DoubleValueBin(double firstValue, double window) {
 		super();

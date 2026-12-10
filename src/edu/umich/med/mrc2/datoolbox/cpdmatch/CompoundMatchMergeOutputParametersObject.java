@@ -38,7 +38,7 @@ public class CompoundMatchMergeOutputParametersObject {
 	private double maxPercentMissingSample;
 	private double mzErrorForMissingLookup;
 	private double rtErrorForMissingLookup;
-	private Set<Adduct> adductSet;
+	private final Set<Adduct> adductSet;
 	int maxMissingBatches;
 	
 	public CompoundMatchMergeOutputParametersObject(

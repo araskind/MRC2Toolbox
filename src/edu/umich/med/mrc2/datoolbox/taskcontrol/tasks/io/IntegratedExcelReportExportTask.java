@@ -28,6 +28,7 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.NavigableSet;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
@@ -82,8 +83,8 @@ public class IntegratedExcelReportExportTask  extends AbstractTask {
 	private DataAnalysisProject currentExperiment;
 	private XSSFCellStyle rtStyle, mzStyle, ppmStyle, 
 		dataFileStyle, annotationStyle, hlinkStyle, headerStyle, percentStyle;
-	private TreeSet<ExperimentalSample>activeSamples;
-	private TreeSet<ExperimentDesignFactor>activeFactors;
+	private NavigableSet<ExperimentalSample>activeSamples;
+	private NavigableSet<ExperimentDesignFactor>activeFactors;
 	private XSSFCreationHelper createHelper;
 
 	private enum FeatureSubset{

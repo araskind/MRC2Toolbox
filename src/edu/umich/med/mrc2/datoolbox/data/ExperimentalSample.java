@@ -21,7 +21,6 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map.Entry;
@@ -45,12 +44,7 @@ import edu.umich.med.mrc2.datoolbox.project.store.CommonFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ExperimentalSampleFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 
-public class ExperimentalSample implements Comparable<ExperimentalSample>, Serializable, Renamable {
-
-	/**
-	 *
-	 */
-	private static final long serialVersionUID = 7684460196045087473L;
+public class ExperimentalSample implements Comparable<ExperimentalSample>, Renamable {
 	
 	protected String id;
 	protected String name;
@@ -425,8 +419,6 @@ public class ExperimentalSample implements Comparable<ExperimentalSample>, Seria
 			designCellContainerElement.addContent(designCellElement);
 		}
 		sampleElement.addContent(designCellContainerElement);
-
-//		protected TreeMap<DataAcquisitionMethod, TreeSet<DataFile>> dataFilesMap;
 		Element dataFileMapContainerElement = 
 				new Element(ExperimentalSampleFields.DataFileMap.name());
 		for(Entry<DataAcquisitionMethod, NavigableSet<DataFile>> dfme : dataFilesMap.entrySet()) {
@@ -437,7 +429,7 @@ public class ExperimentalSample implements Comparable<ExperimentalSample>, Seria
 					dfme.getKey().getId());
 			
 			List<String> fNames = dfme.getValue().stream().
-					map(df -> df.getName()).toList();
+					map(DataFile::getName).toList();
 			dataFileMapElement.setText(StringUtils.join(fNames, ","));
 			dataFileMapContainerElement.addContent(dataFileMapElement);
 		}

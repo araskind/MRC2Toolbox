@@ -23,12 +23,13 @@ package edu.umich.med.mrc2.datoolbox.data;
 
 public class IsotopicPatternReferenceBin {
 	
-	private String formula;
-	private int numberOfRepeats;
-	private int numberOfCarbons;
-	private double exactMass;
+	private final String formula;
+	private final int numberOfRepeats;
+	private final int numberOfCarbons;
+	private final double exactMass;	
+	private final Double[]isotopeRelativeIntensities;
+	
 	private boolean isClAdduct;
-	private Double[]isotopeRelativeIntensities;
 	
 	public IsotopicPatternReferenceBin(
 			String formula, 

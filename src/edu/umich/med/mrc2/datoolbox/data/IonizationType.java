@@ -21,8 +21,6 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
-
 import org.jdom2.Element;
 
 import edu.umich.med.mrc2.datoolbox.project.store.CommonFields;
@@ -30,12 +28,8 @@ import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
-public class IonizationType implements Serializable, Comparable<IonizationType>, XmlStorable{
+public class IonizationType implements Comparable<IonizationType>, XmlStorable{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1624124601291085600L;
 	private String id;
 	private String description;
 

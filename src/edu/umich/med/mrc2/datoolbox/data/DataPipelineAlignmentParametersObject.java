@@ -32,12 +32,12 @@ import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
 public class DataPipelineAlignmentParametersObject implements XmlStorable{
 
-	private DataPipeline referencePipeline;
-	private DataPipeline queryPipeline;	
-	private double massWindow;
-	private MassErrorType massErrorType;
-	private double retentionWindow;
-	private boolean excludeUndetected;
+	private final DataPipeline referencePipeline;
+	private final DataPipeline queryPipeline;
+	private final double massWindow;
+	private final MassErrorType massErrorType;
+	private final double retentionWindow;
+	private final boolean excludeUndetected;
 	
 	public DataPipelineAlignmentParametersObject(
 			DataPipeline referencePipeline, 

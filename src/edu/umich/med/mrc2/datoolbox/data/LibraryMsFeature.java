@@ -21,7 +21,6 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.HashSet;
@@ -39,37 +38,35 @@ import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 import edu.umich.med.mrc2.datoolbox.utils.Range;
 
-public class LibraryMsFeature extends MsFeature implements Serializable {
+public class LibraryMsFeature extends MsFeature {
 
-	/**
-	 *
-	 */
-	private static final long serialVersionUID = 4462209780734866111L;
 	private String libraryId;
 	private String parentFeatureId;
 	private Date dateCreated;
 	private Date lastModified;
-	private Set<String>parentIdSet;
+	private final Set<String>parentIdSet;
 	
 	public LibraryMsFeature() {
 
 		super();
+		initFields();
+		parentIdSet = new HashSet<>();		
+	}
+	
+	private void initFields() {
+		id = DataPrefix.MS_LIBRARY_TARGET.getName() + UUID.randomUUID().toString();
 		dateCreated = new Date();
 		lastModified = new Date();
-		id = DataPrefix.MS_LIBRARY_TARGET.getName() + UUID.randomUUID().toString();
-
-			//	TODO handle "copy annotations" to save them to the database as new and linked to the current feature
-//		for(ObjectAnnotation annotation : annotations)
-//			annotation.setUniqueId(DataPrefix.ANNOTATION.getName() + UUID.randomUUID().toString());
 	}
 
 	// Copy constructor to create new entry
 	public LibraryMsFeature(LibraryMsFeature source) {
 
 		super(source);
-		dateCreated = new Date();
-		lastModified = new Date();
-		id = DataPrefix.MS_LIBRARY_TARGET.getName() + UUID.randomUUID().toString();
+		initFields();
+		parentIdSet = new HashSet<>();
+		libraryId = source.getLibraryId();
+		parentFeatureId = source.getParentFeatureId();
 
 			//	TODO handle "copy annotations" to save them to the database as new and linked to the current feature
 //		for(ObjectAnnotation annotation : annotations)
@@ -79,8 +76,8 @@ public class LibraryMsFeature extends MsFeature implements Serializable {
 	public LibraryMsFeature(MsFeature source) {
 
 		super(source);
-		dateCreated = new Date();
-		lastModified = new Date();	
+		initFields();	
+		parentIdSet = new HashSet<>();
 		parentFeatureId = source.getId();
 		id = source.getTargetId();
 		
@@ -106,7 +103,7 @@ public class LibraryMsFeature extends MsFeature implements Serializable {
 			long modified) {
 
 		super(name, 0.0d, rt);
-
+		parentIdSet = new HashSet<>();
 		active = false;
 		if(enabled != null)
 			active = true;
@@ -119,26 +116,23 @@ public class LibraryMsFeature extends MsFeature implements Serializable {
 	public LibraryMsFeature(String name, MassSpectrum spectrum, double retentionTime) {
 
 		super(name, retentionTime);
+		initFields();
 		this.spectrum = spectrum;
-		dateCreated = new Date();
-		lastModified = new Date();
-		id = DataPrefix.MS_LIBRARY_TARGET.getName() + UUID.randomUUID().toString();
+		parentIdSet = new HashSet<>();
 	}
 
 	public LibraryMsFeature(String name, double retentionTime) {
 
 		super(name, retentionTime);
-		dateCreated = new Date();
-		lastModified = new Date();
-		id = DataPrefix.MS_LIBRARY_TARGET.getName() + UUID.randomUUID().toString();
+		initFields();
+		parentIdSet = new HashSet<>();
 	}
 
 	public LibraryMsFeature(String name, double mass, double rt) {
 
 		super(name, mass, rt);
-		dateCreated = new Date();
-		lastModified = new Date();
-		id = DataPrefix.MS_LIBRARY_TARGET.getName() + UUID.randomUUID().toString();
+		initFields();
+		parentIdSet = new HashSet<>();
 	}
 
 	public Date getDateCreated() {
@@ -198,6 +192,7 @@ public class LibraryMsFeature extends MsFeature implements Serializable {
 	public LibraryMsFeature(Element libraryMsFeatureElement) {
 		
 		super(libraryMsFeatureElement);
+		parentIdSet = new HashSet<>();
 		dateCreated = ProjectStoreUtils.getDateFromAttribute(
 				libraryMsFeatureElement, CommonFields.DateCreated);
 		lastModified = ProjectStoreUtils.getDateFromAttribute(
@@ -241,10 +236,6 @@ public class LibraryMsFeature extends MsFeature implements Serializable {
 	}
 
 	public Set<String> getParentIdSet() {
-		
-		if(parentIdSet == null)
-			parentIdSet = new HashSet<>();
-		
 		return parentIdSet;
 	}
 	

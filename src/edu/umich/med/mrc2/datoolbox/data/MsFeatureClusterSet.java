@@ -21,7 +21,6 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
@@ -48,9 +47,7 @@ import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
 public class MsFeatureClusterSet implements 
-		Comparable<MsFeatureClusterSet>, Serializable, Renamable, XmlStorable{
-	
-	private static final long serialVersionUID = 9196484589262614732L;
+		Comparable<MsFeatureClusterSet>, Renamable, XmlStorable{
 
 	protected String id;
 	protected Set<MsFeatureCluster> clusters;

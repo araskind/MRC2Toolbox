@@ -21,8 +21,8 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
 import java.util.Date;
+import java.util.Objects;
 import java.util.UUID;
 
 import edu.umich.med.mrc2.datoolbox.data.Assay;
@@ -30,12 +30,7 @@ import edu.umich.med.mrc2.datoolbox.data.ExperimentalSample;
 import edu.umich.med.mrc2.datoolbox.data.enums.DataPrefix;
 import edu.umich.med.mrc2.datoolbox.data.enums.QcEventType;
 
-public class AnalysisQcEventAnnotation implements Comparable<AnalysisQcEventAnnotation>, Serializable {
-
-	/**
-	 *
-	 */
-	private static final long serialVersionUID = 2504173546662713324L;
+public class AnalysisQcEventAnnotation implements Comparable<AnalysisQcEventAnnotation> {
 
 	private String id;
 	private String text;
@@ -93,11 +88,7 @@ public class AnalysisQcEventAnnotation implements Comparable<AnalysisQcEventAnno
 		this.assay = assay;
 		this.qcEventType = qcEventType;
 	}
-
-	public static long getSerialversionuid() {
-		return serialVersionUID;
-	}
-
+	
 	public Date getDateCreated() {
 		return dateCreated;
 	}
@@ -138,21 +129,14 @@ public class AnalysisQcEventAnnotation implements Comparable<AnalysisQcEventAnno
     @Override
     public boolean equals(Object obj) {
     	
-		if (obj == null)
+		if (obj == null || !obj.getClass().equals(AnalysisQcEventAnnotation.class))
 			return false;
 		
 		if (obj == this)
 			return true;
 
-        if (!AnalysisQcEventAnnotation.class.isAssignableFrom(obj.getClass()))
-            return false;
-
         final AnalysisQcEventAnnotation other = (AnalysisQcEventAnnotation) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-        
-        return true;
+        return Objects.equals(this.id, other.getId());
     }
 
     @Override

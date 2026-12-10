@@ -21,17 +21,15 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.EventListener;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.apache.log4j.LogManager;
-import org.apache.log4j.Logger;
 import org.jdom2.Element;
 
 import edu.umich.med.mrc2.datoolbox.data.enums.FeatureSetProperties;
@@ -43,18 +41,15 @@ import edu.umich.med.mrc2.datoolbox.project.store.CommonFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
-public abstract class FeatureSet implements Serializable, Comparable<FeatureSet>, Renamable, XmlStorable{
-
-	private static final long serialVersionUID = 7949191254093826935L;
-	private static final Logger logger = LogManager.getLogger(FeatureSet.class);
+public abstract class FeatureSet implements Comparable<FeatureSet>, Renamable, XmlStorable{
 	
 	protected String featureSetName;
 	protected boolean active;
 	protected boolean locked;
-	protected transient Set<FeatureSetListener> eventListeners;
+	protected final Set<FeatureSetListener> eventListeners;
 	protected boolean nameIsValid;
 	protected boolean suppressEvents;
-	protected Map<FeatureSetProperties,XmlStorable>properties;
+	protected final Map<FeatureSetProperties,XmlStorable>properties;
 	
 	protected FeatureSet(String name) {
 
@@ -75,26 +70,14 @@ public abstract class FeatureSet implements Serializable, Comparable<FeatureSet>
 	}
 	
 	public void addListener(FeatureSetListener listener) {
-
-		if(eventListeners == null)
-			eventListeners = ConcurrentHashMap.newKeySet();
-
 		eventListeners.add(listener);
 	}
 	
 	public void removeListener(EventListener listener) {
-
-		if(eventListeners == null)
-			eventListeners = ConcurrentHashMap.newKeySet();
-
 		eventListeners.remove(listener);
 	}
 	
 	public Set<FeatureSetListener> getListeners() {
-
-		if(eventListeners == null)
-			eventListeners = ConcurrentHashMap.newKeySet();
-
 		return eventListeners;
 	}
 
@@ -102,14 +85,9 @@ public abstract class FeatureSet implements Serializable, Comparable<FeatureSet>
 
 		if(suppressEvents)
 			return;
-		
-		if(eventListeners == null){
-			eventListeners = ConcurrentHashMap.newKeySet();
-			return;
-		}
+
 		FeatureSetEvent event = new FeatureSetEvent(this, newStatus);
-		eventListeners.forEach(l -> ((FeatureSetListener) l).
-				featureSetStatusChanged(event));
+		eventListeners.forEach(l -> l.featureSetStatusChanged(event));
 	}
 	
 	public String getName() {
@@ -125,7 +103,7 @@ public abstract class FeatureSet implements Serializable, Comparable<FeatureSet>
 	}
 
 	public void removeAllListeners() {
-		eventListeners = ConcurrentHashMap.newKeySet();
+		eventListeners.clear();
 	}
 	
 	public void setActive(boolean isActive) {
@@ -144,21 +122,15 @@ public abstract class FeatureSet implements Serializable, Comparable<FeatureSet>
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
+		if (obj == null || !FeatureSet.class.isAssignableFrom(obj.getClass()))
 			return false;
 		
 		if (obj == this)
 			return true;
 
-        if (!FeatureSet.class.isAssignableFrom(obj.getClass()))
-            return false;
-
         final FeatureSet other = (FeatureSet) obj;
 
-        if ((this.featureSetName == null) ? (other.getName() != null) : !this.featureSetName.equals(other.getName()))
-            return false;
-              
-        return true;
+        return Objects.equals(this.featureSetName, other.getName());
     }
 	
 	@Override
@@ -230,65 +202,13 @@ public abstract class FeatureSet implements Serializable, Comparable<FeatureSet>
 		return properties;
 	}
 	
-	public FeatureSet(Element featureSetElement) {
+	protected FeatureSet(Element featureSetElement) {
 
-		eventListeners = ConcurrentHashMap.newKeySet();
-		properties = new TreeMap<>();
-		featureSetName = featureSetElement.getAttributeValue(CommonFields.Name.name());
+		this(featureSetElement.getAttributeValue(CommonFields.Name.name()));
 		active = Boolean.parseBoolean(
 				featureSetElement.getAttributeValue(CommonFields.Enabled.name()));
 
-		FeatureSetPropertiesXmlHandler.restorePropertiesFromXml(
-				featureSetElement, properties);
-		
-//		List<Element>propertyElementList = 
-//				featureSetElement.getChild(CommonFields.Properties.name()).
-//				getChildren(CommonFields.Property.name());
-//		for(Element propertyElement : propertyElementList) {
-//			
-//			FeatureSetProperties property = null;
-//			String propertyName = 
-//					propertyElement.getAttributeValue(CommonFields.Name.name());
-//			
-//			if(propertyName != null && !propertyName.isBlank())
-//				property =  FeatureSetProperties.getOptionByName(propertyName);
-//			
-//			if(property == null)
-//				continue;
-//			
-//			String propertyClazzName = 
-//					propertyElement.getAttributeValue(CommonFields.Id.name());
-//			
-//			Class<?> myPropertyClass = null;
-//			try {
-//				myPropertyClass = Class.forName(propertyClazzName);
-//			} catch (ClassNotFoundException e) {
-//				logger.error(String.format("Class  %s not found", propertyClazzName), e);
-//			}
-//			if(myPropertyClass != null 
-//					&& XmlStorable.class.isAssignableFrom(myPropertyClass)) {
-//				
-//				Constructor<?> xmlElementConstructor = null;
-//				try {
-//					xmlElementConstructor = myPropertyClass.getConstructor(Element.class);
-//				} catch (NoSuchMethodException | SecurityException e) {
-//					logger.error(String.format("Failed to get constructor "
-//							+ "with XML Element argument for %s class", propertyClazzName), e);
-//				}
-//				if(xmlElementConstructor != null) {
-//					
-//					XmlStorable propValue = null;
-//					try {
-//						propValue = (XmlStorable) xmlElementConstructor.newInstance(propertyElement.getChildren().get(0));
-//					} catch (InstantiationException | IllegalAccessException |
-//							IllegalArgumentException | InvocationTargetException e) {
-//						logger.error(String.format("Failed to instantiate class %s from XML element", propertyClazzName), e);
-//					}
-//					if(propValue != null)
-//						properties.put(property, propValue);
-//				}
-//			}			
-//		}
+		FeatureSetPropertiesXmlHandler.restorePropertiesFromXml(featureSetElement, properties);
 	}
 	
 	@Override
@@ -301,17 +221,6 @@ public abstract class FeatureSet implements Serializable, Comparable<FeatureSet>
 				CommonFields.Enabled.name(), Boolean.toString(active));		
 		Element propertiesElement = 
 				FeatureSetPropertiesXmlHandler.createPropertiesXmlElement(properties);
-//		Element propertiesElement = new Element(CommonFields.Properties.name());
-//		for(Entry<FeatureSetProperties,XmlStorable>pEntry : properties.entrySet()) {
-//			
-//			Element propertyElement = new Element(CommonFields.Property.name());
-//			propertyElement.setAttribute(CommonFields.Name.name(), pEntry.getKey().name());
-//			propertyElement.setAttribute(
-//					CommonFields.Id.name(), pEntry.getKey().getClazz().getName());
-//			propertyElement.addContent(pEntry.getValue().getXmlElement());
-//			
-//			propertiesElement.addContent(propertyElement);
-//		}	
 		featureSetElement.addContent(propertiesElement);
 		return featureSetElement;
 	}

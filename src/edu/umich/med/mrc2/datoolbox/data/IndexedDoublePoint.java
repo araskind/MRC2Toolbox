@@ -21,16 +21,10 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
-
 import org.apache.commons.math3.ml.clustering.DoublePoint;
 
-public class IndexedDoublePoint extends DoublePoint implements Serializable {
+public class IndexedDoublePoint extends DoublePoint {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 564171434746528091L;
 	private int[] coordinates;
 
 	public IndexedDoublePoint(double[] point) {
@@ -44,7 +38,6 @@ public class IndexedDoublePoint extends DoublePoint implements Serializable {
 	}
 
 	public int[] getCoordinates() {
-
 		return coordinates;
 	}
 }

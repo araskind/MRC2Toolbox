@@ -21,29 +21,12 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+public class LipidBlastClass {
 
-public class LipidBlastClass  implements Serializable{
-
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1852697541496858990L;
 	private String molFormula;
 	private String classCode;
 	private String lipidMapsClass;
 	private boolean isPrimary;
-
-	public LipidBlastClass(ResultSet rs) throws SQLException {
-
-		this.classCode = rs.getString(1);
-		this.molFormula = rs.getString(2);
-		this.lipidMapsClass = rs.getString(3);
-
-		isPrimary = false;
-	}
 
 	public LipidBlastClass(String molFormula, String classCode, String lipidMapsClass, boolean isPrimary) {
 		super();

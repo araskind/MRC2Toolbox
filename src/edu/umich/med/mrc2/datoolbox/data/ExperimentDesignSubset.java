@@ -21,13 +21,14 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.NavigableMap;
+import java.util.NavigableSet;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
@@ -44,12 +45,8 @@ import edu.umich.med.mrc2.datoolbox.project.store.CommonFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ExperimentDesignSubsetFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 
-public class ExperimentDesignSubset implements Comparable<ExperimentDesignSubset>, Serializable, Renamable {
+public class ExperimentDesignSubset implements Comparable<ExperimentDesignSubset>, Renamable {
 
-	/**
-	 *
-	 */
-	private static final long serialVersionUID = -7557840378408674325L;
 	private String subsetName;
 	private boolean active;
 	private boolean locked;
@@ -57,10 +54,9 @@ public class ExperimentDesignSubset implements Comparable<ExperimentDesignSubset
 	private boolean nameIsValid;
 
 	private ParameterSetStatus status;
-	private Set<ExperimentDesignSubsetListener> eventListeners;
-	private TreeMap<Integer, ExperimentDesignFactor>orderedFactorMap;
-	private TreeMap<ExperimentDesignFactor, 
-		TreeMap<Integer, ExperimentDesignLevel>>orderedLevelMap;
+	private final Set<ExperimentDesignSubsetListener> eventListeners;
+	private final NavigableMap<Integer, ExperimentDesignFactor>orderedFactorMap;
+	private final NavigableMap<ExperimentDesignFactor, NavigableMap<Integer, ExperimentDesignLevel>>orderedLevelMap;
 
 	public ExperimentDesignSubset(String name) {
 
@@ -97,23 +93,13 @@ public class ExperimentDesignSubset implements Comparable<ExperimentDesignSubset
 			return;
 
 		suppressEvents = true;
-		
-		//	Update factor map
-		if(orderedFactorMap == null)
-			orderedFactorMap = new TreeMap<>();
-
 		if(orderedFactorMap.isEmpty())
 			orderedFactorMap.put(0, newLevel.getParentFactor());
 
 		if(!orderedFactorMap.containsValue(newLevel.getParentFactor())) {
-
 			int next = orderedFactorMap.navigableKeySet().last() + 1;
 			orderedFactorMap.put(next, newLevel.getParentFactor());
 		}
-		//	Update level map
-		if(orderedLevelMap == null)
-			orderedLevelMap = new TreeMap<ExperimentDesignFactor, TreeMap<Integer, ExperimentDesignLevel>>();
-
 		if(!orderedLevelMap.containsKey(newLevel.getParentFactor()))
 			orderedLevelMap.put(newLevel.getParentFactor(), new TreeMap<Integer, ExperimentDesignLevel>());
 
@@ -121,7 +107,6 @@ public class ExperimentDesignSubset implements Comparable<ExperimentDesignSubset
 			orderedLevelMap.get(newLevel.getParentFactor()).put(0, newLevel);
 
 		if(!orderedLevelMap.get(newLevel.getParentFactor()).containsValue(newLevel)) {
-
 			int next = orderedLevelMap.get(newLevel.getParentFactor()).navigableKeySet().last() + 1;
 			orderedLevelMap.get(newLevel.getParentFactor()).put(next, newLevel);
 		}
@@ -175,18 +160,10 @@ public class ExperimentDesignSubset implements Comparable<ExperimentDesignSubset
 	}
 
 	public Set<ExperimentDesignSubsetListener> getEventListeners() {
-
-		if(eventListeners == null)
-			eventListeners = ConcurrentHashMap.newKeySet();
-
 		return eventListeners;
 	}
 
 	public void addListener(ExperimentDesignSubsetListener listener) {
-
-		if(eventListeners == null)
-			eventListeners = ConcurrentHashMap.newKeySet();
-
 		eventListeners.add(listener);
 	}
 
@@ -196,24 +173,15 @@ public class ExperimentDesignSubset implements Comparable<ExperimentDesignSubset
 	}
 
 	public void fireExpDesignSetEvent(ParameterSetStatus newStatus) {
-
-		if(eventListeners == null){
-			eventListeners = ConcurrentHashMap.newKeySet();
-			return;
-		}
+		
 		if(!suppressEvents) {
-
 			ExperimentDesignSubsetEvent event = new ExperimentDesignSubsetEvent(this, newStatus);
 			eventListeners.forEach(l -> l.designSetStatusChanged(event));
 		}
 	}
 
 	public void fireExpDesignSetEvent() {
-
-		if(eventListeners == null){
-			eventListeners = ConcurrentHashMap.newKeySet();
-			return;
-		}
+		
 		if(!suppressEvents) {
 
 			ExperimentDesignSubsetEvent event = new ExperimentDesignSubsetEvent(this);
@@ -221,10 +189,7 @@ public class ExperimentDesignSubset implements Comparable<ExperimentDesignSubset
 		}
 	}
 
-	public TreeSet<ExperimentDesignLevel> getDesignMap() {
-
-		if(orderedLevelMap == null)
-			orderedLevelMap = new TreeMap<>();
+	public NavigableSet<ExperimentDesignLevel> getDesignMap() {
 
 		return orderedLevelMap.values().stream().
 			flatMap(f -> f.values().stream()).
@@ -248,7 +213,7 @@ public class ExperimentDesignSubset implements Comparable<ExperimentDesignSubset
 	}
 
 	public void removeAllListeners() {
-		eventListeners = ConcurrentHashMap.newKeySet();
+		eventListeners.clear();
 	}
 
 	public void removeLevel(ExperimentDesignLevel levelToRemove, boolean notifyListeners) {
@@ -274,10 +239,6 @@ public class ExperimentDesignSubset implements Comparable<ExperimentDesignSubset
 	}
 
 	public void removeListener(ExperimentDesignSubsetListener listener) {
-
-		if(eventListeners == null)
-			eventListeners = ConcurrentHashMap.newKeySet();
-
 		eventListeners.remove(listener);
 	}
 
@@ -358,7 +319,7 @@ public class ExperimentDesignSubset implements Comparable<ExperimentDesignSubset
 		if(orderedLevelMap.containsKey(factor))
 			return orderedLevelMap.get(factor).values();
 		else
-			return null;
+			return new ArrayList<>();
 	}
 	
 	public Element getXmlElement() {
@@ -391,7 +352,7 @@ public class ExperimentDesignSubset implements Comparable<ExperimentDesignSubset
 		
 		Element levelMapContainerElement = 
 				new Element(ExperimentDesignSubsetFields.LevelMap.name());		
-		for(Entry<ExperimentDesignFactor, TreeMap<Integer, ExperimentDesignLevel>>ole : orderedLevelMap.entrySet()) {
+		for(Entry<ExperimentDesignFactor, NavigableMap<Integer, ExperimentDesignLevel>> ole : orderedLevelMap.entrySet()) {
 			
 			Element levelMapElement = 
 					new Element(ExperimentDesignSubsetFields.LevelMapElement.name());
@@ -470,7 +431,7 @@ public class ExperimentDesignSubset implements Comparable<ExperimentDesignSubset
 		}
 	}
 
-	public Map<ExperimentDesignFactor, TreeMap<Integer, ExperimentDesignLevel>> getOrderedLevelMap() {
+	public NavigableMap<ExperimentDesignFactor, NavigableMap<Integer, ExperimentDesignLevel>> getOrderedLevelMap() {
 		return orderedLevelMap;
 	}
 }

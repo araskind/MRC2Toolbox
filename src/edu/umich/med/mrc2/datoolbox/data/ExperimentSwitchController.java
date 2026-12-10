@@ -42,7 +42,6 @@ public class ExperimentSwitchController {
 	
 	public ExperimentSwitchController() {
 		super();
-		// TODO Auto-generated constructor stub
 	}
 
 	public ExperimentSwitchController(

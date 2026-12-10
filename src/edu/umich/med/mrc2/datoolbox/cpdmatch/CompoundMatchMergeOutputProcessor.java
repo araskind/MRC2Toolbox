@@ -89,8 +89,6 @@ public class CompoundMatchMergeOutputProcessor {
 				MRC2ToolBoxCore.configDir + "MRC2ToolBoxPrefs.txt");
 		MRC2ToolBoxConfiguration.initConfiguration();
 		initDatabaseConnection();		
-		//	createCustomPCDLforEX01496RPPOS();
-		
 		createCustomPCDLforEX01496RPPOS();
 	}
 	
@@ -136,8 +134,7 @@ public class CompoundMatchMergeOutputProcessor {
 		params.setMaxPercentMissingSample(60.0d);
 		params.setMaxMissingBatches(2);
 		params.setMzErrorForMissingLookup(30.0d);
-		params.setRtErrorForMissingLookup(0.2d);
-		
+		params.setRtErrorForMissingLookup(0.2d);	
 		//	createCustomPCDL(params);
 		createCustomPCDLwithBackfill(params);		
 	}
@@ -163,10 +160,7 @@ public class CompoundMatchMergeOutputProcessor {
 			System.out.println(e.getValue() + " => " + e.getKey());
 		}
 	}
-	
-	
-	 
-	
+		
 	private static void createCustomPCDLwithBackfill(CompoundMatchMergeOutputParametersObject params) {
 		
 		CompoundLibrary pcdlLibrary = PCDLUtils.parsePCDLTextLibrary(

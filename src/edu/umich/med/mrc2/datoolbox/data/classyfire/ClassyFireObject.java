@@ -37,14 +37,14 @@ public class ClassyFireObject {
 	private String inchiKey;
 	private String molecularFramework;
 	
-	private Map<ClassyFireOntologyLevel,ClassyFireOntologyEntry>primaryClassification;
-	private List<ClassyFireOntologyEntry>intermediateNodes;
-	private List<ClassyFireOntologyEntry>alternativeParents;	
-	private Collection<String>substituents;
-	private Collection<ClassyFireExternalDescriptor>externalDescriptors;
-	private Collection<String>ancestors;
-	private Map<String,String>predictedChebiTerms;
-	private Map<String,String>predictedLipidMapsTerms;
+	private final Map<ClassyFireOntologyLevel,ClassyFireOntologyEntry>primaryClassification;
+	private final List<ClassyFireOntologyEntry>intermediateNodes;
+	private final List<ClassyFireOntologyEntry>alternativeParents;	
+	private final Collection<String>substituents;
+	private final Collection<ClassyFireExternalDescriptor>externalDescriptors;
+	private final Collection<String>ancestors;
+	private final Map<String,String>predictedChebiTerms;
+	private final Map<String,String>predictedLipidMapsTerms;
 	
 	public ClassyFireObject() {
 		super();

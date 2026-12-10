@@ -21,20 +21,14 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
+public class LipidMapsClassifier {
 
-public class LipidMapsClassifier implements Serializable {
-
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1155567150281641656L;
-	private String category;
-	private String mainClass;
-	private String subClass;
-	private String classLevel4;
-	private String abbreviation;
-	private int count;
+	private final String category;
+	private final String mainClass;
+	private final String subClass;
+	private final String classLevel4;
+	private final String abbreviation;
+	private final int count;
 	
 	public LipidMapsClassifier(
 			String category, 

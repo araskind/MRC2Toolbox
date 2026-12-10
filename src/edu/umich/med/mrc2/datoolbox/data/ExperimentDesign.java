@@ -21,13 +21,13 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
+import java.util.NavigableMap;
+import java.util.NavigableSet;
 import java.util.Objects;
 import java.util.Set;
-import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
@@ -52,20 +52,14 @@ import edu.umich.med.mrc2.datoolbox.project.store.ExperimentDesignFields;
 import edu.umich.med.mrc2.datoolbox.project.store.IDTExperimentalSampleFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 
-public class ExperimentDesign implements ExperimentDesignFactorListener, Serializable {
+public class ExperimentDesign implements ExperimentDesignFactorListener {
 
-	/**
-	 *
-	 */
-	private static final long serialVersionUID = 4767740368780330627L;
-
-	protected TreeSet<ExperimentDesignFactor> factorSet;
+	protected final NavigableSet<ExperimentDesignFactor> factorSet;
 	protected ExperimentDesignFactor sampleTypeFactor;
-	protected TreeSet<ExperimentalSample> sampleSet;	
-	protected TreeSet<ExperimentDesignSubset> designSubsets;
-	
+	protected final NavigableSet<ExperimentalSample> sampleSet;	
+	protected final NavigableSet<ExperimentDesignSubset> designSubsets;	
 	protected ParameterSetStatus designStatus;
-	protected Set<ExperimentDesignListener> eventListeners;
+	protected final Set<ExperimentDesignListener> eventListeners;
 	protected boolean suppressEvents;
 	
 	public static final String UNLOCKED_SUBSET_NAME = 
@@ -76,6 +70,7 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 		super();
 		factorSet = new TreeSet<>();
 		sampleSet = new TreeSet<>();
+		designSubsets  = new TreeSet<>();
 		suppressEvents = false;
 		eventListeners = ConcurrentHashMap.newKeySet();
 		initCleanDesign();
@@ -90,7 +85,7 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 				new ExperimentDesignLevel(ReferenceSamplesManager.REGULAR_SAMPLE));
 		sampleTypeFactor.addListener(this);
 		factorSet.add(sampleTypeFactor);
-		designSubsets  = new TreeSet<>();
+		
 
 		//	Create new "All levels" set and unlocked copy
 		ExperimentDesignSubset allLevels = 
@@ -118,11 +113,9 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 
 	public boolean isEmpty() {
 
-		if (factorSet.size() == 1 && factorSet.contains(
-				ReferenceSamplesManager.getSampleControlTypeFactor()) && sampleSet.isEmpty())
-			return true;
-		else
-			return false;
+		return (factorSet.size() == 1 
+				&& factorSet.contains(ReferenceSamplesManager.getSampleControlTypeFactor()) 
+				&& sampleSet.isEmpty());
 	}
 
 	public void clearDesign() {
@@ -273,7 +266,7 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 		}
 	}
 
-	public TreeSet<ExperimentDesignFactor> getFactors() {
+	public NavigableSet<ExperimentDesignFactor> getFactors() {
 		return factorSet;
 	}
 
@@ -286,7 +279,7 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 		return fArray;
 	}
 
-	public TreeSet<ExperimentalSample> getSamples() {
+	public NavigableSet<ExperimentalSample> getSamples() {
 		return sampleSet;
 	}
 
@@ -319,10 +312,6 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 
 	public void fireExperimentDesignEvent() {
 
-		if(eventListeners == null){
-			eventListeners = ConcurrentHashMap.newKeySet();
-			return;
-		}
 		if(!suppressEvents) {
 
 			ExperimentDesignEvent event = new ExperimentDesignEvent(this);
@@ -332,10 +321,6 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 
 	public void fireExperimentDesignEvent(ParameterSetStatus newStatus) {
 
-		if(eventListeners == null){
-			eventListeners = ConcurrentHashMap.newKeySet();
-			return;
-		}
 		if(!suppressEvents) {
 
 			ExperimentDesignEvent event = new ExperimentDesignEvent(this, newStatus);
@@ -392,55 +377,34 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 	}
 
 	public void addListener(ExperimentDesignListener listener) {
-
-		if(eventListeners == null)
-			eventListeners = ConcurrentHashMap.newKeySet();
-
 		eventListeners.add(listener);
 	}
 
 	public void removeListener(ExperimentDesignListener listener) {
-
-		if(eventListeners == null)
-			eventListeners = ConcurrentHashMap.newKeySet();
-
 		eventListeners.remove(listener);
 	}
 
 	public Set<ExperimentDesignListener>getListeners(){
-
-		if(eventListeners == null)
-			eventListeners = ConcurrentHashMap.newKeySet();
-
 		return eventListeners;
 	}
 
 	public void removeAllListeners() {
-		eventListeners = ConcurrentHashMap.newKeySet();
+		eventListeners.clear();
 	}
 
 	public void setListeners(List<ExperimentDesignListener>newListeners){
-
-		eventListeners = ConcurrentHashMap.newKeySet();
+		eventListeners.clear();
 		eventListeners.addAll(newListeners);
 	}
 
 	public Collection<ExperimentalSample>getSamplesForDesignSubset(
 			ExperimentDesignSubset subset, boolean enabledOnly){
 
-		TreeSet<ExperimentDesignLevel> levels = subset.getDesignMap();
+		NavigableSet<ExperimentDesignLevel> levels = subset.getDesignMap();
 		
 		Collection<ExperimentalSample>subsetSamples = 
 				sampleSet.stream().filter(s -> levels.stream().anyMatch(s.getDesignCell().values()::contains)).
-				collect(Collectors.toSet());
-		
-//		for(ExperimentalSample s : sampleSet) {
-//			
-//			if(!s.getDesignCell().values().stream().
-//					filter(e -> levels.contains(e)).
-//					collect(Collectors.toList()).isEmpty())
-//				subsetSamples.add(s);
-//		}	
+				collect(Collectors.toSet());	
 		if(enabledOnly)
 			subsetSamples = subsetSamples.stream().
 				filter(s -> s.isEnabled()).collect(Collectors.toSet());
@@ -490,11 +454,10 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 	}
 
 	public void removeDataFiles(Collection<DataFile> selectedFiles) {
-		sampleSet.stream().
-			forEach(s -> selectedFiles.forEach(f -> s.removeDataFile(f)));
+		sampleSet.forEach(s -> selectedFiles.forEach(f -> s.removeDataFile(f)));
 	}
 
-	public TreeSet<ExperimentDesignSubset> getDesignSubsets() {
+	public NavigableSet<ExperimentDesignSubset> getDesignSubsets() {
 		return designSubsets;
 	}
 
@@ -517,13 +480,9 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 
 		if (subset.isActive()) {
 
-			for (ExperimentDesignSubset set : designSubsets) {
-
-				if (set.getName().equals(GlobalDefaults.ALL_SAMPLES.getName()))
-					set.setActive(true);
-				else
-					set.setActive(false);
-			}
+			for (ExperimentDesignSubset set : designSubsets)				
+				set.setActive(set.getName().equals(GlobalDefaults.ALL_SAMPLES.getName()));
+		
 			fireExperimentDesignEvent(ParameterSetStatus.CHANGED);
 		}
 		designSubsets.remove(subset);
@@ -563,21 +522,21 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 		fireExperimentDesignEvent(ParameterSetStatus.CHANGED);
 	}
 
-	public TreeSet<ExperimentalSample>getActiveSamplesForDesignSubset(ExperimentDesignSubset experimentDesignSubset){
+	public NavigableSet<ExperimentalSample>getActiveSamplesForDesignSubset(ExperimentDesignSubset experimentDesignSubset){
 
-		TreeSet<ExperimentDesignLevel> activeLevels = experimentDesignSubset.getDesignMap();
+		NavigableSet<ExperimentDesignLevel> activeLevels = experimentDesignSubset.getDesignMap();
 		return sampleSet.stream().
 			filter(s -> s.isEnabled()).
 			filter(s -> CollectionUtils.containsAny(s.getDesignCell().values(), activeLevels)).
 			collect(Collectors.toCollection(TreeSet::new));
 	}
 
-	public TreeSet<ExperimentalSample>getActiveSamplesForDesignSubsetAndDataPipeline(
+	public Set<ExperimentalSample>getActiveSamplesForDesignSubsetAndDataPipeline(
 			DataPipeline pipeline,
 			ExperimentDesignSubset experimentDesignSubset){
 		
 		DataAcquisitionMethod acqMethod = pipeline.getAcquisitionMethod();
-		TreeSet<ExperimentDesignLevel> levels = experimentDesignSubset.getDesignMap();	
+		NavigableSet<ExperimentDesignLevel> levels = experimentDesignSubset.getDesignMap();	
 		return sampleSet.stream().
 				filter(s -> s.isEnabled()).
 				filter(s -> CollectionUtils.containsAny(s.getDesignCell().values(), levels)).
@@ -607,7 +566,7 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 				getCompleteDesignSubset().getLevelsForFactor(changedFactor);
 
 		boolean changed = false;
-		if(e.getStatus().equals(ParameterSetStatus.REMOVED) && existingLevels != null) {
+		if(e.getStatus().equals(ParameterSetStatus.REMOVED)) {
 
 			Set<ExperimentDesignLevel> levelsToremove =
 					existingLevels.stream().
@@ -619,7 +578,7 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 				changed = true;
 			}
 		}
-		if(e.getStatus().equals(ParameterSetStatus.ADDED) && existingLevels != null) {
+		if(e.getStatus().equals(ParameterSetStatus.ADDED)) {
 
 			Set<ExperimentDesignLevel> levelsToAdd =
 					changedFactor.getLevels().stream().
@@ -631,7 +590,7 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 				changed = true;
 			}
 		}
-		if(changed == true)
+		if(changed)
 			fireExperimentDesignEvent(ParameterSetStatus.CHANGED);
 	}
 
@@ -669,16 +628,14 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 		
 		ExperimentDesignFactor refFactor = ReferenceSamplesManager.getSampleControlTypeFactor();
 		return sampleSet.stream().
-				filter(s -> !s.getLevel(refFactor).equals(ReferenceSamplesManager.sampleLevel)).
-				collect(Collectors.toList());
+				filter(s -> !s.getLevel(refFactor).equals(ReferenceSamplesManager.sampleLevel)).toList();
 	}
 	
 	public Collection<ExperimentalSample> getRegularSamples() {
 		
 		ExperimentDesignFactor refFactor = ReferenceSamplesManager.getSampleControlTypeFactor();
 		return sampleSet.stream().
-				filter(s -> s.getLevel(refFactor).equals(ReferenceSamplesManager.sampleLevel)).
-				collect(Collectors.toList());
+				filter(s -> s.getLevel(refFactor).equals(ReferenceSamplesManager.sampleLevel)).toList();
 	}
 	
     public Set<ExperimentalSample>getExperimentalSamplesBySampleTypes(
@@ -698,12 +655,13 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
     				 selectedSamples.add(ref);
     		}
     	}
-    	if(enabledOnly)
-    		selectedSamples.stream().
+    	if(enabledOnly) {
+    		return selectedSamples.stream().
     			filter(s -> s.isEnabled()).
     			collect(Collectors.toCollection(TreeSet::new));
-    		
-    	return selectedSamples;
+    	}
+    	else
+    		return selectedSamples;
     }
 	
 	public Element getXmlElement() {
@@ -738,12 +696,7 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 	public ExperimentDesign(
 			Element experimentDesignElement, 
 			Project parentProject) {
-		
-		factorSet = new TreeSet<ExperimentDesignFactor>();
-		sampleSet = new TreeSet<ExperimentalSample>();
-		suppressEvents = false;
-		eventListeners = ConcurrentHashMap.newKeySet();
-		initCleanDesign();
+		this();
 		ExperimentDesignFactor scFactor  = getSampleTypeFactor();
 		
 		List<Element> factorListElements = 
@@ -802,7 +755,7 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 		ExperimentDesignSubset defaultAllLocked = getCompleteDesignSubset();
 		for(ExperimentDesignFactor factor : factorSet) {
 			
-			TreeMap<Integer, ExperimentDesignLevel> levelMap = 
+			NavigableMap<Integer, ExperimentDesignLevel> levelMap = 
 					defaultAllLocked.getOrderedLevelMap().get(factor);
 			if(levelMap == null)
 				defaultAllLocked.addFactor(factor,false);
@@ -828,8 +781,8 @@ public class ExperimentDesign implements ExperimentDesignFactorListener, Seriali
 		sampleSet.clear();
 		for(ExperimentalSample sample : experimentDesign.getSamples()) {
 			
-			if(sample instanceof IDTExperimentalSample)
-				sampleSet.add(new IDTExperimentalSample((IDTExperimentalSample)sample));
+			if(sample instanceof IDTExperimentalSample s)
+				sampleSet.add(new IDTExperimentalSample(s));
 			else	
 				sampleSet.add(new ExperimentalSample(sample));	
 		}

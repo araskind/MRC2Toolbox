@@ -25,6 +25,7 @@ import java.sql.Connection;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.NavigableSet;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
@@ -212,7 +213,7 @@ public class RawDataAnalysisExperimentDatabaseUploadTask extends MSMSClusterTask
 
 	private boolean insertSamples() {
 		
-		TreeSet<ExperimentalSample> samples = 
+		NavigableSet<ExperimentalSample> samples = 
 				experiment.getLimsExperiment().getExperimentDesign().getSamples();
 		for(ExperimentalSample sample : samples) {
 			

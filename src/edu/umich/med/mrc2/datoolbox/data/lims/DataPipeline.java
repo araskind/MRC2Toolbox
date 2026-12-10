@@ -21,7 +21,6 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Objects;
@@ -37,12 +36,8 @@ import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 
-public class DataPipeline implements Serializable, Comparable<DataPipeline>, XmlStorable{
+public class DataPipeline implements Comparable<DataPipeline>, XmlStorable{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -2462042658486523831L;
 	private String name;
 	private String description;
 	private Assay assay;
@@ -118,29 +113,20 @@ public class DataPipeline implements Serializable, Comparable<DataPipeline>, Xml
     @Override
     public boolean equals(Object obj) {
 
-        if (obj == null)
+        if (obj == null || !obj.getClass().equals(DataPipeline.class))
             return false;
         
 		if (obj == this)
 			return true;
 
-        if (!DataPipeline.class.isAssignableFrom(obj.getClass()))
+        final DataPipeline other = (DataPipeline) obj;        
+        if (!Objects.equals(this.assay, other.getAssay()))
+            return false;
+                    
+        if (!Objects.equals(this.acquisitionMethod, other.getAcquisitionMethod()))
             return false;
 
-        final DataPipeline other = (DataPipeline) obj;
-
-        if ((this.assay == null) ? (other.getAssay() != null) : !this.assay.equals(other.getAssay()))
-            return false;
-              
-        if ((this.acquisitionMethod == null) ? (other.getAcquisitionMethod() != null) : 
-        		!this.acquisitionMethod.equals(other.getAcquisitionMethod()))
-            return false;
-       
-        if ((this.dataExtractionMethod == null) ? (other.getDataExtractionMethod() != null) : 
-        		!this.dataExtractionMethod.equals(other.getDataExtractionMethod()))
-        	return false;
-
-        return true;
+        return Objects.equals(this.dataExtractionMethod, other.getDataExtractionMethod());
     }
     
     @Override

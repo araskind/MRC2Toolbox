@@ -23,6 +23,7 @@ package edu.umich.med.mrc2.datoolbox.data.cpdcoll;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Objects;
 
 public class CompoundCollection implements Comparable<CompoundCollection>{
 
@@ -66,21 +67,14 @@ public class CompoundCollection implements Comparable<CompoundCollection>{
     public boolean equals(Object obj) {
 
 
-        if (obj == null)
+        if (obj == null || !obj.getClass().equals(CompoundCollection.class))
             return false;
         
 		if (obj == this)
 			return true;
 
-        if (!CompoundCollection.class.isAssignableFrom(obj.getClass()))
-            return false;
-
         final CompoundCollection other = (CompoundCollection) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+        return Objects.equals(this.id, other.getId());
     }
     
     @Override

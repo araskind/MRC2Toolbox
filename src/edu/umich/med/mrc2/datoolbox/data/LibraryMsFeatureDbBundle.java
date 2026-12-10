@@ -21,20 +21,14 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
-
 import edu.umich.med.mrc2.datoolbox.data.enums.CompoundIdentificationConfidence;
 
-public class LibraryMsFeatureDbBundle implements Serializable {
+public class LibraryMsFeatureDbBundle {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -5739353231032635167L;
-	private LibraryMsFeature feature;
-	private String conmpoundDatabaseAccession;
-	private boolean isQcStandard;
-	private CompoundIdentificationConfidence idConfidence;
+	private final LibraryMsFeature feature;
+	private final String conmpoundDatabaseAccession;
+	private final boolean isQcStandard;
+	private final CompoundIdentificationConfidence idConfidence;
 
 	public LibraryMsFeatureDbBundle(
 			LibraryMsFeature feature,

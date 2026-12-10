@@ -22,6 +22,7 @@
 package edu.umich.med.mrc2.datoolbox.data.cpdcoll;
 
 import java.util.Map;
+import java.util.Objects;
 import java.util.TreeMap;
 
 import edu.umich.med.mrc2.datoolbox.data.CompoundIdentity;
@@ -52,8 +53,7 @@ public class CompoundCollectionComponent {
 		this.id = id;
 		this.collectionId = collectionId;
 		this.cas = cas;
-		metadata = 
-				new TreeMap<CpdMetadataField,String>(new CpdMetadataFieldComparator());
+		metadata = new TreeMap<>(new CpdMetadataFieldComparator());
 	}
 
 	public CompoundCollectionComponent(String collectionId, String cas) {
@@ -87,21 +87,14 @@ public class CompoundCollectionComponent {
 	@Override
 	public boolean equals(Object obj) {
 
-		if (obj == null)
+		if (obj == null || !obj.getClass().equals(CompoundCollectionComponent.class))
 			return false;
 		
 		if (obj == this)
 			return true;
-
-		if (!CompoundCollectionComponent.class.isAssignableFrom(obj.getClass()))
-			return false;
-
+		
 		final CompoundCollectionComponent other = (CompoundCollectionComponent) obj;
-
-		if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-			return false;
-
-		return true;
+		return Objects.equals(this.id, other.getId());
 	}
 
 	@Override

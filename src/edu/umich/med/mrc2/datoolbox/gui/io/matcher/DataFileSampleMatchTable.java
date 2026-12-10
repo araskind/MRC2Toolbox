@@ -22,6 +22,7 @@
 package edu.umich.med.mrc2.datoolbox.gui.io.matcher;
 
 import java.util.Collections;
+import java.util.NavigableSet;
 import java.util.Set;
 import java.util.TreeSet;
 
@@ -64,7 +65,6 @@ public class DataFileSampleMatchTable extends BasicTable {
 				new ExperimentalSampleComparator(SortProperty.ID));
 		
 		setDefaultRenderer(ExperimentalSample.class, new ExperimentalSampleRendererExtended());
-		//	setDefaultRenderer(DataFile.class, new DataFileCellRenderer());
 		setDefaultRenderer(SampleDataResultObject.class, 
 				new SampleDataResultObjectRenderer(SortProperty.resultFile));
 		setExactColumnWidth(DataFileSampleMatchTableModel.ENABLED_COLUMN, 50);
@@ -85,7 +85,7 @@ public class DataFileSampleMatchTable extends BasicTable {
 		
 		thf.setTable(null);
 		((DataFileSampleMatchTableModel)model).setModelFromSampleDataResultObjects(objects);
-		TreeSet<ExperimentalSample> samples = 
+		NavigableSet<ExperimentalSample> samples = 
 				MRC2ToolBoxCore.getActiveMetabolomicsExperiment().getExperimentDesign().getSamples();		
 		setDefaultEditor(ExperimentalSample.class,
 				new ExperimentalSampleSelectorEditor(samples, this));

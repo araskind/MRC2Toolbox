@@ -23,6 +23,7 @@ package edu.umich.med.mrc2.datoolbox.data.cpdcoll;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Objects;
 
 public class CompoundMultiplexMixture implements Comparable<CompoundMultiplexMixture> {
 
@@ -61,7 +62,7 @@ public class CompoundMultiplexMixture implements Comparable<CompoundMultiplexMix
 	@Override
 	public boolean equals(Object obj) {
 
-		if (obj == null)
+		if (obj == null || !obj.getClass().equals(CompoundMultiplexMixture.class))
 			return false;
 		
 		if (obj == this)
@@ -71,11 +72,7 @@ public class CompoundMultiplexMixture implements Comparable<CompoundMultiplexMix
 			return false;
 
 		final CompoundMultiplexMixture other = (CompoundMultiplexMixture) obj;
-
-		if (!this.id.equals(other.getId()))
-			return false;
-
-		return true;
+		return Objects.equals(this.id, other.getId());
 	}
 
 	@Override
