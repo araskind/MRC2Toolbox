@@ -22,6 +22,7 @@
 package edu.umich.med.mrc2.datoolbox.data.thermo;
 
 import java.util.Date;
+import java.util.Objects;
 
 public class ThermoCDRawDatFile  implements Comparable<ThermoCDRawDatFile> {
 
@@ -44,21 +45,14 @@ public class ThermoCDRawDatFile  implements Comparable<ThermoCDRawDatFile> {
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(ThermoCDRawDatFile.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!ThermoCDRawDatFile.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final ThermoCDRawDatFile other = (ThermoCDRawDatFile) obj;
-
-        if ((this.name == null) ? (other.getName() != null) : !this.name.equals(other.getName()))
-            return false;
-
-        return true;
+    	final ThermoCDRawDatFile other = (ThermoCDRawDatFile) obj;
+    	return Objects.equals(this.name, other.getName());
     }
     
     @Override

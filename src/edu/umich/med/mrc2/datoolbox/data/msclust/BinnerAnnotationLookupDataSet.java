@@ -25,6 +25,7 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
@@ -103,21 +104,14 @@ public class BinnerAnnotationLookupDataSet implements Comparable<BinnerAnnotatio
 	@Override
 	public boolean equals(Object obj) {
 
-		if (obj == null)
+		if (obj == null || !obj.getClass().equals(BinnerAnnotationLookupDataSet.class)) {
 			return false;
-		
+		}
 		if (obj == this)
 			return true;
 
-		if (!BinnerAnnotationLookupDataSet.class.isAssignableFrom(obj.getClass()))
-			return false;
-
 		final BinnerAnnotationLookupDataSet other = (BinnerAnnotationLookupDataSet) obj;
-
-		if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-			return false;
-
-		return true;
+		return Objects.equals(this.id, other.getId());
 	}
 
 	@Override

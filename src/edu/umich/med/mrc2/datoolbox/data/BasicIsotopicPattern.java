@@ -21,19 +21,14 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.Set;
 import java.util.TreeSet;
 
 import edu.umich.med.mrc2.datoolbox.utils.MsUtils;
 import edu.umich.med.mrc2.datoolbox.utils.Range;
 
-public class BasicIsotopicPattern implements Serializable {
+public class BasicIsotopicPattern {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 6804885621035463705L;
 	private final Set<MsPoint>dataPoints;
 	private int charge;
 

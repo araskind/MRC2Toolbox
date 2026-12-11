@@ -28,7 +28,11 @@ public class LipidBlastClass {
 	private String lipidMapsClass;
 	private boolean isPrimary;
 
-	public LipidBlastClass(String molFormula, String classCode, String lipidMapsClass, boolean isPrimary) {
+	public LipidBlastClass(
+			String molFormula, 
+			String classCode, 
+			String lipidMapsClass, 
+			boolean isPrimary) {
 		super();
 		this.molFormula = molFormula;
 		this.classCode = classCode;

@@ -21,15 +21,15 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
 import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.NavigableSet;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
-import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
 import org.jdom2.Element;
@@ -46,49 +46,47 @@ import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 import edu.umich.med.mrc2.datoolbox.utils.ProjectUtils;
 
 public class LIMSSamplePreparation implements 
-		Serializable, AnnotatedObject, Comparable<LIMSSamplePreparation>, XmlStorable{
+		AnnotatedObject, Comparable<LIMSSamplePreparation>, XmlStorable{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -6800949927068144426L;
 	private String prepId;
 	private String name;
 	private Date prepDate;
 	private LIMSUser creator;
-	private Collection<LIMSProtocol>protocols;
-	private Map<String,String>prepItemMap;
-	private TreeSet<DataAcquisitionMethod>assays;
-	private TreeSet<ObjectAnnotation> annotations;
+	private final Collection<LIMSProtocol>protocols;
+	private final Map<String,String>prepItemMap;
+	private final NavigableSet<DataAcquisitionMethod>assays;
+	private final NavigableSet<ObjectAnnotation> annotations;
+	
+	public LIMSSamplePreparation() {
+		super();
+		protocols = new TreeSet<LIMSProtocol>();
+		prepItemMap = new TreeMap<String,String>();		
+		assays = new TreeSet<DataAcquisitionMethod>(
+				new AnalysisMethodComparator(SortProperty.Name));
+		annotations = new TreeSet<>();
+	}
 
 	public LIMSSamplePreparation(
 			String prepId, 
 			String name, 
 			Date prepDate, 
 			LIMSUser creator) {
-		super();
+		this();
 		this.prepId = prepId;
 		this.name = name;
 		this.prepDate = prepDate;
 		this.creator = creator;
-		protocols = new TreeSet<LIMSProtocol>();
-		prepItemMap = new TreeMap<String,String>();		
-		assays = new TreeSet<DataAcquisitionMethod>(
-				new AnalysisMethodComparator(SortProperty.Name));
+
 	}
 	
 	public LIMSSamplePreparation(LIMSSamplePreparation prep) {
-		super();
+		this();
 		this.prepId = prep.getId();
 		this.name = prep.getName();
 		this.prepDate = prep.getPrepDate();
 		this.creator = prep.getCreator();
-		protocols = new TreeSet<LIMSProtocol>();
 		protocols.addAll(prep.getProtocols());
-		prepItemMap = new TreeMap<String,String>();	
 		prepItemMap.putAll(prep.getPrepItemMap());
-		assays = new TreeSet<DataAcquisitionMethod>(
-				new AnalysisMethodComparator(SortProperty.Name));
 		assays.addAll(prep.getAssays());
 	}
 
@@ -141,20 +139,14 @@ public class LIMSSamplePreparation implements
     @Override
     public boolean equals(Object obj) {
 
-        if (obj == null)
-            return false;
-        
-		if (obj == this)
-			return true;
+        if (obj == null || !obj.getClass().equals(LIMSSamplePreparation.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!LIMSSamplePreparation.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final LIMSSamplePreparation other = (LIMSSamplePreparation) obj;
-        if ((this.prepId == null) ? (other.getId() != null) : !this.prepId.equals(other.getId()))
-            return false;
-
-        return true;
+    	final LIMSSamplePreparation other = (LIMSSamplePreparation) obj;
+    	return Objects.equals(this.prepId, other.getId());
     }
 
     @Override
@@ -194,9 +186,6 @@ public class LIMSSamplePreparation implements
 
 	@Override
 	public Collection<ObjectAnnotation> getAnnotations() {
-		if(annotations == null)
-			annotations = new TreeSet<ObjectAnnotation>();
-		
 		return annotations;
 	}
 
@@ -273,8 +262,7 @@ public class LIMSSamplePreparation implements
 		String itemMapString = "";
 		if(!prepItemMap.isEmpty()) {
 			List<String> mapList = prepItemMap.entrySet().stream().
-					map(i -> (i.getKey() + "," + i.getValue())).
-					collect(Collectors.toList());
+					map(i -> (i.getKey() + "," + i.getValue())).toList();
 			itemMapString = StringUtils.join(mapList, ";");
 		}
 		Element itemMapElement = 
@@ -286,14 +274,9 @@ public class LIMSSamplePreparation implements
 	
 	public LIMSSamplePreparation(Element prepElement) {
 		
+		this();
 		prepId = prepElement.getAttributeValue(CommonFields.Id.name());
 		name = prepElement.getAttributeValue(CommonFields.Name.name());
-
-		protocols = new TreeSet<LIMSProtocol>();
-		prepItemMap = new TreeMap<String,String>();		
-		assays = new TreeSet<DataAcquisitionMethod>(
-				new AnalysisMethodComparator(SortProperty.Name));
-			
 		prepDate = ProjectUtils.parseDateString(
 				prepElement.getAttributeValue(SamplePreparationFields.PrepDate.name()));		
 		if(prepDate == null)

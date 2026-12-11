@@ -21,6 +21,7 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
+import java.util.Objects;
 import java.util.UUID;
 
 import org.jdom2.Element;
@@ -127,29 +128,18 @@ public class ExperimentDesignLevel implements Comparable<ExperimentDesignLevel>,
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(ExperimentDesignLevel.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!ExperimentDesignLevel.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final ExperimentDesignLevel other = (ExperimentDesignLevel) obj;
-
-        //	If belong to different factors
-        if ((this.parentFactor == null) ? (other.getParentFactor() != null) : !this.parentFactor.equals(other.getParentFactor()))
-            return false;
-
-        //	If belong to same factor
-        if(this.parentFactor != null && other.getParentFactor() != null 
-        		&& this.parentFactor.equals(other.getParentFactor())) {
-
-            if ((this.levelName == null) ? (other.getName() != null) : !this.levelName.equals(other.getName()))
-                return false;      	
-        }
-        return true;
+    	final ExperimentDesignLevel other = (ExperimentDesignLevel) obj;
+    	
+    	if(!Objects.equals(this.parentFactor, other.getParentFactor()))
+    		return false;
+    	
+    	return Objects.equals(this.levelName, other.getName());
     }
 
     @Override

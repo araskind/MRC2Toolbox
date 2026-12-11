@@ -37,6 +37,8 @@ import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 
 public class DataAcquisitionMethod extends AnalysisMethod {
 	
+	private static final long serialVersionUID = -2933812231905650460L;
+	
 	private String description;
 	private LIMSUser createdBy;
 	private Date createdOn;	
@@ -122,14 +124,19 @@ public class DataAcquisitionMethod extends AnalysisMethod {
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null || !obj.getClass().equals(DataAcquisitionMethod.class))
+		if (obj == null || !obj.getClass().equals(DataAcquisitionMethod.class)) {
 			return false;
-		
+		}
 		if (obj == this)
 			return true;
 
         final DataAcquisitionMethod other = (DataAcquisitionMethod) obj;
         return Objects.equals(this.id, other.getId());
+    }
+    
+    @Override
+    public int hashCode() {
+        return super.hashCode();
     }
 
 	public ChromatographicSeparationType getSeparationType() {

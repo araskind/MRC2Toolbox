@@ -21,9 +21,9 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
 import java.util.TreeSet;
 
 import org.apache.commons.collections4.CollectionUtils;
@@ -41,12 +41,7 @@ import edu.umich.med.mrc2.datoolbox.utils.Range;
 import edu.umich.med.mrc2.datoolbox.utils.filter.Filter;
 import edu.umich.med.mrc2.datoolbox.utils.filter.FilterFactory;
 
-public class ChromatogramDefinition implements Serializable {
-
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -8498214730121164940L;
+public class ChromatogramDefinition {
 	
 	private ChromatogramPlotMode mode;	
 	private final int msLevel;
@@ -184,21 +179,18 @@ public class ChromatogramDefinition implements Serializable {
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
-
-        if (!ChromatogramDefinition.class.isAssignableFrom(obj.getClass()))
-            return false;
+    	if (obj == null || !obj.getClass().equals(ChromatogramDefinition.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
         final ChromatogramDefinition other = (ChromatogramDefinition) obj;
 
-        if (!this.mode.equals(other.getMode()))
+        if (!Objects.equals(this.mode, other.getMode()))
             return false;
 
-        if (!this.polarity.equals(other.getPolarity()))
+        if (!Objects.equals(this.polarity, other.getPolarity()))
             return false;
         
         if (this.msLevel != other.getMsLevel())
@@ -213,16 +205,18 @@ public class ChromatogramDefinition implements Serializable {
         if (this.mzWindowValue != other.getMzWindowValue())
             return false;
         
-        if (!this.massErrorType.equals(other.getMassErrorType()))
+        if (!Objects.equals(this.massErrorType, other.getMassErrorType()))
             return false;
         
-        if (!this.rtRange.equals(other.getRtRange()))
+        if (!Objects.equals(this.rtRange, other.getRtRange()))
             return false;
-        
-        if (!this.smoothingFilter.equals(other.getSmoothingFilter()))
-            return false;
-        
-        return true;
+
+        return Objects.equals(this.smoothingFilter, other.getSmoothingFilter());
+    }
+    
+    @Override
+    public int hashCode() {
+    	return getChromatogramDefinitionHash().hashCode();
     }
     
 	public Element getXmlElement() {

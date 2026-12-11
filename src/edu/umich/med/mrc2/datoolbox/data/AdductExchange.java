@@ -21,16 +21,12 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
+import java.util.Objects;
 
 import edu.umich.med.mrc2.datoolbox.utils.MsUtils;
 
-public class AdductExchange implements Serializable, Comparable<AdductExchange> {
+public class AdductExchange implements Comparable<AdductExchange> {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 5729539463544551842L;
 	private String id;
 	private Adduct leavingAdduct;
 	private Adduct comingAdduct;
@@ -71,24 +67,17 @@ public class AdductExchange implements Serializable, Comparable<AdductExchange> 
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(AdductExchange.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!AdductExchange.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final AdductExchange other = (AdductExchange) obj;
-        
-        if (!this.leavingAdduct.equals(other.getLeavingAdduct()))
-            return false;
-        
-        if (!this.comingAdduct.equals(other.getComingAdduct()))
-            return false;
-
-        return true;
+    	final AdductExchange other = (AdductExchange) obj;
+    	if(!Objects.equals(this.leavingAdduct, other.getLeavingAdduct()))
+    		return false;
+    	
+    	return Objects.equals(this.comingAdduct, other.getComingAdduct());
     }
 
     @Override

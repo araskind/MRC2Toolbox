@@ -21,14 +21,10 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
+import java.util.Objects;
 
-public class IdTrackerOrganization extends LIMSOrganization implements Serializable{
+public class IdTrackerOrganization extends LIMSOrganization {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 7598522205706974202L;
 	private String department;
 	private String laboratory;
 	private LIMSUser principalInvestigator;
@@ -127,21 +123,19 @@ public class IdTrackerOrganization extends LIMSOrganization implements Serializa
     @Override
     public boolean equals(Object obj) {
 
-        if (obj == null)
-            return false;
-        
+ 		if (obj == null || !obj.getClass().equals(IdTrackerOrganization.class)) {
+			return false;
+ 		}
 		if (obj == this)
 			return true;
 
-        if (!IdTrackerOrganization.class.isAssignableFrom(obj.getClass()))
-            return false;
-
         final IdTrackerOrganization other = (IdTrackerOrganization) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+        return Objects.equals(this.id, other.getId());
+    }
+    
+    @Override
+    public int hashCode() {
+        return super.hashCode();
     }
 }
 

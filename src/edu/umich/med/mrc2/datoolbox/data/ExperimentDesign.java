@@ -454,7 +454,7 @@ public class ExperimentDesign implements ExperimentDesignFactorListener {
 	}
 
 	public void removeDataFiles(Collection<DataFile> selectedFiles) {
-		sampleSet.forEach(s -> selectedFiles.forEach(f -> s.removeDataFile(f)));
+		sampleSet.forEach(s -> selectedFiles.forEach(s::removeDataFile));
 	}
 
 	public NavigableSet<ExperimentDesignSubset> getDesignSubsets() {

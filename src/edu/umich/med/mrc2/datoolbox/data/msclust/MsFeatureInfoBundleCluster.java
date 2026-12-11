@@ -78,7 +78,8 @@ public class MsFeatureInfoBundleCluster implements IMsFeatureInfoBundleCluster{
 	
 	public MsFeatureInfoBundleCluster(MinimalMSOneFeature parentFeature) {
 		this(DataPrefix.MSMS_CLUSTER.getName() + 
-				UUID.randomUUID().toString().substring(0, 12), parentFeature.getMz(), parentFeature.getRt(), null);
+				UUID.randomUUID().toString().substring(0, 12), 
+				parentFeature.getMz(), parentFeature.getRt(), null);
 	}
 	
 	public MsFeatureInfoBundleCluster(
@@ -223,21 +224,14 @@ public class MsFeatureInfoBundleCluster implements IMsFeatureInfoBundleCluster{
    @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(MsFeatureInfoBundleCluster.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!MsFeatureInfoBundleCluster.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final MsFeatureInfoBundleCluster other = (MsFeatureInfoBundleCluster) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+    	final MsFeatureInfoBundleCluster other = (MsFeatureInfoBundleCluster) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override

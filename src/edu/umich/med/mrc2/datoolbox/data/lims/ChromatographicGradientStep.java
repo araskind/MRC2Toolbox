@@ -21,6 +21,7 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
+import java.io.Serializable;
 import java.text.NumberFormat;
 import java.util.List;
 
@@ -32,7 +33,9 @@ import edu.umich.med.mrc2.datoolbox.project.store.ChromatographicGradientStepFie
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
-public class ChromatographicGradientStep implements Comparable<ChromatographicGradientStep>, XmlStorable{
+public class ChromatographicGradientStep implements Serializable, Comparable<ChromatographicGradientStep>, XmlStorable{
+	
+	private static final long serialVersionUID = -7515195422493600374L;
 	
 	private double startTime;
 	private double flowRate;

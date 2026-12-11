@@ -24,6 +24,7 @@ package edu.umich.med.mrc2.datoolbox.data.thermo;
 import java.util.Collection;
 import java.util.Date;
 import java.util.Map;
+import java.util.Objects;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.UUID;
@@ -122,21 +123,14 @@ public class ThermoCDStudy implements Comparable<ThermoCDStudy> {
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(ThermoCDStudy.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!ThermoCDStudy.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final ThermoCDStudy other = (ThermoCDStudy) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+    	final ThermoCDStudy other = (ThermoCDStudy) obj;
+    	return Objects.equals(this.id, other.getId());
     }
     
     @Override

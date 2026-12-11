@@ -21,8 +21,8 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
 import java.util.Date;
+import java.util.Objects;
 
 import org.jdom2.Element;
 
@@ -31,19 +31,19 @@ import edu.umich.med.mrc2.datoolbox.project.store.InjectionFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.utils.ProjectUtils;
 
-public class Injection  implements Serializable, Comparable<Injection>{
+public class Injection  implements Comparable<Injection>{
 	
 	/**
 	 * 
 	 */
 	private static final long serialVersionUID = 8052899216236967926L;
 
-	private String id;
-	private String dataFileName;
-	private Date timeStamp;
-	private String prepItemId;
-	private String acquisitionMethodId;
-	private double injectionVolume;
+	private final String id;
+	private final String dataFileName;
+	private final Date timeStamp;
+	private final String prepItemId;
+	private final String acquisitionMethodId;
+	private final double injectionVolume;
 	
 	public Injection(
 			String id, 
@@ -88,21 +88,14 @@ public class Injection  implements Serializable, Comparable<Injection>{
    @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
+		if (obj == null || !obj.getClass().equals(Injection.class))
 			return false;
 		
 		if (obj == this)
 			return true;
 
-        if (!Injection.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final Injection other = (Injection) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+       final Injection other = (Injection) obj;
+       return Objects.equals(this.id, other.getId());
     }
 
     @Override
@@ -165,6 +158,8 @@ public class Injection  implements Serializable, Comparable<Injection>{
 				injectionElement.getAttributeValue(InjectionFields.InjVolume.name());
 		if(injVol != null)
 			injectionVolume = Double.parseDouble(injVol);
+		else
+			injectionVolume = 0.0d;
 	}
 }
 

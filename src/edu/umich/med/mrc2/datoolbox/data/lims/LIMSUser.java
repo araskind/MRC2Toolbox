@@ -22,15 +22,14 @@
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 import edu.umich.med.mrc2.datoolbox.data.enums.UserAffiliation;
 
-public class LIMSUser implements Serializable, Comparable<LIMSUser>{
+public class LIMSUser implements Comparable<LIMSUser>, Serializable{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -690624090007695121L;
+	private static final long serialVersionUID = 1L;
+	
 	private String id;
 	private String lastName;
 	private String firstName;
@@ -94,21 +93,14 @@ public class LIMSUser implements Serializable, Comparable<LIMSUser>{
     @Override
     public boolean equals(Object obj) {
 
-        if (obj == null)
-            return false;
+        if (obj == null || !obj.getClass().equals(LIMSUser.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-		if (obj == this)
-			return true;
-
-        if (!LIMSUser.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final LIMSUser other = (LIMSUser) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+    	final LIMSUser other = (LIMSUser) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override

@@ -24,6 +24,7 @@ package edu.umich.med.mrc2.datoolbox.data;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
@@ -187,6 +188,27 @@ public class LibraryMsFeature extends MsFeature {
 	@Override
 	public AnnotatedObjectType getAnnotatedObjectType() {
 		return AnnotatedObjectType.MS_LIB_FEATURE;
+	}
+	
+	@Override
+	public boolean equals(Object obj) {
+
+		if (obj == null || !obj.getClass().equals(LibraryMsFeature.class)) {
+			return false;
+		}
+		if (obj == this)
+			return true;
+
+		final LibraryMsFeature other = (LibraryMsFeature) obj;
+		return Objects.equals(this.id, other.getId());
+	}
+
+	@Override
+	public int hashCode() {
+
+		int hash = 3;
+		hash = 53 * hash + (this.id != null ? this.id.hashCode() : 0);
+		return hash;
 	}
 	
 	public LibraryMsFeature(Element libraryMsFeatureElement) {

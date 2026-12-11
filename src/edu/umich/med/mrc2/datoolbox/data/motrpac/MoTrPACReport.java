@@ -24,6 +24,7 @@ package edu.umich.med.mrc2.datoolbox.data.motrpac;
 import java.util.Date;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.TreeMap;
 
 import edu.umich.med.mrc2.datoolbox.data.enums.DocumentFormat;
@@ -131,21 +132,14 @@ public class MoTrPACReport implements Comparable<MoTrPACReport>{
     @Override
     public boolean equals(Object obj) {
 
-        if (obj == null)
-            return false;
-        
-		if (obj == this)
-			return true;
+        if (obj == null || !obj.getClass().equals(MoTrPACReport.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!MoTrPACReport.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final MoTrPACReport other = (MoTrPACReport) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+    	final MoTrPACReport other = (MoTrPACReport) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override

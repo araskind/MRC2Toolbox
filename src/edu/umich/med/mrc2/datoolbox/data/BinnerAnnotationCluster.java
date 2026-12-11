@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
@@ -237,22 +238,14 @@ public class BinnerAnnotationCluster {
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(BinnerAnnotationCluster.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!BinnerAnnotationCluster.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final BinnerAnnotationCluster other = (BinnerAnnotationCluster) obj;
-
-
-        if(this.id != other.getId())
-        	return false;
-
-        return true;
+    	final BinnerAnnotationCluster other = (BinnerAnnotationCluster) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override

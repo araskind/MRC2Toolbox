@@ -23,12 +23,12 @@ package edu.umich.med.mrc2.datoolbox.data;
 
 import java.awt.Color;
 import java.io.File;
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.TreeMap;
 import java.util.UUID;
 
@@ -47,12 +47,7 @@ import edu.umich.med.mrc2.datoolbox.project.store.DataFileFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.utils.ProjectUtils;
 
-public class DataFile implements Comparable<DataFile>, Serializable {
-
-	/**
-	 *
-	 */
-	private static final long serialVersionUID = 821945926362226483L;
+public class DataFile implements Comparable<DataFile> {
 	
 	private String name;
 	private String fullPath;
@@ -67,55 +62,48 @@ public class DataFile implements Comparable<DataFile>, Serializable {
 	private double injectionVolume;	
 	private double scalingFactor;
 	private Color color;
-	private Collection<ExtractedChromatogram>chromatograms;
-	private Collection<AverageMassSpectrum>userSpectra;
-	private Map<DataExtractionMethod,ResultsFile>resultFiles;
+	private final Collection<ExtractedChromatogram>chromatograms;
+	private final Collection<AverageMassSpectrum>userSpectra;
+	private final Map<DataExtractionMethod,ResultsFile>resultFiles;
 
-	public DataFile(String fileName) {
-
-		this.name = fileName;
+	private DataFile() {
+				
+		chromatograms = new ArrayList<ExtractedChromatogram>();
+		userSpectra = new ArrayList<AverageMassSpectrum>();
+		resultFiles = new TreeMap<DataExtractionMethod,ResultsFile>();
+		enabled = true;
+		scalingFactor = 1.0d;
+		batchNumber = 1;
+		color = Color.BLACK;
 		injectionTime = null;
 		acquisitionMethod = null;
-		initFields();
+	}
+	
+	public DataFile(String fileName) {
+		this();
+		this.name = fileName;
 	}
 	
 	public DataFile(File dataFile) {
-
+		this();
 		this.name = dataFile.getName();
 		fullPath = dataFile.getAbsolutePath();
-		injectionTime = null;
-		acquisitionMethod = null;
-		initFields();
 	}
 
 	public DataFile(String fileName, DataAcquisitionMethod method) {
-
+		this();
 		this.name = fileName;
-		injectionTime = null;
 		acquisitionMethod = method;
-		initFields();
 	}
 	
 	public DataFile(Injection injection) {
-
+		this();
 		this.name = injection.getDataFileName();	
 		injectionId = injection.getId();
 		injectionTime = injection.getTimeStamp();
 		acquisitionMethod = 
 				IDTDataCache.getAcquisitionMethodById(injection.getAcquisitionMethodId());
 		prepItemId = injection.getPrepItemId();
-		initFields();
-	}
-	
-	private void initFields() {
-		
-		enabled = true;
-		scalingFactor = 1.0d;
-		batchNumber = 1;		
-		chromatograms = new ArrayList<ExtractedChromatogram>();
-		userSpectra = new ArrayList<AverageMassSpectrum>();
-		color = Color.BLACK;
-		resultFiles = new TreeMap<DataExtractionMethod,ResultsFile>();
 	}
 
 	public void addResultFile(ResultsFile result) {
@@ -221,25 +209,18 @@ public class DataFile implements Comparable<DataFile>, Serializable {
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(DataFile.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!DataFile.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final DataFile other = (DataFile) obj;
-
-        if ((this.name == null) ? (other.getName() != null) : !this.name.equals(other.getName()))
-            return false;
-              
-		if ((this.acquisitionMethod == null) ? (other.getDataAcquisitionMethod() != null)
-				: !this.acquisitionMethod.equals(other.getDataAcquisitionMethod()))
-			return false;
-
-        return true;
+    	final DataFile other = (DataFile) obj;
+    	
+    	if(!Objects.equals(this.name, other.getName()))
+    		return false;
+    	
+    	return Objects.equals(this.acquisitionMethod, other.getDataAcquisitionMethod());
     }
 
     @Override
@@ -441,7 +422,7 @@ public class DataFile implements Comparable<DataFile>, Serializable {
 			Element xicListElement = new Element(
 					DataFileFields.XicList.name());			
 			for(ExtractedChromatogram xic : chromatograms)	
-				xicListElement.addContent(xic.getXmlElement(this));
+				xicListElement.addContent(xic.getXmlElement());
 			
 			dataFileElement.addContent(xicListElement);
 		}

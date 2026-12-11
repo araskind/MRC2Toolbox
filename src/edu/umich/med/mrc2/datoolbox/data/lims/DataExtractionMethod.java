@@ -32,6 +32,8 @@ import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 
 public class DataExtractionMethod extends AnalysisMethod {
 
+	private static final long serialVersionUID = -6671825494245194136L;
+	
 	private String description;
 	private LIMSUser createdBy;
 	private Date createdOn;	
@@ -76,14 +78,19 @@ public class DataExtractionMethod extends AnalysisMethod {
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null || !obj.getClass().equals(DataExtractionMethod.class))
+		if (obj == null || !obj.getClass().equals(DataExtractionMethod.class)) {
 			return false;
-		
+		}
 		if (obj == this)
 			return true;
 
         final DataExtractionMethod other = (DataExtractionMethod) obj;
         return Objects.equals(this.id, other.getId());
+    }
+    
+    @Override
+    public int hashCode() {
+        return super.hashCode();
     }
     
 	public DataExtractionMethod(Element dataExtractionMethodElement) {

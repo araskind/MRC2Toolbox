@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.NavigableSet;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
@@ -52,35 +53,36 @@ public class ExperimentalSample implements Comparable<ExperimentalSample>, Renam
 	protected boolean enabled;
 	protected String sampleIdDeprecated;
 	protected String sampleNameDeprecated;
-	protected NavigableMap<ExperimentDesignFactor, ExperimentDesignLevel> designCell;
-	protected NavigableMap<DataAcquisitionMethod, NavigableSet<DataFile>> dataFilesMap;
+	protected final NavigableMap<ExperimentDesignFactor, ExperimentDesignLevel> designCell;
+	protected final NavigableMap<DataAcquisitionMethod, NavigableSet<DataFile>> dataFilesMap;
 	protected int batchNumber;
 	protected boolean nameIsValid;
 	protected boolean lockedReference = false;
 	protected MoTrPACQCSampleType moTrPACQCSampleType;
 	protected boolean incloodeInPoolStats;
+	
+	private ExperimentalSample() {
+		designCell = new TreeMap<>();
+		dataFilesMap = new TreeMap<>();
+	}
 
 	public ExperimentalSample(String sampleId2, String sampleName2) {
-
+		this();
 		id = sampleId2;
 		name = sampleName2;
-		designCell = new TreeMap<>();
 		designCell.put(
 				ReferenceSamplesManager.getSampleControlTypeFactor(),
 				ReferenceSamplesManager.sampleLevel);
-		dataFilesMap = new TreeMap<>();
 		enabled = true;
 		batchNumber = 1;
 		incloodeInPoolStats = false;
 	}
 	
 	public ExperimentalSample(ExperimentalSample sample) {
-		
+		this();
 		id = sample.getId();
-		name = sample.getName();
-		designCell = new TreeMap<>();
-		designCell.putAll(sample.getDesignCell());
-		dataFilesMap = new TreeMap<>();
+		name = sample.getName();		
+		designCell.putAll(sample.getDesignCell());		
 		dataFilesMap.putAll(sample.getDataFilesMap());
 		enabled = sample.isEnabled();
 		batchNumber = sample.getBatchNumber();
@@ -297,21 +299,14 @@ public class ExperimentalSample implements Comparable<ExperimentalSample>, Renam
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(ExperimentalSample.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!ExperimentalSample.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final ExperimentalSample other = (ExperimentalSample) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+    	final ExperimentalSample other = (ExperimentalSample) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override
@@ -322,8 +317,8 @@ public class ExperimentalSample implements Comparable<ExperimentalSample>, Renam
         return hash;
     }
 
-    public Collection<DataFile> removeAssay(Assay assay) {
-    	return dataFilesMap.remove(assay);
+    public Collection<DataFile> removeDataAcquisitionMethod(DataAcquisitionMethod acqMethod) {
+    	return dataFilesMap.remove(acqMethod);
     }
 
 	public boolean isLockedReference() {

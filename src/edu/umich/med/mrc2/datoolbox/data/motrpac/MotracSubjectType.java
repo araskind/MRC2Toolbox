@@ -21,14 +21,10 @@
 
 package edu.umich.med.mrc2.datoolbox.data.motrpac;
 
-import java.io.Serializable;
+import java.util.Objects;
 
-public class MotracSubjectType implements Serializable, Comparable<MotracSubjectType>{
+public class MotracSubjectType implements Comparable<MotracSubjectType>{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -758840722533948436L;
 	private String subjectType;
 	
 	public MotracSubjectType(String subjectType) {
@@ -58,21 +54,14 @@ public class MotracSubjectType implements Serializable, Comparable<MotracSubject
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(MotracSubjectType.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!MotracSubjectType.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final MotracSubjectType other = (MotracSubjectType) obj;
-
-        if ((this.subjectType == null) ? (other.getSubjectType() != null) : !this.subjectType.equals(other.getSubjectType()))
-            return false;
-
-        return true;
+    	final MotracSubjectType other = (MotracSubjectType) obj;
+    	return Objects.equals(this.subjectType, other.getSubjectType());
     }
 
     @Override

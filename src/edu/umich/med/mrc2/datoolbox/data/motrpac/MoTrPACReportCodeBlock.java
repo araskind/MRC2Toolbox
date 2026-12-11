@@ -21,19 +21,15 @@
 
 package edu.umich.med.mrc2.datoolbox.data.motrpac;
 
-import java.io.Serializable;
 import java.util.Collection;
+import java.util.Objects;
 import java.util.TreeSet;
 
-public class MoTrPACReportCodeBlock implements Serializable, Comparable<MoTrPACReportCodeBlock>{
-
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 5825514951704374722L;
+public class MoTrPACReportCodeBlock implements Comparable<MoTrPACReportCodeBlock>{
+	
 	private String blockId;
 	private int blockOrder;
-	private Collection<MoTrPACReportCode>blockCodes;
+	private final Collection<MoTrPACReportCode>blockCodes;
 	
 	public MoTrPACReportCodeBlock(String blockId, int blockOrder) {
 		super();
@@ -81,21 +77,14 @@ public class MoTrPACReportCodeBlock implements Serializable, Comparable<MoTrPACR
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(MoTrPACReportCodeBlock.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!MoTrPACReportCodeBlock.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final MoTrPACReportCodeBlock other = (MoTrPACReportCodeBlock) obj;
-
-        if ((this.blockId == null) ? (other.getBlockId() != null) : !this.blockId.equals(other.getBlockId()))
-            return false;
-
-        return true;
+    	final MoTrPACReportCodeBlock other = (MoTrPACReportCodeBlock) obj;
+    	return Objects.equals(this.blockId, other.getBlockId());
     }
 
     @Override

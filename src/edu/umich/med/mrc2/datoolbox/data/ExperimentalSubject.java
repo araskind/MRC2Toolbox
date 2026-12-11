@@ -22,15 +22,11 @@
 package edu.umich.med.mrc2.datoolbox.data;
 
 import java.util.Map;
+import java.util.Objects;
 import java.util.TreeMap;
 
 public class ExperimentalSubject extends ExperimentDesignLevel {
 
-
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -7735498787036700215L;
 	private Map<String,String>subjectProperties;
 	private String subjectId;
 	private String userFriendlySubjectId;
@@ -110,22 +106,14 @@ public class ExperimentalSubject extends ExperimentDesignLevel {
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(ExperimentalSubject.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!ExperimentalSubject.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final ExperimentalSubject other = (ExperimentalSubject) obj;
-
-        //	If belong to different factors
-        if ((this.subjectId == null) ? (other.getSubjectId() != null) : !this.subjectId.equals(other.getSubjectId()))
-            return false;
-
-        return true;
+    	final ExperimentalSubject other = (ExperimentalSubject) obj;
+    	return Objects.equals(this.subjectId, other.getSubjectId());
     }
 
     @Override

@@ -21,14 +21,10 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
+import java.util.Objects;
 
-public class CompoundDatabase implements Serializable, Comparable<CompoundDatabase>{
+public class CompoundDatabase implements Comparable<CompoundDatabase>{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -2152489765423850439L;
 	private String code;
 	private String name;
 	private String linkPrefix;
@@ -64,21 +60,14 @@ public class CompoundDatabase implements Serializable, Comparable<CompoundDataba
    @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(CompoundDatabase.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!CompoundDatabase.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final CompoundDatabase other = (CompoundDatabase) obj;
-
-        if ((this.name == null) ? (other.getName() != null) : !this.name.equals(other.getName()))
-            return false;
-
-        return true;
+    	final CompoundDatabase other = (CompoundDatabase) obj;
+    	return Objects.equals(this.name, other.getName());
     }
 
     @Override

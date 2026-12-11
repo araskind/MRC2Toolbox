@@ -175,21 +175,14 @@ public class MSMSClusterDataSet implements IMSMSClusterDataSet {
    @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(MSMSClusterDataSet.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!MSMSClusterDataSet.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final MSMSClusterDataSet other = (MSMSClusterDataSet) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+    	final MSMSClusterDataSet other = (MSMSClusterDataSet) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override

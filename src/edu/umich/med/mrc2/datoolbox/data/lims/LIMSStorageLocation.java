@@ -21,14 +21,10 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
+import java.util.Objects;
 
-public class LIMSStorageLocation implements Serializable {
+public class LIMSStorageLocation  {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 8716631224256935637L;
 	private String id;
 	private String description;
 	private String room;
@@ -77,21 +73,14 @@ public class LIMSStorageLocation implements Serializable {
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(LIMSStorageLocation.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!LIMSStorageLocation.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final LIMSStorageLocation other = (LIMSStorageLocation) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+    	final LIMSStorageLocation other = (LIMSStorageLocation) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 	
     @Override

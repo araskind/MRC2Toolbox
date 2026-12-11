@@ -21,6 +21,7 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
+import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -48,13 +49,10 @@ import edu.umich.med.mrc2.datoolbox.utils.Range;
  * @author Sasha
  *
  */
-public class TandemMassSpectrum implements AnnotatedObject, XmlStorable {
+public class TandemMassSpectrum implements AnnotatedObject, XmlStorable, Serializable {
 
-	/**
-	 *
-	 */
-	protected static final long serialVersionUID = -6286188017684801456L;
-
+	private static final long serialVersionUID = 1L;
+	
 	protected String uniqueId;
 	protected SpectrumSource spectrumSource;
 	protected String detectionAlgorithm;

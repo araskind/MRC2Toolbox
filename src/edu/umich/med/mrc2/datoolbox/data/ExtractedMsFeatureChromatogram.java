@@ -23,10 +23,6 @@ package edu.umich.med.mrc2.datoolbox.data;
 
 public class ExtractedMsFeatureChromatogram extends ExtractedChromatogram {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1096295455391249246L;
 	private final MsFeature parentFeature;
 	
 	public ExtractedMsFeatureChromatogram(

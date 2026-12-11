@@ -3,8 +3,8 @@ package edu.umich.med.mrc2.datoolbox.main;
 public final class BuildInformation {
 
 	public static final String versionNumber = "2";
-	public static final String revisionNumber = "2.1.05";
-	public static final String timeStamp = "12-07-2026 18:21";
+	public static final String revisionNumber = "2.1.09";
+	public static final String timeStamp = "12-11-2026 10:41";
 	public static final StartupConfiguration programConfiguration = 
 			StartupConfiguration.COMPLETE_TOOLBOX;
 	

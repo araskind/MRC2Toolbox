@@ -21,7 +21,7 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
+import java.util.Objects;
 
 import org.jdom2.Element;
 
@@ -29,12 +29,8 @@ import edu.umich.med.mrc2.datoolbox.project.store.CommonFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
-public class LIMSOrganization implements Serializable, Comparable<LIMSOrganization>, XmlStorable{
+public class LIMSOrganization implements Comparable<LIMSOrganization>, XmlStorable{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 6705255794565922596L;
 	protected String id;
 	protected String name;
 	protected String address;
@@ -49,21 +45,14 @@ public class LIMSOrganization implements Serializable, Comparable<LIMSOrganizati
     @Override
     public boolean equals(Object obj) {
 
-        if (obj == null)
-            return false;
-        
+        if (obj == null || !obj.getClass().equals(LIMSOrganization.class)) {
+			return false;
+        }
 		if (obj == this)
 			return true;
 
-        if (!LIMSOrganization.class.isAssignableFrom(obj.getClass()))
-            return false;
-
         final LIMSOrganization other = (LIMSOrganization) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+        return Objects.equals(this.id, other.getId());
     }
 
     @Override

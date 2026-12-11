@@ -21,7 +21,6 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Objects;
 import java.util.TreeMap;
@@ -38,12 +37,8 @@ import org.ujmp.core.calculation.Calculation.Ret;
 import edu.umich.med.mrc2.datoolbox.data.enums.DataSetQcField;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
 
-public class DataFileStatisticalSummary implements Serializable {
+public class DataFileStatisticalSummary {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -383674273020565936L;
 	private final DataFile file;
 	private final TreeMap<DataSetQcField, Number> properties;
 	private BoxAndWhiskerItem boxplotItem;

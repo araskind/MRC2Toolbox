@@ -21,7 +21,6 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;
 import java.util.TreeSet;
@@ -34,12 +33,8 @@ import edu.umich.med.mrc2.datoolbox.project.store.AvgMSFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.utils.Range;
 
-public class AverageMassSpectrum implements Serializable, Comparable<AverageMassSpectrum>{
+public class AverageMassSpectrum implements Comparable<AverageMassSpectrum>{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 5389615971414831904L;
 	private MassSpectrum masSpectrum;
 	private final DataFile dataFile;
 	private int msLevel;

@@ -21,14 +21,8 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
+public class AdductMatch implements Comparable<AdductMatch> {
 
-public class AdductMatch implements Serializable, Comparable<AdductMatch> {
-
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 2942119307333672379L;
 	private final Adduct libraryMatch;
 	private final Adduct unknownMatch;
 	private double dotProductScore;

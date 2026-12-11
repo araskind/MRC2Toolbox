@@ -29,11 +29,8 @@ import edu.umich.med.mrc2.datoolbox.data.enums.Polarity;
 import edu.umich.med.mrc2.datoolbox.data.lims.DataPipeline;
 import edu.umich.med.mrc2.datoolbox.utils.Range;
 
-public class SimpleMsFeature implements Serializable {
-
-	/**
-	 * 
-	 */
+public class SimpleMsFeature implements Serializable{
+	
 	protected static final long serialVersionUID = -8911576246576007819L;
 	
 	protected String uniqueId;

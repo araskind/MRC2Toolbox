@@ -178,21 +178,14 @@ public class BinnerBasedMsFeatureInfoBundleCluster implements IMsFeatureInfoBund
    @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(BinnerBasedMsFeatureInfoBundleCluster.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!BinnerBasedMsFeatureInfoBundleCluster.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final BinnerBasedMsFeatureInfoBundleCluster other = (BinnerBasedMsFeatureInfoBundleCluster) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+    	final BinnerBasedMsFeatureInfoBundleCluster other = (BinnerBasedMsFeatureInfoBundleCluster) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override

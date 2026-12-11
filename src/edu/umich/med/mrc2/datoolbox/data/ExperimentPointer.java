@@ -23,6 +23,7 @@ package edu.umich.med.mrc2.datoolbox.data;
 
 import java.io.File;
 import java.util.Date;
+import java.util.Objects;
 
 import org.jdom2.Element;
 
@@ -181,25 +182,18 @@ public class ExperimentPointer {
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(ExperimentPointer.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!ExperimentPointer.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final ExperimentPointer other = (ExperimentPointer) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-              
-		if ((this.projectType == null) ? (other.getProjectType() != null)
-				: !this.projectType.equals(other.getProjectType()))
-			return false;
-
-        return true;
+    	final ExperimentPointer other = (ExperimentPointer) obj;
+    	
+    	if(!Objects.equals(this.projectType, other.getProjectType()))
+    		return false;
+    	
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override

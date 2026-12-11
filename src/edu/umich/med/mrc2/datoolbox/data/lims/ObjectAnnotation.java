@@ -24,6 +24,7 @@ package edu.umich.med.mrc2.datoolbox.data.lims;
 import java.io.File;
 import java.io.Serializable;
 import java.util.Date;
+import java.util.Objects;
 import java.util.UUID;
 
 import javax.swing.text.BadLocationException;
@@ -36,13 +37,10 @@ import edu.umich.med.mrc2.datoolbox.data.enums.AnnotatedObjectType;
 import edu.umich.med.mrc2.datoolbox.data.enums.DataPrefix;
 import edu.umich.med.mrc2.datoolbox.data.enums.DocumentFormat;
 
-public class ObjectAnnotation implements Comparable<ObjectAnnotation>, Serializable {
+public class ObjectAnnotation implements Serializable, Comparable<ObjectAnnotation> {
 
-	/**
-	 *
-	 */
-	private static final long serialVersionUID = 2504173546662713324L;
-
+	private static final long serialVersionUID = 1L;
+	
 	private String uniqueId;
 	private AnnotatedObjectType annotatedObjectType;
 	private String annotatedObjectId;
@@ -51,11 +49,11 @@ public class ObjectAnnotation implements Comparable<ObjectAnnotation>, Serializa
 	private Date lastModified;
 	private LIMSUser createBy;
 	private LIMSUser lastModifiedBy;
-	private transient Document rtfDocument;
+	private Document rtfDocument;
 	private String linkedDocumentId;
 	private String linkedDocumentName;
 	private DocumentFormat linkedDocumentFormat;
-	private transient IChemModel chemModel;
+	private IChemModel chemModel;
 	private String chemModelNotes;
 	private File linkedDocumentFile;	
 	
@@ -132,21 +130,14 @@ public class ObjectAnnotation implements Comparable<ObjectAnnotation>, Serializa
     @Override
     public boolean equals(Object obj) {
 
-        if (obj == null)
-            return false;
-        
-		if (obj == this)
-			return true;
+        if (obj == null || !obj.getClass().equals(ObjectAnnotation.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!ObjectAnnotation.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final ObjectAnnotation other = (ObjectAnnotation) obj;
-
-        if ((this.uniqueId == null) ? (other.getUniqueId() != null) : !this.uniqueId.equals(other.getUniqueId()))
-            return false;
-
-        return true;
+    	final ObjectAnnotation other = (ObjectAnnotation) obj;
+    	return Objects.equals(this.uniqueId, other.getUniqueId());
     }
 
     @Override
@@ -278,10 +269,7 @@ public class ObjectAnnotation implements Comparable<ObjectAnnotation>, Serializa
 		if(chemModel != null)
 			return false;
 		
-		if(linkedDocumentId != null)
-			return false;
-		
-		return true;
+		return linkedDocumentId == null;
 	}
 
 	public String getChemModelNotes() {

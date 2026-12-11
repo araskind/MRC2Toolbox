@@ -21,6 +21,7 @@
 
 package edu.umich.med.mrc2.datoolbox.data.msclust;
 
+import java.util.Objects;
 import java.util.UUID;
 
 import org.jdom2.Element;
@@ -136,21 +137,14 @@ public class MSMSClusteringParameterSet {
    @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(MSMSClusteringParameterSet.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!MSMSClusteringParameterSet.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final MSMSClusteringParameterSet other = (MSMSClusteringParameterSet) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+    	final MSMSClusteringParameterSet other = (MSMSClusteringParameterSet) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override

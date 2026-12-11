@@ -21,6 +21,7 @@
 
 package edu.umich.med.mrc2.datoolbox.data.thermo;
 
+import java.util.Objects;
 import java.util.UUID;
 
 public class ThermoMSFeature implements Comparable<ThermoMSFeature> {
@@ -228,21 +229,14 @@ public class ThermoMSFeature implements Comparable<ThermoMSFeature> {
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(ThermoMSFeature.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!ThermoMSFeature.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final ThermoMSFeature other = (ThermoMSFeature) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+    	final ThermoMSFeature other = (ThermoMSFeature) obj;
+    	return Objects.equals(this.id, other.getId());
     }
     
     @Override

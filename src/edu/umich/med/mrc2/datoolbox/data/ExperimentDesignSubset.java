@@ -29,6 +29,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.NavigableSet;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
@@ -172,6 +173,28 @@ public class ExperimentDesignSubset implements Comparable<ExperimentDesignSubset
 		return subsetName.compareTo(o.getName());
 	}
 
+	@Override
+	public boolean equals(Object obj) {
+
+		if (obj == null || !obj.getClass().equals(ExperimentDesignSubset.class)) {
+			return false;
+		}
+		if (obj == this)
+			return true;
+
+		final ExperimentDesignSubset other = (ExperimentDesignSubset) obj;
+		
+		return Objects.equals(this.subsetName, other.getName());
+	}
+
+	@Override
+	public int hashCode() {
+
+		int hash = 3;
+		hash = 53 * hash + (this.subsetName != null ? this.subsetName.hashCode() : 0);
+		return hash;
+	}
+	
 	public void fireExpDesignSetEvent(ParameterSetStatus newStatus) {
 		
 		if(!suppressEvents) {

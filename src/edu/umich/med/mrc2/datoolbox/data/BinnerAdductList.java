@@ -23,6 +23,7 @@ package edu.umich.med.mrc2.datoolbox.data;
 
 import java.util.Date;
 import java.util.Map;
+import java.util.Objects;
 import java.util.TreeMap;
 
 import edu.umich.med.mrc2.datoolbox.data.lims.LIMSUser;
@@ -137,21 +138,14 @@ public class BinnerAdductList implements Comparable<BinnerAdductList>{
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(BinnerAdductList.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!BinnerAdductList.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final BinnerAdductList other = (BinnerAdductList) obj;
-
-        if ((this.name == null) ? (other.getName() != null) : !this.name.equals(other.getName()))
-            return false;
-        
-        return true;
+    	final BinnerAdductList other = (BinnerAdductList) obj;
+    	return Objects.equals(this.name, other.getName());
     }
 
     @Override

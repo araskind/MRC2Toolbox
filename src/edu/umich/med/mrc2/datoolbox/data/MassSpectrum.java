@@ -27,6 +27,7 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map.Entry;
+import java.util.NavigableMap;
 import java.util.NavigableSet;
 import java.util.Set;
 import java.util.TreeMap;
@@ -57,11 +58,11 @@ public class MassSpectrum implements Serializable, XmlStorable {
 	 */
 	private static final long serialVersionUID = 8329755008254129461L;
 
-	private TreeMap<Adduct, NavigableSet<MsPoint>> adductMap;
-	private TreeMap<String, NavigableSet<MsPoint>> patternMap;
-	private Set<MsPoint> msPoints;
+	private final NavigableMap<Adduct, NavigableSet<MsPoint>> adductMap;
+	private final NavigableMap<String, NavigableSet<MsPoint>> patternMap;
+	private final Set<MsPoint> msPoints;
+	private final Set<TandemMassSpectrum>tandemSpectra;
 	private Adduct primaryAdduct;
-	private Set<TandemMassSpectrum>tandemSpectra;
 	private String detectionAlgorithm;
 	private double mcMillanCutoff;
 	private double mcMillanCutoffPercentDelta;
@@ -452,7 +453,7 @@ public class MassSpectrum implements Serializable, XmlStorable {
 				findFirst().orElse(null);
 	}
 
-	public TreeMap<String, NavigableSet<MsPoint>> getPatternMap() {
+	public NavigableMap<String, NavigableSet<MsPoint>> getPatternMap() {
 		return patternMap;
 	}
 

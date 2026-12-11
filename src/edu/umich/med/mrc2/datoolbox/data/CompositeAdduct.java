@@ -21,7 +21,6 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
@@ -41,12 +40,8 @@ import edu.umich.med.mrc2.datoolbox.data.enums.ModificationType;
 import edu.umich.med.mrc2.datoolbox.data.enums.Polarity;
 import edu.umich.med.mrc2.datoolbox.utils.MsUtils;
 
-public class CompositeAdduct implements Adduct, Serializable {
+public class CompositeAdduct implements Adduct {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1236657935347735006L;
 	private String id;
 	private final SimpleAdduct chargeCarrier;
 	private final List<SimpleAdduct>neutralLosses;
@@ -54,7 +49,6 @@ public class CompositeAdduct implements Adduct, Serializable {
 	private final Map<AdductNotationType,String>notations;
 	private String description;
 	private double massCorrection;
-	
 	
 	public CompositeAdduct(String id, SimpleAdduct chargeCarrier, String description) {
 		super();
@@ -174,27 +168,21 @@ public class CompositeAdduct implements Adduct, Serializable {
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
-
-        if (!CompositeAdduct.class.isAssignableFrom(obj.getClass()))
-            return false;
+    	if (obj == null || !obj.getClass().equals(CompositeAdduct.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
         final CompositeAdduct other = (CompositeAdduct) obj;
 
-        if (!this.getChargeCarrier().equals(other.getChargeCarrier()))
+        if (!Objects.equals(this.getChargeCarrier(), other.getChargeCarrier()))
             return false;
         
         if(!CollectionUtils.isEqualCollection(neutralLosses, other.getNeutralLosses()))
         	 return false;
         
-        if(!CollectionUtils.isEqualCollection(neutralAdducts, other.getNeutralAdducts()))
-        	return false;
-        
-        return true;
+        return CollectionUtils.isEqualCollection(neutralAdducts, other.getNeutralAdducts());
     }
 
     @Override

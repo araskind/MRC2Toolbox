@@ -21,10 +21,10 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
 
 import org.openscience.cdk.DefaultChemObjectBuilder;
 import org.openscience.cdk.interfaces.IMolecularFormula;
@@ -35,12 +35,8 @@ import edu.umich.med.mrc2.datoolbox.utils.CompoundUtils;
 import edu.umich.med.mrc2.datoolbox.utils.IdentificationUtils;
 import edu.umich.med.mrc2.datoolbox.utils.MsUtils;
 
-public class CompoundIdentity implements Serializable, Comparable<CompoundIdentity> {
+public class CompoundIdentity implements Comparable<CompoundIdentity> {
 
-	/**
-	 *
-	 */
-	private static final long serialVersionUID = 1771511877339304356L;
 	private String commonName;
 	private String className;
 	private String sysName;
@@ -223,50 +219,52 @@ public class CompoundIdentity implements Serializable, Comparable<CompoundIdenti
 	}
 
 	@Override
-	public boolean equals(Object cpdId) {
+	public boolean equals(Object obj) {
 
-		if (cpdId == null)
+		if (obj == null || !obj.getClass().equals(CompoundIdentity.class)) {
 			return false;
-		
-		if (cpdId == this)
+		}
+		if (obj == this)
 			return true;
 
-        if (!CompoundIdentity.class.isAssignableFrom(cpdId.getClass()))
-            return false;
-
-        CompoundIdentity cid = (CompoundIdentity)cpdId;
-
-        //	If the same database & ID return true
-        if(this.primaryDatabase != null && cid.getPrimaryDatabase() != null
-        		&& primaryDatabase.equals(cid.getPrimaryDatabase())
-        		&& this.getPrimaryDatabaseId().equals(cid.getPrimaryDatabaseId())) {
-        			return true;
-        }
-        if ((this.getPrimaryDatabaseId() == null) ? (cid.getPrimaryDatabaseId() != null) :
-        	!this.getPrimaryDatabaseId().equals(cid.getPrimaryDatabaseId()))
+        final CompoundIdentity other = (CompoundIdentity)obj;
+        
+        if(!Objects.equals(this.primaryDatabase, other.getPrimaryDatabase()))
         	return false;
-
-        if ((this.inChiKey == null) ? (cid.getInChiKey() != null) :
-        	!this.inChiKey.equals(cid.getInChiKey()))
-        	return false;
-
-        if ((this.inChi == null) ? (cid.getInChi() != null) :
-        	!this.inChi.equals(cid.getInChi()))
-        	return false;
-
-        if ((this.smiles == null) ? (cid.getSmiles() != null) :
-        	!this.smiles.equals(cid.getSmiles()))
-        	return false;
-
-        if ((this.sysName == null) ? (cid.getSysName() != null) :
-        	!this.sysName.equalsIgnoreCase(cid.getSysName()))
-        	return false;
-
-        if ((this.commonName == null) ? (cid.getCommonName() != null) :
-        	!this.commonName.equalsIgnoreCase(cid.getCommonName()))
-        	return false;
-
-        return true;
+        
+        return Objects.equals(this.getPrimaryDatabaseId(), other.getPrimaryDatabaseId());
+//
+//        //	If the same database & ID return true
+//        if(this.primaryDatabase != null && cid.getPrimaryDatabase() != null
+//        		&& primaryDatabase.equals(cid.getPrimaryDatabase())
+//        		&& this.getPrimaryDatabaseId().equals(cid.getPrimaryDatabaseId())) {
+//        			return true;
+//        }
+//        if ((this.getPrimaryDatabaseId() == null) ? (cid.getPrimaryDatabaseId() != null) :
+//        	!this.getPrimaryDatabaseId().equals(cid.getPrimaryDatabaseId()))
+//        	return false;
+//
+//        if ((this.inChiKey == null) ? (cid.getInChiKey() != null) :
+//        	!this.inChiKey.equals(cid.getInChiKey()))
+//        	return false;
+//
+//        if ((this.inChi == null) ? (cid.getInChi() != null) :
+//        	!this.inChi.equals(cid.getInChi()))
+//        	return false;
+//
+//        if ((this.smiles == null) ? (cid.getSmiles() != null) :
+//        	!this.smiles.equals(cid.getSmiles()))
+//        	return false;
+//
+//        if ((this.sysName == null) ? (cid.getSysName() != null) :
+//        	!this.sysName.equalsIgnoreCase(cid.getSysName()))
+//        	return false;
+//
+//        if ((this.commonName == null) ? (cid.getCommonName() != null) :
+//        	!this.commonName.equalsIgnoreCase(cid.getCommonName()))
+//        	return false;
+//
+//        return true;
 	}
 
     @Override

@@ -21,16 +21,11 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
 
-public class ContactInfo implements Serializable {
+public class ContactInfo {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 7927423555767227421L;
 	private String firstName;
 	private String lastName;
 	private String email;

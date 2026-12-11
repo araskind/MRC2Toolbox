@@ -21,19 +21,14 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
 import java.util.Date;
 
 import edu.umich.med.mrc2.datoolbox.data.DataFile;
 import edu.umich.med.mrc2.datoolbox.data.ExperimentalSample;
 import edu.umich.med.mrc2.datoolbox.data.WorklistItem;
 
-public class LIMSWorklistItem extends WorklistItem implements Serializable {
+public class LIMSWorklistItem extends WorklistItem {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 3966153123806953344L;
 	private DataAcquisitionMethod acquisitionMethod;
 	private ExperimentalSample sample;
 	private LIMSSamplePreparation samplePrep;

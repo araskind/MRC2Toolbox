@@ -21,24 +21,20 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
 
-public class BinnerNeutralMassDifference implements Serializable, Comparable<BinnerNeutralMassDifference> {
+public class BinnerNeutralMassDifference implements Comparable<BinnerNeutralMassDifference> {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1236657935347735006L;
 	private String id;
 	private final List<SimpleAdduct>neutralAdducts;
 	private final List<SimpleAdduct>neutralLosses;
@@ -162,34 +158,19 @@ public class BinnerNeutralMassDifference implements Serializable, Comparable<Bin
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(BinnerNeutralMassDifference.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!BinnerNeutralMassDifference.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final BinnerNeutralMassDifference other = (BinnerNeutralMassDifference) obj;
-        
-        if(!this.id.equals(other.getId()))
-        	return false;
-        
-        return true;
+    	final BinnerNeutralMassDifference other = (BinnerNeutralMassDifference) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override
     public int hashCode() {
-
-        int hash = 3;     	
-        for(Adduct repeat : neutralAdducts)
-        	hash += repeat.hashCode();
-        
-        for(Adduct loss : neutralLosses)
-        	hash += loss.hashCode();
-        
-        return hash;
+    	return getName().hashCode();
     }
 
 	public Map<SimpleAdduct, Long> getNeutralAdductCounts() {
@@ -200,7 +181,6 @@ public class BinnerNeutralMassDifference implements Serializable, Comparable<Bin
 	public Map<SimpleAdduct, Long> getNeutralLossCounts() {
 		return neutralLosses.stream().
 			collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
-
 	}
 	
 	public double getMassCorrection() {

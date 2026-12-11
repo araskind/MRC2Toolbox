@@ -21,16 +21,10 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
-
 import edu.umich.med.mrc2.datoolbox.data.IDTExperimentalSample;
 
-public class IDTMsSummary implements Serializable {
+public class IDTMsSummary {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 7541385357499297744L;
 	private String dataBundleId;
 	private LIMSExperiment experiment;
 	private IDTExperimentalSample sample;

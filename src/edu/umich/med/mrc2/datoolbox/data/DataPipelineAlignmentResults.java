@@ -24,6 +24,7 @@ package edu.umich.med.mrc2.datoolbox.data;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 import org.apache.commons.lang.StringUtils;
@@ -37,7 +38,6 @@ import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 
 public class DataPipelineAlignmentResults extends MsFeatureClusterSet {
 
-	private static final long serialVersionUID = -3271646008576341113L;
 	private final Collection<LibraryMsFeature>unmatchedReferenceFeatures;
 
 	public DataPipelineAlignmentResults(
@@ -67,6 +67,27 @@ public class DataPipelineAlignmentResults extends MsFeatureClusterSet {
 		
 		return (getAlignmentSettings().getReferencePipeline().equals(dp) 
 				|| getAlignmentSettings().getQueryPipeline().equals(dp));
+	}
+	
+	@Override
+	public boolean equals(Object obj) {
+
+		if (obj == null || !obj.getClass().equals(DataPipelineAlignmentResults.class)) {
+			return false;
+		}
+		if (obj == this)
+			return true;
+
+		final DataPipelineAlignmentResults other = (DataPipelineAlignmentResults) obj;
+		return Objects.equals(this.id, other.getId());
+	}
+
+	@Override
+	public int hashCode() {
+
+		int hash = 3;
+		hash = 53 * hash + (this.id != null ? this.id.hashCode() : 0);
+		return hash;
 	}
 	
 	@Override

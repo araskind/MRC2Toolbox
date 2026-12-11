@@ -21,15 +21,11 @@
 
 package edu.umich.med.mrc2.datoolbox.data.motrpac;
 
-import java.io.Serializable;
+import java.util.Objects;
 
-public class MoTrPACTissueCode implements Serializable, Comparable<MoTrPACTissueCode>{
+public class MoTrPACTissueCode implements Comparable<MoTrPACTissueCode>{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -1922852950138938909L;
-	private String code;
+	private final String code;
 	private String description;
 	
 	public MoTrPACTissueCode(String sampleType, String description) {
@@ -63,28 +59,18 @@ public class MoTrPACTissueCode implements Serializable, Comparable<MoTrPACTissue
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(MoTrPACTissueCode.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!MoTrPACTissueCode.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final MoTrPACTissueCode other = (MoTrPACTissueCode) obj;
-
-        if ((this.code == null) ? (other.getCode() != null) : !this.code.equals(other.getCode()))
-            return false;
-
-        return true;
+    	final MoTrPACTissueCode other = (MoTrPACTissueCode) obj;
+    	return Objects.equals(this.code, other.getCode());
     }
 
     @Override
     public int hashCode() {
-
-        int hash = 3;
-        hash = 53 * hash + (this.code != null ? this.code.hashCode() : 0);
-        return hash;
+        return code.hashCode();
     }	
 }

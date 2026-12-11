@@ -21,8 +21,8 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
 import java.util.Date;
+import java.util.Objects;
 
 import org.jdom2.Element;
 
@@ -32,12 +32,8 @@ import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
-public class LIMSProtocol implements Serializable, Comparable<LIMSProtocol>, XmlStorable{
+public class LIMSProtocol implements Comparable<LIMSProtocol>, XmlStorable{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -8021665754926145812L;
 	private String sopId;
 	private String sopGroup;
 	private String sopName;
@@ -143,21 +139,14 @@ public class LIMSProtocol implements Serializable, Comparable<LIMSProtocol>, Xml
     @Override
     public boolean equals(Object obj) {
 
-        if (obj == null)
-            return false;
-
+        if (obj == null || !obj.getClass().equals(LIMSProtocol.class)) {
+			return false;
+ 		}
 		if (obj == this)
 			return true;
-		
-        if (!LIMSProtocol.class.isAssignableFrom(obj.getClass()))
-            return false;
 
         final LIMSProtocol other = (LIMSProtocol) obj;
-
-        if ((this.sopId == null) ? (other.getSopId() != null) : !this.sopId.equals(other.getSopId()))
-            return false;
-
-        return true;
+        return Objects.equals(this.sopId, other.getSopId());
     }
 
     @Override

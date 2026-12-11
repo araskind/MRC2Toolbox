@@ -21,7 +21,7 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
+import java.util.Objects;
 
 import org.jdom2.Element;
 
@@ -31,20 +31,16 @@ import edu.umich.med.mrc2.datoolbox.project.store.LIMSClientFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
-public class LIMSClient implements Serializable, Comparable<LIMSClient>, XmlStorable{
+public class LIMSClient implements Comparable<LIMSClient>, XmlStorable{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -1518812378942204059L;
-	private String id;
-	private String department;
-	private String laboratory;
+	private final String id;
+	private final String department;
+	private final String laboratory;
+	private final String mailingAddress;
 	private LIMSOrganization organization;
 	private LIMSUser principalInvestigator;
 	private LIMSUser contactPerson;
-	private String mailingAddress;
-
+	
 	public LIMSClient(
 			String id, 
 			String department, 
@@ -60,21 +56,14 @@ public class LIMSClient implements Serializable, Comparable<LIMSClient>, XmlStor
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
+		if (obj == null || !obj.getClass().equals(LIMSClient.class)) {
 			return false;
-		
+ 		}
 		if (obj == this)
 			return true;
 
-        if (!LIMSClient.class.isAssignableFrom(obj.getClass()))
-            return false;
-
         final LIMSClient other = (LIMSClient) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+        return Objects.equals(this.id, other.getId());
     }
 
     @Override

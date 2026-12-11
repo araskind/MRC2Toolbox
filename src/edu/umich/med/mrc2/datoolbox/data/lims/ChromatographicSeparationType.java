@@ -21,6 +21,7 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
+import java.io.Serializable;
 import java.util.Objects;
 
 import org.jdom2.Element;
@@ -31,8 +32,10 @@ import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
 public class ChromatographicSeparationType implements 
-	Comparable<ChromatographicSeparationType>, XmlStorable{
+	Serializable, Comparable<ChromatographicSeparationType>, XmlStorable{
 
+	private static final long serialVersionUID = 5672011245435671668L;
+	
 	private String id;
 	private String description;
 

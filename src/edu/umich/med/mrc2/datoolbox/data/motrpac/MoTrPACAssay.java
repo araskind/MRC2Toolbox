@@ -22,6 +22,7 @@
 package edu.umich.med.mrc2.datoolbox.data.motrpac;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 import org.jdom2.Element;
 
@@ -31,12 +32,10 @@ import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
-public class MoTrPACAssay implements Serializable, Comparable<MoTrPACAssay>, XmlStorable{
+public class MoTrPACAssay implements Comparable<MoTrPACAssay>, XmlStorable, Serializable {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 6679621158661692339L;
+	
 	private String assayId;
 	private String code;
 	private String description;
@@ -82,21 +81,14 @@ public class MoTrPACAssay implements Serializable, Comparable<MoTrPACAssay>, Xml
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(MoTrPACAssay.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!MoTrPACAssay.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final MoTrPACAssay other = (MoTrPACAssay) obj;
-
-        if ((this.assayId == null) ? (other.getAssayId() != null) : !this.assayId.equals(other.getAssayId()))
-            return false;
-
-        return true;
+    	final MoTrPACAssay other = (MoTrPACAssay) obj;
+    	return Objects.equals(this.assayId, other.getAssayId());
     }
 
     @Override

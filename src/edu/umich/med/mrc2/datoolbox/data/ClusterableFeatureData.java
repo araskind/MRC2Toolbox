@@ -42,5 +42,4 @@ public class ClusterableFeatureData implements Clusterable {
 	public MsFeature getFeature() {
 		return feature;
 	}
-
 }

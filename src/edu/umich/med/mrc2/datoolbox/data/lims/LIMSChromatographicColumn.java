@@ -22,6 +22,7 @@
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 import org.jdom2.Element;
 
@@ -32,10 +33,8 @@ import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
 public class LIMSChromatographicColumn implements Serializable, Comparable<LIMSChromatographicColumn>, XmlStorable{
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = -7256563164093073242L;
+	
 	private String columnId;
 	private ChromatographicSeparationType separationType;
 	private String columnName;
@@ -58,21 +57,14 @@ public class LIMSChromatographicColumn implements Serializable, Comparable<LIMSC
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
+		if (obj == null || !obj.getClass().equals(LIMSChromatographicColumn.class)) {
 			return false;
-		
+ 		}
 		if (obj == this)
 			return true;
 
-        if (!LIMSChromatographicColumn.class.isAssignableFrom(obj.getClass()))
-            return false;
-
         final LIMSChromatographicColumn other = (LIMSChromatographicColumn) obj;
-
-        if ((this.columnId == null) ? (other.getColumnId() != null) : !this.columnId.equals(other.getColumnId()))
-            return false;
-
-        return true;
+        return Objects.equals(this.columnId, other.getColumnId());
     }
 
     @Override

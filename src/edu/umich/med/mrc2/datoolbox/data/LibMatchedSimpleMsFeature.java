@@ -21,13 +21,9 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
-
 import edu.umich.med.mrc2.datoolbox.data.lims.DataPipeline;
 
-public class LibMatchedSimpleMsFeature extends SimpleMsFeature implements Serializable {
-
-	private static final long serialVersionUID = 1L;
+public class LibMatchedSimpleMsFeature extends SimpleMsFeature {
 	
 	private MsFeatureIdentity identity;
 

@@ -21,14 +21,8 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
-
-public class CompoundIdentityInfoBundle implements Serializable, Comparable<CompoundIdentityInfoBundle> {
+public class CompoundIdentityInfoBundle implements Comparable<CompoundIdentityInfoBundle> {
 	
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -8597119254058275525L;
 	private final CompoundIdentity compoundIdentity;
 	private CompoundNameSet nameSet;
 	private String compoundNarrative;
@@ -62,6 +56,11 @@ public class CompoundIdentityInfoBundle implements Serializable, Comparable<Comp
 	@Override
 	public String toString() {
 		return compoundIdentity.getName();
+	}
+	
+	@Override
+	public boolean equals(Object obj) {
+		return compoundIdentity.equals(obj);
 	}
 	
     @Override

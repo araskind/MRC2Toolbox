@@ -23,6 +23,7 @@ package edu.umich.med.mrc2.datoolbox.data;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.UUID;
@@ -171,21 +172,14 @@ public class ExperimentDesignFactor implements Comparable<ExperimentDesignFactor
     @Override
     public boolean equals(Object obj) {
 
-        if (obj == null)
-            return false;
-        
-		if (obj == this)
-			return true;
+        if (obj == null || !obj.getClass().equals(ExperimentDesignFactor.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!ExperimentDesignFactor.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final ExperimentDesignFactor other = (ExperimentDesignFactor) obj;
-
-        if ((this.factorName == null) ? (other.getName() != null) : !this.factorName.equals(other.getName()))
-            return false;
-
-        return true;
+    	final ExperimentDesignFactor other = (ExperimentDesignFactor) obj;
+    	return Objects.equals(this.factorName, other.getName());
     }
 
     @Override

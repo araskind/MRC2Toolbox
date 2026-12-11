@@ -21,8 +21,8 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
 import java.util.Map;
+import java.util.Objects;
 import java.util.TreeMap;
 import java.util.UUID;
 
@@ -30,12 +30,8 @@ import edu.umich.med.mrc2.datoolbox.data.InstrumentPlatform;
 import edu.umich.med.mrc2.datoolbox.data.MassAnalyzerType;
 import edu.umich.med.mrc2.datoolbox.data.enums.DataPrefix;
 
-public class LIMSInstrument implements Serializable, Comparable<LIMSInstrument>{
+public class LIMSInstrument implements Comparable<LIMSInstrument>{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -2469246064895497950L;
 	private String instrumentId;
 	private String instrumentName;
 	private String description;
@@ -160,21 +156,14 @@ public class LIMSInstrument implements Serializable, Comparable<LIMSInstrument>{
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
+		if (obj == null || !obj.getClass().equals(LIMSInstrument.class)) {
 			return false;
-		
+ 		}
 		if (obj == this)
 			return true;
 
-        if (!LIMSInstrument.class.isAssignableFrom(obj.getClass()))
-            return false;
-
         final LIMSInstrument other = (LIMSInstrument) obj;
-
-        if ((this.instrumentId == null) ? (other.getInstrumentId() != null) : !this.instrumentId.equals(other.getInstrumentId()))
-            return false;
-
-        return true;
+        return Objects.equals(this.instrumentId, other.getInstrumentId());
     }
 
     @Override

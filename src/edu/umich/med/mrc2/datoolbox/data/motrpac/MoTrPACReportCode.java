@@ -21,14 +21,10 @@
 
 package edu.umich.med.mrc2.datoolbox.data.motrpac;
 
-import java.io.Serializable;
+import java.util.Objects;
 
-public class MoTrPACReportCode implements Serializable, Comparable<MoTrPACReportCode>{
+public class MoTrPACReportCode implements Comparable<MoTrPACReportCode>{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -8082700696182949026L;
 	private String optionName;
 	private String optionCode;
 	
@@ -67,21 +63,14 @@ public class MoTrPACReportCode implements Serializable, Comparable<MoTrPACReport
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(MoTrPACReportCode.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!MoTrPACReportCode.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final MoTrPACReportCode other = (MoTrPACReportCode) obj;
-
-        if ((this.optionCode == null) ? (other.getOptionCode() != null) : !this.optionCode.equals(other.getOptionCode()))
-            return false;
-
-        return true;
+    	final MoTrPACReportCode other = (MoTrPACReportCode) obj;
+    	return Objects.equals(this.optionCode, other.getOptionCode());
     }
 
     @Override

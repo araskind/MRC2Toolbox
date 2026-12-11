@@ -21,6 +21,7 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -39,8 +40,10 @@ import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
-public class ChromatographicGradient implements XmlStorable {
+public class ChromatographicGradient implements Serializable, XmlStorable {
 
+	private static final long serialVersionUID = 316963583786972314L;
+	
 	private String id;
 	private String name;
 	private String description;

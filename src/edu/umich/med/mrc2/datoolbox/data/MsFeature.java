@@ -21,7 +21,6 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -61,7 +60,7 @@ import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 import edu.umich.med.mrc2.datoolbox.utils.MsUtils;
 import edu.umich.med.mrc2.datoolbox.utils.Range;
 
-public class MsFeature implements AnnotatedObject, Serializable, XmlStorable {
+public class MsFeature implements AnnotatedObject, XmlStorable {
 
 	protected static final long serialVersionUID = 1674860219322623509L;
 	protected String id;

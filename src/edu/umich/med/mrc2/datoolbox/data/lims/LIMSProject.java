@@ -21,9 +21,9 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
 
@@ -35,27 +35,21 @@ import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
-public class LIMSProject implements Serializable, Comparable<LIMSProject>, XmlStorable{
-
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -1566589729503535035L;
+public class LIMSProject implements Comparable<LIMSProject>, XmlStorable{
 
 	private String id;
-	private String name;
-	private String description;
+	private final String name;
+	private final String description;
 	private String notes;
 	private Date startDate;
 	private LIMSClient client;
-	private Set<LIMSExperiment>experiments;
+	private final Set<LIMSExperiment>experiments;
 
-	public LIMSProject(String id, String name, String description) {
-		super();
-		this.id = id;
-		this.name = name;
-		this.description = description;
-		experiments = new TreeSet<>();
+	public LIMSProject(
+			String id, 
+			String name, 
+			String description) {
+		this(id, name, description, null, null);
 	}
 	
 	public LIMSProject(
@@ -63,13 +57,7 @@ public class LIMSProject implements Serializable, Comparable<LIMSProject>, XmlSt
 			String description, 
 			String notes, 
 			LIMSClient client) {
-		super();
-
-		this.name = name;
-		this.description = description;
-		this.notes = notes;
-		this.client = client;
-		experiments = new TreeSet<>();
+		this(null, name, description, notes, client);
 	}
 	
 	public LIMSProject(
@@ -90,21 +78,14 @@ public class LIMSProject implements Serializable, Comparable<LIMSProject>, XmlSt
     @Override
     public boolean equals(Object obj) {
 
-        if (obj == null)
-            return false;
-
+        if (obj == null || !obj.getClass().equals(LIMSProject.class)) {
+			return false;
+ 		}
 		if (obj == this)
 			return true;
-		
-        if (!LIMSProject.class.isAssignableFrom(obj.getClass()))
-            return false;
 
         final LIMSProject other = (LIMSProject) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+        return Objects.equals(this.id, other.getId());
     }
 
     @Override

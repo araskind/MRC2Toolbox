@@ -21,28 +21,24 @@
 
 package edu.umich.med.mrc2.datoolbox.data.motrpac;
 
-import java.io.Serializable;
 import java.util.Collection;
 import java.util.Map;
+import java.util.Objects;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 import edu.umich.med.mrc2.datoolbox.data.lims.LIMSExperiment;
 
-public class MoTrPACStudy implements Serializable, Comparable<MoTrPACStudy>{
+public class MoTrPACStudy implements Comparable<MoTrPACStudy>{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 5882078352237889962L;
 	private String id;
 	private String code;
 	private MotracSubjectType subjectType;
 	private String description;
-	private Collection<LIMSExperiment>experiments;
-	private Collection<MoTrPACAssay>assays;
-	private Map<LIMSExperiment, Collection<MoTrPACTissueCode>>experimentTissueMap;
+	private final Collection<LIMSExperiment>experiments;
+	private final Collection<MoTrPACAssay>assays;
+	private final Map<LIMSExperiment, Collection<MoTrPACTissueCode>>experimentTissueMap;
 	
 	public MoTrPACStudy(String id, String code, MotracSubjectType subjectType, String description) {
 		super();
@@ -56,16 +52,9 @@ public class MoTrPACStudy implements Serializable, Comparable<MoTrPACStudy>{
 	}
 	
 	public MoTrPACStudy(MoTrPACStudy toCopy) {
-		super();
-		this.id = toCopy.getId();
-		this.code = toCopy.getCode();
-		this.subjectType = toCopy.getSubjectType();
-		this.description = toCopy.getDescription();
-		experiments = new TreeSet<LIMSExperiment>();
+		this(toCopy.getId(), toCopy.getCode(), toCopy.getSubjectType(), toCopy.getDescription());
 		experiments.addAll(toCopy.getExperiments());
-		assays = new TreeSet<MoTrPACAssay>();
 		assays.addAll(toCopy.getAssays());
-		experimentTissueMap = new TreeMap<LIMSExperiment, Collection<MoTrPACTissueCode>>();
 		for(LIMSExperiment experiment : toCopy.getExperiments()) {
 			experimentTissueMap.put(experiment, new TreeSet<MoTrPACTissueCode>());
 			experimentTissueMap.get(experiment).addAll(toCopy.getTissueCodesForExperiment(experiment));			
@@ -97,21 +86,14 @@ public class MoTrPACStudy implements Serializable, Comparable<MoTrPACStudy>{
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(MoTrPACStudy.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!MoTrPACStudy.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final MoTrPACStudy other = (MoTrPACStudy) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+    	final MoTrPACStudy other = (MoTrPACStudy) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override

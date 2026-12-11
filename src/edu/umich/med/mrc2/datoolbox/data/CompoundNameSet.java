@@ -21,7 +21,6 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.Collection;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -29,12 +28,8 @@ import java.util.TreeMap;
 
 import edu.umich.med.mrc2.datoolbox.data.enums.CompoundNameCategory;
 
-public class CompoundNameSet implements Serializable {
+public class CompoundNameSet {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 7643108334066362805L;
 	private final String compoundAccession;
 	private final Map<String, CompoundNameCategory>synonyms;
 	private String primaryName;
@@ -50,7 +45,6 @@ public class CompoundNameSet implements Serializable {
 		return primaryName;
 	}
 
-	//	TODO update database table with new primary name
 	public void setPrimaryName(String primaryName) {
 
 		Map<String, CompoundNameCategory> synonymsTmp = new TreeMap<>();

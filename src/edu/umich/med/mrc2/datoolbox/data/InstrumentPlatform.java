@@ -21,6 +21,8 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
+import java.io.Serializable;
+
 import org.jdom2.Element;
 
 import edu.umich.med.mrc2.datoolbox.project.store.CommonFields;
@@ -28,8 +30,10 @@ import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
-public class InstrumentPlatform implements Comparable<InstrumentPlatform>, XmlStorable{
+public class InstrumentPlatform implements Serializable, Comparable<InstrumentPlatform>, XmlStorable{
 
+	private static final long serialVersionUID = -1673937492853540553L;
+	
 	private String id;
 	private String description;
 

@@ -21,17 +21,12 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
 import java.util.Date;
 
 import edu.umich.med.mrc2.datoolbox.data.ExperimentalSample;
 
-public class LIMSSample extends ExperimentalSample implements Serializable {
+public class LIMSSample extends ExperimentalSample {
 	
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 3271675261717271276L;
 	private String experimentId;
 	private String userDescription;
 	private String locationId;
@@ -205,10 +200,4 @@ public class LIMSSample extends ExperimentalSample implements Serializable {
 	public void setSubjectId(String subjectId) {
 		this.subjectId = subjectId;
 	}
-
-	public static long getSerialversionuid() {
-		return serialVersionUID;
-	}
-
-
 }

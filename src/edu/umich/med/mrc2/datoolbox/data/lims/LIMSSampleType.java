@@ -21,14 +21,10 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
+import java.util.Objects;
 
-public class LIMSSampleType implements Serializable, Comparable<LIMSSampleType>{
+public class LIMSSampleType implements Comparable<LIMSSampleType>{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 2807976532155039757L;
 	private String id;
 	private String name;
 
@@ -67,21 +63,14 @@ public class LIMSSampleType implements Serializable, Comparable<LIMSSampleType>{
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(LIMSSampleType.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!LIMSSampleType.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final LIMSSampleType other = (LIMSSampleType) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+    	final LIMSSampleType other = (LIMSSampleType) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 	
     @Override

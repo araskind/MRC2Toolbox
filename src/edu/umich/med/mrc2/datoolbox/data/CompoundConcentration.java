@@ -21,15 +21,11 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
+import java.util.Objects;
 
-public class CompoundConcentration implements Serializable {
+public class CompoundConcentration {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -6472092277322287285L;
-	private String concentrationId;
+	private String id;
 	private String accession;
 	private String biofluid;
 	private String units;
@@ -54,7 +50,7 @@ public class CompoundConcentration implements Serializable {
 			String flag, 
 			String type) {
 		super();
-		this.concentrationId = concentrationId;
+		this.id = concentrationId;
 		this.accession = accession;
 		this.biofluid = biofluid;
 		this.units = units;
@@ -67,12 +63,12 @@ public class CompoundConcentration implements Serializable {
 		this.type = type;
 	}
 
-	public String getConcentrationId() {
-		return concentrationId;
+	public String getId() {
+		return id;
 	}
 
 	public void setConcentrationId(String concentrationId) {
-		this.concentrationId = concentrationId;
+		this.id = concentrationId;
 	}
 
 	public String getAccession() {
@@ -158,28 +154,21 @@ public class CompoundConcentration implements Serializable {
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(CompoundConcentration.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!CompoundConcentration.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final CompoundConcentration other = (CompoundConcentration) obj;
-
-        if ((this.concentrationId == null) ? (other.getConcentrationId() != null) : !this.concentrationId.equals(other.getConcentrationId()))
-            return false;
-
-        return true;
+    	final CompoundConcentration other = (CompoundConcentration) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 	
     @Override
     public int hashCode() {
 
         int hash = 3;
-        hash = 53 * hash + (this.concentrationId != null ? this.concentrationId.hashCode() : 0);
+        hash = 53 * hash + (this.id != null ? this.id.hashCode() : 0);
         return hash;
     }
 }

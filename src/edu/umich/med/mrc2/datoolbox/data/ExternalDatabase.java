@@ -21,14 +21,10 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
+import java.util.Objects;
 
-public class ExternalDatabase implements Serializable {
+public class ExternalDatabase {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -5203471549051024871L;
 	private String id;
 	private String name;
 	private String webLinkPrefix;
@@ -77,22 +73,14 @@ public class ExternalDatabase implements Serializable {
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(ExternalDatabase.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!ExternalDatabase.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final ExternalDatabase other = (ExternalDatabase) obj;
-
-        //	If belong to different factors
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+    	final ExternalDatabase other = (ExternalDatabase) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override

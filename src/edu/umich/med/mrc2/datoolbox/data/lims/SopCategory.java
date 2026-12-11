@@ -21,7 +21,7 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
+import java.util.Objects;
 
 import org.jdom2.Element;
 
@@ -30,12 +30,8 @@ import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
-public class SopCategory implements Serializable, Comparable<SopCategory>, XmlStorable{
+public class SopCategory implements Comparable<SopCategory>, XmlStorable{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -8900949187433949631L;
 	private String categoryId;
 	private String description;
 
@@ -60,21 +56,14 @@ public class SopCategory implements Serializable, Comparable<SopCategory>, XmlSt
     @Override
     public boolean equals(Object obj) {
 
-        if (obj == null)
-            return false;
+        if (obj == null || !obj.getClass().equals(SopCategory.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-		if (obj == this)
-			return true;
-		
-        if (!SopCategory.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final SopCategory other = (SopCategory) obj;
-
-        if ((this.categoryId == null) ? (other.getCategoryId() != null) : !this.categoryId.equals(other.getCategoryId()))
-            return false;
-
-        return true;
+    	final SopCategory other = (SopCategory) obj;
+    	return Objects.equals(this.categoryId, other.getCategoryId());
     }
 
     @Override

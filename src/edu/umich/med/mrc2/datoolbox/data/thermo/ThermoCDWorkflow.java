@@ -25,6 +25,7 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Objects;
 import java.util.TreeMap;
 import java.util.UUID;
 
@@ -61,21 +62,14 @@ public class ThermoCDWorkflow  implements Comparable<ThermoCDWorkflow> {
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(ThermoCDWorkflow.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!ThermoCDWorkflow.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final ThermoCDWorkflow other = (ThermoCDWorkflow) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+    	final ThermoCDWorkflow other = (ThermoCDWorkflow) obj;
+    	return Objects.equals(this.id, other.getId());
     }
     
     @Override

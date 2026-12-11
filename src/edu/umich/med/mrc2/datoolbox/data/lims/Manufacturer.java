@@ -22,6 +22,7 @@
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 import org.jdom2.Element;
 
@@ -32,10 +33,7 @@ import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
 public class Manufacturer implements Serializable, Comparable<Manufacturer>,XmlStorable{
-
-	/**
-	 * 
-	 */
+	
 	private static final long serialVersionUID = 4202108621145097640L;
 	
 	private String id;
@@ -81,21 +79,14 @@ public class Manufacturer implements Serializable, Comparable<Manufacturer>,XmlS
     @Override
     public boolean equals(Object obj) {
 
-        if (obj == null)
-            return false;
+        if (obj == null || !obj.getClass().equals(Manufacturer.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-		if (obj == this)
-			return true;
-		
-        if (!Manufacturer.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final Manufacturer other = (Manufacturer) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+    	final Manufacturer other = (Manufacturer) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override

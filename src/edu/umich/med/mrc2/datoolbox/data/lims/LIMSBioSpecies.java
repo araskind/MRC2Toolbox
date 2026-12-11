@@ -21,17 +21,13 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.TreeMap;
 
-public class LIMSBioSpecies  implements Serializable, Comparable<LIMSBioSpecies>{
+public class LIMSBioSpecies  implements Comparable<LIMSBioSpecies>{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -5230243438785602785L;
 	private final Integer taxonomyId;
 	private String speciesName;
 	public static final String PRIMARY_NAME_CLASS = "scientific name";
@@ -74,6 +70,27 @@ public class LIMSBioSpecies  implements Serializable, Comparable<LIMSBioSpecies>
 	public int compareTo(LIMSBioSpecies o) {
 		return taxonomyId.compareTo(o.getTaxonomyId());
 	}
+	
+    @Override
+    public boolean equals(Object obj) {
+
+        if (obj == null || !obj.getClass().equals(LIMSBioSpecies.class)) {
+			return false;
+ 		}
+		if (obj == this)
+			return true;
+
+        final LIMSBioSpecies other = (LIMSBioSpecies) obj;
+        return Objects.equals(this.taxonomyId, other.getTaxonomyId());
+    }
+
+    @Override
+    public int hashCode() {
+
+        int hash = 3;
+        hash = 53 * hash + (this.taxonomyId != null ? this.taxonomyId.hashCode() : 0);
+        return hash;
+    }
 
 	public Map<String, String> getNameClassMap() {
 		return nameClassMap;

@@ -21,16 +21,12 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
+import java.util.Objects;
 
 import edu.umich.med.mrc2.datoolbox.data.enums.Polarity;
 
-public class BinnerAdduct implements Serializable, Comparable<BinnerAdduct>{
+public class BinnerAdduct implements Comparable<BinnerAdduct>{
 	
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -3484302685539857049L;
 	private String id;
 	private String binnerName;
 	private int tier;
@@ -165,18 +161,14 @@ public class BinnerAdduct implements Serializable, Comparable<BinnerAdduct>{
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(BinnerAdduct.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!BinnerAdduct.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final BinnerAdduct other = (BinnerAdduct) obj;
-        
-        return this.id.equals(other.getId());
+    	final BinnerAdduct other = (BinnerAdduct) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override

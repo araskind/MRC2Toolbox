@@ -21,7 +21,6 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.Date;
@@ -43,12 +42,7 @@ import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
-public class CompoundLibrary implements Serializable, Comparable<CompoundLibrary>, XmlStorable {
-
-	/**
-	 *
-	 */
-	private static final long serialVersionUID = 8587732551371736548L;
+public class CompoundLibrary implements Comparable<CompoundLibrary>, XmlStorable {
 	
 	private String id;
 	private String name;
@@ -282,21 +276,14 @@ public class CompoundLibrary implements Serializable, Comparable<CompoundLibrary
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(CompoundLibrary.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!CompoundLibrary.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final CompoundLibrary other = (CompoundLibrary) obj;
-
-        if ((this.name == null) ? (other.getLibraryName() != null) : !this.name.equals(other.getLibraryName()))
-            return false;
-
-        return true;
+    	final CompoundLibrary other = (CompoundLibrary) obj;
+    	return Objects.equals(this.name, other.getLibraryName());
     }
 
     @Override

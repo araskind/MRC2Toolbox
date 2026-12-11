@@ -21,8 +21,8 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
-import java.io.Serializable;
 import java.util.Date;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
 
@@ -37,12 +37,8 @@ import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
-public class LIMSExperiment implements Serializable, Comparable<LIMSExperiment>, XmlStorable{
+public class LIMSExperiment implements Comparable<LIMSExperiment>, XmlStorable{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -213980463044107366L;
 	private String id;
 	private LIMSProject project;
 	private String name;
@@ -122,21 +118,14 @@ public class LIMSExperiment implements Serializable, Comparable<LIMSExperiment>,
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
+		if (obj == null || !obj.getClass().equals(LIMSExperiment.class)) {
 			return false;
-		
+ 		}
 		if (obj == this)
 			return true;
 
-        if (!LIMSExperiment.class.isAssignableFrom(obj.getClass()))
-            return false;
-
         final LIMSExperiment other = (LIMSExperiment) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+        return Objects.equals(this.id, other.getId());
     }
 
     @Override

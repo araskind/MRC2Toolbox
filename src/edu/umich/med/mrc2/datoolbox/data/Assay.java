@@ -21,7 +21,7 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
+import java.util.Objects;
 
 import org.jdom2.Element;
 
@@ -29,11 +29,8 @@ import edu.umich.med.mrc2.datoolbox.data.lims.AnalysisMethod;
 import edu.umich.med.mrc2.datoolbox.project.store.CommonFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 
-public class Assay extends AnalysisMethod implements Serializable {
+public class Assay extends AnalysisMethod {
 	
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 3404652864873807417L;
 	
 	private String alternativeName;
@@ -51,21 +48,14 @@ public class Assay extends AnalysisMethod implements Serializable {
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(Assay.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!Assay.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final Assay other = (Assay) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+    	final Assay other = (Assay) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
 	public String getAlternativeName() {

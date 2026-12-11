@@ -21,18 +21,13 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
-
 import org.apache.commons.math3.stat.descriptive.DescriptiveStatistics;
+import org.apache.commons.math3.util.Precision;
 
 import edu.umich.med.mrc2.datoolbox.utils.Range;
 
-public class DoubleValueBin implements Serializable, Comparable<DoubleValueBin>{
+public class DoubleValueBin implements Comparable<DoubleValueBin>{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -3056734259431827963L;
 	private Range limits;
 	private final DescriptiveStatistics stats;
 	private final double window;
@@ -68,6 +63,27 @@ public class DoubleValueBin implements Serializable, Comparable<DoubleValueBin>{
 	@Override
 	public int compareTo(DoubleValueBin o) {
 		return Double.compare(stats.getPercentile(50.0d), o.getStatistics().getPercentile(50.0d));
+	}
+	
+	@Override
+	public boolean equals(Object obj) {
+
+		if (obj == null || !obj.getClass().equals(DoubleValueBin.class)) {
+			return false;
+		}
+		if (obj == this)
+			return true;
+
+		final DoubleValueBin other = (DoubleValueBin) obj;
+		return Precision.equals(stats.getPercentile(50.0d), other.getStatistics().getPercentile(50.0d));
+	}
+
+	@Override
+	public int hashCode() {
+
+		int hash = 3;
+		hash = 53 * hash + Double.toString(stats.getPercentile(50.0d)).hashCode();
+		return hash;
 	}
 }
 

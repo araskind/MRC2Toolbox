@@ -23,6 +23,7 @@ package edu.umich.med.mrc2.datoolbox.data;
 
 import java.awt.Color;
 import java.util.Collection;
+import java.util.Objects;
 
 import org.jdom2.Element;
 
@@ -72,10 +73,6 @@ public class ExtractedChromatogram implements Comparable<ExtractedChromatogram> 
 	public void setIntensityValues(double[] intensityValues) {
 		this.intensityValues = intensityValues;
 	}
-
-	public ChromatogramDefinition getDefinition() {
-		return definition;
-	}
 	
 	public String toString() {
 		
@@ -123,6 +120,32 @@ public class ExtractedChromatogram implements Comparable<ExtractedChromatogram> 
 	public int compareTo(ExtractedChromatogram o) {
 		return this.toString().compareTo(o.toString());
 	}
+	
+	@Override
+	public boolean equals(Object obj) {
+
+		if (obj == null || !obj.getClass().equals(ExtractedChromatogram.class)) {
+			return false;
+		}
+		if (obj == this)
+			return true;
+
+		final ExtractedChromatogram other = (ExtractedChromatogram) obj;
+		
+		if(!Objects.equals(this.dataFile, other.getDataFile()))
+			return false;
+		
+		return Objects.equals(this.definition, other.getChromatogramDefinition());
+	}
+
+	@Override
+	public int hashCode() {
+
+		int hash = 3;
+		hash = 53 * hash + (this.dataFile != null ? this.dataFile.hashCode() : 0)
+				+ (this.definition != null ? this.definition.hashCode() : 0);
+		return hash;
+	}
 
 	public Color getColor() {
 		return color;
@@ -132,7 +155,7 @@ public class ExtractedChromatogram implements Comparable<ExtractedChromatogram> 
 		this.color = color;
 	}
 
-	public Element getXmlElement(DataFile dataFile) {
+	public Element getXmlElement() {
 
 		Element extractedChromatogramElement = new Element(ObjectNames.XIC.name());	
 		

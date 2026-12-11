@@ -21,6 +21,7 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Objects;
@@ -36,8 +37,10 @@ import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 import edu.umich.med.mrc2.datoolbox.utils.FIOUtils;
 
-public class DataPipeline implements Comparable<DataPipeline>, XmlStorable{
+public class DataPipeline implements Comparable<DataPipeline>, XmlStorable, Serializable {
 
+	private static final long serialVersionUID = -2462042658486523831L;
+	
 	private String name;
 	private String description;
 	private Assay assay;

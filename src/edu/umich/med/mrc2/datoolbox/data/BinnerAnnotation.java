@@ -21,7 +21,6 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -34,16 +33,11 @@ import edu.umich.med.mrc2.datoolbox.project.store.CommonFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
-public class BinnerAnnotation implements Serializable, Comparable<BinnerAnnotation>, XmlStorable{
-
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 8415317491808995172L;
+public class BinnerAnnotation implements Comparable<BinnerAnnotation>, XmlStorable {
 	
 	private String id;
 	private String featureName;
-	private String annotation;
+	private final String annotation;
 	
 	private String chargeCarrier;
 	private String additionalGroupAnnotations;
@@ -287,21 +281,14 @@ public class BinnerAnnotation implements Serializable, Comparable<BinnerAnnotati
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(BinnerAnnotation.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!BinnerAnnotation.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final BinnerAnnotation other = (BinnerAnnotation) obj;
-
-        if(!this.id.equals(other.getId()))
-        	return false;
-
-        return true;
+    	final BinnerAnnotation other = (BinnerAnnotation) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override

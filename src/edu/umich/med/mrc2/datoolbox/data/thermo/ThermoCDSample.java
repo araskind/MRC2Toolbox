@@ -21,6 +21,8 @@
 
 package edu.umich.med.mrc2.datoolbox.data.thermo;
 
+import java.util.Objects;
+
 public class ThermoCDSample implements Comparable<ThermoCDSample> {
 
 	private final String id;
@@ -54,21 +56,14 @@ public class ThermoCDSample implements Comparable<ThermoCDSample> {
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(ThermoCDSample.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!ThermoCDSample.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final ThermoCDSample other = (ThermoCDSample) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+    	final ThermoCDSample other = (ThermoCDSample) obj;
+    	return Objects.equals(this.id, other.getId());
     }
     
     @Override

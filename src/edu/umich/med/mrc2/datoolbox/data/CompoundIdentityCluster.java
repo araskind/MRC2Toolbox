@@ -21,9 +21,9 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.Collection;
 import java.util.Map;
+import java.util.Objects;
 import java.util.TreeMap;
 import java.util.UUID;
 
@@ -31,12 +31,7 @@ import edu.umich.med.mrc2.datoolbox.data.compare.CompoundIdentityComparator;
 import edu.umich.med.mrc2.datoolbox.data.compare.SortProperty;
 import edu.umich.med.mrc2.datoolbox.data.enums.DataPrefix;
 
-public class CompoundIdentityCluster implements Serializable {
-
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -266161926739380097L;
+public class CompoundIdentityCluster {
 
 	private final String clusterId;
 	private final Map<CompoundIdentity, CompoundIdentityInfoBundle>idList;
@@ -122,6 +117,27 @@ public class CompoundIdentityCluster implements Serializable {
 		else
 			return primaryIdentity.getName();		
 	}	
+	
+	@Override
+	public boolean equals(Object obj) {
+
+		if (obj == null || !obj.getClass().equals(CompoundIdentityCluster.class)) {
+			return false;
+		}
+		if (obj == this)
+			return true;
+
+		final CompoundIdentityCluster other = (CompoundIdentityCluster) obj;
+		return Objects.equals(this.clusterId, other.getClusterId());
+	}
+
+	@Override
+	public int hashCode() {
+
+		int hash = 3;
+		hash = 53 * hash + (this.clusterId != null ? this.getClusterId().hashCode() : 0);
+		return hash;
+	}
 }
 
 

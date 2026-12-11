@@ -21,14 +21,10 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
+import java.util.Objects;
 
-public class CompoundClassifier implements Serializable, Comparable<CompoundClassifier>{
+public class CompoundClassifier implements Comparable<CompoundClassifier>{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -8670415396232898741L;
 	private String superClass;
 	private String mainClass;
 	private String subClass;
@@ -67,27 +63,20 @@ public class CompoundClassifier implements Serializable, Comparable<CompoundClas
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(CompoundClassifier.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!CompoundClassifier.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final CompoundClassifier other = (CompoundClassifier) obj;
-
-        if(!this.superClass.equals(other.getSuperClass()))
-        	 return false;
-
-        if(!this.mainClass.equals(other.getMainClass()))
-       	 	return false;
-
-        if(!this.subClass.equals(other.getSubClass()))
-       	 	return false;
-
-        return true;
+    	final CompoundClassifier other = (CompoundClassifier) obj;
+    	if(!Objects.equals(this.superClass, other.getSuperClass()))
+    		return false;
+    	
+    	if(!Objects.equals(this.mainClass, other.getMainClass()))
+    		return false;
+    	
+    	return Objects.equals(this.subClass, other.getSubClass());
     }
 
     @Override

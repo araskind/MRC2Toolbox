@@ -21,11 +21,11 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
-import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.TreeMap;
 
 import org.jdom2.Element;
@@ -35,17 +35,12 @@ import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
-public class WorklistItem implements Comparable<WorklistItem>, Serializable, XmlStorable {
+public class WorklistItem implements Comparable<WorklistItem>, XmlStorable {
 
-	/**
-	 *
-	 */
-	private static final long serialVersionUID = 5767562224759235903L;
 	protected DataFile dataFile;
 	protected String dataFileName;
-	protected Map<String, String> properties;
+	protected final Map<String, String> properties;
 	protected Date timeStamp;
-
 	
 	public WorklistItem() {
 		super();
@@ -90,24 +85,17 @@ public class WorklistItem implements Comparable<WorklistItem>, Serializable, Xml
    @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(WorklistItem.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!WorklistItem.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final WorklistItem other = (WorklistItem) obj;
-
-        if ((this.dataFile == null) ? (other.getDataFile() != null) : !this.dataFile.equals(other.getDataFile()))
-            return false;
-        
-        if ((this.timeStamp == null) ? (other.getTimeStamp() != null) : !this.timeStamp.equals(other.getTimeStamp()))
-            return false;
-
-        return true;
+    	final WorklistItem other = (WorklistItem) obj;
+    	if(!Objects.equals(this.dataFile, other.getDataFile()))
+    		return false;
+    	   	
+    	return Objects.equals(this.timeStamp, other.getTimeStamp());
     }
 
     @Override

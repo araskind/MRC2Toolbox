@@ -21,15 +21,11 @@
 
 package edu.umich.med.mrc2.datoolbox.data.motrpac;
 
-import java.io.Serializable;
+import java.util.Objects;
 
-public class MotrpacSampleType implements Serializable, Comparable<MotrpacSampleType>{
+public class MotrpacSampleType implements Comparable<MotrpacSampleType>{
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 2783592257580435395L;
-	private String sampleType;
+	private final String sampleType;
 	private String description;
 	
 	public MotrpacSampleType(String sampleType, String description) {
@@ -63,29 +59,18 @@ public class MotrpacSampleType implements Serializable, Comparable<MotrpacSample
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(MotrpacSampleType.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!MotrpacSampleType.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final MotrpacSampleType other = (MotrpacSampleType) obj;
-
-        if ((this.sampleType == null) ? (other.getSampleType() != null) : !this.sampleType.equals(other.getSampleType()))
-            return false;
-
-        return true;
+    	final MotrpacSampleType other = (MotrpacSampleType) obj;
+    	return Objects.equals(this.sampleType, other.getSampleType());
     }
 
     @Override
     public int hashCode() {
-
-        int hash = 3;
-        hash = 53 * hash + (this.sampleType != null ? this.sampleType.hashCode() : 0);
-        return hash;
-    }
-	
+        return sampleType.hashCode();
+    }	
 }
