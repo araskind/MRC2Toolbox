@@ -122,7 +122,7 @@ public abstract class FeatureSet implements Comparable<FeatureSet>, Renamable, X
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null || !FeatureSet.class.isAssignableFrom(obj.getClass()))
+		if (obj == null || !obj.getClass().equals(FeatureSet.class))
 			return false;
 		
 		if (obj == this)

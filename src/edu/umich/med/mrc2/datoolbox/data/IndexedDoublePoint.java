@@ -21,10 +21,14 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
+import java.io.Serializable;
+import java.util.Arrays;
+
 import org.apache.commons.math3.ml.clustering.DoublePoint;
 
-public class IndexedDoublePoint extends DoublePoint {
+public class IndexedDoublePoint extends DoublePoint implements Serializable {
 
+	private static final long serialVersionUID = 564171434746528091L;
 	private int[] coordinates;
 
 	public IndexedDoublePoint(double[] point) {
@@ -40,4 +44,26 @@ public class IndexedDoublePoint extends DoublePoint {
 	public int[] getCoordinates() {
 		return coordinates;
 	}
+	
+	@Override
+	public boolean equals(Object obj) {
+
+		if (obj == null || !obj.getClass().equals(IndexedDoublePoint.class)) {
+			return false;
+		}
+		if (obj == this)
+			return true;
+
+		final IndexedDoublePoint other = (IndexedDoublePoint) obj;
+		
+		if(!super.equals(other))
+			return false;
+		
+		return Arrays.equals(coordinates, other.getCoordinates());
+	}
+	
+    @Override
+    public int hashCode() {
+        return Arrays.hashCode(getPoint()) + Arrays.hashCode(coordinates);
+    }
 }

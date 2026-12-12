@@ -97,7 +97,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 	 * @param destination - destination to copy acquisition method reports in XML format
 	 * @param methodLocationsLog - method locations log file
 	 */
-	public static void collectUniqueAcquisitionMethodReports(
+	public static synchronized void collectUniqueAcquisitionMethodReports(
 			File reportFolder, 
 			File destination,
 			File methodLocationsLog) {
@@ -176,7 +176,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 	 * 
 	 * @param methodsFolder
 	 */
-	public static void extractEmbededXmlElementsFromMultipleAcqMethodReports(File methodsFolder) {
+	public static synchronized void extractEmbededXmlElementsFromMultipleAcqMethodReports(File methodsFolder) {
 		
 		Path methodReportsFolder = Paths.get(methodsFolder.getAbsolutePath(), "MethodReports");
 		String rcDevicesDir = "RCDevicesXml";
@@ -250,7 +250,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 		}		
 	}
 	
-	public static void extractRCDevicesXmlFromAcqMethodReport(
+	public static synchronized void extractRCDevicesXmlFromAcqMethodReport(
 			File methodReport, 
 			File rcDevicesXmlOutput) {
 
@@ -287,7 +287,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 	 * @param rcDevicesXmlFolder - folder containing RCDevicesXml documents to scan
 	 * @param methodMobilePhaseMap - output mapping file
 	 */
-	public static void createMobilePhaseNameAndSynonymListByMethod(
+	public static synchronized void createMobilePhaseNameAndSynonymListByMethod(
 			File rcDevicesXmlFolder,
 			File methodMobilePhaseMap) {
 
@@ -347,7 +347,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 	 * @param rcDevicesXmlFolder - folder containing RCDevicesXml documents to scan
 	 * @param unknownListFile - output file
 	 */
-	public static void extractUnknownMobilePhaseList(
+	public static synchronized void extractUnknownMobilePhaseList(
 			File rcDevicesXmlFolder,
 			File unknownListFile) {
 
@@ -399,7 +399,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 	 * method file name and method path in the local file system
 	 * @param destination - folder where to copy new method files
 	 */
-	public static void collectMissingMethods(
+	public static synchronized void collectMissingMethods(
 			File methodLocationLog, 
 			File destination) {
 		
@@ -441,7 +441,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 	 * @param methodPropertyFile
 	 * @return methodPropertyMap - key is method name, value - method property
 	 */
-	public static Map<String,String> getMethodPropertyMap(File methodPropertyFile) {
+	public static synchronized Map<String,String> getMethodPropertyMap(File methodPropertyFile) {
 		
 		Set<String> methodProperties = new TreeSet<String>();		
 		try{
@@ -469,7 +469,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 	 * @param rcDevicesDir - directory containing RCDevicesXml documents for methods
 	 * @param instrumentTypesFile - mapping file, tab-separated; column 1 - method name, column 2 - instrument type
 	 */
-	public static void extractMassAnalyzerTypesFromRCDevicesXmlFiles(
+	public static synchronized void extractMassAnalyzerTypesFromRCDevicesXmlFiles(
 			File rcDevicesDir,
 			File instrumentTypesFile) {
 
@@ -517,7 +517,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 	 * @param methodMassAnalyzerMapFile - method name to mass analyzer type mapping file
 	 * @param methodLocationsMapFile - method name to method location mapping file
 	 */
-	public static void uploadMissingMethods(
+	public static synchronized void uploadMissingMethods(
 			File methodsDir,
 			File methodMassAnalyzerMapFile,
 			File methodLocationsMapFile) {
@@ -590,7 +590,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 	 * @param path - path to method folder inside the .D file
 	 * @return Polarity - method polarity
 	 */
-	public static Polarity guessPolarityFromFilePath(String path) {
+	public static synchronized Polarity guessPolarityFromFilePath(String path) {
 		
 		if(path == null || path.isEmpty())
 			return null;
@@ -623,7 +623,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 	 * @param methodName
 	 * @return MsType
 	 */
-	public static MsType guessMsType(
+	public static synchronized MsType guessMsType(
 			MassAnalyzerType massAnalyzer, 
 			String methodName) {
 		
@@ -650,7 +650,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 	 * @param dirToScan
 	 * @return
 	 */
-	public static Collection<File>getListOfMethodFilesInFolder(File dirToScan) {
+	public static synchronized Collection<File>getListOfMethodFilesInFolder(File dirToScan) {
 		
 		IOFileFilter dotMfilter = 
 				FileFilterUtils.makeDirectoryOnly(new RegexFileFilter(".+\\.[mM]$"));
@@ -682,7 +682,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 	 * @param massAnalyzerMapFile
 	 * @return
 	 */
-	public static Map<String,MassAnalyzerType> getMethodMassAnalyzerMap(File massAnalyzerMapFile) {
+	public static synchronized Map<String,MassAnalyzerType> getMethodMassAnalyzerMap(File massAnalyzerMapFile) {
 		
 		Map<String,String>mmaMap = getMethodPropertyMap(massAnalyzerMapFile);
 		Map<String,MassAnalyzerType> methodMassAnalyzerMap = new TreeMap<>();
@@ -707,7 +707,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 	 * @param rcDevicesXmlFolder
 	 * @param logFile
 	 */
-	public static void extractAndUploadActualGradients(
+	public static synchronized void extractAndUploadActualGradients(
 			File rcDevicesXmlFolder,
 			File logFile) {
 		
@@ -793,7 +793,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 	 * @param rcDevicesDir - directory containing RCDevicesXml documents for methods
 	 * @param descriptionsFile - mapping file, tab-separated; column 1 - method name, column 2 - method description
 	 */
-	public static void extractMethodDescriptions(
+	public static synchronized void extractMethodDescriptions(
 			File rcDevicesDir,
 			File descriptionsFile) {
 
@@ -834,7 +834,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 	 * @param methodDescriptionsFile
 	 * @throws Exception
 	 */
-	public static void updateMethodDescriptions(File methodDescriptionsFile) throws Exception {
+	public static synchronized void updateMethodDescriptions(File methodDescriptionsFile) throws Exception {
 		
 		Map<String,String> methodDescriptionsMap = 
 				getMethodPropertyMap(methodDescriptionsFile);
@@ -870,7 +870,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 		ConnectionManager.releaseConnection(conn);
 	}
 	
-	public static void reassignTemporaryGradientsAsPermanent() throws Exception {
+	public static synchronized void reassignTemporaryGradientsAsPermanent() throws Exception {
 		
 		Map<String,String> methodIdTmpGradIdMap = new TreeMap<String,String>();
 		Connection conn = ConnectionManager.getConnection();
@@ -925,7 +925,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 		ConnectionManager.releaseConnection(conn);
 	}
 	
-	public static void addMissingGradientsUsingExternalMobilePhaseAndColumnKey(
+	public static synchronized void addMissingGradientsUsingExternalMobilePhaseAndColumnKey(
 			File rcDevicesXmlFolder,
 			File externalKeyFile) {
 		
@@ -952,7 +952,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 		}
 	}
 	
-	public static Collection<DataAcquisitionMethod>getMethodsWithMissingGradientData(){
+	public static synchronized Collection<DataAcquisitionMethod>getMethodsWithMissingGradientData(){
 		
 		Collection<ChromatographicGradient> existingGradients = 
 				IDTDataCache.getChromatographicGradientList();
@@ -969,7 +969,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 		return methodsWithMissingGradientData;
 	}
 	
-	public static void copyNewMethodReports(File reportDir, File destination) {
+	public static synchronized void copyNewMethodReports(File reportDir, File destination) {
 		
 		List<Path> chromMethodList = FIOUtils.findFilesByExtension(
 				reportDir.toPath(), "xml");
@@ -994,7 +994,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 		}		
 	}
 	
-	public static void extractGradientsFromMethodFiles(File tmpFolder, File logFile){
+	public static synchronized void extractGradientsFromMethodFiles(File tmpFolder, File logFile){
 		
 		Collection<String>logData = new ArrayList<>();
 		Collection<DataAcquisitionMethod>methodsToUpdate = 
@@ -1127,7 +1127,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 		}
 	}
 	
-	public static void saveGradientToTextFile(
+	public static synchronized void saveGradientToTextFile(
 			ChromatographicGradient gradient, File destination) {
 		
 		String[]mpNames = new String[] {"A","B","C","D"};
@@ -1182,7 +1182,7 @@ public class AgilentAcquisitionMethodBatchUtils {
 		}
 	}
 	
-	public static Document getSCICDevicesDocumentFromAcqMethodReportFile(File acqMethodReportFile) {
+	public static synchronized Document getSCICDevicesDocumentFromAcqMethodReportFile(File acqMethodReportFile) {
 		
 		Document methodDocument = XmlUtils.readXmlFile(acqMethodReportFile);
 		Namespace ns = methodDocument.getRootElement().getNamespace();
@@ -1203,14 +1203,14 @@ public class AgilentAcquisitionMethodBatchUtils {
 		return XmlUtils.readXmlString(rcDevicesXml);
 	}
 	
-	public static void extractSCICDevicesDocumentFromAcqMethodReportFile(File acqMethodReportFile) {
+	public static synchronized void extractSCICDevicesDocumentFromAcqMethodReportFile(File acqMethodReportFile) {
 		
 		Document SCICDevicesDocument = getSCICDevicesDocumentFromAcqMethodReportFile(acqMethodReportFile);		
 		File output = Paths.get(acqMethodReportFile.getParent(), "SCICDevicesDocument.xml").toFile();
 		XmlUtils.writePrettyPrintXMLtoFile(SCICDevicesDocument, output);
 	}
 	
-	public static void writeSCICDevicesDocumentFromAcqMethodReportFileAsText(File acqMethodReportFile) {
+	public static synchronized void writeSCICDevicesDocumentFromAcqMethodReportFileAsText(File acqMethodReportFile) {
 		
 		Document methodDocument = XmlUtils.readXmlFile(acqMethodReportFile);
 		Namespace ns = methodDocument.getRootElement().getNamespace();

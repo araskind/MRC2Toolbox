@@ -21,6 +21,8 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
+import java.io.Serializable;
+
 import org.jdom2.Element;
 
 import edu.umich.med.mrc2.datoolbox.main.AdductManager;
@@ -30,8 +32,10 @@ import edu.umich.med.mrc2.datoolbox.project.store.ExtractedIonDataFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.utils.NumberArrayUtils;
 
-public class ExtractedIonData {
+public class ExtractedIonData implements Serializable {
 
+	private static final long serialVersionUID = -4203747109582512528L;
+	
 	protected String name;
 	protected double extractedMass;
 	protected double[] timeValues;

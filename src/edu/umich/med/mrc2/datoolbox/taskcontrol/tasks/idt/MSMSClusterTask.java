@@ -96,10 +96,10 @@ public abstract class MSMSClusterTask extends AbstractTask {
 			if(cluster.getPrimaryIdentity() != null) {
 				
 				if(cluster.getPrimaryIdentity().getReferenceMsMsLibraryMatch() != null) {
-					msmsLibMatchId = cluster.getPrimaryIdentity().getUniqueId();
+					msmsLibMatchId = cluster.getPrimaryIdentity().getId();
 				}				
 				if(cluster.getPrimaryIdentity().getIdSource().equals(CompoundIdSource.MANUAL))
-					altId = cluster.getPrimaryIdentity().getUniqueId();
+					altId = cluster.getPrimaryIdentity().getId();
 			}			
 			ps.setString(1, clusterId);			
 			ps.setDouble(3, cluster.getMz());

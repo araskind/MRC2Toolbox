@@ -629,9 +629,7 @@ public abstract class CEFProcessingTask extends AbstractTask {
 				boolean createNewId = false;	//	Create new feature ID if more than 1 adduct is added as separate entry
 				for(Adduct adduct : lt.getSpectrum().getAdducts()){
 
-					//	TODO make this check optional
 					if(lt.getSpectrum().getMsForAdduct(adduct).length > 1){
-
 						Element compound = createCefCompoundElement(lt, adduct, createNewId);
 						compoundListElement.addContent(compound);
 					}

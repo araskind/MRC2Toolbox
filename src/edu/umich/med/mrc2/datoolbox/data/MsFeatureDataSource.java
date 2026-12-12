@@ -29,11 +29,9 @@ import edu.umich.med.mrc2.datoolbox.data.lims.LIMSExperiment;
 
 public class MsFeatureDataSource implements Serializable {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = -6328079932521867081L;
-	private String dataSourceId;
+	
+	private final String dataSourceId;
 	private IDTExperimentalSample sample;
 	private LIMSExperiment experiment;
 	private DataAcquisitionMethod acquisitionMethod;
@@ -79,7 +77,4 @@ public class MsFeatureDataSource implements Serializable {
 	public void setDataExtractionMethod(DataExtractionMethod dataExtractionMethod) {
 		this.dataExtractionMethod = dataExtractionMethod;
 	}
-
-
-
 }

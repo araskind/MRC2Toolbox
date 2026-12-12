@@ -22,48 +22,47 @@
 package edu.umich.med.mrc2.datoolbox.data;
 
 import java.util.Collection;
+import java.util.Objects;
 import java.util.TreeSet;
 
 import edu.umich.med.mrc2.datoolbox.utils.MsUtils;
 import edu.umich.med.mrc2.datoolbox.utils.Range;
 
-/**
- * @author Sasha
- *
- */
 public class MinimalNISTTandemMassSpectrum {
+
+	private final MsPoint parent;
+	private final Collection<MsPoint>spectrum;
+	private final String spectrumHash;
+	private final double entropy;
 
 	private int nistId;
 	private String mrc2id;
-	private MsPoint parent;
-	private Collection<MsPoint>spectrum;
-	private String spectrumHash;
-	private double entropy;
-
-	public MinimalNISTTandemMassSpectrum(
-			int nistId,
+	
+	private MinimalNISTTandemMassSpectrum(
 			MsPoint parent,
 			Collection<MsPoint> points) {
 		super();
-		this.nistId = nistId;
 		this.parent = parent;
 		this.spectrum = new TreeSet<MsPoint>(MsUtils.mzSorter);
 		spectrum.addAll(points);
 		spectrumHash = MsUtils.calculateSpectrumHash(spectrum);
 		entropy = MsUtils.calculateCleanedSpectrumEntropyNatLog(spectrum);
+	}	
+
+	public MinimalNISTTandemMassSpectrum(
+			int nistId,
+			MsPoint parent,
+			Collection<MsPoint> points) {
+		this(parent, points);
+		this.nistId = nistId;
 	}
 	
 	public MinimalNISTTandemMassSpectrum(
 			String mrc2id,
 			MsPoint parent,
 			Collection<MsPoint> points) {
-		super();
-		this.mrc2id = mrc2id;
-		this.parent = parent;
-		this.spectrum = new TreeSet<MsPoint>(MsUtils.mzSorter);
-		spectrum.addAll(points);
-		spectrumHash = MsUtils.calculateSpectrumHash(spectrum);
-		entropy = MsUtils.calculateCleanedSpectrumEntropyNatLog(spectrum);
+		this(parent, points);
+		this.mrc2id = mrc2id;	
 	}
 
 	public MsPoint getParent() {
@@ -87,7 +86,7 @@ public class MinimalNISTTandemMassSpectrum {
 			return 0.0d;
 		
 		return spectrum.stream().
-				mapToDouble(p -> p.getIntensity()).min().getAsDouble();		
+				mapToDouble(MsPoint::getIntensity).min().getAsDouble();		
 	}
 	
 	public Collection<MsPoint> getSpectrum() {
@@ -97,29 +96,6 @@ public class MinimalNISTTandemMassSpectrum {
 	public int getId() {
 		return nistId;
 	}
-
-    @Override
-    public boolean equals(Object obj) {
-
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
-
-        if (!MinimalNISTTandemMassSpectrum.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        if (this.nistId != ((MinimalNISTTandemMassSpectrum) obj).getId())
-        	return false;
-
-        return true;
-    }
-
-    @Override
-    public int hashCode() {
-        return spectrumHash.hashCode();
-    }
 
 	public double getEntropy() {
 		return entropy;
@@ -132,6 +108,28 @@ public class MinimalNISTTandemMassSpectrum {
 	public String getMrc2id() {
 		return mrc2id;
 	}
+	
+    @Override
+    public boolean equals(Object obj) {
+
+		if (obj == null || !obj.getClass().equals(MinimalNISTTandemMassSpectrum.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
+
+    	final MinimalNISTTandemMassSpectrum other = (MinimalNISTTandemMassSpectrum) obj;
+    	
+    	if(!Objects.equals(this.nistId, other.getId()))
+    		return false;
+    	
+    	return Objects.equals(this.mrc2id, other.getMrc2id());
+    }
+
+    @Override
+    public int hashCode() {
+        return spectrumHash.hashCode();
+    }
 }
 
 

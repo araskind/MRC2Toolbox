@@ -21,6 +21,7 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
+import java.io.Serializable;
 import java.util.Date;
 import java.util.Objects;
 import java.util.Set;
@@ -37,8 +38,10 @@ import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.project.store.ProjectStoreUtils;
 import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
-public class LIMSExperiment implements Comparable<LIMSExperiment>, XmlStorable{
+public class LIMSExperiment implements Serializable, Comparable<LIMSExperiment>, XmlStorable{
 
+	private static final long serialVersionUID = -213980463044107366L;
+	
 	private String id;
 	private LIMSProject project;
 	private String name;

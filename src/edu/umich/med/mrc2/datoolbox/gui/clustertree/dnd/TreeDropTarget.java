@@ -114,11 +114,11 @@ public class TreeDropTarget implements DropTargetListener {
 						if (tr.getTransferData(flavors[i]) instanceof MsFeatureCluster) {
 
 							String toMergeClusterId = ((MsFeatureCluster) tr.getTransferData(flavors[i]))
-									.getClusterId();
+									.getId();
 
 							for (MsFeatureCluster fc : assayClusters) {
 
-								if (fc.getClusterId().equals(toMergeClusterId)) {
+								if (fc.getId().equals(toMergeClusterId)) {
 
 									toMergeCluster = fc;
 									break;

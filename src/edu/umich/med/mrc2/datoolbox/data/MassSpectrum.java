@@ -24,6 +24,7 @@ package edu.umich.med.mrc2.datoolbox.data;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map.Entry;
@@ -33,7 +34,6 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 import org.jdom2.Element;
 
@@ -53,9 +53,6 @@ import edu.umich.med.mrc2.datoolbox.utils.Range;
 
 public class MassSpectrum implements Serializable, XmlStorable {
 
-	/**
-	 *
-	 */
 	private static final long serialVersionUID = 8329755008254129461L;
 
 	private final NavigableMap<Adduct, NavigableSet<MsPoint>> adductMap;
@@ -166,7 +163,6 @@ public class MassSpectrum implements Serializable, XmlStorable {
 	public Set<String> finalizeCefImportSpectrum() {
 
 		adductMap.clear();
-		String adduct;
 		double maxIntensity = 0.0d;
 		double minMz = 100000000.0d;
 		Set<String> unmatchedAdducts = new HashSet<String>();
@@ -174,13 +170,13 @@ public class MassSpectrum implements Serializable, XmlStorable {
 		for (MsPoint dp : msPoints) {
 
 			Adduct mod = null;
-			if(dp.getAdductType() != null)
+			if(dp.getAdductType() != null) {
 				mod = AdductManager.getAdductByCefNotation(
 						dp.getAdductType().replaceAll("\\+[0-9]+$", ""));
-			
+			}
 			if (mod != null) {
 
-				adductMap.computeIfAbsent(mod, v -> new TreeSet<MsPoint>(MsUtils.mzSorter));
+				adductMap.computeIfAbsent(mod, _ -> new TreeSet<MsPoint>(MsUtils.mzSorter));
 				adductMap.get(mod).add(dp);
 				if (dp.getIntensity() > maxIntensity) {
 
@@ -331,7 +327,7 @@ public class MassSpectrum implements Serializable, XmlStorable {
 	public MsPoint[] getMsForAdduct(Adduct adduct) {
 
 		if(adductMap.get(adduct) == null || adductMap.get(adduct).isEmpty())
-			return null;
+			return new MsPoint[0];
 
 		return adductMap.get(adduct).toArray(size -> new MsPoint[size]);
 	}
@@ -339,17 +335,16 @@ public class MassSpectrum implements Serializable, XmlStorable {
 	public Collection<MsPoint> getMsPointsForAdduct(Adduct adduct) {
 
 		if(adductMap.get(adduct) == null || adductMap.get(adduct).isEmpty())
-			return null;
+			return Collections.emptyList();
 
 		return adductMap.get(adduct).stream().
-			sorted(MsUtils.mzSorter).
-			collect(Collectors.toList());
+			sorted(MsUtils.mzSorter).toList();
 	}
 
 	public Collection<MsPoint> getMsPointsForAdduct(Adduct adduct, boolean scale) {
 
 		if(adductMap.get(adduct) == null || adductMap.get(adduct).isEmpty())
-			return null;
+			return Collections.emptyList();
 		
 		if(!scale)
 			return getMsPointsForAdduct(adduct);
@@ -360,7 +355,7 @@ public class MassSpectrum implements Serializable, XmlStorable {
 	public MsPoint[] getMsForAdduct(Adduct adduct, boolean scale) {
 
 		if(adductMap.get(adduct) == null || adductMap.get(adduct).isEmpty())
-			return null;
+			return new MsPoint[0];
 		
 		if(!scale)
 			return getMsForAdduct(adduct);
@@ -374,7 +369,7 @@ public class MassSpectrum implements Serializable, XmlStorable {
 			return -1.0d;
 		
 		MsPoint[] ms = getMsForAdduct(primaryAdduct);
-		if(ms == null)
+		if(ms.length == 0)
 			return -1.0d;
 		else
 			return ms[0].getMz();

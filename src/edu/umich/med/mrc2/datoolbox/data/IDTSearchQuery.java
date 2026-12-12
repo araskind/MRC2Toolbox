@@ -23,6 +23,7 @@ package edu.umich.med.mrc2.datoolbox.data;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.Objects;
 
 import edu.umich.med.mrc2.datoolbox.data.lims.LIMSUser;
 
@@ -100,21 +101,14 @@ public class IDTSearchQuery implements Serializable {
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(IDTSearchQuery.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!IDTSearchQuery.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final IDTSearchQuery other = (IDTSearchQuery) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+    	final IDTSearchQuery other = (IDTSearchQuery) obj;
+    	return Objects.equals(this.id, other.getId());
     }
     
     @Override

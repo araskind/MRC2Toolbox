@@ -449,10 +449,10 @@ public class MSMSClusteringDBUtils {
 					if (cluster.getPrimaryIdentity() != null) {
 
 						if (cluster.getPrimaryIdentity().getReferenceMsMsLibraryMatch() != null)
-							msmsLibMatchId = cluster.getPrimaryIdentity().getUniqueId();
+							msmsLibMatchId = cluster.getPrimaryIdentity().getId();
 
 						if (cluster.getPrimaryIdentity().getIdSource().equals(CompoundIdSource.MANUAL))
-							altId = cluster.getPrimaryIdentity().getUniqueId();
+							altId = cluster.getPrimaryIdentity().getId();
 					}
 					ps.setString(1, clusterId);
 					ps.setDouble(3, cluster.getMz());
@@ -603,10 +603,10 @@ public class MSMSClusteringDBUtils {
 			if(edited.getPrimaryIdentity() != null) {
 				
 				if(edited.getPrimaryIdentity().getReferenceMsMsLibraryMatch() != null)
-					libMatchId = edited.getPrimaryIdentity().getUniqueId();
+					libMatchId = edited.getPrimaryIdentity().getId();
 				else {
 					if(edited.getPrimaryIdentity().getIdSource().equals(CompoundIdSource.MANUAL))
-						libAltId = edited.getPrimaryIdentity().getUniqueId();
+						libAltId = edited.getPrimaryIdentity().getId();
 				}
 			}		
 			if(libMatchId != null)

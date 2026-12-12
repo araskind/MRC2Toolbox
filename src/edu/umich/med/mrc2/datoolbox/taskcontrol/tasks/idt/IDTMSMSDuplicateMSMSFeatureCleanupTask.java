@@ -219,7 +219,7 @@ public class IDTMSMSDuplicateMSMSFeatureCleanupTask extends AbstractTask {
 			Collection<String>curatedIds = dupIds.stream().
 					filter(i -> Objects.nonNull(i.getIdentificationLevel())).
 					filter(i -> !i.getIdentificationLevel().getId().equals("IDS002")).
-					map(i -> i.getUniqueId()).
+					map(i -> i.getId()).
 					collect(Collectors.toList());
 			
 			// If no curated find first primary or 
@@ -236,7 +236,7 @@ public class IDTMSMSDuplicateMSMSFeatureCleanupTask extends AbstractTask {
 					
 					for(MsFeatureIdentity id : dupIds) {
 						
-						if(!id.getUniqueId().equals(primId.getUniqueId())) {
+						if(!id.getId().equals(primId.getId())) {
 							try {
 								//	System.out.println("Deleting " + id.getUniqueId());
 								DatabaseIdentificationUtils.removeMSMSFeatureLibraryMatch(id, conn);
@@ -251,7 +251,7 @@ public class IDTMSMSDuplicateMSMSFeatureCleanupTask extends AbstractTask {
 			}
 			else {
 				for(MsFeatureIdentity id : dupIds) {
-					if(!curatedIds.contains(id.getUniqueId())) {
+					if(!curatedIds.contains(id.getId())) {
 						try {
 							//	System.out.println("Deleting " + id.getUniqueId());
 							DatabaseIdentificationUtils.removeMSMSFeatureLibraryMatch(id, conn);
@@ -589,7 +589,7 @@ public class IDTMSMSDuplicateMSMSFeatureCleanupTask extends AbstractTask {
 				
 				ps.setString(1, feature.getMsFeature().getId());
 				for(MsFeatureIdentity cid : feature.getMsFeature().getIdentifications()) {
-					ps.setString(2, cid.getUniqueId());
+					ps.setString(2, cid.getId());
 					ps.addBatch();
 				}
 				ps.executeBatch();

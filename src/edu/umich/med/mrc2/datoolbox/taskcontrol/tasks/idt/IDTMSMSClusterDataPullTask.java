@@ -200,7 +200,7 @@ public class IDTMSMSClusterDataPullTask extends IDTMSMSFeatureDataPullTask {
 			MsFeatureIdentity msmsMatch = entry.getKey().getComponents().
 				stream().flatMap(c -> c.getMsFeature().getIdentifications().stream()).
 				filter(i -> Objects.nonNull(i.getReferenceMsMsLibraryMatch())).
-				filter(i -> i.getUniqueId().equals(entry.getValue())).findFirst().orElse(null);
+				filter(i -> i.getId().equals(entry.getValue())).findFirst().orElse(null);
 			entry.getKey().setPrimaryIdentity(msmsMatch);
 			processed++;
 		}
@@ -211,7 +211,7 @@ public class IDTMSMSClusterDataPullTask extends IDTMSMSFeatureDataPullTask {
 			
 			MsFeatureIdentity manualMatch = entry.getKey().getComponents().
 					stream().flatMap(c -> c.getMsFeature().getIdentifications().stream()).
-					filter(i -> i.getUniqueId().equals(entry.getValue())).findFirst().orElse(null);
+					filter(i -> i.getId().equals(entry.getValue())).findFirst().orElse(null);
 				entry.getKey().setPrimaryIdentity(manualMatch);
 			processed++;
 		}

@@ -368,7 +368,7 @@ return;
 			MsFeatureIdentity id = new MsFeatureIdentity(msmsId.getCompoundIdentity(),
 					CompoundIdentificationConfidence.ACCURATE_MASS_MSMS);
 			id.setIdSource(CompoundIdSource.LIBRARY_MS2);
-			id.setUniqueId(msmsMatchId);		
+			id.setId(msmsMatchId);		
 			MSMSMatchType matchType = 
 					MSMSMatchType.getOptionByName(poo.getMatchType().name());		
 			ReferenceMsMsLibraryMatch match = new ReferenceMsMsLibraryMatch(
@@ -670,7 +670,7 @@ return;
 				MsFeatureIdentity id = new MsFeatureIdentity(msmsId.getCompoundIdentity(),
 						CompoundIdentificationConfidence.ACCURATE_MASS_MSMS);
 				id.setIdSource(CompoundIdSource.LIBRARY_MS2);
-				id.setUniqueId(rs.getString("MATCH_ID"));
+				id.setId(rs.getString("MATCH_ID"));
 				
 				MSMSMatchType matchType = 
 						MSMSMatchType.getOptionByName(rs.getString("MATCH_TYPE"));

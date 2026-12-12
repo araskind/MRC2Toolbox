@@ -256,7 +256,7 @@ public class LabeledMolecularFormula implements IMolecularFormula {
     		isotopes.remove(currentIso);
     }
     
-	public void removeIsotope(IIsotope isotope, int countToReemove) throws Exception {
+	public void removeIsotope(IIsotope isotope, int countToReemove) {
 
 		IIsotope currentIso = getIsotope(isotope);
 		if (currentIso != null) {

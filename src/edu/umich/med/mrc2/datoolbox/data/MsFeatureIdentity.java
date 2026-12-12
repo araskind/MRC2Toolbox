@@ -23,6 +23,7 @@ package edu.umich.med.mrc2.datoolbox.data;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.Objects;
 import java.util.UUID;
 
 import org.jdom2.Element;
@@ -42,11 +43,9 @@ import edu.umich.med.mrc2.datoolbox.utils.ProjectUtils;
 
 public class MsFeatureIdentity implements Serializable {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 7822618308543859536L;
-	private String uniqueId;
+	
+	private String id;
 	private CompoundIdentity compoundIdentity;
 	private String compoundIdName;
 	private CompoundIdSource idSource;
@@ -66,7 +65,7 @@ public class MsFeatureIdentity implements Serializable {
 			CompoundIdentity compoundIdentity,
 			CompoundIdentificationConfidence confidenceLevel) {
 
-		this.uniqueId = 
+		this.id = 
 				DataPrefix.MS_FEATURE_IDENTITY.getName() + UUID.randomUUID().toString();
 		this.compoundIdentity = compoundIdentity;
 		this.confidenceLevel = confidenceLevel;
@@ -84,7 +83,7 @@ public class MsFeatureIdentity implements Serializable {
 	public MsFeatureIdentity(MsFeatureIdentity other) {
 		
 		this(other.getCompoundIdentity(), other.getConfidenceLevel());
-		this.uniqueId = other.getUniqueId();
+		this.id = other.getId();
 		this.compoundIdName = other.getCompoundIdName();
 		if(compoundIdName == null && compoundIdentity != null)
 			compoundIdName = compoundIdentity.getCommonName();
@@ -187,44 +186,38 @@ public class MsFeatureIdentity implements Serializable {
 		this.compoundIdName = libraryTargetName;
 	}
 
+	//	TODO this needs a rewrite to make sure all parameters are really the same!
 	@Override
-	public boolean equals(Object cpdId) {
+	public boolean equals(Object obj) {
 
-		if (cpdId == null)
-			return false;
-		
-		if (cpdId == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(MsFeatureIdentity.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!MsFeatureIdentity.class.isAssignableFrom(cpdId.getClass()))
-            return false;        	
-
-        MsFeatureIdentity other = (MsFeatureIdentity)cpdId;
-
-        if ((this.uniqueId == null) ? (other.getUniqueId() != null) : !this.uniqueId.equals(other.getUniqueId()))
-            return false;
-
-        return true;
+    	final MsFeatureIdentity other = (MsFeatureIdentity) obj;
+    	return Objects.equals(this.id, other.getId());
 	}
 
     @Override
     public int hashCode() {
 
         int hash = 3;
-        hash = 53 * hash + (this.uniqueId != null ? this.uniqueId.hashCode() : 0);
+        hash = 53 * hash + (this.id != null ? this.id.hashCode() : 0);
         return hash;
     }
 
-	public String getUniqueId() {
+	public String getId() {
 
-		if(uniqueId == null)
-			uniqueId = DataPrefix.MS_FEATURE_IDENTITY.getName() + UUID.randomUUID().toString();
+		if(id == null)
+			id = DataPrefix.MS_FEATURE_IDENTITY.getName() + UUID.randomUUID().toString();
 
-		return uniqueId;
+		return id;
 	}
 
-	public void setUniqueId(String uniqueId) {
-		this.uniqueId = uniqueId;
+	public void setId(String uniqueId) {
+		this.id = uniqueId;
 	}
 
 	public ReferenceMsMsLibraryMatch getReferenceMsMsLibraryMatch() {
@@ -293,19 +286,11 @@ public class MsFeatureIdentity implements Serializable {
 	}
 
 	public MSFeatureIdentificationLevel getIdentificationLevel() {
-		
-//		if(compoundIdentity == null)
-//			return null;
-//		else			
-			return identificationLevel;
+		return identificationLevel;
 	}
 
-	public void setIdentificationLevel(
-			MSFeatureIdentificationLevel identificationStatus) {
-//		if(compoundIdentity == null)
-//			this.identificationLevel = null;
-//		else			
-			this.identificationLevel = identificationStatus;
+	public void setIdentificationLevel(MSFeatureIdentificationLevel identificationStatus) {
+		this.identificationLevel = identificationStatus;
 	}
 
 	public Adduct getPrimaryAdduct() {
@@ -336,7 +321,7 @@ public class MsFeatureIdentity implements Serializable {
 		Element msIdElement = 
 				new Element(ObjectNames.MSFID.name());
 		
-		msIdElement.setAttribute(CommonFields.Id.name(), uniqueId);
+		msIdElement.setAttribute(CommonFields.Id.name(), id);
 		if(compoundIdentity != null && compoundIdentity.getPrimaryDatabaseId() != null) 
 			msIdElement.setAttribute(MsFeatureIdentityFields.CID.name(), 
 					compoundIdentity.getPrimaryDatabaseId());
@@ -390,7 +375,7 @@ public class MsFeatureIdentity implements Serializable {
 	
 	public MsFeatureIdentity(Element msfIdElement) {
 
-		uniqueId = msfIdElement.getAttributeValue(CommonFields.Id.name());		
+		id = msfIdElement.getAttributeValue(CommonFields.Id.name());		
 		compoundIdentity = OfflineExperimentLoadCache.getCompoundIdentityByAccession(
 				msfIdElement.getAttributeValue(MsFeatureIdentityFields.CID.name()));		
 		compoundIdName = msfIdElement.getAttributeValue(CommonFields.Name.name());	

@@ -25,6 +25,8 @@ import edu.umich.med.mrc2.datoolbox.data.lims.DataPipeline;
 
 public class LibMatchedSimpleMsFeature extends SimpleMsFeature {
 	
+	private static final long serialVersionUID = 1624686224156749028L;
+	
 	private MsFeatureIdentity identity;
 
 	public LibMatchedSimpleMsFeature(

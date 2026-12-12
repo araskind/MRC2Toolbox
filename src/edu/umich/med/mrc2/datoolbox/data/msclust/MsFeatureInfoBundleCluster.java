@@ -156,10 +156,10 @@ public class MsFeatureInfoBundleCluster implements IMsFeatureInfoBundleCluster{
 			updateNameFromPrimaryIdentity();
 			return;
 		}
-		String uniquePrimaryId = primaryIdentity.getUniqueId();		
+		String uniquePrimaryId = primaryIdentity.getId();		
 		primaryIdentity = components.stream().
 				flatMap(c -> c.getMsFeature().getIdentifications().stream()).
-				filter(i -> i.getUniqueId().equals(uniquePrimaryId)).findFirst().orElse(null);
+				filter(i -> i.getId().equals(uniquePrimaryId)).findFirst().orElse(null);
 		updateNameFromPrimaryIdentity();
 	}
 	

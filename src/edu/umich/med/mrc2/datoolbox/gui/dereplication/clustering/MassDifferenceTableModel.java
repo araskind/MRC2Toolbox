@@ -23,8 +23,8 @@ package edu.umich.med.mrc2.datoolbox.gui.dereplication.clustering;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import edu.umich.med.mrc2.datoolbox.data.Adduct;
 import edu.umich.med.mrc2.datoolbox.data.MsFeature;
@@ -88,12 +88,9 @@ public class MassDifferenceTableModel extends BasicTableModel {
 
 				if (i > j) {
 
-					double delta = 0.0d;
-					double corr = 0.0d;
-					HashSet<Adduct> mods = new HashSet<>();
-					delta = features[j].getMonoisotopicMz() - features[i].getMonoisotopicMz();
-					corr = activeCluster.getCorrelation(features[i], features[j]);
-					mods = activeCluster.getModificationsForFeaturePair(features[j], features[i]);
+					double delta = features[j].getMonoisotopicMz() - features[i].getMonoisotopicMz();
+					double corr = activeCluster.getCorrelation(features[i], features[j]);
+					Set<Adduct> mods = activeCluster.getModificationsForFeaturePair(features[j], features[i]);
 					if (mods.isEmpty()) {
 
 						Object[] obj = {

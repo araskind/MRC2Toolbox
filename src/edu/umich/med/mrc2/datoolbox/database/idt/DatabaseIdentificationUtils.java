@@ -98,7 +98,7 @@ public class DatabaseIdentificationUtils {
 				DataPrefix.MSRT_LIBRARY_MATCH,
 				"0",
 				15);
-		newIdentity.setUniqueId(matchId);
+		newIdentity.setId(matchId);
 		String query =
 			"INSERT INTO POOLED_MS1_FEATURE_LIBRARY_MATCH "
 			+ "(POOLED_MS_FEATURE_ID, ACCESSION, LIBRARY_ENTRY_ID, ADDUCT_ID, COMPOSITE_ADDUCT_ID, "
@@ -138,7 +138,7 @@ public class DatabaseIdentificationUtils {
 	
 			ps.setString(9, primary);
 			ps.setString(10, newIdentity.getIdentificationLevel().getId());
-			ps.setString(11, newIdentity.getUniqueId());
+			ps.setString(11, newIdentity.getId());
 			ps.executeUpdate();
 		}
 	}
@@ -198,7 +198,7 @@ public class DatabaseIdentificationUtils {
 				if(statusId != null) 
 					id.setIdentificationLevel(IDTDataCache.getMSFeatureIdentificationLevelById(statusId));			
 	
-				id.setUniqueId(rs.getString("MATCH_ID"));
+				id.setId(rs.getString("MATCH_ID"));
 				id.setMsRtLibraryMatch(match);
 				
 				String adductId = rs.getString("ADDUCT_ID");
@@ -228,7 +228,7 @@ public class DatabaseIdentificationUtils {
 
 		String query = "DELETE FROM POOLED_MS1_FEATURE_LIBRARY_MATCH WHERE MATCH_ID = ?";
 		try(PreparedStatement ps = conn.prepareStatement(query)){
-			ps.setString(1, identity.getUniqueId());
+			ps.setString(1, identity.getId());
 			ps.executeUpdate();
 		}
 	}
@@ -277,7 +277,7 @@ public class DatabaseIdentificationUtils {
 			+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
 		try(PreparedStatement ps = conn.prepareStatement(query)){
-			newIdentity.setUniqueId(identId);
+			newIdentity.setId(identId);
 			String isPrimary = null;
 			if(newIdentity.isPrimary()) {
 				isPrimary = "Y";
@@ -350,7 +350,7 @@ public class DatabaseIdentificationUtils {
 				if(rs.getString("IS_PRIMARY") != null)
 					id.setPrimary(true);
 	
-				id.setUniqueId(rs.getString("IDENTIFICATION_ID"));
+				id.setId(rs.getString("IDENTIFICATION_ID"));
 				LIMSUser assignedBy = IDTDataCache.getUserById(rs.getString("ID_SOURCE"));
 				id.setAssignedBy(assignedBy);
 				id.setAssignedOn(new Date(rs.getDate("ASSIGNED_ON").getTime()));
@@ -384,7 +384,7 @@ public class DatabaseIdentificationUtils {
 
 		String query = "DELETE FROM POOLED_MS1_FEATURE_ALTERNATIVE_ID WHERE IDENTIFICATION_ID = ?";
 		try(PreparedStatement ps = conn.prepareStatement(query)){
-			ps.setString(1, identity.getUniqueId());
+			ps.setString(1, identity.getId());
 			ps.executeUpdate();
 		}
 	}
@@ -443,7 +443,7 @@ public class DatabaseIdentificationUtils {
 				"UPDATE POOLED_MS1_FEATURE_LIBRARY_MATCH SET IS_PRIMARY = 'Y' "
 				+ "WHERE MATCH_ID = ?";
 			try(PreparedStatement ps = conn.prepareStatement(query)){
-				ps.setString(1, newIdentity.getUniqueId());
+				ps.setString(1, newIdentity.getId());
 				ps.executeUpdate();
 			}
 		} 
@@ -452,7 +452,7 @@ public class DatabaseIdentificationUtils {
 				"UPDATE POOLED_MS1_FEATURE_ALTERNATIVE_ID SET IS_PRIMARY = 'Y' "
 				+ "WHERE IDENTIFICATION_ID = ?";
 			try(PreparedStatement ps = conn.prepareStatement(query)){
-				ps.setString(1, newIdentity.getUniqueId());
+				ps.setString(1, newIdentity.getId());
 				ps.executeUpdate();
 			}
 		}
@@ -527,7 +527,7 @@ public class DatabaseIdentificationUtils {
 				MsFeatureIdentity id = new MsFeatureIdentity(msmsId.getCompoundIdentity(),
 						CompoundIdentificationConfidence.ACCURATE_MASS_MSMS);
 				id.setIdSource(CompoundIdSource.LIBRARY_MS2);
-				id.setUniqueId(rs.getString("MATCH_ID"));
+				id.setId(rs.getString("MATCH_ID"));
 				MSMSMatchType matchType = 
 						MSMSMatchType.getOptionByName(rs.getString("MATCH_TYPE"));
 				
@@ -586,7 +586,7 @@ public class DatabaseIdentificationUtils {
 				MsFeatureIdentity id = new MsFeatureIdentity(msmsId.getCompoundIdentity(),
 						CompoundIdentificationConfidence.ACCURATE_MASS_MSMS);
 				id.setIdSource(CompoundIdSource.LIBRARY_MS2);
-				id.setUniqueId(rs.getString("MATCH_ID"));
+				id.setId(rs.getString("MATCH_ID"));
 				MSMSMatchType matchType = 
 						MSMSMatchType.getOptionByName(rs.getString("MATCH_TYPE"));
 				ReferenceMsMsLibraryMatch match = new ReferenceMsMsLibraryMatch(
@@ -632,7 +632,7 @@ public class DatabaseIdentificationUtils {
 			
 			String query = "DELETE FROM MSMS_FEATURE_LIBRARY_MATCH WHERE MATCH_ID = ?";
 			try(PreparedStatement ps = conn.prepareStatement(query)){
-				ps.setString(1, identity.getUniqueId());
+				ps.setString(1, identity.getId());
 				ps.executeUpdate();
 			}
 		}
@@ -640,7 +640,7 @@ public class DatabaseIdentificationUtils {
 			
 			String query = "DELETE FROM MSMS_FEATURE_ALTERNATIVE_ID WHERE IDENTIFICATION_ID = ?";
 			try(PreparedStatement ps = conn.prepareStatement(query)){
-				ps.setString(1, identity.getUniqueId());
+				ps.setString(1, identity.getId());
 				ps.executeUpdate();
 			}
 		}
@@ -690,7 +690,7 @@ public class DatabaseIdentificationUtils {
 
 		try(PreparedStatement ps = conn.prepareStatement(query)){
 
-			newIdentity.setUniqueId(identId);		
+			newIdentity.setId(identId);		
 			String isPrimary = null;
 			if(newIdentity.isPrimary()) {
 				isPrimary = "Y";
@@ -766,7 +766,7 @@ public class DatabaseIdentificationUtils {
 				if(rs.getString("IS_PRIMARY") != null)
 					id.setPrimary(true);
 	
-				id.setUniqueId(rs.getString("IDENTIFICATION_ID"));
+				id.setId(rs.getString("IDENTIFICATION_ID"));
 				LIMSUser assignedBy = IDTDataCache.getUserById(rs.getString("ASSIGNED_BY"));
 				id.setAssignedBy(assignedBy);
 				id.setAssignedOn(new Date(rs.getDate("ASSIGNED_ON").getTime()));
@@ -800,7 +800,7 @@ public class DatabaseIdentificationUtils {
 
 		String query = "DELETE FROM MSMS_FEATURE_ALTERNATIVE_ID WHERE IDENTIFICATION_ID = ?";
 		try(PreparedStatement ps = conn.prepareStatement(query)){
-			ps.setString(1, identity.getUniqueId());
+			ps.setString(1, identity.getId());
 			ps.executeUpdate();
 		}
 	}
@@ -859,7 +859,7 @@ public class DatabaseIdentificationUtils {
 				+ "WHERE MSMS_FEATURE_ID = ? AND MATCH_ID = ?";
 			try(PreparedStatement ps = conn.prepareStatement(query)){
 				ps.setString(1, featureId);
-				ps.setString(2, newIdentity.getUniqueId());
+				ps.setString(2, newIdentity.getId());
 				ps.executeUpdate();
 			}			
 		}
@@ -869,7 +869,7 @@ public class DatabaseIdentificationUtils {
 				+ "WHERE MSMS_FEATURE_ID = ? AND IDENTIFICATION_ID = ?";
 			try(PreparedStatement ps = conn.prepareStatement(query)){
 				ps.setString(1, featureId);
-				ps.setString(2, newIdentity.getUniqueId());
+				ps.setString(2, newIdentity.getId());
 				ps.executeUpdate();
 			}
 		}	

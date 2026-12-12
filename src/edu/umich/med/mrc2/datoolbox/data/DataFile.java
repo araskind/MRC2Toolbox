@@ -23,6 +23,7 @@ package edu.umich.med.mrc2.datoolbox.data;
 
 import java.awt.Color;
 import java.io.File;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Date;
@@ -47,7 +48,9 @@ import edu.umich.med.mrc2.datoolbox.project.store.DataFileFields;
 import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.utils.ProjectUtils;
 
-public class DataFile implements Comparable<DataFile> {
+public class DataFile implements Comparable<DataFile>, Serializable {
+	
+	private static final long serialVersionUID = 821945926362226483L;
 	
 	private String name;
 	private String fullPath;

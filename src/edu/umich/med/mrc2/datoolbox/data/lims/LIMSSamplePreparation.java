@@ -21,6 +21,7 @@
 
 package edu.umich.med.mrc2.datoolbox.data.lims;
 
+import java.io.Serializable;
 import java.util.Collection;
 import java.util.Date;
 import java.util.List;
@@ -46,8 +47,10 @@ import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 import edu.umich.med.mrc2.datoolbox.utils.ProjectUtils;
 
 public class LIMSSamplePreparation implements 
-		AnnotatedObject, Comparable<LIMSSamplePreparation>, XmlStorable{
+	Serializable, AnnotatedObject, Comparable<LIMSSamplePreparation>, XmlStorable{
 
+	private static final long serialVersionUID = -6800949927068144426L;
+	
 	private String prepId;
 	private String name;
 	private Date prepDate;

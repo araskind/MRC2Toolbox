@@ -22,13 +22,12 @@
 package edu.umich.med.mrc2.datoolbox.data;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 public class MSFeatureIdentificationFollowupStep implements Serializable, Comparable<MSFeatureIdentificationFollowupStep>{
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = -8011874515345262637L;
+	
 	private String id;
 	private String name;
 
@@ -67,21 +66,14 @@ public class MSFeatureIdentificationFollowupStep implements Serializable, Compar
     @Override
     public boolean equals(Object obj) {
 
-        if (obj == null)
-            return false;
-        
-		if (obj == this)
-			return true;
+       if (obj == null || !obj.getClass().equals(MSFeatureIdentificationFollowupStep.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!MSFeatureIdentificationFollowupStep.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final MSFeatureIdentificationFollowupStep other = (MSFeatureIdentificationFollowupStep) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+    	final MSFeatureIdentificationFollowupStep other = (MSFeatureIdentificationFollowupStep) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override

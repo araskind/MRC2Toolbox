@@ -21,6 +21,7 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
+import java.io.Serializable;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -35,8 +36,10 @@ import edu.umich.med.mrc2.datoolbox.utils.CompoundUtils;
 import edu.umich.med.mrc2.datoolbox.utils.IdentificationUtils;
 import edu.umich.med.mrc2.datoolbox.utils.MsUtils;
 
-public class CompoundIdentity implements Comparable<CompoundIdentity> {
+public class CompoundIdentity implements Serializable, Comparable<CompoundIdentity> {
 
+	private static final long serialVersionUID = 1771511877339304356L;
+	
 	private String commonName;
 	private String className;
 	private String sysName;

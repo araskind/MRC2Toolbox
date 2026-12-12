@@ -264,7 +264,7 @@ public class IdLevelUtils {
 			else
 				ps.setNull(1, java.sql.Types.NULL);
 			
-			ps.setString(2, newIdentity.getUniqueId());
+			ps.setString(2, newIdentity.getId());
 			ps.executeUpdate();
 		}	
 	}
@@ -285,7 +285,7 @@ public class IdLevelUtils {
 			else
 				ps.setNull(1, java.sql.Types.NULL);
 			
-			ps.setString(2, newIdentity.getUniqueId());
+			ps.setString(2, newIdentity.getId());
 			ps.executeUpdate();
 		}
 	}
@@ -367,7 +367,7 @@ public class IdLevelUtils {
 			else
 				ps.setNull(1, java.sql.Types.NULL);
 			
-			ps.setString(2, newIdentity.getUniqueId());
+			ps.setString(2, newIdentity.getId());
 			ps.executeUpdate();
 		}
 	}
@@ -388,7 +388,7 @@ public class IdLevelUtils {
 			else
 				ps.setNull(1, java.sql.Types.NULL);
 			
-			ps.setString(2, newIdentity.getUniqueId());
+			ps.setString(2, newIdentity.getId());
 			ps.executeUpdate();
 		}
 	}

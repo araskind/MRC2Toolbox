@@ -23,15 +23,14 @@ package edu.umich.med.mrc2.datoolbox.data;
 
 import java.awt.Color;
 import java.io.Serializable;
+import java.util.Objects;
 
 import edu.umich.med.mrc2.datoolbox.gui.utils.ColorUtils;
 
 public class MSFeatureIdentificationLevel implements Serializable, Comparable<MSFeatureIdentificationLevel>{
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 2332142638147818866L;
+	
 	private String id;
 	private String name;
 	private int rank;
@@ -113,21 +112,14 @@ public class MSFeatureIdentificationLevel implements Serializable, Comparable<MS
     @Override
     public boolean equals(Object obj) {
 
-        if (obj == null)
-            return false;
-        
-		if (obj == this)
-			return true;
+        if (obj == null || !obj.getClass().equals(MSFeatureIdentificationLevel.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!MSFeatureIdentificationLevel.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final MSFeatureIdentificationLevel other = (MSFeatureIdentificationLevel) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+    	final MSFeatureIdentificationLevel other = (MSFeatureIdentificationLevel) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override

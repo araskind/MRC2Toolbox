@@ -476,7 +476,7 @@ return;
 						DataPrefix.MSMS_LIBRARY_MATCH,
 						"0",
 						15);	
-				identification.setUniqueId(msmsMatchId);
+				identification.setId(msmsMatchId);
 				
 				libMatchPs.setString(1, msmsMatchId);
 				libMatchPs.setString(2, msmsId);

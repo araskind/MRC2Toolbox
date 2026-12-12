@@ -22,6 +22,7 @@
 package edu.umich.med.mrc2.datoolbox.data;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 import org.jdom2.Element;
 
@@ -46,21 +47,14 @@ public class IonizationType implements Serializable, Comparable<IonizationType>,
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(IonizationType.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!IonizationType.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final IonizationType other = (IonizationType) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+    	final IonizationType other = (IonizationType) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override

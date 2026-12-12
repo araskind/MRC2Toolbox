@@ -22,6 +22,7 @@
 package edu.umich.med.mrc2.datoolbox.data;
 
 import java.io.Serializable;
+import java.util.Objects;
 import java.util.UUID;
 
 import org.apache.commons.math3.util.Precision;
@@ -34,15 +35,12 @@ import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 
 public class MinimalMSOneFeature implements Serializable, Comparable<MinimalMSOneFeature> {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = -3016172144844330033L;
 	
 	private String id;
 	private String name;
-	private double mz;
-	private double rt;
+	private final double mz;
+	private final double rt;
 	private double rank;
 	private double foldChange;
 	private double pValue;
@@ -58,7 +56,7 @@ public class MinimalMSOneFeature implements Serializable, Comparable<MinimalMSOn
 	}
 
 	public MinimalMSOneFeature(String name, double mz, double rt, double rank) {
-		this(null, null, mz, rt, rank, null, null);
+		this(null, name, mz, rt, rank, null, null);
 	}
 
 	public MinimalMSOneFeature(String id, String name, double mz, double rt, double rank) {
@@ -116,21 +114,14 @@ public class MinimalMSOneFeature implements Serializable, Comparable<MinimalMSOn
 	@Override
 	public boolean equals(Object obj) {
 
-		if (obj == null)
+		if (obj == null || !obj.getClass().equals(MinimalMSOneFeature.class)) {
 			return false;
-
+		}
 		if (obj == this)
 			return true;
-		
-		if (!MinimalMSOneFeature.class.isAssignableFrom(obj.getClass()))
-			return false;
 
 		final MinimalMSOneFeature other = (MinimalMSOneFeature) obj;
-
-		if ((this.name == null) ? (other.getName() != null) : !this.name.equals(other.getName()))
-			return false;
-
-		return true;
+		return Objects.equals(this.id, other.getId());
 	}
 
 	@Override

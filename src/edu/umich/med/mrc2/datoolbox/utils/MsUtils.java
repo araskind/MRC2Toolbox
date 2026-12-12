@@ -44,6 +44,8 @@ import java.util.stream.Collectors;
 import javax.xml.bind.DatatypeConverter;
 
 import org.apache.commons.lang3.StringUtils;
+import org.apache.log4j.LogManager;
+import org.apache.log4j.Logger;
 import org.openscience.cdk.DefaultChemObjectBuilder;
 import org.openscience.cdk.exception.InvalidSmilesException;
 import org.openscience.cdk.formula.IsotopePattern;
@@ -82,13 +84,14 @@ import edu.umich.med.mrc2.datoolbox.data.enums.MassErrorType;
 import edu.umich.med.mrc2.datoolbox.data.enums.ModificationType;
 import edu.umich.med.mrc2.datoolbox.data.enums.MsStringType;
 import edu.umich.med.mrc2.datoolbox.data.enums.Polarity;
-import edu.umich.med.mrc2.datoolbox.data.enums.SpectrumSource;
 import edu.umich.med.mrc2.datoolbox.database.idt.MSRTLibraryUtils;
 import edu.umich.med.mrc2.datoolbox.main.AdductManager;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 
 public class MsUtils {
 
+	private static final Logger logger = LogManager.getLogger(MsUtils.class);
+	
 	public static final double NEUTRON_MASS = 1.003354838;
 	public static final double CARBON_MASS = 12.0;
 	public static final double CARBON_13_NATURAL_ABUNDANCE = 1.07;
@@ -204,11 +207,9 @@ public class MsUtils {
 			points2average.addAll(Arrays.asList(msms.getDataPoints()));
 
 		ArrayList<MsPointBucket> pointBaskets = new ArrayList<MsPointBucket>();
-
 		for (MsPoint p : points2average) {
 
 			added = false;
-
 			for (MsPointBucket basket : pointBaskets) {
 
 				if (basket.addPoint(p)) {
@@ -217,7 +218,6 @@ public class MsUtils {
 				}
 			}
 			if (!added) {
-
 				MsPointBucket newBasket = 
 						new MsPointBucket(p, massAccuracy, MassErrorType.ppm);
 				pointBaskets.add(newBasket);
@@ -235,8 +235,7 @@ public class MsUtils {
 
 		double b1 = mz * (1 - accuracyPpm / 1000000);
 		double b2 = mz * (1 + accuracyPpm / 1000000);
-		Range mzRange = new Range(Math.min(b1, b2), Math.max(b1, b2));
-		return mzRange;
+		return new Range(Math.min(b1, b2), Math.max(b1, b2));
 	}
 
 	public static Range createMassRange(
@@ -264,8 +263,7 @@ public class MsUtils {
 			double keyMass, double refMass, double massAccuracy) {
 
 		double diff = refMass * massAccuracy / 1000000;
-		Range mzRange = new Range(keyMass - diff, keyMass + diff);
-		return mzRange;
+		return new Range(keyMass - diff, keyMass + diff);
 	}
 	
 	public static double calculateAbsoluteMassError(MsPoint p1, MsPoint p2, MassErrorType type) {		
@@ -287,19 +285,17 @@ public class MsUtils {
 
 	public static double getAdductMz(double neutralMass, Adduct adduct) {
 
-		double adjusted = neutralMass * (double) adduct.getOligomericState()
+		double adjusted = neutralMass * adduct.getOligomericState()
 				+ calculateMassCorrectionFromAddedRemovedGroups(adduct);
-		double mz = adjusted / (double) Math.abs(adduct.getCharge());
-		return mz;
+		return adjusted / (double) Math.abs(adduct.getCharge());
 	}
 	
 	public static double calculateMassCorrectionFromAddedRemovedGroups(Adduct adduct) {
 
-		IMolecularFormula addedGroupMf, removedGroupMf;
+		IMolecularFormula addedGroupMf;
+		IMolecularFormula removedGroupMf;
 		double addedMass = 0.0d;
-		double removedMass = 0.0d;
-		double totalCorrection = 0.0d;
-		
+		double removedMass = 0.0d;		
 		adduct.finalizeModification();
 
 		if (!adduct.getAddedGroup().trim().isEmpty()) {
@@ -307,26 +303,24 @@ public class MsUtils {
 			addedGroupMf = MolecularFormulaManipulator.getMolecularFormula(
 					adduct.getAddedGroup().trim(), builder);
 			if(addedGroupMf == null) {
-				System.err.println("Unable to parse " + adduct.getAddedGroup().trim());
+				logger.warn(String.format("Unable to parse %s", adduct.getAddedGroup().trim()));
 				return 0.0d;
 			}
 			addedMass = MolecularFormulaManipulator.getMass(
 					addedGroupMf, MolecularFormulaManipulator.MonoIsotopic);
-			//	addedMass = MolecularFormulaManipulator.getMajorIsotopeMass(addedGroupMf);
 		}
 		if (!adduct.getRemovedGroup().trim().isEmpty()) {
 
 			removedGroupMf = MolecularFormulaManipulator.getMolecularFormula(
 					adduct.getRemovedGroup().trim(), builder);
 			if(removedGroupMf == null) {
-				System.err.println("Unable to parse " + adduct.getRemovedGroup().trim());
+				logger.warn(String.format("Unable to parse %s", adduct.getRemovedGroup().trim()));
 				return 0.0d;
 			}
-			removedMass = MolecularFormulaManipulator.getMass(removedGroupMf, MolecularFormulaManipulator.MonoIsotopic);
-		//	removedMass = MolecularFormulaManipulator.getMajorIsotopeMass(removedGroupMf);
+			removedMass = MolecularFormulaManipulator.getMass(
+					removedGroupMf, MolecularFormulaManipulator.MonoIsotopic);
 		}
-		totalCorrection = addedMass - removedMass - ELECTRON_MASS * adduct.getCharge();
-		return totalCorrection;
+		return addedMass - removedMass - ELECTRON_MASS * adduct.getCharge();
 	}
 	
 	public static double calculateExchangeMassDifference(AdductExchange exchange) {
@@ -378,19 +372,16 @@ public class MsUtils {
 
 		double chargeCorrected = basePeak.getMz() * Math.abs(primaryAdduct.getCharge());
 
-		double correctForAdditionLossOligo = (chargeCorrected
+		return (chargeCorrected
 				- calculateMassCorrectionFromAddedRemovedGroups(primaryAdduct)) / primaryAdduct.getOligomericState()
 				+ primaryAdduct.getCharge() * ELECTRON_MASS;
-
-		return correctForAdditionLossOligo;
 	}
 
 	public static double getNeutralMassForAdduct(double parentMz, Adduct adduct) {
 
 		double chargeAdjusted = parentMz * (double) Math.abs(adduct.getCharge());
-		double neutralMass = (chargeAdjusted - calculateMassCorrectionFromAddedRemovedGroups(adduct))
+		return (chargeAdjusted - calculateMassCorrectionFromAddedRemovedGroups(adduct))
 				/ (double) adduct.getOligomericState();
-		return neutralMass;
 	}
 
 	public static boolean isBrominated(MsPoint[] pattern, double massAccuracy) {
@@ -503,19 +494,6 @@ public class MsUtils {
 					referenceMs.getMonoisotopicMz() * 1000000.0d);
 			if(deltaPpm > ppmMassAccuracy)
 				return false;
-			
-//			for(BasicIsotopicPattern ref : referenceMs.getIsotopicGroups()) {
-//
-//				for(BasicIsotopicPattern pm  : possibleMatchMs.getIsotopicGroups()) {
-//
-//					double refMz = ref.getDataPoints().iterator().next().getMz();
-//					double pmMz = pm.getDataPoints().iterator().next().getMz();
-//
-//					deltaPpm = Math.abs((refMz - pmMz)/refMz * 1000000.0d);
-//					if(deltaPpm < ppmMassAccuracy)
-//						return true;
-//				}
-//			}
 		}
 		else{ //If consider adduct assignment
 			for(Adduct refAd : referenceMs.getAdducts()) {
@@ -526,7 +504,6 @@ public class MsUtils {
 
 						double refMz = referenceMs.getMsForAdduct(refAd)[0].getMz();
 						double pmMz = possibleMatchMs.getMsForAdduct(pmAd)[0].getMz();
-
 						deltaPpm = Math.abs((refMz - pmMz)/refMz * 1000000.0d);
 						if(deltaPpm < ppmMassAccuracy)
 							return true;
@@ -648,10 +625,7 @@ public class MsUtils {
 				refMsMs.getParent().getMz(), 
 				matchMsMs.getParent().getMz(), 
 				massErrorType);
-		if(error < massAccuracy)
-			return true;
-		else
-			return false;
+		return error < massAccuracy;
 	}
 	
 	public static Collection<MsPoint[]>getIsotopicGroupsForSpectrum(MassSpectrum spectrum, int maxCharge){
@@ -661,17 +635,14 @@ public class MsUtils {
 		ArrayList<MsPoint[]>isoPatternPoints = new ArrayList<MsPoint[]>();
 		isoPatterns.add(new BasicIsotopicPattern(pattern[0]));
 		boolean added;
-
 		for(int j=1; j<pattern.length; j++) {
 
 			added = false;
-
 			for(int i = maxCharge; i>0; i--) {
 
 				for(BasicIsotopicPattern bip : isoPatterns) {
 
 					if(bip.addDataPoint(pattern[j], i)) {
-
 						added = true;
 						break;
 					}
@@ -688,22 +659,19 @@ public class MsUtils {
 
 	public static void guessAdducts(MassSpectrum spectrum, Polarity polarity, int maxCharge) {
 
-		// Isolate aducts
+		// Isolate adducts
 		MsPoint[] pattern = spectrum.getCompletePattern();
 		ArrayList<BasicIsotopicPattern>isoPatterns = new ArrayList<BasicIsotopicPattern>();
 		isoPatterns.add(new BasicIsotopicPattern(pattern[0]));
 		boolean added;
-
 		for(int j=1; j<pattern.length; j++) {
 
 			added = false;
-
 			for(int i = maxCharge; i>0; i--) {
 
 				for(BasicIsotopicPattern bip : isoPatterns) {
 
 					if(bip.addDataPoint(pattern[j], i)) {
-
 						added = true;
 						break;
 					}
@@ -717,7 +685,6 @@ public class MsUtils {
 
 			Adduct adduct = AdductManager.getDefaultAdductForCharge(isoPatterns.get(0).getCharge());
 			Set<MsPoint> points = isoPatterns.get(0).getDataPoints();
-
 			if(adduct != null && !points.isEmpty()) {
 
 				spectrum.clearAdductMap();
@@ -729,9 +696,7 @@ public class MsUtils {
 			//	TODO Debug only, replace with real adduct assignment
 			Adduct adduct = AdductManager.getDefaultAdductForCharge(isoPatterns.get(0).getCharge());
 			Set<MsPoint> points = isoPatterns.get(0).getDataPoints();
-
 			if(adduct != null && !points.isEmpty()) {
-
 				spectrum.clearAdductMap();
 				spectrum.addSpectrumForAdduct(adduct, points);
 			}
@@ -752,145 +717,67 @@ public class MsUtils {
 		MsPoint[] observed = feature.getSpectrum().getMsForAdduct(adductMatch.getUnknownMatch());
 		MsPoint[] library = feature.getPrimaryIdentity().getMsRtLibraryMatch().
 				getLibrarySpectrum().getMsForAdduct(adductMatch.getLibraryMatch());
-		if(observed == null || library == null)
+		if(observed.length == 0 || library.length == 0)
 			return Double.NaN;
 		
 		return (observed[0].getMz() - library[0].getMz()) / library[0].getMz() * 1000000.0d;
 	}
 
-	public static double getPpmMassErrorForIdentity(MsFeature parentFeature, MsFeatureIdentity id) {
-
-		double error = 0.0d;
-		LibraryMsFeature mslf = null;
-		MassSpectrum obsSpec = parentFeature.getSpectrum();
-
-		if(obsSpec == null)
-			return 0.0d;
-
-		if(id.getIdSource().equals(CompoundIdSource.LIBRARY)) {
-			
-			MsRtLibraryMatch libMatch = id.getMsRtLibraryMatch();
-			if(libMatch == null)
-				return 0.0d;
-
-			if(libMatch.getTopAdductMatch() == null)
-				return 0.0d;
-			
-			Adduct idAdduct = libMatch.getTopAdductMatch().getUnknownMatch();
-			if(idAdduct != null) {
-
-				//	Compare to library feature if present
-				if(libMatch.getLibraryTargetId() != null) {
-
-					try {
-						mslf = MSRTLibraryUtils.getLibraryFeatureById(libMatch.getLibraryTargetId());
-					} catch (Exception e) {
-						// TODO Auto-generated catch block
-						e.printStackTrace();
-					}
-					if(mslf != null) {
-
-						MsPoint[] ms = obsSpec.getMsForAdduct(idAdduct);
-						Adduct matchAdduct = libMatch.getTopAdductMatch().getLibraryMatch();
-
-						if(matchAdduct != null) {
-
-							MsPoint[] libMs = mslf.getSpectrum().getMsForAdduct(matchAdduct);
-							if(libMs != null)
-								error = (libMs[0].getMz() - ms[0].getMz())/libMs[0].getMz() * 1000000.0d;
-						}
-					}
-				}
-				//	TODO compare to database ID if present
-			}
-		}		
-		//	Calculate error for MSMS match based on parent M/Z in experimental and library spectrum
-		if(id.getIdSource().equals(CompoundIdSource.LIBRARY_MS2) || 
-				id.getIdSource().equals(CompoundIdSource.LIBRARY_MS2_RT)) {
-
-			if(id.getReferenceMsMsLibraryMatch() != null) {
-				
-				MsPoint parentPeak = id.getReferenceMsMsLibraryMatch().getMatchedLibraryFeature().getParent();
-				if(parentPeak == null) {
-					//	System.out.println("No parent peak for " + id.getName());
-					return 0.0d;
-				}
-				double libParentMz = parentPeak.getMz();
-				TandemMassSpectrum msms = parentFeature.getSpectrum().getTandemSpectrum(SpectrumSource.EXPERIMENTAL);
-				if(msms != null) {
-					double expParentMz = msms.getParent().getMz();
-					error = (expParentMz - libParentMz)/libParentMz * 1000000.0d;
-				}
-			}
-		}
-		return error;
+	public static double getPpmMassErrorForIdentity(
+			MsFeature parentFeature, 
+			MsFeatureIdentity id) {
+		return getMassErrorForIdentity(parentFeature, id, MassErrorType.ppm);
 	}
 	
 	public static double getMassErrorForIdentity(
 			MsFeature parentFeature, 
 			MsFeatureIdentity id, 
 			MassErrorType errorType) {
-
-		double error = 0.0d;
-		LibraryMsFeature mslf = null;
-		MassSpectrum obsSpec = parentFeature.getSpectrum();
-
-		if(obsSpec == null)
-			return 0.0d;
-
-		if(id.getIdSource().equals(CompoundIdSource.LIBRARY)) {
-			
-			MsRtLibraryMatch libMatch = id.getMsRtLibraryMatch();
-			if(libMatch == null)
-				return 0.0d;
-
-			if(libMatch.getTopAdductMatch() == null)
-				return 0.0d;
-			
-			Adduct idAdduct = libMatch.getTopAdductMatch().getUnknownMatch();
-			if(idAdduct != null) {
-
-				//	Compare to library feature if present
-				if(libMatch.getLibraryTargetId() != null) {
-
-					try {
-						mslf = MSRTLibraryUtils.getLibraryFeatureById(libMatch.getLibraryTargetId());
-					} catch (Exception e) {
-						// TODO Auto-generated catch block
-						e.printStackTrace();
-					}
-					if(mslf != null) {
-
-						MsPoint[] ms = obsSpec.getMsForAdduct(idAdduct);
-						Adduct matchAdduct = libMatch.getTopAdductMatch().getLibraryMatch();
-						if(matchAdduct != null) {
-
-							MsPoint[] libMs = mslf.getSpectrum().getMsForAdduct(matchAdduct);
-							if(libMs != null)
-								return calculateMassError(libMs[0].getMz(), ms[0].getMz(), errorType);
-						}
-					}
-				}
-			}
+		if(id.getIdSource().equals(CompoundIdSource.LIBRARY)) {			
+			return getMassErrorForIdentityFromMsRtLibrary(parentFeature, id, errorType);		
 		}		
 		//	Calculate error for MSMS match based on parent M/Z in experimental and library spectrum
 		if(id.getIdSource().equals(CompoundIdSource.LIBRARY_MS2) || 
-				id.getIdSource().equals(CompoundIdSource.LIBRARY_MS2_RT)) {
-
-			if(id.getReferenceMsMsLibraryMatch() != null) {
-				
-				MsPoint parentPeak = id.getReferenceMsMsLibraryMatch().getMatchedLibraryFeature().getParent();
-				if(parentPeak == null) {
-					System.out.println("No parent peak for " + id.getCompoundName());
-					return 0.0d;
-				}
-				TandemMassSpectrum msms = parentFeature.getSpectrum().getExperimentalTandemSpectrum();
-				if(msms != null)
-					return calculateMassError(parentPeak.getMz(), msms.getParent().getMz(), errorType);
-				
-			}
+				id.getIdSource().equals(CompoundIdSource.LIBRARY_MS2_RT)) {		
+			return getMassErrorForIdentityFromMSMSLibrary(parentFeature, id, errorType);			
+		}		
+		return 0.0d;
+	}
+	
+	public static double getMassErrorForIdentityFromMsRtLibrary(
+			MsFeature parentFeature, 
+			MsFeatureIdentity id, 
+			MassErrorType errorType) { 
+		
+		MassSpectrum obsSpec = parentFeature.getSpectrum();
+		if(obsSpec == null)
+			return 0.0d;
+		
+		MsRtLibraryMatch libMatch = id.getMsRtLibraryMatch();
+		if(libMatch == null || libMatch.getTopAdductMatch() == null)
+			return 0.0d;
+		
+		Adduct idAdduct = libMatch.getTopAdductMatch().getUnknownMatch();
+		if(idAdduct == null) {
+			return 0.0d;
 		}
-		return error;
+		MsPoint[] ms = obsSpec.getMsForAdduct(idAdduct);
+		if(ms.length > 0) {
+			return getMassErrorForIdentityFromMsRtLibrary(ms[0].getMz(), id, errorType);
+		}
+		return 0.0d;
+	}
+	
+	public static double getMassErrorForIdentityFromMSMSLibrary(
+			MsFeature parentFeature, 
+			MsFeatureIdentity id, 
+			MassErrorType errorType) { 
+		
+		TandemMassSpectrum msms = parentFeature.getSpectrum().getExperimentalTandemSpectrum();
+		if(msms == null || msms.getParent() == null)
+			return 0.0d;
+		else
+			return getMassErrorForIdentityFromMSMSLibrary(msms.getParent().getMz(), id, errorType);
 	}
 	
 	public static double getMassErrorForIdentity(
@@ -898,58 +785,57 @@ public class MsUtils {
 			MsFeatureIdentity id, 
 			MassErrorType errorType) {
 
-		double error = 0.0d;
-		LibraryMsFeature mslf = null;
-
-		if(id.getIdSource().equals(CompoundIdSource.LIBRARY)) {
-			
-			MsRtLibraryMatch libMatch = id.getMsRtLibraryMatch();
-			if(libMatch == null)
-				return 0.0d;
-
-			if(libMatch.getTopAdductMatch() == null)
-				return 0.0d;
-			
-			Adduct idAdduct = libMatch.getTopAdductMatch().getUnknownMatch();
-			if(idAdduct != null) {
-
-				//	Compare to library feature if present
-				if(libMatch.getLibraryTargetId() != null) {
-
-					try {
-						mslf = MSRTLibraryUtils.getLibraryFeatureById(libMatch.getLibraryTargetId());
-					} catch (Exception e) {
-						// TODO Auto-generated catch block
-						e.printStackTrace();
-					}
-					if(mslf != null) {
-
-						Adduct matchAdduct = libMatch.getTopAdductMatch().getLibraryMatch();
-						if(matchAdduct != null) {
-
-							MsPoint[] libMs = mslf.getSpectrum().getMsForAdduct(matchAdduct);
-							if(libMs != null)
-								return calculateMassError(libMs[0].getMz(), expectedMz, errorType);
-						}
-					}
-				}
-			}
+		if(id.getIdSource().equals(CompoundIdSource.LIBRARY)) {			
+			return getMassErrorForIdentityFromMsRtLibrary(expectedMz, id, errorType);			
 		}		
 		//	Calculate error for MSMS match based on parent M/Z in experimental and library spectrum
 		if(id.getIdSource().equals(CompoundIdSource.LIBRARY_MS2) || 
 				id.getIdSource().equals(CompoundIdSource.LIBRARY_MS2_RT)) {
-
-			if(id.getReferenceMsMsLibraryMatch() != null) {
-				
-				MsPoint parentPeak = id.getReferenceMsMsLibraryMatch().getMatchedLibraryFeature().getParent();
-				if(parentPeak == null) {
-					System.out.println("No parent peak for " + id.getCompoundName());
-					return 0.0d;
-				}
-				return calculateMassError(parentPeak.getMz(), expectedMz, errorType);				
-			}
+			getMassErrorForIdentityFromMSMSLibrary(expectedMz, id, errorType);
 		}
-		return error;
+		return 0.0d;
+	}
+	
+	public static double getMassErrorForIdentityFromMsRtLibrary(
+			double expectedMz, 
+			MsFeatureIdentity id, 
+			MassErrorType errorType) {
+		MsRtLibraryMatch libMatch = id.getMsRtLibraryMatch();
+		if(libMatch == null || libMatch.getTopAdductMatch() == null)
+			return 0.0d;
+		
+		Adduct idAdduct = libMatch.getTopAdductMatch().getUnknownMatch();
+		if(idAdduct != null && libMatch.getLibraryTargetId() != null) {
+
+			LibraryMsFeature mslf = MSRTLibraryUtils.getLibraryFeatureById(libMatch.getLibraryTargetId());
+			if(mslf == null) {
+				logger.error(String.format("Failed to get library feature for ID %s", libMatch.getLibraryTargetId()));
+				return 0.0d;
+			}
+			Adduct matchAdduct = libMatch.getTopAdductMatch().getLibraryMatch();
+			if(matchAdduct != null) {
+				MsPoint[] libMs = mslf.getSpectrum().getMsForAdduct(matchAdduct);
+				if(libMs.length > 0)
+					return calculateMassError(libMs[0].getMz(), expectedMz, errorType);
+			}			
+		}
+		return 0.0d;
+	}
+	
+	public static double getMassErrorForIdentityFromMSMSLibrary(
+			double expectedMz,
+			MsFeatureIdentity id, 
+			MassErrorType errorType) { 	
+		
+		if(id.getReferenceMsMsLibraryMatch() == null)
+			return 0.0d;
+		
+		MsPoint parentPeak = id.getReferenceMsMsLibraryMatch().getMatchedLibraryFeature().getParent();
+		if(parentPeak == null) {
+			System.out.println("No parent peak for " + id.getCompoundName());
+			return 0.0d;
+		}
+		return calculateMassError(parentPeak.getMz(), expectedMz, errorType);	
 	}
 	
 	public static double calculateMassError(

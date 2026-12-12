@@ -105,7 +105,7 @@ public class MsFeatureIdentityComparator extends ObjectCompatrator<MsFeatureIden
 				return -result;
 			
 		case pimaryId:
-			result = o1.getUniqueId().compareTo(o2.getUniqueId());
+			result = o1.getId().compareTo(o2.getId());
 
 			if (direction == SortDirection.ASC)
 				return result;

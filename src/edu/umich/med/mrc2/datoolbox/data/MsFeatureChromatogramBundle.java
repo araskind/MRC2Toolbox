@@ -36,15 +36,13 @@ import edu.umich.med.mrc2.datoolbox.project.store.ObjectNames;
 import edu.umich.med.mrc2.datoolbox.utils.ChromatogramUtils;
 
 public class MsFeatureChromatogramBundle implements Serializable {
-	
-	/**
-	 * 
-	 */
+
 	private static final long serialVersionUID = -1701321428762284984L;
-	private ChromatogramDefinition chromatogramDefinition;
-	private Map<DataFile, Collection<ExtractedIonData>>chromatograms;
-	private String featureId;
 	
+	private final String featureId;
+	private final ChromatogramDefinition chromatogramDefinition;
+	private final Map<DataFile, Collection<ExtractedIonData>>chromatograms;
+		
 	public MsFeatureChromatogramBundle(
 			String featureId, 
 			ChromatogramDefinition chromatogramDefinition) {
@@ -56,32 +54,23 @@ public class MsFeatureChromatogramBundle implements Serializable {
 
 	public void addChromatogramsForDataFile(
 			DataFile df, Collection<ExtractedIonData>chromatograms2add) {
+		if(chromatograms2add == null || chromatograms2add.isEmpty())
+			return;
 		
-		if(chromatograms.get(df) == null)
-			chromatograms.put(df, new TreeSet<ExtractedIonData>(ChromatogramUtils.eidComparator));
-			
-		if(chromatograms2add != null && !chromatograms2add.isEmpty()) {
-			try {
-				chromatograms.get(df).addAll(chromatograms2add);
-			} catch (Exception e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-		}
+		chromatograms.computeIfAbsent(
+				df, _ -> new TreeSet<ExtractedIonData>(ChromatogramUtils.eidComparator));					 			
+		chromatograms.get(df).addAll(chromatograms2add);
 	}
 	
 	public void addChromatogramForDataFile(
 			DataFile df, ExtractedIonData chromatogram2add) {
 		
-		if(chromatograms.get(df) == null)
-			chromatograms.put(df, new TreeSet<ExtractedIonData>(ChromatogramUtils.eidComparator));
-			
-		try {
-			chromatograms.get(df).add(chromatogram2add);
-		} catch (Exception e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		if(chromatogram2add == null)
+			return;
+		
+		chromatograms.computeIfAbsent(
+				df, _ -> new TreeSet<ExtractedIonData>(ChromatogramUtils.eidComparator));
+		chromatograms.get(df).add(chromatogram2add);
 	}
 	
 	public Collection<ExtractedIonData>getChromatogramsForDataFile(DataFile df){

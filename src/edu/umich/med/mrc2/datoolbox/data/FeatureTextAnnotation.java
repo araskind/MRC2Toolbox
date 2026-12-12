@@ -22,6 +22,7 @@
 package edu.umich.med.mrc2.datoolbox.data;
 
 import java.util.Date;
+import java.util.Objects;
 import java.util.UUID;
 
 import edu.umich.med.mrc2.datoolbox.data.enums.DataPrefix;
@@ -31,51 +32,44 @@ public class FeatureTextAnnotation implements Comparable<FeatureTextAnnotation> 
 	private final Date dateCreated;
 	private Date dateModified;
 	private String text;
-	private String uniqueId;
+	private String id;
 
 	public FeatureTextAnnotation(String text) {
 		super();
 		this.text = text;
 		dateCreated = new Date();
 		dateModified = new Date();
-		uniqueId = DataPrefix.ANNOTATION.getName() + UUID.randomUUID().toString();
+		id = DataPrefix.ANNOTATION.getName() + UUID.randomUUID().toString();
 	}
 
 	public FeatureTextAnnotation(String uid, String contents) {
-		uniqueId = uid;
+		id = uid;
 		this(contents);
 	}
 
 	@Override
 	public int compareTo(FeatureTextAnnotation o) {
-		return uniqueId.compareTo(o.getUniqueId());
+		return id.compareTo(o.getId());
 	}
 
     @Override
     public boolean equals(Object obj) {
 
-        if (obj == null)
-            return false;
+        if (obj == null || !obj.getClass().equals(FeatureTextAnnotation.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-		if (obj == this)
-			return true;
-		
-        if (!FeatureTextAnnotation.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final FeatureTextAnnotation other = (FeatureTextAnnotation) obj;
-
-        if ((this.uniqueId == null) ? (other.getUniqueId() != null) : !this.uniqueId.equals(other.getUniqueId()))
-            return false;
-
-        return true;
+    	final FeatureTextAnnotation other = (FeatureTextAnnotation) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override
     public int hashCode() {
 
         int hash = 3;
-        hash = 53 * hash + (this.uniqueId != null ? this.uniqueId.hashCode() : 0);
+        hash = 53 * hash + (this.id != null ? this.id.hashCode() : 0);
         return hash;
     }
 
@@ -99,11 +93,11 @@ public class FeatureTextAnnotation implements Comparable<FeatureTextAnnotation> 
 		this.text = text;
 	}
 
-	public String getUniqueId() {
-		return uniqueId;
+	public String getId() {
+		return id;
 	}
 
-	public void setUniqueId(String uniqueId) {
-		this.uniqueId = uniqueId;
+	public void setId(String uniqueId) {
+		this.id = uniqueId;
 	}
 }

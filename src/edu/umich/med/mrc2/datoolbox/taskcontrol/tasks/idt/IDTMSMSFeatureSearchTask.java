@@ -911,7 +911,7 @@ public class IDTMSMSFeatureSearchTask extends AbstractTask {
 					MsFeatureIdentity id = new MsFeatureIdentity(feature.getCompoundIdentity(),
 							CompoundIdentificationConfidence.ACCURATE_MASS_MSMS);
 					id.setIdSource(CompoundIdSource.LIBRARY_MS2);
-					id.setUniqueId(rs.getString("MATCH_ID"));
+					id.setId(rs.getString("MATCH_ID"));
 					MSMSMatchType matchType = 
 							MSMSMatchType.getOptionByName(rs.getString("MATCH_TYPE"));
 					
@@ -998,7 +998,7 @@ public class IDTMSMSFeatureSearchTask extends AbstractTask {
 				MsFeatureIdentity id = new MsFeatureIdentity(feature.getCompoundIdentity(),
 						CompoundIdentificationConfidence.ACCURATE_MASS_MSMS);
 				id.setIdSource(CompoundIdSource.LIBRARY_MS2);
-				id.setUniqueId(rs.getString("MATCH_ID"));
+				id.setId(rs.getString("MATCH_ID"));
 				MSMSMatchType matchType = 
 						MSMSMatchType.getOptionByName(rs.getString("MATCH_TYPE"));
 				
@@ -1275,7 +1275,7 @@ public class IDTMSMSFeatureSearchTask extends AbstractTask {
 					if(rs.getString("IS_PRIMARY") != null)
 						id.setPrimary(true);
 
-					id.setUniqueId(rs.getString("IDENTIFICATION_ID"));
+					id.setId(rs.getString("IDENTIFICATION_ID"));
 					LIMSUser assignedBy = IDTDataCache.getUserById(rs.getString("ASSIGNED_BY"));
 					id.setAssignedBy(assignedBy);
 					id.setAssignedOn(new Date(rs.getDate("ASSIGNED_ON").getTime()));

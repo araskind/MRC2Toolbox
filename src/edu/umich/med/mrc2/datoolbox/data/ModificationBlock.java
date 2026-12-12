@@ -33,12 +33,10 @@ import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 
 public class ModificationBlock implements Serializable, XmlStorable {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = -3774547182137223469L;
-	private MsFeature featureOne;
-	private MsFeature featureTwo;
+	
+	private final MsFeature featureOne;
+	private final MsFeature featureTwo;
 	private Adduct modification;
 
 	public ModificationBlock(

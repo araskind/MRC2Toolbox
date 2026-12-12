@@ -217,7 +217,8 @@ public class MsOneTable  extends BasicTable {
 
 				MsPoint[] points = currentFeature.getSpectrum().getMsForAdduct(ad);
 				Arrays.sort(points, new MsDataPointComparator(SortProperty.Intensity, SortDirection.DESC));
-				for (int i = 0; i < massCount; i++)
+				int maxCount = Math.min(massCount, points.length);
+				for (int i = 0; i < maxCount; i++)
 					massList.add(MRC2ToolBoxConfiguration.getMzFormat().format(points[i].getMz()));
 			}
 		}

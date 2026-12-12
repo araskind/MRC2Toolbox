@@ -21,6 +21,7 @@
 
 package edu.umich.med.mrc2.datoolbox.data;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -60,7 +61,7 @@ import edu.umich.med.mrc2.datoolbox.project.store.XmlStorable;
 import edu.umich.med.mrc2.datoolbox.utils.MsUtils;
 import edu.umich.med.mrc2.datoolbox.utils.Range;
 
-public class MsFeature implements AnnotatedObject, XmlStorable {
+public class MsFeature implements Serializable, AnnotatedObject, XmlStorable {
 
 	protected static final long serialVersionUID = 1674860219322623509L;
 	protected String id;
@@ -115,41 +116,38 @@ public class MsFeature implements AnnotatedObject, XmlStorable {
 			String name, 
 			double neutralMass, 
 			double retentionTime) {
-
-		this();
 		this.name = name;
 		this.neutralMass = neutralMass;
 		this.retentionTime = retentionTime;
-		rtRange = new Range(retentionTime);
+		this.rtRange = new Range(retentionTime);
+		this();
 	}
 
 	public MsFeature(String name, double retentionTime) {
-
-		this();
 		this.name = name;
 		this.retentionTime = retentionTime;
-		rtRange = new Range(retentionTime);
+		this.rtRange = new Range(retentionTime);
+		this();
 	}
 
-	public MsFeature(String id, String name, double retentionTime) {
-
-		this();
-		this.id = id;
+	public MsFeature(String id, String name, double retentionTime) {		
 		this.name = name;
 		this.retentionTime = retentionTime;
-		rtRange = new Range(retentionTime);
+		this.rtRange = new Range(retentionTime);
+		this();
+		this.id = id;
 	}
 
 	public MsFeature(double retentionTime, Polarity polarity) {
-		this();
 		this.retentionTime = retentionTime;
-		rtRange = new Range(retentionTime);
+		this.rtRange = new Range(retentionTime);
 		this.polarity = polarity;
+		this();
 	}
 	
 	// Copy constructor 
 	public MsFeature(MsFeature source) {
-
+		this();
 		id = source.getId();
 		name = source.getName();
 		spectrum = new MassSpectrum(source.getSpectrum(), true);
@@ -159,15 +157,13 @@ public class MsFeature implements AnnotatedObject, XmlStorable {
 		neutralMass = source.getNeutralMass();
 		active = source.isActive();
 		qualityScore = source.getQualityScore();
-		identifications = new HashSet<>(source.getIdentifications());
 		source.getIdentifications().forEach(i -> identifications.add(new MsFeatureIdentity(i)));
 		for(MsFeatureIdentity msfid : identifications) {
 			if(msfid.equals(source.getPrimaryIdentity()))
 				setPrimaryIdentity(msfid);
 		}
 		annotatedObjectType = source.getAnnotatedObjectType();
-		annotations =  new TreeSet<>(source.getAnnotations());
-
+		annotations.addAll(source.getAnnotations());
 		defaultModification = source.getDefaultChemicalModification();
 		suggestedModification = null;
 		binnerAnnotation = source.getBinnerAnnotation();
@@ -303,7 +299,7 @@ public class MsFeature implements AnnotatedObject, XmlStorable {
 				findFirst().orElse(null);
 	}
 	
-	public void setIdentifications(HashSet<MsFeatureIdentity> identifications) {
+	public void setIdentifications(Set<MsFeatureIdentity> identifications) {
 
 		this.identifications = identifications;
 		setStatus(ParameterSetStatus.CHANGED);
@@ -347,10 +343,10 @@ public class MsFeature implements AnnotatedObject, XmlStorable {
 
 		if (identifications != null && !identifications.isEmpty()) {
 
-			for (MsFeatureIdentity id : identifications) {
+			for (MsFeatureIdentity fid : identifications) {
 
-				if (id != null)
-					idString = id.getCompoundIdentity().getDbId(db);
+				if (fid != null)
+					idString = fid.getCompoundIdentity().getDbId(db);
 			}
 		}
 		if (idString == null)
@@ -361,14 +357,14 @@ public class MsFeature implements AnnotatedObject, XmlStorable {
 
 	public CompoundIdentity getDatabaseIdentification(CompoundDatabaseEnum database) {
 
-		CompoundIdentity id = null;
+		CompoundIdentity cid = null;
 
 		for (MsFeatureIdentity present : identifications) {
 
 			if (present.getCompoundIdentity().getDbId(database) != null)
-				id = present.getCompoundIdentity();
+				cid = present.getCompoundIdentity();
 		}
-		return id;
+		return cid;
 	}
 	
 	/* 	End identification	*/
@@ -536,14 +532,10 @@ public class MsFeature implements AnnotatedObject, XmlStorable {
 
 	public boolean isIdentified() {
 		
-		if(primaryIdentity == null 
-				|| primaryIdentity.getCompoundIdentity() == null
-				|| primaryIdentity.getCompoundIdentity().getName() == null
-				|| primaryIdentity.getCompoundIdentity().getName().startsWith(DataPrefix.MS_LIBRARY_UNKNOWN_TARGET.getName())
-				)
-			return false;
-		else
-			return true;
+		return(primaryIdentity != null 
+				&& primaryIdentity.getCompoundIdentity() != null
+				&& primaryIdentity.getCompoundIdentity().getName() != null
+				&& !primaryIdentity.getCompoundIdentity().getName().startsWith(DataPrefix.MS_LIBRARY_UNKNOWN_TARGET.getName()));
 	}
 
 	public void setActive(boolean active) {
@@ -647,7 +639,7 @@ public class MsFeature implements AnnotatedObject, XmlStorable {
 		if (spectrum != null && spectrum.getPrimaryAdduct() != null) {
 			
 			MsPoint[] ms = spectrum.getMsForAdduct(spectrum.getPrimaryAdduct());			
-			if(ms != null)
+			if(ms.length > 0)
 				neutralMass = MsUtils.getNeutralMass(ms[0], spectrum.getPrimaryAdduct());		
 		}
 		return neutralMass;
@@ -698,41 +690,27 @@ public class MsFeature implements AnnotatedObject, XmlStorable {
 		if(statsSummary == null)
 			return false;
 
-		if(statsSummary.getSampleFrequency() > 0 || statsSummary.getPooledFrequency() > 0)
-			return true;
-		else
-			return false;
+		return (statsSummary.getSampleFrequency() > 0 
+				|| statsSummary.getPooledFrequency() > 0);
 	}
 
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(MsFeature.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!MsFeature.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final MsFeature other = (MsFeature) obj;
-        return this.id.equals(other.getId());
+    	final MsFeature other = (MsFeature) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override
     public int hashCode() {
         return id.hashCode();
     }
-    
-//    @Override
-//    public int hashCode() {
-//
-//        int hash = 3;
-//        hash = 53 * hash + (this.id != null ? this.id.hashCode() : 0)
-//        		+ (this.name != null ? this.name.hashCode() : 0);
-//        return id.hashCode();
-//    }
 
     public void addPostProcessorAnnotation(PostProcessorAnnotation annotation) {
 
@@ -774,7 +752,7 @@ public class MsFeature implements AnnotatedObject, XmlStorable {
 
 	public String getBicMetaboliteName() {
 
-		double rt = 0.0d;
+		double rt;
 		if(statsSummary == null)
 			rt = retentionTime;
 		else
@@ -840,8 +818,7 @@ public class MsFeature implements AnnotatedObject, XmlStorable {
 			return 0;
 		
 		List<MsFeatureIdentity> msmsHits = identifications.stream().
-				filter(fid -> Objects.nonNull(fid.getReferenceMsMsLibraryMatch())).
-				collect(Collectors.toList());
+				filter(fid -> Objects.nonNull(fid.getReferenceMsMsLibraryMatch())).toList();
 		
 		if(msmsHits.isEmpty())
 			return 0;
@@ -1029,12 +1006,12 @@ public class MsFeature implements AnnotatedObject, XmlStorable {
 
 	public MsFeature(Element featureElement) {
 
-		this();
-
-		id = featureElement.getAttributeValue(CommonFields.Id.name());
+		
 		name = featureElement.getAttributeValue(CommonFields.Name.name());
 		retentionTime = Double.parseDouble(
 				featureElement.getAttributeValue(MsFeatureFields.rt.name()));
+		this();
+		id = featureElement.getAttributeValue(CommonFields.Id.name());
 		
 		active = true;
 		if(featureElement.getAttributeValue(CommonFields.Enabled.name()) != null)
@@ -1085,17 +1062,14 @@ public class MsFeature implements AnnotatedObject, XmlStorable {
 			for(Element msfIdElement : msfIdList) {
 				
 				MsFeatureIdentity msfId = new MsFeatureIdentity(msfIdElement);
-				if(spectrum != null) {
-					
-					if(spectrum.getExperimentalTandemSpectrum() != null
+				if(spectrum != null && spectrum.getExperimentalTandemSpectrum() != null
 							&& msfId.getReferenceMsMsLibraryMatch() != null) { 
 						
 						msfId.getReferenceMsMsLibraryMatch().setEntropyBasedScore(
 								MSMSScoreCalculator.calculateDefaultEntropyMatchScore(
 										spectrum.getExperimentalTandemSpectrum(), 
 										msfId.getReferenceMsMsLibraryMatch()));
-					}
-				}
+				}				
 				if(msfId.isPrimary())
 					setPrimaryIdentity(msfId);
 				else

@@ -529,7 +529,8 @@ public class AdductAssignmentTask extends AbstractTask {
 						if(f.getSpectrum() != null)
 							pattern = f.getSpectrum().getMsForAdduct(f.getSpectrum().getPrimaryAdduct());
 
-						boolean isHalogenated = (MsUtils.isBrominated(pattern, massAccuracy) || MsUtils.isChlorinated(pattern, massAccuracy));
+						boolean isHalogenated = (MsUtils.isBrominated(pattern, massAccuracy) 
+								|| MsUtils.isChlorinated(pattern, massAccuracy));
 
 						annotationMap.put(f, new TreeSet<Adduct>());
 

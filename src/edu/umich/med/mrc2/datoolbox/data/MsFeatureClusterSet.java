@@ -234,16 +234,14 @@ public class MsFeatureClusterSet implements
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(MsFeatureClusterSet.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!MsFeatureClusterSet.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        return this.id.equals(((MsFeatureClusterSet) obj).getId());
+    	final MsFeatureClusterSet other = (MsFeatureClusterSet) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override

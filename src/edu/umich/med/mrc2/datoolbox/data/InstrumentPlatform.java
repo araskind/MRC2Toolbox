@@ -22,6 +22,7 @@
 package edu.umich.med.mrc2.datoolbox.data;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 import org.jdom2.Element;
 
@@ -46,21 +47,14 @@ public class InstrumentPlatform implements Serializable, Comparable<InstrumentPl
     @Override
     public boolean equals(Object obj) {
 
-        if (obj == null)
-            return false;
+        if (obj == null || !obj.getClass().equals(InstrumentPlatform.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-		if (obj == this)
-			return true;
-	
-        if (!InstrumentPlatform.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        final InstrumentPlatform other = (InstrumentPlatform) obj;
-
-        if ((this.id == null) ? (other.getId() != null) : !this.id.equals(other.getId()))
-            return false;
-
-        return true;
+    	final InstrumentPlatform other = (InstrumentPlatform) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override

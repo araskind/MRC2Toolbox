@@ -525,15 +525,17 @@ public class IsotopicPatternQCprocessor {
 				for(Adduct adduct : msf.getSpectrum().getAdducts()) {
 						
 					MsPoint[]rawMs = msf.getSpectrum().getMsForAdduct(adduct);
-					MsPoint[]scaledMs = MsUtils.normalizeAndSortMsPattern(rawMs);
-					for(int i=0; i<rawMs.length; i++) {
-						
-						updPs.setInt(2, i+1);
-						updPs.setDouble(3, rawMs[i].getMz());
-						updPs.setDouble(4, rawMs[i].getIntensity());
-						updPs.setDouble(5, scaledMs[i].getIntensity());
-						updPs.setString(6, adduct.getName());
-						updPs.addBatch();
+					if(rawMs.length > 0) {
+						MsPoint[]scaledMs = MsUtils.normalizeAndSortMsPattern(rawMs);
+						for(int i=0; i<rawMs.length; i++) {
+							
+							updPs.setInt(2, i+1);
+							updPs.setDouble(3, rawMs[i].getMz());
+							updPs.setDouble(4, rawMs[i].getIntensity());
+							updPs.setDouble(5, scaledMs[i].getIntensity());
+							updPs.setString(6, adduct.getName());
+							updPs.addBatch();
+						}
 					}
 				}
 				updPs.executeBatch();

@@ -283,14 +283,12 @@ public class MsDataSet extends AbstractXYDataset implements IntervalXYDataset {
 		for(Adduct ad : spectrum.getAdducts()){
 
 			MsPoint[] ms = spectrum.getMsForAdduct(ad, false);
-			if(ms == null || ms.length == 0)
-				continue;
-			
-			//	MsPoint[] msScaled = spectrum.getMsForAdduct(ad, true);
-			msSeries.put(featureCount, spectrum.getMsForAdduct(ad));			
-			labels.put(featureCount, ad.getName());
-			allPoints.addAll(spectrum.getMsPoints());
-			featureCount++;
+			if(ms.length > 0) {
+				msSeries.put(featureCount, spectrum.getMsForAdduct(ad));			
+				labels.put(featureCount, ad.getName());
+				allPoints.addAll(spectrum.getMsPoints());
+				featureCount++;
+			}
 		}
 		createNormalizedData();
 		createDataRanges();

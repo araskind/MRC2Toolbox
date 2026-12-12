@@ -28,7 +28,7 @@ public class MsFeatureDataPoint extends DataPoint {
 
 	private static final long serialVersionUID = -3062257632031978014L;
 	
-	private MsFeature msFeature;
+	private final MsFeature msFeature;
 
 	public MsFeatureDataPoint(double[] numericalValues, MsFeature msFeature) {
 		super(new DenseVector(numericalValues));

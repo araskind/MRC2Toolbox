@@ -26,6 +26,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -76,15 +77,16 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 	 */
 	private static final long serialVersionUID = -5100249593042159601L;
 
-	private String clusterId;
-	private Map<DataPipeline, Collection<MsFeature>>clusterFeatures;
-	private Map<DataPipeline, DescriptiveStatistics>featureRTStatistics;	
-	private Map<DataPipeline, DescriptiveStatistics>featureMZStatistics;
-	private Collection<MsFeature>disabledFeatures;
-	private Collection<MsFeature>markedForMerge;
+	private String id;
+	private final Map<DataPipeline, Collection<MsFeature>>clusterFeatures;
+	private final Map<DataPipeline, DescriptiveStatistics>featureRTStatistics;	
+	private final Map<DataPipeline, DescriptiveStatistics>featureMZStatistics;
+	private final Collection<MsFeature>disabledFeatures;
+	private final Collection<MsFeature>markedForMerge;	
+	private final Collection<ModificationBlock> chemicalModificationsMap;
+	private final Map<MsFeature, Set<Adduct>> annotationMap;
+	
 	private Matrix correlationMatrix;
-	private Collection<ModificationBlock> chemicalModificationsMap;
-	private Map<MsFeature, Set<Adduct>> annotationMap;
 	private boolean locked;
 	private boolean chargeMismatch;
 	private MsFeature primaryFeature;
@@ -92,7 +94,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 
 	public MsFeatureCluster() {
 
-		this.clusterId = DataPrefix.MS_FEATURE_CLUSTER.getName() 
+		this.id = DataPrefix.MS_FEATURE_CLUSTER.getName() 
 				+ UUID.randomUUID().toString();
 		clusterFeatures = new TreeMap<>();
 		featureRTStatistics = new TreeMap<>();
@@ -103,6 +105,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 		locked = false;
 		disabledFeatures = new HashSet<>();
 		markedForMerge = new HashSet<>();
+		annotationMap = new HashMap<>();
 	}
 
 	public void addFeature(MsFeature cf, DataPipeline pipeline) {
@@ -172,7 +175,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 
 	public Matrix createCorrelationMatrix(boolean activeOnly) {
 
-		//	TODO this may change to accomodate comparison of different methods
+		//	TODO this may change to acomodate comparison of different methods
 		if(clusterFeatures.isEmpty() || !isSingleDataPipeline())
 			return null;
 
@@ -187,18 +190,16 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 			sorted = this.getActiveFeatures();
 		else
 			sorted = clusterFeatures.get(assay).stream().
-				sorted(new MsFeatureComparator(SortProperty.Name)).
-				collect(Collectors.toList());
+				sorted(new MsFeatureComparator(SortProperty.Name)).toList();
 		long[] columnIndex =
 				sorted.stream().
 				map(f -> dataMatrix.getColumnForLabel(f)).
 				mapToLong(i -> i).
 				toArray();
 		
-		MsFeature[]sortedFeatureArray = sorted.toArray(new MsFeature[sorted.size()]);
-		
+		MsFeature[]sortedFeatureArray = sorted.toArray(new MsFeature[sorted.size()]);		
 
-		//	TODO	Select active samples - this is a temporary fix untill design subsets are implemented
+		//	TODO	Select active samples - this is a temporary fix until design subsets are implemented
 		ArrayList<Long>rowList = new ArrayList<Long>();
 		for(DataFile file : MRC2ToolBoxCore.getActiveMetabolomicsExperiment().
 				getDataFilesForAcquisitionMethod(assay.getAcquisitionMethod())) {
@@ -234,13 +235,13 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 		return correlationMatrix;
 	}
 
-	public String getClusterId() {
-		return clusterId;
+	public String getId() {
+		return id;
 	}
 
 	public double getCorrelation(MsFeature compoundFeature, MsFeature compoundFeature2) {
 
-		long[] coordinate = new long[] { correlationMatrix.getRowForLabel(compoundFeature),
+		long[] coordinate = { correlationMatrix.getRowForLabel(compoundFeature),
 				correlationMatrix.getRowForLabel(compoundFeature2) };
 		return correlationMatrix.getAsDouble(coordinate);
 	}
@@ -269,7 +270,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 				minus(correlationMatrix).replace(Ret.NEW, Double.NaN, 0.0d);
 	}
 
-	public HashSet<Adduct> getModificationsForFeaturePair(MsFeature featureOne, MsFeature featureTwo) {
+	public Set<Adduct> getModificationsForFeaturePair(MsFeature featureOne, MsFeature featureTwo) {
 
 		HashSet<Adduct> featureMods = new HashSet<Adduct>();
 
@@ -283,19 +284,17 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 
 	public String getNameForXicMethod(DataPipeline pipeline) {
 
-		String clusterName = "Cluster" + "_" + 
+		return "Cluster" + "_" + 
 				MRC2ToolBoxConfiguration.getMzFormat().format(getTopMass()) + "@"
 				+ MRC2ToolBoxConfiguration.getRtFormat().format(
 						featureRTStatistics.get(pipeline).getPercentile(50.0d));
-
-		return clusterName;
 	}
 
 	public int getNumberOfNamed() {
 
 		return (int) clusterFeatures.values().
 				stream().flatMap(c -> c.stream()).
-				filter(cf -> cf.isIdentified()).count();
+				filter(MsFeature::isIdentified).count();
 	}
 
 	public MsFeature getPrimaryFeature() {
@@ -439,11 +438,8 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 		double fmz = cf.getMonoisotopicMz();
 		if(cf.getStatsSummary() != null)
 			fmz = cf.getStatsSummary().getMedianObservedMz();
-				
-		if(!refMZRange.contains(fmz))
-			return false;	
-		
-		return true;
+
+		return refMZRange.contains(fmz);
 	}
 	
 	public boolean matchesPrimaryFeature(
@@ -558,8 +554,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 
 		String newName = cf.getName();
 		return clusterFeatures.get(pipeline).stream().
-				filter(f -> f.getName().equals(newName)).
-				findFirst().isPresent();
+				anyMatch(f -> f.getName().equals(newName));
 	}
 	
 	public boolean matchesOnMSMSParentIon(
@@ -570,9 +565,8 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 
 		return clusterFeatures.values().stream().
 				flatMap(c -> c.stream()).
-				filter(f -> MsUtils.matchesOnMSMSParentIon(
-						f, cf, massAccuracy, massErrorType, rtWindow, true)).
-				findFirst().isPresent();
+				anyMatch(f -> MsUtils.matchesOnMSMSParentIon(
+						f, cf, massAccuracy, massErrorType, rtWindow, true));
 	}
 	
 	public boolean matchesPrimaryFeatureOnMSMSParentIonMzRt(
@@ -644,7 +638,8 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 	}
 
 	public void setAnnotationMap(Map<MsFeature, Set<Adduct>> annotationMap) {
-		this.annotationMap = annotationMap;
+		this.annotationMap.clear();
+		this.annotationMap.putAll(annotationMap);
 	}
 
 	public void setCorrelationMatrix(Matrix clusterCorrMatrix) {
@@ -737,8 +732,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 		//	MS1
 		Collection<MsPoint>inputPoints = getFeatures().stream().
 				filter(f -> Objects.nonNull(f.getSpectrum())).
-				flatMap(f -> f.getSpectrum().getMsPoints().stream()).
-				collect(Collectors.toList());
+				flatMap(f -> f.getSpectrum().getMsPoints().stream()).toList();
 		Collection<MsPoint>averageMS1Spectrum = 
 				MsUtils.averageMassSpectrum(inputPoints, mzBinWidth, errorType);
 		spectrum.replaceDataPoints(averageMS1Spectrum);
@@ -747,8 +741,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 		List<TandemMassSpectrum> msmsList = getFeatures().stream().
 			filter(f -> Objects.nonNull(f.getSpectrum())).
 			filter(f -> Objects.nonNull(f.getSpectrum().getExperimentalTandemSpectrum())).
-			map(f -> f.getSpectrum().getExperimentalTandemSpectrum()).
-			collect(Collectors.toList());
+			map(f -> f.getSpectrum().getExperimentalTandemSpectrum()).toList();
 		Range isolationWindow = msmsList.get(0).getIsolationWindow();
 		for(int i=1; i<msmsList.size(); i++)
 			isolationWindow.extendRange(msmsList.get(i).getIsolationWindow());
@@ -757,8 +750,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 				map(s -> s.getParent()).toList();			
 		MsPoint parent = MsUtils.getAveragePoint(inputParentPoints);
 		Collection<MsPoint>inputMS2Points = msmsList.stream().
-				flatMap(s -> s.getSpectrum().stream()).
-				collect(Collectors.toList());
+				flatMap(s -> s.getSpectrum().stream()).toList();
 		Collection<MsPoint>averageMS2Spectrum = 
 				MsUtils.averageMassSpectrum(inputMS2Points, mzBinWidth, errorType);
 		TandemMassSpectrum msms = new TandemMassSpectrum(
@@ -818,8 +810,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 		List<Collection<MsPoint>> msmsList = clusterFeatures.values().stream().
 			flatMap(c -> c.stream()).
 			filter(f -> Objects.nonNull(f.getSpectrum().getExperimentalTandemSpectrum())).
-			map(f -> f.getSpectrum().getExperimentalTandemSpectrum().getSpectrum()).
-			collect(Collectors.toList());
+			map(f -> f.getSpectrum().getExperimentalTandemSpectrum().getSpectrum()).toList();
 		double maxScore = 0.0d;
 		
 		Collection<MsPoint>newMsms = cf.getSpectrum().getExperimentalTandemSpectrum().getSpectrum();
@@ -837,8 +828,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 			DataPipeline pipeline, SortProperty property){
 		
 		return clusterFeatures.get(pipeline).
-				stream().sorted(new MsFeatureComparator(property)).
-				collect(Collectors.toList());
+				stream().sorted(new MsFeatureComparator(property)).toList();
 	}
 	
 	public Collection<MsFeature>getFeturesForDataPipeline(DataPipeline pipeline){		
@@ -860,27 +850,25 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
     @Override
     public boolean equals(Object obj) {
 
-		if (obj == null)
-			return false;
-		
-		if (obj == this)
-			return true;
+		if (obj == null || !obj.getClass().equals(MsFeatureCluster.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
 
-        if (!MsFeatureCluster.class.isAssignableFrom(obj.getClass()))
-            return false;
-
-        return this.clusterId.equals(((MsFeatureCluster) obj).getClusterId());
+    	final MsFeatureCluster other = (MsFeatureCluster) obj;
+    	return Objects.equals(this.id, other.getId());
     }
 
     @Override
     public int hashCode() {
-        return clusterId.hashCode();
+        return id.hashCode();
     }
     
-    public MsFeature getFeatureById(String id) {
+    public MsFeature getFeatureById(String fid) {
     	
     	return clusterFeatures.values().stream().
-				flatMap(v -> v.stream()).filter(f -> f.getId().equals(id)).
+				flatMap(v -> v.stream()).filter(f -> f.getId().equals(fid)).
 				findFirst().orElse(null);
     }
     
@@ -889,7 +877,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 		
 		Element msFeatureClusterElement = 
 				new Element(ObjectNames.MsFeatureCluster.name());
-		msFeatureClusterElement.setAttribute(CommonFields.Id.name(), clusterId);
+		msFeatureClusterElement.setAttribute(CommonFields.Id.name(), id);
 		msFeatureClusterElement.setAttribute(
 				CommonFields.Locked.name(), Boolean.toString(locked));
 		msFeatureClusterElement.setAttribute(
@@ -966,7 +954,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 	//	TODO handle merged features by adding them to averaged library for pipeline!
 	public MsFeatureCluster(Element msFeatureClusterElement, DataAnalysisProject project) {
 		this();
-		clusterId = msFeatureClusterElement.getAttributeValue(CommonFields.Id.name());
+		id = msFeatureClusterElement.getAttributeValue(CommonFields.Id.name());
 		locked = Boolean.parseBoolean(
 				msFeatureClusterElement.getAttributeValue(CommonFields.Locked.name()));
 		chargeMismatch = Boolean.parseBoolean(
@@ -1005,8 +993,8 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 				MsFeatureClusterFields.disabledFeatures.name());
 		if(disabledElement != null) {
 			String[]featureIds = disabledElement.getText().split(",");
-			for(String id : featureIds) {
-				MsFeature df = getFeatureById(id);
+			for(String fid : featureIds) {
+				MsFeature df = getFeatureById(fid);
 				if(df != null)
 					disabledFeatures.add(df);
 			}
@@ -1016,8 +1004,8 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 				MsFeatureClusterFields.markedForMerge.name());
 		if(markedForMergeElement != null) {
 			String[]featureIds = markedForMergeElement.getText().split(",");
-			for(String id : featureIds) {
-				MsFeature df = getFeatureById(id);
+			for(String fid : featureIds) {
+				MsFeature df = getFeatureById(fid);
 				if(df != null)
 					markedForMerge.add(df);
 			}
@@ -1040,8 +1028,8 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 					annotationMapElement.getChildren(MsFeatureClusterFields.annotationMapEntry.name());
 			for(Element annotationMapEntryElement : annotationMapEntryElementList) {
 				
-				String id = annotationMapEntryElement.getAttributeValue(CommonFields.Id.name());				
-				MsFeature feature = getFeatureById(id);
+				String fid = annotationMapEntryElement.getAttributeValue(CommonFields.Id.name());				
+				MsFeature feature = getFeatureById(fid);
 				Set<Adduct>fAdducts = new TreeSet<Adduct>();
 				String[]adductIds = annotationMapEntryElement.getText().split(",");
 				for(String adductId : adductIds) {

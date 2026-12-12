@@ -533,7 +533,7 @@ public class IDTMS1FeatureSearchTask extends AbstractTask {
 				if(statusId != null) 
 					id.setIdentificationLevel(IDTDataCache.getMSFeatureIdentificationLevelById(statusId));			
 
-				id.setUniqueId(rs.getString("MATCH_ID"));
+				id.setId(rs.getString("MATCH_ID"));
 				id.setMsRtLibraryMatch(match);
 				
 				String adductId = rs.getString("ADDUCT_ID");
@@ -600,7 +600,7 @@ public class IDTMS1FeatureSearchTask extends AbstractTask {
 				if(rs.getString("IS_PRIMARY") != null)
 					id.setPrimary(true);
 
-				id.setUniqueId(rs.getString("IDENTIFICATION_ID"));
+				id.setId(rs.getString("IDENTIFICATION_ID"));
 				LIMSUser assignedBy = IDTDataCache.getUserById(rs.getString("ID_SOURCE"));
 				id.setAssignedBy(assignedBy);
 				id.setAssignedOn(new Date(rs.getDate("ASSIGNED_ON").getTime()));

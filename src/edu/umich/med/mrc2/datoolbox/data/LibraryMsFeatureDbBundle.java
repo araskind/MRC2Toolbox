@@ -57,6 +57,4 @@ public class LibraryMsFeatureDbBundle {
 	public CompoundIdentificationConfidence getIdConfidence() {
 		return idConfidence;
 	}
-
-
 }

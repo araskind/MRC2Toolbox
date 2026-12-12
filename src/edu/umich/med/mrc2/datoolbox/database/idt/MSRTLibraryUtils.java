@@ -950,11 +950,15 @@ public class MSRTLibraryUtils {
 
 			//	Attach annotations
 			attachAnnotations(newTarget, conn);
-
+			
+			ConnectionManager.releaseConnection(conn);
+			
 			return newTarget;
 		}
-		ConnectionManager.releaseConnection(conn);
-		return null;
+		else {
+			ConnectionManager.releaseConnection(conn);
+			return null;
+		}
 	}
 
 	public static void attachAnnotations(LibraryMsFeature newTarget, Connection conn) {

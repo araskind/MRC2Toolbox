@@ -22,6 +22,7 @@
 package edu.umich.med.mrc2.datoolbox.data;
 
 import java.util.Date;
+import java.util.Objects;
 import java.util.Set;
 
 import org.jdom2.Element;
@@ -32,11 +33,7 @@ import edu.umich.med.mrc2.datoolbox.project.store.IDTExperimentalSampleFields;
 import edu.umich.med.mrc2.datoolbox.utils.ProjectUtils;
 
 public class IDTExperimentalSample extends ExperimentalSample  {
-
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -3203240397816147097L;
+	
 	private StockSample parentStockSample;
 	private Date dateCreated;
 	private String description;
@@ -77,6 +74,28 @@ public class IDTExperimentalSample extends ExperimentalSample  {
 	public void setDescription(String description) {
 		this.description = description;
 	}
+	
+    @Override
+    public boolean equals(Object obj) {
+
+		if (obj == null || !obj.getClass().equals(IDTExperimentalSample.class)) {
+    		return false;
+    	}
+    	if (obj == this)
+    		return true;
+
+    	final IDTExperimentalSample other = (IDTExperimentalSample) obj;
+    	
+    	if(!Objects.equals(this.parentStockSample, other.getParentStockSample()))
+    		return false;
+    	
+    	return Objects.equals(this.id, other.getId());
+    }
+
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 	
 	@Override
 	public Element getXmlElement() {

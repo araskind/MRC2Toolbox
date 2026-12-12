@@ -140,7 +140,7 @@ public class ConvertCefLibraryForRecursionTask extends CEFProcessingTask {
 	
 	private boolean isIsotopicPatternLikely(MsPoint[]pattern) {
 		
-		if(pattern[0].getIntensity() < pattern[1].getIntensity())
+		if(pattern.length == 0 || pattern[0].getIntensity() < pattern[1].getIntensity())
 			return false;
 		
 		//	For now just check for long alternating intensity patterns
