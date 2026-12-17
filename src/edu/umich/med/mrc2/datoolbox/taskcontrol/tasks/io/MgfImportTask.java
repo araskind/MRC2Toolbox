@@ -22,7 +22,6 @@
 package edu.umich.med.mrc2.datoolbox.taskcontrol.tasks.io;
 
 import java.io.File;
-import java.io.IOException;
 import java.util.ArrayList;
 
 import edu.umich.med.mrc2.datoolbox.data.MsMsCluster;
@@ -119,15 +118,10 @@ public class MgfImportTask extends AbstractTask {
 
 	private void parseMgf() {
 
-		String[][] mgfData = null;
-		try {
-			mgfData = DelimitedTextParser.parseTextFileWithEncoding(
+		String[][] mgfData = DelimitedTextParser.parseTextFileWithEncoding(
 					mgfFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		if(mgfData == null)
+
+		if(mgfData.length == 0)
 			return;
 
 		total = mgfData.length;

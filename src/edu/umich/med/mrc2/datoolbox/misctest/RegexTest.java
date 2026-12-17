@@ -7005,15 +7005,10 @@ public class RegexTest {
 
 	private void getNistDataFromNames() {
 
-		String[][]nameArray = null;
 		File nameFile = new File("C:\\Users\\Sasha\\Downloads\\hybrid search names.txt");
-		try {
-			nameArray = DelimitedTextParser.parseTextFileWithEncoding(
+		String[][]nameArray = DelimitedTextParser.parseTextFileWithEncoding(
 					nameFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+
 		TreeSet<String>sortedNames = new TreeSet<String>();
 		for(int i=0; i<nameArray.length; i++)
 			sortedNames.add(nameArray[i][0]);

@@ -804,14 +804,8 @@ public class CompoundMatchMergeOutputProcessor {
 		
 		File inputFile = new File("S:\\DataAnalysis\\EX01496 - Human EDTA Tranche 3 plasma X20001463K\\"
 				+ "A003 - Untargeted\\CompoundMatch\\20260909\\POS\\picked_4error_evaluation.txt");
-		String[][]tranchData = new String[0][0];
-		try {
-			tranchData = DelimitedTextParser.parseTextFileWithEncoding(
+		String[][]tranchData = tranchData = DelimitedTextParser.parseTextFileWithEncoding(
 					inputFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
 		NumberFormat ppmFormat = DefaultFormatStore.getDefaultPpmFormat();
 		NumberFormat rtFormat = DefaultFormatStore.getDefaultRTformat();
 		List<String>lines = new ArrayList<>();

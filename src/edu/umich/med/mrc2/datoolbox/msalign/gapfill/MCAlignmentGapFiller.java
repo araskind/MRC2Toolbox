@@ -86,13 +86,8 @@ public class MCAlignmentGapFiller {
 		
 		Path cummulativeMetaDataPath = Paths.get(mcAlignmentProjectDir.getAbsolutePath(),
 				MetabCombinerAlignmentScriptGenerator.EXTENDED_CUMMULATIVE_METADATA_FILE_NAME);
-		String[][]alignmentData  = new String[0][0];
-		try {
-			alignmentData = DelimitedTextParser.parseTextFileWithEncoding(
+		String[][]alignmentData = DelimitedTextParser.parseTextFileWithEncoding(
 					cummulativeMetaDataPath.toFile(), MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
 		if(alignmentData.length <= 1)
 			return;
 			
@@ -141,14 +136,8 @@ public class MCAlignmentGapFiller {
 				parts[2],
 				parts[3],
 				parts[4]);
-		String[][]alignmentData  = new String[0][0];
-		try {
-			alignmentData = DelimitedTextParser.parseTextFileWithEncoding(
+		String[][]alignmentData = DelimitedTextParser.parseTextFileWithEncoding(
 					sourceFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
 		if(alignmentData.length > 1) {
 			
 			int idx = -1;

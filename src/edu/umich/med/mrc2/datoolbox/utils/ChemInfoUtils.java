@@ -21,18 +21,23 @@
 
 package edu.umich.med.mrc2.datoolbox.utils;
 
+import java.io.IOException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.config.IsotopeFactory;
+import org.openscience.cdk.config.Isotopes;
 import org.openscience.cdk.exception.CDKException;
 import org.openscience.cdk.exception.InvalidSmilesException;
+import org.openscience.cdk.formula.MolecularFormulaRange;
 import org.openscience.cdk.inchi.InChIGenerator;
 import org.openscience.cdk.inchi.InChIGeneratorFactory;
 import org.openscience.cdk.inchi.InChIToStructure;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.interfaces.IIsotope;
 import org.openscience.cdk.interfaces.IMolecularFormula;
 import org.openscience.cdk.silent.SilentChemObjectBuilder;
 import org.openscience.cdk.smarts.SmartsPattern;
@@ -267,7 +272,67 @@ public class ChemInfoUtils {
 			return false;
 				
 		return pattern.matches(atomContainer);
-	}	
+	}
+	
+	public static boolean containsFormula(String parent, String sub) {
+		
+	    if (parent == null || sub == null || parent.isBlank() || sub.isBlank()) {
+	        return false;
+	    }
+		IMolecularFormula parentFormula = 
+				MolecularFormulaManipulator.getMolecularFormula(parent, builder);
+		IMolecularFormula subFormula = 
+				MolecularFormulaManipulator.getMolecularFormula(parent, builder);	
+		return containsFormula(parentFormula, subFormula);
+	}
+
+	public static boolean containsFormula(IMolecularFormula parent, IMolecularFormula sub) {
+	    if (parent == null || sub == null) {
+	        return false;
+	    }
+	    for (IIsotope isotope : sub.isotopes()) {
+	        int requiredCount = sub.getIsotopeCount(isotope);
+	        int availableCount = parent.getIsotopeCount(isotope);
+	        if (availableCount < requiredCount) {
+	            return false;
+	        }
+	    }
+	    return true;
+	}
+	
+	public static MolecularFormulaRange createMolecularFormulaRangeFromFormula(IMolecularFormula ref) {
+		
+		if(ref == null)
+			return null;
+		
+		MolecularFormulaRange limits = new MolecularFormulaRange();
+		for (IIsotope iso : ref.isotopes()) {
+		    limits.addIsotope(iso, 0, ref.getIsotopeCount(iso));
+		}
+		return limits;
+	}
+	
+	public static void resolveFormulaIsotopes(IMolecularFormula formula) {
+		
+		IsotopeFactory factory = null;
+		try {
+			factory = Isotopes.getInstance();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+		for (IIsotope iso : formula.isotopes()) {
+		    if (iso.getExactMass() == null) {
+		        IIsotope ref = (iso.getMassNumber() != null)
+		                ? factory.getIsotope(iso.getSymbol(), iso.getMassNumber())
+		                : factory.getMajorIsotope(iso.getSymbol());
+		        if (ref != null) {
+		            iso.setExactMass(ref.getExactMass());
+		            iso.setNaturalAbundance(ref.getNaturalAbundance());
+		        }
+		    }
+		}
+
+	}
 }
 
 

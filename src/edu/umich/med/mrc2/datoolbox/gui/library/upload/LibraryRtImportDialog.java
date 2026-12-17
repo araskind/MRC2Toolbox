@@ -32,7 +32,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.io.File;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.prefs.Preferences;
@@ -61,7 +60,6 @@ import org.apache.commons.io.FilenameUtils;
 import edu.umich.med.mrc2.datoolbox.gui.main.MainActionCommands;
 import edu.umich.med.mrc2.datoolbox.gui.preferences.BackedByPreferences;
 import edu.umich.med.mrc2.datoolbox.gui.utils.GuiUtils;
-import edu.umich.med.mrc2.datoolbox.gui.utils.MessageDialog;
 import edu.umich.med.mrc2.datoolbox.gui.utils.NativeJFileChooser;
 import edu.umich.med.mrc2.datoolbox.gui.utils.SortedComboBoxModel;
 import edu.umich.med.mrc2.datoolbox.main.MRC2ToolBoxCore;
@@ -293,14 +291,7 @@ public class LibraryRtImportDialog extends JDialog implements ActionListener, Ba
 
 	private void parseInputTextFile(File inputFile, char delimiter) {
 
-		inputData = null;
-		try {
-			inputData = DelimitedTextParser.parseTextFileWithEncoding(inputFile, delimiter);
-		} catch (IOException e) {
-			MessageDialog.showErrorMsg("File parsing error", this);
-			e.printStackTrace();
-			return;
-		}
+		inputData = DelimitedTextParser.parseTextFileWithEncoding(inputFile, delimiter);
 		if(inputData.length > 1) {
 			header = inputData[0];
 			populateColumnSelectors(header);

@@ -23,7 +23,6 @@ package edu.umich.med.mrc2.datoolbox.utils;
 
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -31,157 +30,133 @@ import java.io.InputStreamReader;
 import java.io.Reader;
 
 import org.apache.commons.io.FilenameUtils;
+import org.apache.log4j.LogManager;
+import org.apache.log4j.Logger;
 import org.mozilla.universalchardet.UniversalDetector;
 
 import com.Ostermiller.util.BadDelimiterException;
 import com.Ostermiller.util.CSVParser;
 
 public class DelimitedTextParser {
+	
+	private static final Logger logger = LogManager.getLogger(DelimitedTextParser.class);
+	
+	private DelimitedTextParser() {
+		/* This utility class should not be instantiated */
+	}
 
 	public static final char TAB_DELIMITER = '\t';
 	
 	public static String[][] parseCSVFile(File fileToParse) {
 
-		String[][] parsedFile = null;
+		if (fileToParse == null || !fileToParse.exists() || !fileToParse.canRead())
+			return new String[0][];
+		
+		String[][] parsedFile = new String[0][];
 		FileReader dbFileReader = null;
-		if (fileToParse.exists()) {
-
-			try {
-				dbFileReader = new FileReader(fileToParse);
-				parsedFile = CSVParser.parse(dbFileReader);
-			} catch (FileNotFoundException e) {
-
-				e.printStackTrace();
-			} catch (BadDelimiterException e) {
-
-				e.printStackTrace();
-			} catch (IOException e) {
-
-				e.printStackTrace();
-			}
-		}
+		try {
+			dbFileReader = new FileReader(fileToParse);
+			parsedFile = CSVParser.parse(dbFileReader);
+		} catch (BadDelimiterException| IOException e) {
+			logger.error(String.format(
+					"Failed to parse CSV file %s", fileToParse.getAbsolutePath()), e);		
+		}		
 		return parsedFile;
 	}
 	
 	public static String[][] parseTabSeparatedFile(File fileToParse) {
 
-		String[][] parsedFile = null;
+		if (fileToParse == null || !fileToParse.exists() || !fileToParse.canRead())
+			return new String[0][];
+		
+		String[][] parsedFile = new String[0][];
 		FileReader dbFileReader = null;
-		if (fileToParse.exists()) {
-
-			try {
-				dbFileReader = new FileReader(fileToParse);
-				parsedFile = CSVParser.parse(dbFileReader, TAB_DELIMITER);
-			} catch (FileNotFoundException e) {
-
-				e.printStackTrace();
-			} catch (BadDelimiterException e) {
-
-				e.printStackTrace();
-			} catch (IOException e) {
-
-				e.printStackTrace();
-			}
-		}
+		try {
+			dbFileReader = new FileReader(fileToParse);
+			parsedFile = CSVParser.parse(dbFileReader, TAB_DELIMITER);
+		} catch (BadDelimiterException| IOException e) {
+			logger.error(String.format(
+					"Failed to parse tab-separated file %s", fileToParse.getAbsolutePath()), e);		
+		} 		
 		return parsedFile;
 	}
 	
 	public static String[][] parseTextFile(File fileToParse, char delimiter) {
 
-		String[][] parsedFile = null;
+		if (fileToParse == null || !fileToParse.exists() || !fileToParse.canRead())
+			return new String[0][];
+		
+		String[][] parsedFile = new String[0][];
 		FileReader dbFileReader = null;
-		if (fileToParse.exists()) {
-
-			try {
-				dbFileReader = new FileReader(fileToParse);
-				parsedFile = CSVParser.parse(dbFileReader, delimiter);
-			} catch (FileNotFoundException e) {
-
-				e.printStackTrace();
-			} catch (BadDelimiterException e) {
-
-				e.printStackTrace();
-			} catch (IOException e) {
-
-				e.printStackTrace();
-			}
-		}
+		try {
+			dbFileReader = new FileReader(fileToParse);
+			parsedFile = CSVParser.parse(dbFileReader, delimiter);
+		} catch (BadDelimiterException| IOException e) {
+			logger.error(String.format(
+					"Failed to parse file %s with delimiter %s", 
+					fileToParse.getAbsolutePath(), delimiter), e);		
+		}		
 		return parsedFile;
 	}
 
 	public static String getEncoding(File fileToParse) {
-
+		
+		if (fileToParse == null || !fileToParse.exists() || !fileToParse.canRead())
+			return null;
+		
 		String encoding = null;
-		InputStream inputStream = null;
 		UniversalDetector detector = new UniversalDetector(null);
 		int nread;
 		byte[] buf = new byte[4096];
-
-		try {
-			inputStream = new FileInputStream(fileToParse);
-
+		try (InputStream inputStream = new FileInputStream(fileToParse)){
 			while ((nread = inputStream.read(buf)) > 0 && !detector.isDone())
 				detector.handleData(buf, 0, nread);
-
-			inputStream.close();
-		} catch (FileNotFoundException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+		} catch (BadDelimiterException| IOException e) {
+			logger.error(String.format(
+					"Failed to parse file %s", fileToParse.getAbsolutePath()), e);
 		}
 		detector.dataEnd();
 		encoding = detector.getDetectedCharset();
-
 		if(encoding == null)
 			encoding = "UTF-8";
 
 		return encoding;
 	}
 
-	public static String[][] parseTextFileWithEncoding(File fileToParse, char delimiter) throws IOException {
+	public static String[][] parseTextFileWithEncoding(File fileToParse, char delimiter) {
 
-		String[][] parsedFile = null;
-		InputStream inputStream = new FileInputStream(fileToParse);
+		if (fileToParse == null || !fileToParse.exists() || !fileToParse.canRead())
+			return new String[0][];
+		
+		String[][] parsedFile = new String[0][];
 		String encoding = DelimitedTextParser.getEncoding(fileToParse);
-		Reader inputStreamReader = new InputStreamReader(inputStream, encoding);
-
-		if (fileToParse.exists()) {
-
-			try {
-				parsedFile = CSVParser.parse(inputStreamReader, delimiter);
-				inputStream.close();
-			} catch (FileNotFoundException e) {
-				e.printStackTrace();
-			} catch (BadDelimiterException e) {
-				e.printStackTrace();
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
-		}
+		try (InputStream inputStream = new FileInputStream(fileToParse);	
+			Reader inputStreamReader = new InputStreamReader(inputStream, encoding)){			
+			parsedFile = CSVParser.parse(inputStreamReader, delimiter);
+			inputStream.close();
+		} catch (BadDelimiterException| IOException e) {
+			logger.error(String.format(
+					"Failed to parse file %s", fileToParse.getAbsolutePath()), e);
+		}		
 		return parsedFile;
 	}
 
 	public static String[][] parseTextFileWithEncodingSkippingComments(
 			File fileToParse, char delimiter, String commentDelims) throws IOException {
 
-		String[][] parsedFile = null;
-		InputStream inputStream = new FileInputStream(fileToParse);
-		String encoding = DelimitedTextParser.getEncoding(fileToParse);
-		Reader inputStreamReader = new InputStreamReader(inputStream, encoding);
-		if (fileToParse.exists()) {
-			try {
-				parsedFile = CSVParser.parse(inputStreamReader, delimiter, "", "", commentDelims);
-				inputStream.close();
-			} catch (FileNotFoundException e) {
-				e.printStackTrace();
-			} catch (BadDelimiterException e) {
-				e.printStackTrace();
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
-		}
+		if (fileToParse == null || !fileToParse.exists() || !fileToParse.canRead())
+			return new String[0][];
+		
+		String[][] parsedFile = new String[0][];
+		String encoding = DelimitedTextParser.getEncoding(fileToParse);		
+		try(InputStream inputStream = new FileInputStream(fileToParse);
+			Reader inputStreamReader = new InputStreamReader(inputStream, encoding)){
+			parsedFile = CSVParser.parse(inputStreamReader, delimiter, "", "", commentDelims);
+			inputStream.close();
+		} catch (BadDelimiterException| IOException e) {
+			logger.error(String.format(
+					"Failed to parse file %s", fileToParse.getAbsolutePath()), e);
+		}		
 		return parsedFile;
 	}
 	

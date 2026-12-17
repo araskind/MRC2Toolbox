@@ -22,7 +22,6 @@
 package edu.umich.med.mrc2.datoolbox.misctest;
 
 import java.io.File;
-import java.io.IOException;
 
 import org.ujmp.core.Matrix;
 
@@ -36,16 +35,9 @@ public class PCA_Analysis{
     	File dataFile = new File("E:\\Eclipse\\git2\\CefAnalyzer\\data\\projects\\_DATA_IN\\iris-numbers.txt");
 		String[][] data = null;
 		String delimiter = "\t";
-		try {
-			data = DelimitedTextParser.parseTextFileWithEncoding(dataFile, delimiter.charAt(0));
+
+			data = DelimitedTextParser.parseTextFileWithEncoding(dataFile, DelimitedTextParser.TAB_DELIMITER);
 			double[][] doubleArray = Matrix.Factory.linkToArray(data).toDoubleArray();
-
-
-
 			System.out.println();
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
     }
 }

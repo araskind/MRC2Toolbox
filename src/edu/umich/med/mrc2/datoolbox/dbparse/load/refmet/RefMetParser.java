@@ -22,7 +22,6 @@
 package edu.umich.med.mrc2.datoolbox.dbparse.load.refmet;
 
 import java.io.File;
-import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.util.ArrayList;
@@ -42,34 +41,28 @@ public class RefMetParser {
 	public static Collection<Map<RefMetFields,String>>parseRefMetDataFile(File inputFile){
 
 		Collection<Map<RefMetFields,String>>refMetDataCollection = new ArrayList<>();
-		String[][] refmetData = null;
-		try {
-			refmetData = DelimitedTextParser.parseTextFileWithEncoding(inputFile, '\t');
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		if (refmetData != null) {
-
+		String[][] refmetData = DelimitedTextParser.parseTextFileWithEncoding(inputFile, '\t');
+		if(refmetData.length == 0)
+			return refMetDataCollection;
+		
 			//	Parse header
-			String[]header = refmetData[0];
-			Map<Integer,RefMetFields>headerMap = new TreeMap<>();
-			for(int i=0; i<header.length; i++) {
+		String[]header = refmetData[0];
+		Map<Integer,RefMetFields>headerMap = new TreeMap<>();
+		for(int i=0; i<header.length; i++) {
 
-				for(RefMetFields f : RefMetFields.values()) {
-					if(f.getName().equals(header[i]))
-						headerMap.put(i, f);
-				}
+			for(RefMetFields f : RefMetFields.values()) {
+				if(f.getName().equals(header[i]))
+					headerMap.put(i, f);
 			}
-			for(int i=1; i<refmetData.length; i++) {
+		}
+		for(int i=1; i<refmetData.length; i++) {
 
-				Map<RefMetFields,String>record = new TreeMap<>();
+			Map<RefMetFields,String>record = new TreeMap<>();
 
-				for (Entry<Integer, RefMetFields> entry : headerMap.entrySet())
-					record.put(entry.getValue(), refmetData[i][entry.getKey()]);
+			for (Entry<Integer, RefMetFields> entry : headerMap.entrySet())
+				record.put(entry.getValue(), refmetData[i][entry.getKey()]);
 
-				refMetDataCollection.add(record);
-			}
+			refMetDataCollection.add(record);
 		}
 		return refMetDataCollection;
 	}

@@ -109,15 +109,9 @@ public abstract class WorklistTask extends AbstractTask {
 
 	protected void readWorklistFromTextFile() {
 
-		String[][] worklistData = null;
-		try {
-			worklistData = DelimitedTextParser.parseTextFileWithEncoding(
+		String[][] worklistData = DelimitedTextParser.parseTextFileWithEncoding(
 					sourceFileOrDirectory, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e1) {
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
-		}
-		if(worklistData == null)
+		if(worklistData.length == 0)
 			return;
 
 		String[] header = worklistData[0];

@@ -454,7 +454,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 		if(primaryFeature == null)
 			return false;
 
-		return MsUtils.matchesFeature(
+		return MsUtils.matchesFeaturePpm(
 				primaryFeature, cf, massAccuracy, rtWindow, true);
 	}
 	
@@ -566,7 +566,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 		return clusterFeatures.values().stream().
 				flatMap(c -> c.stream()).
 				anyMatch(f -> MsUtils.matchesOnMSMSParentIon(
-						f, cf, massAccuracy, massErrorType, rtWindow, true));
+						f, cf, massAccuracy, massErrorType, rtWindow));
 	}
 	
 	public boolean matchesPrimaryFeatureOnMSMSParentIonMzRt(
@@ -577,7 +577,7 @@ public class MsFeatureCluster implements Serializable, XmlStorable {
 		
 		if(primaryFeature != null)
 			return MsUtils.matchesOnMSMSParentIon(
-					primaryFeature, cf, massAccuracy, massErrorType, rtWindow, true);
+					primaryFeature, cf, massAccuracy, massErrorType, rtWindow);
 		else
 			return false;
 	}

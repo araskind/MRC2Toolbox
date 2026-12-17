@@ -363,14 +363,8 @@ public class BatchMatch2MetabCombinerResultsComparator {
 	private static Set<MinimalMSOneFeature>readFeaturesFromFile(File inputFile){
 		
 		Set<MinimalMSOneFeature>features = new TreeSet<MinimalMSOneFeature>();
-		String[][] featureData = null;
-		try {
-			featureData = DelimitedTextParser.parseTextFileWithEncoding(inputFile, '\t');
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		if(featureData != null && featureData.length > 1) {
+		String[][] featureData = DelimitedTextParser.parseTextFileWithEncoding(inputFile, '\t');
+		if(featureData.length > 1) {
 			
 			for(int i=1; i<featureData.length; i++) {
 				
@@ -381,6 +375,5 @@ public class BatchMatch2MetabCombinerResultsComparator {
 			}
 		}		
 		return features;
-	}
-	
+	}	
 }

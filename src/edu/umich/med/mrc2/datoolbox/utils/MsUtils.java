@@ -89,7 +89,10 @@ import edu.umich.med.mrc2.datoolbox.main.AdductManager;
 import edu.umich.med.mrc2.datoolbox.main.config.MRC2ToolBoxConfiguration;
 
 public class MsUtils {
-
+	
+	private MsUtils() {
+		/* This utility class should not be instantiated */
+	}
 	private static final Logger logger = LogManager.getLogger(MsUtils.class);
 	
 	public static final double NEUTRON_MASS = 1.003354838;
@@ -136,8 +139,6 @@ public class MsUtils {
 	
 	public static double calculateModifiedMz(double neutralMass, Adduct mod) {
 
-		double modifiedMz = neutralMass;
-
 		IMolecularFormula addedFormula = null;
 		IMolecularFormula lostFormula = null;
 		IsotopePatternGenerator ipg;
@@ -158,7 +159,7 @@ public class MsUtils {
 			ipg = new IsotopePatternGenerator();
 			lostMass = ipg.getIsotopes(lostFormula).getMonoIsotope().getMass();
 		}
-		modifiedMz = neutralMass * mod.getOligomericState() + addedMass - lostMass;
+		double modifiedMz = neutralMass * mod.getOligomericState() + addedMass - lostMass;
 
 		if(mod.getCharge() != 0)
 			modifiedMz = (modifiedMz - ELECTRON_MASS * mod.getCharge())/ Math.abs(mod.getCharge());
@@ -167,8 +168,6 @@ public class MsUtils {
 	}
 
 	public static double calculateNeutralMass(double mz, Adduct mod) {
-
-		double neutralMass = mz;
 
 		IMolecularFormula addedFormula = null;
 		IMolecularFormula lostFormula = null;
@@ -191,22 +190,20 @@ public class MsUtils {
 			lostMass = ipg.getIsotopes(lostFormula).getMonoIsotope().getMass();
 		}
 		if(mod.getCharge() == 0)
-			neutralMass = mz;
+			return mz;
 		else
-			neutralMass = (mz * Math.abs(mod.getCharge()) - addedMass + lostMass) / mod.getOligomericState();
-
-		return neutralMass;
+			return (mz * Math.abs(mod.getCharge()) - addedMass + lostMass) / mod.getOligomericState();
 	}
 
-	public static MsPoint[] createAverageSpectrum(ArrayList<SimpleMsMs> msSet, double massAccuracy) {
+	public static MsPoint[] createAverageSpectrum(List<SimpleMsMs> msSet, double massAccuracy) {
 
-		ArrayList<MsPoint> points2average = new ArrayList<MsPoint>();
+		List<MsPoint> points2average = new ArrayList<>();
 		boolean added;
 
 		for (SimpleMsMs msms : msSet)
 			points2average.addAll(Arrays.asList(msms.getDataPoints()));
 
-		ArrayList<MsPointBucket> pointBaskets = new ArrayList<MsPointBucket>();
+		List<MsPointBucket> pointBaskets = new ArrayList<>();
 		for (MsPoint p : points2average) {
 
 			added = false;
@@ -223,7 +220,7 @@ public class MsUtils {
 				pointBaskets.add(newBasket);
 			}
 		}
-		ArrayList<MsPoint> avgPoints = new ArrayList<MsPoint>();
+		List<MsPoint> avgPoints = new ArrayList<>();
 
 		for (MsPointBucket basket : pointBaskets)
 			avgPoints.add(new MsPoint(basket.getMz(), basket.getAverageIntensity()));
@@ -287,7 +284,7 @@ public class MsUtils {
 
 		double adjusted = neutralMass * adduct.getOligomericState()
 				+ calculateMassCorrectionFromAddedRemovedGroups(adduct);
-		return adjusted / (double) Math.abs(adduct.getCharge());
+		return adjusted / Math.abs(adduct.getCharge());
 	}
 	
 	public static double calculateMassCorrectionFromAddedRemovedGroups(Adduct adduct) {
@@ -379,9 +376,9 @@ public class MsUtils {
 
 	public static double getNeutralMassForAdduct(double parentMz, Adduct adduct) {
 
-		double chargeAdjusted = parentMz * (double) Math.abs(adduct.getCharge());
+		double chargeAdjusted = parentMz * Math.abs(adduct.getCharge());
 		return (chargeAdjusted - calculateMassCorrectionFromAddedRemovedGroups(adduct))
-				/ (double) adduct.getOligomericState();
+				/ adduct.getOligomericState();
 	}
 
 	public static boolean isBrominated(MsPoint[] pattern, double massAccuracy) {
@@ -451,70 +448,34 @@ public class MsUtils {
 		return Math.abs((m1 - m2) / m1 * 1000000);
 	}
 
-	public static boolean matchesFeature(
+	public static boolean matchesFeaturePpm(
 			MsFeature reference,
 			MsFeature possibleMatch,
-			double ppmMassAccuracy,
+			double massAccuracy,
 			double rtWindow,
 			boolean ignoreAdductAssignment) {
-
-		boolean match = true;
 		
-		MassSpectrum referenceMs = reference.getSpectrum();
-		if(referenceMs == null)
-			return false;
-
-		MassSpectrum possibleMatchMs = possibleMatch.getSpectrum();
-		if(possibleMatchMs == null)
-			return false;
-
-		//	Check retention difference - observed if available, then library if no observed
-		boolean rtChecked = false;
+			return matchesFeature(
+					reference,
+					possibleMatch,
+					massAccuracy,
+					MassErrorType.ppm,
+					rtWindow,
+					ignoreAdductAssignment);
+	}
+	
+	public static boolean matchByRt(
+			MsFeature reference,
+			MsFeature possibleMatch,
+			double rtWindow) {
 		if(reference.getStatsSummary() != null && possibleMatch.getStatsSummary() != null) {
 
 			double refRt = reference.getMedianObservedRetention();
 			double pmrt = possibleMatch.getMedianObservedRetention();
-			if(refRt > 0 && pmrt > 0) {
-
-				if(Math.abs(refRt - pmrt) > rtWindow)
-					return false;
-				else
-					rtChecked = true;
-			}
+			if(refRt > 0 && pmrt > 0 && Math.abs(refRt - pmrt) > rtWindow)
+				return false;		
 		}
-		if (!rtChecked && Math.abs(reference.getRetentionTime() - possibleMatch.getRetentionTime()) > rtWindow)
-			return false;
-
-		//	Check mass difference
-		double deltaPpm = ppmMassAccuracy * 3.0d;
-		//	If ignore adduct assignment (including cases when adducts not specified for the feature)
-		if(ignoreAdductAssignment || referenceMs.getAdducts().isEmpty() || possibleMatchMs.getAdducts().isEmpty()) {
-
-			deltaPpm = Math.abs((referenceMs.getMonoisotopicMz() - possibleMatchMs.getMonoisotopicMz())/
-					referenceMs.getMonoisotopicMz() * 1000000.0d);
-			if(deltaPpm > ppmMassAccuracy)
-				return false;
-		}
-		else{ //If consider adduct assignment
-			for(Adduct refAd : referenceMs.getAdducts()) {
-
-				for(Adduct pmAd : possibleMatchMs.getAdducts()) {
-
-					if(refAd.equals(pmAd)) {
-
-						double refMz = referenceMs.getMsForAdduct(refAd)[0].getMz();
-						double pmMz = possibleMatchMs.getMsForAdduct(pmAd)[0].getMz();
-						deltaPpm = Math.abs((refMz - pmMz)/refMz * 1000000.0d);
-						if(deltaPpm < ppmMassAccuracy)
-							return true;
-					}
-				}
-			}
-		}
-		if (deltaPpm > ppmMassAccuracy)
-			return false;
-
-		return match;
+		return Math.abs(reference.getRetentionTime() - possibleMatch.getRetentionTime()) < rtWindow;
 	}
 	
 	public static boolean matchesFeature(
@@ -524,32 +485,25 @@ public class MsUtils {
 			MassErrorType massErrorType,
 			double rtWindow,
 			boolean ignoreAdductAssignment) {
-
-		boolean match = false;
+		
 		MassSpectrum referenceMs = reference.getSpectrum();
-		if(referenceMs == null)
-			return false;
-
 		MassSpectrum possibleMatchMs = possibleMatch.getSpectrum();
-		if(possibleMatchMs == null)
+		if(referenceMs == null || possibleMatchMs == null)
 			return false;
+		
+		boolean match = matchByRt(reference, possibleMatch, rtWindow);
+		if(match) 
+			return matchByMz(referenceMs, possibleMatchMs, massAccuracy, massErrorType, ignoreAdductAssignment);
 
-		//	Check retention difference - observed if available, then library if no observed
-		boolean rtChecked = false;
-		if(reference.getStatsSummary() != null && possibleMatch.getStatsSummary() != null) {
-
-			double refRt = reference.getStatsSummary().getMedianObservedRetention();
-			double pmrt = possibleMatch.getStatsSummary().getMedianObservedRetention();
-			if(refRt > 0 && pmrt > 0) {
-
-				if(Math.abs(refRt - pmrt) > rtWindow)
-					return false;
-				else
-					rtChecked = true;
-			}
-		}
-		if (!rtChecked && Math.abs(reference.getRetentionTime() - possibleMatch.getRetentionTime()) > rtWindow)
-			return false;
+		return false;
+	}
+	
+	public static boolean matchByMz(
+			MassSpectrum referenceMs,
+			MassSpectrum possibleMatchMs,
+			double massAccuracy, 
+			MassErrorType massErrorType,
+			boolean ignoreAdductAssignment) {
 
 		//	If ignore adduct assignment (including cases when adducts not specified for the feature)
 		if(ignoreAdductAssignment || referenceMs.getAdducts().isEmpty() || possibleMatchMs.getAdducts().isEmpty()) {
@@ -582,7 +536,7 @@ public class MsUtils {
 				}
 			}
 		}
-		return match;
+		return false;
 	}
 	
 	public static boolean matchesOnMSMSParentIon(
@@ -590,8 +544,7 @@ public class MsUtils {
 			MsFeature possibleMatch,
 			double massAccuracy,
 			MassErrorType massErrorType,
-			double rtWindow,
-			boolean ignoreAdductAssignment) {
+			double rtWindow) {
 
 		MassSpectrum referenceMs = reference.getSpectrum();
 		MassSpectrum possibleMatchMs = possibleMatch.getSpectrum();
@@ -602,30 +555,16 @@ public class MsUtils {
 		TandemMassSpectrum matchMsMs = possibleMatchMs.getExperimentalTandemSpectrum();
 		if(refMsMs == null || matchMsMs == null)
 			return false;
-
-		//	Check retention difference - observed if available, then library if no observed
-		boolean rtChecked = false;
-		if(reference.getStatsSummary() != null && possibleMatch.getStatsSummary() != null) {
-
-			double refRt = reference.getStatsSummary().getMedianObservedRetention();
-			double pmrt = possibleMatch.getStatsSummary().getMedianObservedRetention();
-			if(refRt > 0 && pmrt > 0) {
-
-				if(Math.abs(refRt - pmrt) > rtWindow)
-					return false;
-				else
-					rtChecked = true;
-			}
+		
+		boolean match = matchByRt(reference, possibleMatch, rtWindow);
+		if(match) {
+			double error = calculateAbsoluteMassError(
+					refMsMs.getParent().getMz(), 
+					matchMsMs.getParent().getMz(), 
+					massErrorType);
+			return error < massAccuracy;
 		}
-		if (!rtChecked 
-				&& Math.abs(reference.getRetentionTime() - possibleMatch.getRetentionTime()) > rtWindow)
-			return false;
-
-		double error = calculateAbsoluteMassError(
-				refMsMs.getParent().getMz(), 
-				matchMsMs.getParent().getMz(), 
-				massErrorType);
-		return error < massAccuracy;
+		return false;
 	}
 	
 	public static Collection<MsPoint[]>getIsotopicGroupsForSpectrum(MassSpectrum spectrum, int maxCharge){
@@ -832,7 +771,7 @@ public class MsUtils {
 		
 		MsPoint parentPeak = id.getReferenceMsMsLibraryMatch().getMatchedLibraryFeature().getParent();
 		if(parentPeak == null) {
-			System.out.println("No parent peak for " + id.getCompoundName());
+			logger.error(String.format("No parent peak for %s", id.getCompoundName()));
 			return 0.0d;
 		}
 		return calculateMassError(parentPeak.getMz(), expectedMz, errorType);	
@@ -864,15 +803,11 @@ public class MsUtils {
 			Adduct adduct, 
 			boolean cleanup) {
 
-		IMolecularFormula queryFormula = null;		
-		try {
-			queryFormula = MolecularFormulaManipulator.getMolecularFormula(formulaString, builder);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		if(queryFormula == null)
+		IMolecularFormula queryFormula =  MolecularFormulaManipulator.getMolecularFormula(formulaString, builder);
+		if(queryFormula == null) {
+			logger.error(String.format("Failed to parse molecular formula %s", formulaString));
 			return null;
-		
+		}
 		return calculateIsotopeDistribution(queryFormula, adduct, cleanup);
 	}
 	
@@ -916,38 +851,30 @@ public class MsUtils {
 			return calculatedPattern;
 	}
 	
-	public static IMolecularFormula createCompleteAdductFormula(IMolecularFormula queryFormula, Adduct adduct){
+	public static IMolecularFormula createCompleteAdductFormula(
+			IMolecularFormula queryFormula, Adduct adduct) throws IllegalArgumentException {
 		
-		LabeledMolecularFormula adductCompleteFormula = new LabeledMolecularFormula(queryFormula);
-
-		// Add isotopes for oligomers
-		if (adduct.getOligomericState() > 1) {
-
-			for (IIsotope iso : adductCompleteFormula.isotopes())
-				adductCompleteFormula.addIsotope(iso, adductCompleteFormula.getIsotopeCount(iso) * (adduct.getOligomericState() - 1));
+		LabeledMolecularFormula adductCompleteFormula = null;
+		try {
+			adductCompleteFormula = new LabeledMolecularFormula(queryFormula);
+		} catch (Exception e) {
+			logger.error(String.format(
+					"Failed to create complete adduct formula for %s with adduct %s", 
+					MolecularFormulaManipulator.getString(queryFormula), adduct.getName()), e);
+			return null;
 		}
-		if (!adduct.getAddedGroup().isEmpty()) {
-
-			IMolecularFormula addedGroup = 
-					MolecularFormulaManipulator.getMajorIsotopeMolecularFormula(adduct.getAddedGroup(), builder);
-			for (IIsotope iso : addedGroup.isotopes())
-				adductCompleteFormula.addIsotope(iso, addedGroup.getIsotopeCount(iso));
+		transformFormulaIntoOligomer(adductCompleteFormula, adduct.getOligomericState());
+		try {
+			addGroupToFormula(adductCompleteFormula, adduct.getAddedGroup());
+		} catch (IllegalArgumentException e) {
+			logger.error(e.getMessage(), e);
+			return null;
 		}
-		if (!adduct.getRemovedGroup().isEmpty()) {
-
-			IMolecularFormula neutralLoss =
-					MolecularFormulaManipulator.getMajorIsotopeMolecularFormula(adduct.getRemovedGroup(), builder);
-			
-			for (IIsotope nliso : neutralLoss.isotopes()) {				
-				try {
-					adductCompleteFormula.removeIsotope(nliso, neutralLoss.getIsotopeCount(nliso));
-				} catch (Exception e) {
-					// TODO Auto-generated catch block
-					//	e.printStackTrace();
-					System.out.println(e.getMessage());
-					return null;
-				}
-			}
+		try {
+			removeGroupFromFormula(adductCompleteFormula, adduct.getRemovedGroup());
+		} catch (IllegalArgumentException e) {
+			logger.error(e.getMessage(), e);
+			return null;
 		}
 		adductCompleteFormula.setCharge(adduct.getCharge());
 		return adductCompleteFormula;
@@ -973,7 +900,7 @@ public class MsUtils {
 		try {
 			mlab = smipar.parseSmiles(smiles);
 		} catch (InvalidSmilesException e) {
-			e.printStackTrace();
+			logger.error(String.format("Failed to parse SMILES string %s", smiles), e);
 		}
 		if(mlab == null)
 			return null;
@@ -1004,8 +931,7 @@ public class MsUtils {
 				try {
 					adductCompleteFormula.removeIsotope(nliso, neutralLoss.getIsotopeCount(nliso));
 				} catch (Exception e) {
-					// TODO Auto-generated catch block
-					//	e.printStackTrace();
+					logger.error(String.format("Failed to remove isotope %s", nliso.toString()), e);
 					return null;
 				}
 			}
@@ -1033,78 +959,67 @@ public class MsUtils {
 		return msBins.stream().map(b -> b.getMostIntensivePoint()).
 				sorted(mzSorter).toList();
 	}
-
-	public static Collection<MsPoint>calculateIsotopeDistributionOld(IMolecularFormula queryFormula, Adduct adduct) {
-
-		IMolecularFormula adductCompleteFormula = null;
-		try {
-			adductCompleteFormula = (IMolecularFormula) queryFormula.clone();
-		} catch (CloneNotSupportedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+	
+	private static void transformFormulaIntoOligomer(
+			IMolecularFormula inputFormula, int oligomericState) {
+		
+		if(oligomericState <= 1)
+			return;
+		
+		for (IIsotope iso : inputFormula.isotopes())
+			inputFormula.addIsotope(iso, inputFormula.getIsotopeCount(iso) * (oligomericState - 1));
+	}
+	
+	private static void addGroupToFormula(IMolecularFormula inputFormula, String addedGroup) throws IllegalArgumentException{
+		
+		if(addedGroup == null || addedGroup.isBlank())
+			return;
+		
+		IMolecularFormula addedGroupFormula =
+				MolecularFormulaManipulator.getMolecularFormula(addedGroup, builder);
+		if(addedGroupFormula == null) {			
+			throw new IllegalArgumentException(String.format("Failed to parse added group formula string %s", addedGroup));
 		}
-		if (adductCompleteFormula != null) {
-
-			// Add isotopes for oligomers
-			if (adduct.getOligomericState() > 1) {
-
-				for (IIsotope iso : adductCompleteFormula.isotopes())
-					adductCompleteFormula.addIsotope(iso, adductCompleteFormula.getIsotopeCount(iso) * (adduct.getOligomericState() - 1));
-			}
-			if (!adduct.getAddedGroup().isEmpty()) {
-
-				IMolecularFormula addedGroup =
-						MolecularFormulaManipulator.getMolecularFormula(adduct.getAddedGroup(), builder);
-
-				for (IIsotope iso : addedGroup.isotopes())
-					adductCompleteFormula.addIsotope(iso, addedGroup.getIsotopeCount(iso));
-			}
-			if (!adduct.getRemovedGroup().isEmpty()) {
-
-				IMolecularFormula neutralLoss =
-						MolecularFormulaManipulator.getMolecularFormula(adduct.getRemovedGroup(), builder);
-
-				for (IIsotope nliso : neutralLoss.isotopes()) {
-
-					if (adductCompleteFormula.getIsotopeCount(nliso) > neutralLoss.getIsotopeCount(nliso)) {
-
-						int count = adductCompleteFormula.getIsotopeCount(nliso) - neutralLoss.getIsotopeCount(nliso);
-						adductCompleteFormula.removeIsotope(nliso);
-						adductCompleteFormula.addIsotope(nliso, count);
-					}
-					else if (adductCompleteFormula.getIsotopeCount(nliso) == neutralLoss.getIsotopeCount(nliso)) {
-						adductCompleteFormula.removeIsotope(nliso);
-					} else {
-						return null;
-					}
-				}
-			}
-			double charge = Math.abs(adduct.getCharge());
-			IsotopePattern isoPattern = MsUtils.getIsotopePatternGenerator().getIsotopes(adductCompleteFormula);
-			if(charge == 0) {
-				return isoPattern.getIsotopes().stream().
-						map(ic -> new MsPoint(ic.getMass(), ic.getIntensity() 
-								* SPECTRUM_NORMALIZATION_BASE_INTENSITY)).
-						collect(Collectors.toList());
-			}
-			else
-				return isoPattern.getIsotopes().stream().
-						map(ic -> new MsPoint((ic.getMass() - MsUtils.ELECTRON_MASS 
-								* adduct.getCharge())/charge, ic.getIntensity() 
-								* SPECTRUM_NORMALIZATION_BASE_INTENSITY)).
-						collect(Collectors.toList());
+		for (IIsotope iso : addedGroupFormula.isotopes())
+			inputFormula.addIsotope(iso, addedGroupFormula.getIsotopeCount(iso));
+	}
+	
+	private static void removeGroupFromFormula(IMolecularFormula inputFormula, String removedGroup)  throws IllegalArgumentException{
+		
+		if(removedGroup == null || removedGroup.isBlank())
+			return;
+		
+		IMolecularFormula neutralLoss =
+				MolecularFormulaManipulator.getMolecularFormula(removedGroup, builder);
+		if(neutralLoss == null) {			
+			throw new IllegalArgumentException(String.format("Failed to parse added group formula string %s", neutralLoss));
 		}
-		else
-			return null;
+		for (IIsotope nliso : neutralLoss.isotopes()) {
+
+			if (inputFormula.getIsotopeCount(nliso) > neutralLoss.getIsotopeCount(nliso)) {
+
+				int count = inputFormula.getIsotopeCount(nliso) - neutralLoss.getIsotopeCount(nliso);
+				inputFormula.removeIsotope(nliso);
+				inputFormula.addIsotope(nliso, count);
+			}
+			else if (inputFormula.getIsotopeCount(nliso) == neutralLoss.getIsotopeCount(nliso)) {
+				inputFormula.removeIsotope(nliso);
+			} else {
+				throw new IllegalArgumentException(String.format(
+						"Input formula %s contains less atoms of type %s than specified neutral loss %s",
+						MolecularFormulaManipulator.getString(inputFormula), nliso.toString(), neutralLoss));
+			}
+		}
+	}
+	
+	
+	public static Collection<MsPoint> normalizeAndSortMsPointsArray(MsPoint[] pattern) {
+		return normalizeAndSortMsPointsCollection(
+				Arrays.asList(pattern), SPECTRUM_NORMALIZATION_BASE_INTENSITY);
 	}
 	
 	public static Collection<MsPoint> normalizeAndSortMsPointsCollection(Collection<MsPoint>pattern) {
 		return normalizeAndSortMsPointsCollection(pattern, SPECTRUM_NORMALIZATION_BASE_INTENSITY);
-	}
-	
-	public static Collection<MsPoint> normalizeAndSortMsPointsCollection(MsPoint[] pattern) {
-		return normalizeAndSortMsPointsCollection(
-				Arrays.asList(pattern), SPECTRUM_NORMALIZATION_BASE_INTENSITY);
 	}
 	
 	public static Collection<MsPoint> normalizeAndSortMsPointsCollection(Collection<MsPoint>pattern, double max) {
@@ -1120,7 +1035,7 @@ public class MsUtils {
 		return normalizeAndSortMsPattern(pattern, SPECTRUM_NORMALIZATION_BASE_INTENSITY);
 	}
 	
-	public static MsPoint[] normalizeAndSortMsPattern(MsPoint[] pattern) {
+	public static MsPoint[] normalizeAndSortMsPatternArray(MsPoint[] pattern) {
 		return normalizeAndSortMsPattern(
 				Arrays.asList(pattern), SPECTRUM_NORMALIZATION_BASE_INTENSITY);
 	}

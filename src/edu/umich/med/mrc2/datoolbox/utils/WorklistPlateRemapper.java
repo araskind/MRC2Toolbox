@@ -57,14 +57,11 @@ public class WorklistPlateRemapper {
 		
 	private static void remapWorklistFrom54VialTo96WellPlate(File inputWorklistFile) {
 
-		String[][] inputData = null;
-		try {
-			inputData = DelimitedTextParser.parseTextFileWithEncoding(
+		String[][] inputData = DelimitedTextParser.parseTextFileWithEncoding(
 					inputWorklistFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		if(inputData.length == 0)
+			return;
+		
 		int positionColumn = 0;
 		int sampleNameColumn = 0;
 		

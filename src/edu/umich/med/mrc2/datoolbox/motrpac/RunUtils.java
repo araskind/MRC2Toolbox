@@ -1048,14 +1048,9 @@ public class RunUtils {
 						File manifest = Paths.get(zippedRawFilesDirPath.toString(), "manifest_" + assay + ".txt").toFile();
 						File checkSumFile = Paths.get(zippedRawFilesDirPath.toString(), " checksum.txt").toFile();
 						FileUtils.copyFile(sampleInfo.toFile(), manifest);						
-						String[][] manifestData = null;
-						try {
-							manifestData = DelimitedTextParser.parseTextFileWithEncoding(manifest, MRC2ToolBoxConfiguration.getTabDelimiter());
-						} catch (IOException e) {
-							// TODO Auto-generated catch block
-							e.printStackTrace();
-						}
-						if (manifestData != null) {
+						String[][] manifestData = DelimitedTextParser.parseTextFileWithEncoding(manifest, MRC2ToolBoxConfiguration.getTabDelimiter());
+
+						if (manifestData.length > 1) {
 							String[] header = manifestData[0];
 							int fileNameColumn = -1;
 							for(int i=0; i<header.length; i++) {

@@ -526,7 +526,7 @@ public class IsotopicPatternQCprocessor {
 						
 					MsPoint[]rawMs = msf.getSpectrum().getMsForAdduct(adduct);
 					if(rawMs.length > 0) {
-						MsPoint[]scaledMs = MsUtils.normalizeAndSortMsPattern(rawMs);
+						MsPoint[]scaledMs = MsUtils.normalizeAndSortMsPatternArray(rawMs);
 						for(int i=0; i<rawMs.length; i++) {
 							
 							updPs.setInt(2, i+1);

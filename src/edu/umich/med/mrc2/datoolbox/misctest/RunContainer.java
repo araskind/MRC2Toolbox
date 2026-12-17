@@ -406,14 +406,8 @@ public class RunContainer {
 		
 		File mappingFile = 
 				new File("E:\\DataAnalysis\\Databases\\_LATEST\\COCONUT-2022-01\\CSV\\coconut_annotation_levels.txt");
-		String[][] mappingData = null;
-		try {
-			mappingData = DelimitedTextParser.parseTextFileWithEncoding(
-							mappingFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}		
+		String[][] mappingData = DelimitedTextParser.parseTextFileWithEncoding(
+							mappingFile, MRC2ToolBoxConfiguration.getTabDelimiter());		
 		Connection conn = ConnectionManager.getConnection();
 		String query = 
 				"UPDATE COMPOUNDDB.COCONUT_COMPOUND_DATA " +
@@ -779,14 +773,10 @@ public class RunContainer {
 				"E:\\_Downloads\\ClassyFireJSON\\CLASSIFICATION_WITH_LIPID_MAPS_ONLY.TXT";
 		File inchiKeyMappingFile = 
 				new File("E:\\_Downloads\\ClassyFireJSON\\4ClassyFire\\KeyRemap.txt");
-		String[][] inchiKeyMappingData = null;
-		try {
-			inchiKeyMappingData = DelimitedTextParser.parseTextFileWithEncoding(
+		String[][] inchiKeyMappingData = DelimitedTextParser.parseTextFileWithEncoding(
 							inchiKeyMappingFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		if(inchiKeyMappingData.length == 0)
+			return;
 		
 		Collection<LipidMapsClassificationObject> lmClasses = 
 				new ArrayList<LipidMapsClassificationObject>();
@@ -896,16 +886,12 @@ public class RunContainer {
 		Map<String,LipidMapsClassificationObject> lmClassesMap = lmClasses.stream()
 			      .collect(Collectors.toMap(LipidMapsClassificationObject::getCode, Function.identity()));
 		
-		Map<String,String> inchiKeyMap = new TreeMap<String,String>();
-		
-		String[][] inchiKeyMappingData = null;
-		try {
-			inchiKeyMappingData = DelimitedTextParser.parseTextFileWithEncoding(
+		Map<String,String> inchiKeyMap = new TreeMap<String,String>();	
+		String[][] inchiKeyMappingData = DelimitedTextParser.parseTextFileWithEncoding(
 							inchiKeyMappingFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		if(inchiKeyMappingData.length == 0)
+			return;
+		
 		for(int i=1; i<inchiKeyMappingData.length; i++)
 			inchiKeyMap.put(inchiKeyMappingData[i][1], inchiKeyMappingData[i][0]);
 				
@@ -1065,17 +1051,10 @@ public class RunContainer {
 		File[] jsonFileList = outputDir.listFiles(jsonFilter);
 		ArrayList<String>processed = new ArrayList<String>();
 		for(File jsf : jsonFileList)
-			processed.add(FilenameUtils.getBaseName(jsf.getName()));
+			processed.add(FilenameUtils.getBaseName(jsf.getName()));	
 		
-		
-		String[][] inchiKeyData = null;
-		try {
-			inchiKeyData = DelimitedTextParser.parseTextFileWithEncoding(
+		String[][] inchiKeyData = DelimitedTextParser.parseTextFileWithEncoding(
 							inchiKeyFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
 		ArrayList<String>missing = new ArrayList<String>();
 		String baseUrl = "http://classyfire.wishartlab.com/entities/";
 		for(int i=0; i<inchiKeyData.length; i++) {

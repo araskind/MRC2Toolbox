@@ -2551,14 +2551,8 @@ public class CompoundDatabaseScripts {
 		
 		File mappingFile = 
 				new File("E:\\DataAnalysis\\Databases\\NIST\\NIST23\\canonical_SMILES_fix_2.txt");
-		String[][] mappingData = null;
-		try {
-			mappingData = DelimitedTextParser.parseTextFileWithEncoding(
-							mappingFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}			
+		String[][] mappingData = DelimitedTextParser.parseTextFileWithEncoding(
+							mappingFile, MRC2ToolBoxConfiguration.getTabDelimiter());		
 		Connection conn = ConnectionManager.getConnection();
 		String query = "UPDATE COMPOUNDDB.NIST_COMPOUND_DATA "
 				+ "SET CANONICAL_SMILES = ? WHERE CAS_NUMBER = ?";
@@ -2587,14 +2581,8 @@ public class CompoundDatabaseScripts {
 		
 		File mappingFile = 
 				new File("E:\\DataAnalysis\\Databases\\NIST\\NIST23\\fix_from_pubchem.txt");
-		String[][] mappingData = null;
-		try {
-			mappingData = DelimitedTextParser.parseTextFileWithEncoding(
+		String[][] mappingData = DelimitedTextParser.parseTextFileWithEncoding(
 							mappingFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
 		Connection conn = ConnectionManager.getConnection();
 		String query = "UPDATE COMPOUNDDB.NIST_COMPOUND_DATA "
 				+ "SET SMILES = ?, INCHI_KEY = ? WHERE NAME = ?";
@@ -2629,14 +2617,8 @@ public class CompoundDatabaseScripts {
 		
 		File mappingFile = 
 				new File("E:\\DataAnalysis\\Databases\\NIST\\NIST23\\fix_from_pubchem_inchi_key.txt");
-		String[][] mappingData = null;
-		try {
-			mappingData = DelimitedTextParser.parseTextFileWithEncoding(
+		String[][] mappingData = DelimitedTextParser.parseTextFileWithEncoding(
 							mappingFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
 		Connection conn = ConnectionManager.getConnection();
 		String query = "UPDATE COMPOUNDDB.NIST_UNIQUE_COMPOUND_DATA "
 				+ "SET CANONICAL_SMILES = ? WHERE NAME = ?";
@@ -2911,14 +2893,11 @@ public class CompoundDatabaseScripts {
 		File mappingFile = 
 				new File("E:\\DataAnalysis\\Databases\\NIST\\"
 						+ "NIST23\\NIST23_MANUAL_PUBCHEM_ID_LOOKUP_UTF8.TXT");
-		String[][] mappingData = null;
-		try {
-			mappingData = DelimitedTextParser.parseTextFileWithEncoding(
+		String[][] mappingData = DelimitedTextParser.parseTextFileWithEncoding(
 							mappingFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		if(mappingData.length == 0)
+			return;
+		
 		Connection conn = ConnectionManager.getConnection();
 		String query = "UPDATE COMPOUNDDB.NIST_UNIQUE_COMPOUND_DATA "
 				+ "SET PUBCHEM_ID = ? WHERE NAME = ?";
@@ -2939,14 +2918,11 @@ public class CompoundDatabaseScripts {
 		File mappingFile = 
 				new File("E:\\DataAnalysis\\Databases\\NIST\\"
 						+ "NIST23\\NIST23_MANUAL_PUBCHEM_ID_LOOKUP_IK.TXT");
-		String[][] mappingData = null;
-		try {
-			mappingData = DelimitedTextParser.parseTextFileWithEncoding(
+		String[][] mappingData = DelimitedTextParser.parseTextFileWithEncoding(
 							mappingFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		if(mappingData.length == 0)
+			return;
+		
 		Connection conn = ConnectionManager.getConnection();
 		String query = "UPDATE COMPOUNDDB.NIST_UNIQUE_COMPOUND_DATA "
 				+ "SET PUBCHEM_ID = ? WHERE MS_READY_INCHI_KEY = ?";

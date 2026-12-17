@@ -575,17 +575,11 @@ public class NISTPepSearchResultManipulator {
 	
 	public static void convertMergedResultFileToPinFormat(File pepSearchMergedResultFile, File outputFile) throws IOException {
 		
-		String[][] mergedData = null;
-		try {
-			mergedData =
-				DelimitedTextParser.parseTextFileWithEncoding(
+		String[][] mergedData = DelimitedTextParser.parseTextFileWithEncoding(
 						pepSearchMergedResultFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e1) {
-			e1.printStackTrace();
-		}
-		if(mergedData == null) {
+		if(mergedData.length == 0) 
 			return;
-		}
+		
 		Map<LibDecoyMergedResultsFields,Integer>columnMap = 
 				createMergedResultsColumnMap(mergedData[0]);
 		Integer fidColumn = columnMap.get(LibDecoyMergedResultsFields.MSMS_FEATURE_ID);
@@ -726,17 +720,11 @@ public class NISTPepSearchResultManipulator {
 	public static Collection<PercolatorOutputObject>parsePercolatorOutputFile(File percolatorOutputFile){
 		
 		Collection<PercolatorOutputObject>percolatorOutput = new ArrayList<PercolatorOutputObject>();
-		String[][] percolatorData = null;
-		try {
-			percolatorData =
-				DelimitedTextParser.parseTextFileWithEncoding(
+		String[][] percolatorData = DelimitedTextParser.parseTextFileWithEncoding(
 						percolatorOutputFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e1) {
-			e1.printStackTrace();
-		}
-		if(percolatorData == null) {
+		if(percolatorData.length == 0)
 			return null;
-		}
+
 		Map<PercolatorOutputFields,Integer>columnMap  = 
 				createPercolatorResultsColumnMap(percolatorData[0]);
 		

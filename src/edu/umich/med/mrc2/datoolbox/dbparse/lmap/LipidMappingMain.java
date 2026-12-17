@@ -134,15 +134,8 @@ public class LipidMappingMain {
 	private static void updateRefMetNameFromManualLookups() throws Exception {
 		
 		File inputFile = new File("E:\\DataAnalysis\\Lipidomics\\_RO3 Lipidomics Data for Remapping\\refmetRemap_extra2.txt");
-		String[][] compoundData = null;
-		try {
-			compoundData = DelimitedTextParser.parseTextFileWithEncoding(
-					inputFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		
+		String[][] compoundData = DelimitedTextParser.parseTextFileWithEncoding(
+				inputFile, MRC2ToolBoxConfiguration.getTabDelimiter());	
 		Connection conn = ConnectionManager.getConnection();		
 		String updQuery = "UPDATE COMPOUNDDB.RO3_LIPID_REMAP "
 				+ "SET REFMET_NAME = ? WHERE LOOKUP_NAME = ? "
@@ -168,15 +161,8 @@ public class LipidMappingMain {
 	private static void updateRefMetNameFromStudyLipidNameManualLookups() throws Exception {
 		
 		File inputFile = new File("E:\\DataAnalysis\\Lipidomics\\_RO3 Lipidomics Data for Remapping\\refmetRemap2studyName.txt");
-		String[][] compoundData = null;
-		try {
-			compoundData = DelimitedTextParser.parseTextFileWithEncoding(
-					inputFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		
+		String[][] compoundData = DelimitedTextParser.parseTextFileWithEncoding(
+					inputFile, MRC2ToolBoxConfiguration.getTabDelimiter());		
 		Connection conn = ConnectionManager.getConnection();		
 		String updQuery = "UPDATE COMPOUNDDB.RO3_LIPID_REMAP "
 				+ "SET REFMET_NAME = ? WHERE LIPID_ID_FROM_STUDY = ? "
@@ -201,15 +187,8 @@ public class LipidMappingMain {
 	private static void updateAbbreviationsFromManualLookups() throws Exception {
 		
 		File inputFile = new File("E:\\DataAnalysis\\Lipidomics\\_RO3 Lipidomics Data for Remapping\\manualLookups4.txt");
-		String[][] compoundData = null;
-		try {
-			compoundData = DelimitedTextParser.parseTextFileWithEncoding(
-					inputFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		
+		String[][] compoundData = DelimitedTextParser.parseTextFileWithEncoding(
+					inputFile, MRC2ToolBoxConfiguration.getTabDelimiter());		
 		Connection conn = ConnectionManager.getConnection();
 		String selectQuery = 
 				"SELECT C.LM_BULK_ID " +

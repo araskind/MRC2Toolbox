@@ -164,7 +164,7 @@ public class MsDataSet extends AbstractXYDataset implements IntervalXYDataset {
 		spectrumSource = msPoints;
 		MsPoint[] points = msPoints.toArray(new MsPoint[msPoints.size()]);
 		msSeries.put(0, points);
-		msSeriesScaled.put(0, MsUtils.normalizeAndSortMsPattern(points));
+		msSeriesScaled.put(0, MsUtils.normalizeAndSortMsPatternArray(points));
 		labels.put(0, "Predicted spectrum");
 		allPoints.addAll(msPoints);
 		allPointsScaled.addAll(Arrays.asList(msSeriesScaled.get(0)));
@@ -196,7 +196,7 @@ public class MsDataSet extends AbstractXYDataset implements IntervalXYDataset {
 		Collection<MsPoint> msPoints = RawDataUtils.getScanPoints(s, 0.0d);
 		MsPoint[] points = msPoints.toArray(new MsPoint[msPoints.size()]);
 		msSeries.put(0, points);
-		msSeriesScaled.put(0, MsUtils.normalizeAndSortMsPattern(points));
+		msSeriesScaled.put(0, MsUtils.normalizeAndSortMsPatternArray(points));
 		labels.put(0, RawDataUtils.getScanLabel(s));
 		allPoints.addAll(msPoints);
 		allPointsScaled.addAll(Arrays.asList(msSeriesScaled.get(0)));

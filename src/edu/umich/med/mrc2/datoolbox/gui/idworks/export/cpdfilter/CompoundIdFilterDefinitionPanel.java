@@ -30,7 +30,6 @@ import java.awt.event.ActionListener;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 import java.io.File;
-import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -320,15 +319,9 @@ public class CompoundIdFilterDefinitionPanel extends JPanel
 		@Override
 		public Void doInBackground() {
 
-			String[][] inputData = null;
-			try {
-				inputData = DelimitedTextParser.parseTextFileWithEncoding(
+			String[][] inputData = DelimitedTextParser.parseTextFileWithEncoding(
 						inputFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-			} catch (IOException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-			if (inputData == null || inputData.length == 0)
+			if (inputData.length == 0)
 				return null;
 				
 			InChIGeneratorFactory igfactory = null;

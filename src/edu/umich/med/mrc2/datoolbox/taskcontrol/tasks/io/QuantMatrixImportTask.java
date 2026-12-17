@@ -239,107 +239,92 @@ public class QuantMatrixImportTask extends AbstractTask {
 		nameColumn = -1;
 		rtColumn = -1;
 		neutralMassColumn = -1;
-		sampleColumnIndex = new ArrayList<Integer>();
-		idIndex = new HashMap<CompoundDatabaseEnum, Integer>();
+		sampleColumnIndex = new ArrayList<>();
+		idIndex = new HashMap<>();
 		dataFiles = new ArrayList<DataFile>();
 		total = 100;
 		processed = 20;
 		taskDescription = "Parsing sample data";
-		quantDataArray = null;
-
-		try {
-			quantDataArray = DelimitedTextParser.parseTextFileWithEncoding(
+		quantDataArray = DelimitedTextParser.parseTextFileWithEncoding(
 					quantDataFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		if(quantDataArray == null) {
 
+		if(quantDataArray.length == 0) {
 			setStatus(TaskStatus.ERROR);
 			return;
 		}
 		String sampleId = "";
 		String sampleName = "";
+		String[] header = quantDataArray[0];
+		for (int i = 0; i < header.length; i++) {
 
-		if (quantDataArray != null) {
+			// Find positions of sample columns
+			if (CompoundAnnotationField.getOptionByUIName(header[i]) == null) {
 
-			// Parse header line
-			String[] header = quantDataArray[0];
+				sampleColumnIndex.add(i);
+				sampleId = "";
+				sampleName = "";
+				ExperimentalSample matchedSample = null;
 
-			for (int i = 0; i < header.length; i++) {
+				// Create data files
+				DataFile df = new DataFile(header[i].trim(), 
+						dataPipeline.getAcquisitionMethod());
+				dataFiles.add(df);
 
-				// Find positions of sample columns
-				if (CompoundAnnotationField.getOptionByUIName(header[i]) == null) {
+				// Connect data files to samples if possible
+				Matcher regexMatcher = sampleIdPattern.matcher(df.getName());
 
-					sampleColumnIndex.add(i);
-					sampleId = "";
-					sampleName = "";
-					ExperimentalSample matchedSample = null;
+				if (regexMatcher.find())
+					sampleId = regexMatcher.group();
 
-					// Create data files
-					DataFile df = new DataFile(header[i].trim(), 
-							dataPipeline.getAcquisitionMethod());
-					dataFiles.add(df);
+				if (!sampleId.isEmpty())
+					matchedSample = DataImportUtils.findSampleById(sampleId);
 
-					// Connect data files to samples if possible
-					Matcher regexMatcher = sampleIdPattern.matcher(df.getName());
+				if (matchedSample == null) {
+
+					// Match by name
+					regexMatcher = sampleNamePattern.matcher(df.getName());
 
 					if (regexMatcher.find())
-						sampleId = regexMatcher.group();
+						sampleName = regexMatcher.group();
 
-					if (!sampleId.isEmpty())
-						matchedSample = DataImportUtils.findSampleById(sampleId);
-
-					if (matchedSample == null) {
-
-						// Match by name
-						regexMatcher = sampleNamePattern.matcher(df.getName());
-
-						if (regexMatcher.find())
-							sampleName = regexMatcher.group();
-
-						matchedSample = DataImportUtils.findSampleByName(sampleName);
-					}
-					if (matchedSample != null)
-						matchedSample.addDataFile(df);
-					else
-						unmatchedSamplesPresent = true;
+					matchedSample = DataImportUtils.findSampleByName(sampleName);
 				}
-				// Find positions of annotation columns
-				if (header[i].equals(CompoundAnnotationField.NAME.getName())
-						|| header[i].equals(CompoundAnnotationField.COMPOUND_NAME.getName()))
-					nameColumn = i;
-
-				if (header[i].equals(CompoundAnnotationField.RETENTION.getName())
-						|| header[i].equals(CompoundAnnotationField.RT.getName()))
-					rtColumn = i;
-
-				if (header[i].equals(CompoundAnnotationField.MASS.getName()))
-					neutralMassColumn = i;
-
-				if (header[i].equals(CompoundAnnotationField.SPECTRUM.getName())
-						|| header[i].equals(CompoundAnnotationField.MS1_SPECTRUM.getName()))
-					compositeSpectrumColumn = i;
-
-				if (header[i].equals(CompoundAnnotationField.CAS.getName())
-						|| header[i].equals(CompoundAnnotationField.CAS_ID.getName()))
-					idIndex.put(CompoundDatabaseEnum.CAS, i);
-
-				if (header[i].equals(CompoundAnnotationField.KEGG.getName()))
-					idIndex.put(CompoundDatabaseEnum.KEGG, i);
-
-				if (header[i].equals(CompoundAnnotationField.LIPIDMAPS.getName()))
-					idIndex.put(CompoundDatabaseEnum.LIPIDMAPS, i);
-
-				if (header[i].equals(CompoundAnnotationField.METLIN.getName()))
-					idIndex.put(CompoundDatabaseEnum.METLIN, i);
-
-				if (header[i].equals(CompoundAnnotationField.PUBCHEM.getName()))
-					idIndex.put(CompoundDatabaseEnum.PUBCHEM, i);
+				if (matchedSample != null)
+					matchedSample.addDataFile(df);
+				else
+					unmatchedSamplesPresent = true;
 			}
-		} else {
-			setStatus(TaskStatus.ERROR);
+			// Find positions of annotation columns
+			if (header[i].equals(CompoundAnnotationField.NAME.getName())
+					|| header[i].equals(CompoundAnnotationField.COMPOUND_NAME.getName()))
+				nameColumn = i;
+
+			if (header[i].equals(CompoundAnnotationField.RETENTION.getName())
+					|| header[i].equals(CompoundAnnotationField.RT.getName()))
+				rtColumn = i;
+
+			if (header[i].equals(CompoundAnnotationField.MASS.getName()))
+				neutralMassColumn = i;
+
+			if (header[i].equals(CompoundAnnotationField.SPECTRUM.getName())
+					|| header[i].equals(CompoundAnnotationField.MS1_SPECTRUM.getName()))
+				compositeSpectrumColumn = i;
+
+			if (header[i].equals(CompoundAnnotationField.CAS.getName())
+					|| header[i].equals(CompoundAnnotationField.CAS_ID.getName()))
+				idIndex.put(CompoundDatabaseEnum.CAS, i);
+
+			if (header[i].equals(CompoundAnnotationField.KEGG.getName()))
+				idIndex.put(CompoundDatabaseEnum.KEGG, i);
+
+			if (header[i].equals(CompoundAnnotationField.LIPIDMAPS.getName()))
+				idIndex.put(CompoundDatabaseEnum.LIPIDMAPS, i);
+
+			if (header[i].equals(CompoundAnnotationField.METLIN.getName()))
+				idIndex.put(CompoundDatabaseEnum.METLIN, i);
+
+			if (header[i].equals(CompoundAnnotationField.PUBCHEM.getName()))
+				idIndex.put(CompoundDatabaseEnum.PUBCHEM, i);
 		}
 	}
 

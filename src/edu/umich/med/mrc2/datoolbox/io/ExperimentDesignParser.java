@@ -22,7 +22,6 @@
 package edu.umich.med.mrc2.datoolbox.io;
 
 import java.io.File;
-import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map.Entry;
 import java.util.TreeSet;
@@ -49,14 +48,9 @@ public class ExperimentDesignParser {
 
 		ExperimentDesign experimentDesign = new ExperimentDesign();
 		HashMap<ExperimentDesignFactor, Integer> factorMap = new HashMap<ExperimentDesignFactor, Integer>();
-		String[][] designData = null;
-		try {
-			designData = DelimitedTextParser.parseTextFileWithEncoding(designFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		if (designData != null) {
+		String[][] designData =  DelimitedTextParser.parseTextFileWithEncoding(
+						designFile, MRC2ToolBoxConfiguration.getTabDelimiter());
+		if (designData.length > 1) {
 
 			// Parse header
 			String[] header = designData[0];

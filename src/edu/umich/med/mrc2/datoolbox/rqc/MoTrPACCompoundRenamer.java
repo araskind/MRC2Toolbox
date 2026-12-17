@@ -62,16 +62,12 @@ public class MoTrPACCompoundRenamer {
 		for(Path filePath : filesForProcessing) {
 			
 			System.out.println("**********\n"+filePath.getFileName().toString() + "\n");
-			
-			String[][]fileData = new String[0][0];
 			List<String> fixedData = new ArrayList<>();
-			try {
-				fileData = DelimitedTextParser.parseTextFileWithEncoding(
+			String[][] fileData = DelimitedTextParser.parseTextFileWithEncoding(
 						filePath.toFile(), MRC2ToolBoxConfiguration.getTabDelimiter());
-			} catch (IOException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
+			if(fileData.length == 0)
+				continue;
+			
 			fixedData.add(StringUtils.join(fileData[0], MRC2ToolBoxConfiguration.getTabDelimiter()));
 			for(int i=1; i<fileData.length; i++) 
 				fixedData.add(replaceRefMetNameInLine(fileData[i], compoundRenameMap));
@@ -112,19 +108,12 @@ public class MoTrPACCompoundRenamer {
 	private static Map<String,String>getCompoundRenameMap(File renameMapFile){
 		
 		Map<String,String>compoundRenameMap = new TreeMap<String,String>();
-		String[][]renameInput = new String[0][0];
-		try {
-			renameInput = DelimitedTextParser.parseTextFileWithEncoding(
+		String[][] renameInput = DelimitedTextParser.parseTextFileWithEncoding(
 					renameMapFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+
 		for(int i=0; i<renameInput.length; i++)
 			compoundRenameMap.put(renameInput[i][0], renameInput[i][1]);
-		
-		
+				
 		return compoundRenameMap;
 	}
-
 }

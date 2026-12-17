@@ -22,7 +22,6 @@
 package edu.umich.med.mrc2.datoolbox.dbparse.load.foodb;
 
 import java.io.File;
-import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 
@@ -35,30 +34,24 @@ public class FooDbCompoundTableParser {
 	//	TODO update connection manager if needed to re-parse the FOODB data
 	public static void parseAndUploadFooDbCompounsFile(File inputFile) throws Exception{
 
-		String[][] compoundData = null;
-		try {
-			compoundData = DelimitedTextParser.parseTextFileWithEncoding(inputFile, ',');
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+		String[][] compoundData = DelimitedTextParser.parseTextFileWithEncoding(inputFile, ',');
+		if(compoundData.length == 0)
+			return;
+	
+		Connection conn = CompoundDbConnectionManager.getConnection();
+		String dataQuery =
+				"UPDATE FOODB_COMPOUNDS SET DESCRIPTION = ? WHERE ID = ?";
+
+		PreparedStatement ps = conn.prepareStatement(dataQuery);
+		for(int i=1; i<compoundData.length; i++) {
+
+			//	String[] cd = compoundData[i];
+			ps.setString(1, compoundData[i][6]);
+			ps.setInt(2, Integer.parseInt(compoundData[i][0]));
+			ps.executeUpdate();
 		}
-		if (compoundData != null) {
-
-			Connection conn = CompoundDbConnectionManager.getConnection();
-			String dataQuery =
-					"UPDATE FOODB_COMPOUNDS SET DESCRIPTION = ? WHERE ID = ?";
-
-			PreparedStatement ps = conn.prepareStatement(dataQuery);
-			for(int i=1; i<compoundData.length; i++) {
-
-				//	String[] cd = compoundData[i];
-				ps.setString(1, compoundData[i][6]);
-				ps.setInt(2, Integer.parseInt(compoundData[i][0]));
-				ps.executeUpdate();
-			}
-			MessageDialog.showInfoMsg("COMPLETE!");
-			ps.close();
-			CompoundDbConnectionManager.releaseConnection(conn);
-		}
+		MessageDialog.showInfoMsg("COMPLETE!");
+		ps.close();
+		CompoundDbConnectionManager.releaseConnection(conn);		
 	}
 }

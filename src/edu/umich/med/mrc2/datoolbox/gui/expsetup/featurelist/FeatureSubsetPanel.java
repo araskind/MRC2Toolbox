@@ -24,7 +24,6 @@ package edu.umich.med.mrc2.datoolbox.gui.expsetup.featurelist;
 import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
 import java.io.File;
-import java.io.IOException;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Map;
@@ -331,14 +330,8 @@ public class FeatureSubsetPanel extends DockableMRC2ToolboxPanel {
 	private void getFeaturesFromExternalList(
 			File featureListFile, Collection<MsFeature>features) throws Exception{
 
-		String[][]featureListData =  null;
-		try {
-			featureListData = DelimitedTextParser.parseTextFileWithEncoding(
+		String[][]featureListData = DelimitedTextParser.parseTextFileWithEncoding(
 					featureListFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
 		Collection<String>featureIds = new TreeSet<String>();
 		for(int i=0; i<featureListData.length; i++) {
 			

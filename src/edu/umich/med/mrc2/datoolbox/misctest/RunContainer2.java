@@ -209,13 +209,7 @@ public class RunContainer2 {
 	public static void applyClassSmilesFix() throws Exception {
 		
 		File inputFile = new File("E:\\Development\\MRC2Toolbox\\Database\\RefMetClassSmilesFix.txt");
-		String[][] refmetData = null;
-		try {
-			refmetData = DelimitedTextParser.parseTextFileWithEncoding(inputFile, '\t');
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		String[][] refmetData = DelimitedTextParser.parseTextFileWithEncoding(inputFile, '\t');
 		Connection conn = ConnectionManager.getConnection();
 		String query = "UPDATE COMPOUNDDB.REFMET_DATA_NEW SET SMILES = ? WHERE SMILES = ?";
 		try(PreparedStatement ps = conn.prepareStatement(query)){

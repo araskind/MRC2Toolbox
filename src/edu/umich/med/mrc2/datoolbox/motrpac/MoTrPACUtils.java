@@ -221,13 +221,8 @@ public class MoTrPACUtils {
 			File extrtactionDatesMapFile,
 			File batchManifestsBaseDir) {
         List<WorklistItem>worklistItems = new ArrayList<>();
-        String[][] extractionDatesMapData = null;
-        try {
-        	extractionDatesMapData = DelimitedTextParser.parseTextFileWithEncoding(
+        String[][] extractionDatesMapData = DelimitedTextParser.parseTextFileWithEncoding(
         			extrtactionDatesMapFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
         for(int i=0; i<extractionDatesMapData.length; i++) {
         	
         	String manifestName = extractionDatesMapData[i][0];
@@ -245,13 +240,11 @@ public class MoTrPACUtils {
 	public static List<WorklistItem>parseCompleteManifest(File completeManifestFile) {
         
         List<WorklistItem>worklistItems = new ArrayList<>();
-        String[][] completeManifestData = null;
-        try {
-        	completeManifestData = DelimitedTextParser.parseTextFileWithEncoding(
+        String[][] completeManifestData = DelimitedTextParser.parseTextFileWithEncoding(
         			completeManifestFile, MRC2ToolBoxConfiguration.getTabDelimiter());
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        if(completeManifestData.length == 0)
+        	return worklistItems;
+        
         String[] header = completeManifestData[0];
 		for (int i = 1; i < completeManifestData.length; i++) {
 
@@ -285,13 +278,8 @@ public class MoTrPACUtils {
 			AssayModes assayMode,
 			int nextColumnId) {
 		
-		String[][] columnIdMapData = null;
-		try {
-			columnIdMapData = DelimitedTextParser.parseTextFileWithEncoding(columnIdMapFile,
+		String[][] columnIdMapData = DelimitedTextParser.parseTextFileWithEncoding(columnIdMapFile,
 					MRC2ToolBoxConfiguration.getTabDelimiter());
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
 		SimpleDateFormat sdf = new SimpleDateFormat("M/d/yyyy");
 		Set<Date>timeline = new TreeSet<>();
 		for (int i = 0; i < columnIdMapData.length; i++) {
@@ -337,13 +325,7 @@ public class MoTrPACUtils {
 			File output) {
 		
 		Pattern pattern = Pattern.compile("BATCH\\d+", Pattern.CASE_INSENSITIVE);
-		String[][] manifestMapData = null;
-		try {
-			manifestMapData = DelimitedTextParser.parseTextFileWithEncoding(manifestMap, '\t');
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		String[][] manifestMapData = DelimitedTextParser.parseTextFileWithEncoding(manifestMap, '\t');
 		List<BatchMetadataObject>dataList = new ArrayList<>();
 		for(int i=0; i<manifestMapData.length; i++) {
 			
@@ -398,13 +380,7 @@ public class MoTrPACUtils {
 	public static NavigableSet<Date> extractDateSetFromManifest(Path manifestPath) {
 		
 		NavigableSet<Date>dateSet = new TreeSet<>();
-		String[][] manifestMapData = null;
-		try {
-			manifestMapData = DelimitedTextParser.parseTextFileWithEncoding(manifestPath.toFile(), '\t');
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		String[][] manifestMapData = DelimitedTextParser.parseTextFileWithEncoding(manifestPath.toFile(), '\t');
 		int timeColumnIndex = -1;
 		for(int i=0; i<manifestMapData[0].length; i++) {
 			
@@ -1494,13 +1470,8 @@ public class MoTrPACUtils {
 	
 	public static void createUniqueSampleIdsForControlsAndOrderSamples(File runManifestFile) {
 		
-		String[][] manifestData = null;
-		try {
-			manifestData = DelimitedTextParser.parseTextFileWithEncoding(runManifestFile, '\t');
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-		if(manifestData == null || manifestData.length == 0)
+		String[][] manifestData = DelimitedTextParser.parseTextFileWithEncoding(runManifestFile, '\t');
+		if(manifestData.length == 0)
 			return;
 		
 		//	Find sample ID and order column indexes
