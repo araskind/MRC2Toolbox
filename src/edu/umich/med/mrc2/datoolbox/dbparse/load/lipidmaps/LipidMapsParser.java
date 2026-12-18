@@ -37,6 +37,10 @@ import edu.umich.med.mrc2.datoolbox.data.enums.CompoundDatabaseEnum;
 import edu.umich.med.mrc2.datoolbox.database.ConnectionManager;
 
 public class LipidMapsParser {
+	
+	private LipidMapsParser() {
+		/* This utility class should not be instantiated */
+	}
 
 	public static Map<String, String>getCompoundDataMap(){
 
@@ -56,8 +60,7 @@ public class LipidMapsParser {
 		return crossRefMap;
 	}
 	
-	public static LipidMapsRecord parseMoleculeToLipidMapsRecord(
-			IAtomContainer molecule) throws Exception {
+	public static LipidMapsRecord parseMoleculeToLipidMapsRecord(IAtomContainer molecule) {
 		
 		Map<String, String>lipidMapsDataMap = getCompoundDataMap();
 		Map<String, String>lipidMapsCrossRefmap = getCrossRefMap();
@@ -72,33 +75,33 @@ public class LipidMapsParser {
 		});
 		String lmid = lipidMapsDataMap.get(LipidMapsFields.LM_ID.name());
 		String commonName = lipidMapsDataMap.get(LipidMapsFields.NAME.name());
-		LipidMapsRecord record = new LipidMapsRecord(lmid, commonName);
-		record.setSysName(lipidMapsDataMap.get(LipidMapsFields.SYSTEMATIC_NAME.name()));
-		record.setAbbreviation(lipidMapsDataMap.get(LipidMapsFields.ABBREVIATION.name()));
+		LipidMapsRecord lmRecord = new LipidMapsRecord(lmid, commonName);
+		lmRecord.setSysName(lipidMapsDataMap.get(LipidMapsFields.SYSTEMATIC_NAME.name()));
+		lmRecord.setAbbreviation(lipidMapsDataMap.get(LipidMapsFields.ABBREVIATION.name()));
 		
 		//	Compound identity
-		record.getCompoundIdentity().setCommonName(commonName);
-		record.getCompoundIdentity().setSysName(record.getSysName());			
-		record.getCompoundIdentity().setFormula(lipidMapsDataMap.get(LipidMapsFields.FORMULA.name()));		
-		record.getCompoundIdentity().setSmiles(
+		lmRecord.getCompoundIdentity().setCommonName(commonName);
+		lmRecord.getCompoundIdentity().setSysName(lmRecord.getSysName());			
+		lmRecord.getCompoundIdentity().setFormula(lipidMapsDataMap.get(LipidMapsFields.FORMULA.name()));		
+		lmRecord.getCompoundIdentity().setSmiles(
 				lipidMapsDataMap.get(LipidMapsFields.SMILES.name()));
-		record.getCompoundIdentity().setInChi(
+		lmRecord.getCompoundIdentity().setInChi(
 				lipidMapsDataMap.get(LipidMapsFields.INCHI.name()));
-		record.getCompoundIdentity().setInChiKey(
+		lmRecord.getCompoundIdentity().setInChiKey(
 				lipidMapsDataMap.get(LipidMapsFields.INCHI_KEY.name()));		
 		String massString = lipidMapsDataMap.get(LipidMapsFields.EXACT_MASS.name());
 		if(massString != null && !massString.isEmpty()) {
 			double mass = Double.parseDouble(massString);
-			record.getCompoundIdentity().setExactMass(mass);
+			lmRecord.getCompoundIdentity().setExactMass(mass);
 		}
 		//	Database cross-reference
-		record.getCompoundIdentity().addDbId(
+		lmRecord.getCompoundIdentity().addDbId(
 				CompoundDatabaseEnum.LIPIDMAPS, lmid);
 		for (Map.Entry<String, String> entry : lipidMapsCrossRefmap.entrySet()) {
 
 			if(!entry.getValue().isEmpty()) {
 
-				record.getCompoundIdentity().addDbId(
+				lmRecord.getCompoundIdentity().addDbId(
 						LipidMapsCrossRefFields.valueOf(entry.getKey()).getDatabase(), 
 						entry.getValue());
 			}
@@ -111,7 +114,7 @@ public class LipidMapsParser {
 			String[] synonymsArray = 
 					StringUtils.splitByWholeSeparator(synonyms, "; ");
 			for(String syn : synonymsArray)
-				record.getSynonyms().add(syn);			
+				lmRecord.getSynonyms().add(syn);			
 		}
 		//	Classification
 		String category = lipidMapsDataMap.get(LipidMapsFields.CATEGORY.name());
@@ -121,7 +124,7 @@ public class LipidMapsParser {
 			String taxName = category.substring(0, category.length() - 4).trim();
 			LipidMapsClassificationObject lmco = 
 					new LipidMapsClassificationObject(LipidMapsClassification.CATEGORY, code, taxName);		    			
-			record.addTaxonomyLevel(lmco);
+			lmRecord.addTaxonomyLevel(lmco);
 		}
 		String mainClass = lipidMapsDataMap.get(LipidMapsFields.MAIN_CLASS.name());
 		if(mainClass != null && !mainClass.isEmpty()) {
@@ -130,7 +133,7 @@ public class LipidMapsParser {
 			String taxName = mainClass.substring(0, mainClass.length() - 6).trim();
 			LipidMapsClassificationObject lmco = 
 					new LipidMapsClassificationObject(LipidMapsClassification.MAIN_CLASS, code, taxName);				
-			record.addTaxonomyLevel(lmco);
+			lmRecord.addTaxonomyLevel(lmco);
 		}
 		String subClass = lipidMapsDataMap.get(LipidMapsFields.SUB_CLASS.name());
 		if(subClass != null && !subClass.isEmpty()) {
@@ -139,7 +142,7 @@ public class LipidMapsParser {
 			String taxName = subClass.substring(0, subClass.length() - 8).trim();
 			LipidMapsClassificationObject lmco = 
 					new LipidMapsClassificationObject(LipidMapsClassification.SUB_CLASS, code, taxName);				
-			record.addTaxonomyLevel(lmco);
+			lmRecord.addTaxonomyLevel(lmco);
 		}		
 		String classLevel4 = lipidMapsDataMap.get(LipidMapsFields.CLASS_LEVEL4.name());
 		if(classLevel4 != null && !classLevel4.isEmpty()) {
@@ -148,9 +151,9 @@ public class LipidMapsParser {
 			String taxName = classLevel4.substring(0, classLevel4.length() - 10).trim();
 			LipidMapsClassificationObject lmco = 
 					new LipidMapsClassificationObject(LipidMapsClassification.CLASS_LEVEL4, code, taxName);				
-			record.addTaxonomyLevel(lmco);
+			lmRecord.addTaxonomyLevel(lmco);
 		}		
-		return record;
+		return lmRecord;
 	}
 
 	public static void insertLipidMapsRecord(IAtomContainer molecule, Connection conn) throws SQLException {
@@ -166,13 +169,6 @@ public class LipidMapsParser {
 			if(lipidMapsCrossRefmap.containsKey(k.toString()))
 				lipidMapsCrossRefmap.put(k.toString(), v.toString());
 		});
-//		String smiles = "";
-//		try {
-//			smiles = smilesGenerator.create(molecule);
-//		} catch (CDKException e) {
-//			// TODO Auto-generated catch block
-//			e.printStackTrace();
-//		}
 		String lmid = lipidMapsDataMap.get(LipidMapsFields.LM_ID.name());
 		String commonName = lipidMapsDataMap.get(LipidMapsFields.NAME.name());
 		String sysName = lipidMapsDataMap.get(LipidMapsFields.SYSTEMATIC_NAME.name());
@@ -241,13 +237,12 @@ public class LipidMapsParser {
 		if(!synonyms.isEmpty()) {
 
 			String[] synonymsArray = StringUtils.splitByWholeSeparator(synonyms, "; ");
-
+			ps.setString(3, "SYN");
 			for(String syn : synonymsArray) {
-
-				ps.setString(2, syn);
-				ps.setString(3, "SYN");
-				ps.executeUpdate();
+				ps.setString(2, syn);				
+				ps.addBatch();
 			}
+			ps.executeBatch();
 		}
 		ps.close();
 

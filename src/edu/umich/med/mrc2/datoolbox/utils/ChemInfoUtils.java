@@ -25,8 +25,9 @@ import java.io.IOException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import org.apache.log4j.LogManager;
+import org.apache.log4j.Logger;
 import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.DefaultChemObjectBuilder;
 import org.openscience.cdk.config.IsotopeFactory;
 import org.openscience.cdk.config.Isotopes;
 import org.openscience.cdk.exception.CDKException;
@@ -52,21 +53,24 @@ import io.github.dan2097.jnainchi.InchiStatus;
 
 public class ChemInfoUtils {
 	
+	private static final Logger logger = LogManager.getLogger(ChemInfoUtils.class);
+
+	private ChemInfoUtils() {
+		/* This utility class should not be instantiated */
+	}
+	
 	private static final IChemObjectBuilder builder = 
 			SilentChemObjectBuilder.getInstance();
 	private static final SmilesGenerator smilesGenerator = 
 			new SmilesGenerator(SmiFlavor.Isomeric);	
 	private static final SmilesParser smilesParser = 
 			new SmilesParser(builder);
-	private final static Pattern inchiKeyPatternOne = Pattern.compile("SA-[KLMNOPR]$");
-	private final static Pattern inchiKeyPatternTwo = Pattern.compile("NA-[KLMNOPR]$");
-	private final static Pattern completeInchiKeyPattern = 
-			Pattern.compile("^[A-Z]{14}-[A-Z]{8}[NS]A-[HIJKLMNOPRSTU]$");
-	private final static Pattern inchiKey2DPattern = Pattern.compile("^[A-Z]{14}$");
 	
-	private static InChIGeneratorFactory igfactory;
-	private static InChIGenerator inChIGenerator;
-
+	private static final Pattern inchiKeyPatternOne = Pattern.compile("SA-[KLMNOPR]$");
+	private static final Pattern inchiKeyPatternTwo = Pattern.compile("NA-[KLMNOPR]$");
+	private static final Pattern completeInchiKeyPattern = Pattern.compile("^[A-Z]{14}-[A-Z]{8}[NS]A-[HIJKLMNOPRSTU]$");
+	private static final Pattern inchiKey2DPattern = Pattern.compile("^[A-Z]{14}$");
+	
 	public static int getChargeFromInChiKey(String inChiKey) {
 		
 		if(inChiKey == null || inChiKey.isEmpty())
@@ -77,26 +81,16 @@ public class ChemInfoUtils {
 	}
 	
 	public static IAtomContainer generateMoleculeFromInchi(String inchi) throws CDKException {
-		
-		igfactory = InChIGeneratorFactory.getInstance();
-		InChIToStructure intostruct = null;
-		try {
-			intostruct = igfactory.getInChIToStructure(
-					inchi, DefaultChemObjectBuilder.getInstance());
-		} catch (CDKException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+
+		InChIToStructure intostruct = InChIToStructure.fromInChI(inchi, builder);
 		if(intostruct != null) {
 			
 			InchiStatus ret = intostruct.getStatus();
 			if (ret == InchiStatus.WARNING) {
-				// Structure generated, but with warning message
-				System.out.println("InChI warning: " + intostruct.getMessage());
+				logger.warn(String.format("InChI warning: %s", intostruct.getMessage()));
 			} else if (ret != InchiStatus.SUCCESS) {
-				// Structure generation failed
-				System.out.println("Structure generation failed failed: " 
-						+ ret.toString() + " [" + intostruct.getMessage() + "]");
+				logger.error(String.format("Structure generation failed: %s [ %s ]", 
+						ret.toString(), intostruct.getMessage()));
 				return null;
 			}
 			return intostruct.getAtomContainer();
@@ -105,7 +99,7 @@ public class ChemInfoUtils {
 			return null;
 	}
 	
-	public static IAtomContainer generateMoleculeFromSMILES(String smiles) throws Exception {
+	public static IAtomContainer generateMoleculeFromSMILES(String smiles) {
 		
 		IAtomContainer mol = null;
 		if (smiles == null || smiles.isEmpty() || smiles.equals("NoSmile")) 
@@ -113,8 +107,8 @@ public class ChemInfoUtils {
 
 		try {
 			mol = smilesParser.parseSmiles(smiles);
-		} catch (Exception e1) {
-			e1.printStackTrace();
+		} catch (Exception e) {
+			logger.error(String.format("Unable to generate molecule from SMILES %s", smiles), e);
 		}
 		return mol;
 	}
@@ -128,18 +122,12 @@ public class ChemInfoUtils {
 		try {
 			mol = smilesParser.parseSmiles(smiles);
 		}
-		catch (Exception e1) {
-			e1.printStackTrace();
+		catch (Exception e) {
+			logger.error(String.format("Unable to generate molecule from SMILES %s", smiles), e);
 			return null;
 		}
 		if(mol != null) {
-			try {
-				igfactory = InChIGeneratorFactory.getInstance();
-			} catch (CDKException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-			inChIGenerator = igfactory.getInChIGenerator(mol);
+			InChIGenerator inChIGenerator = InChIGeneratorFactory.getInChIGenerator(mol);
 			InchiStatus ret = inChIGenerator.getStatus();
 			if (ret == InchiStatus.WARNING || ret == InchiStatus.SUCCESS) {
 
@@ -159,8 +147,8 @@ public class ChemInfoUtils {
 
 		try {
 			mol = smilesParser.parseSmiles(smiles);
-		} catch (Exception e1) {
-			e1.printStackTrace();
+		} catch (Exception e) {
+			logger.error(String.format("Unable to generate molecule from SMILES %s", smiles), e);
 		}
 		if(mol != null) {
 			IMolecularFormula mf = MolecularFormulaManipulator.getMolecularFormula(mol);
@@ -176,9 +164,8 @@ public class ChemInfoUtils {
 		try {
 			smiles = smilesGenerator.create(molecule);
 		} catch (NullPointerException | CDKException e) {
-			System.out.println("Unable to generate SMILES for " + molecule.getProperty(CDKConstants.TITLE));
-			System.out.println(e.getMessage());
-			e.printStackTrace();
+			logger.error(String.format("Unable to generate SMILES for molecule %s", 
+					molecule.getProperty(CDKConstants.TITLE)), e);
 			return null;
 		}
 		return smiles;
@@ -186,14 +173,13 @@ public class ChemInfoUtils {
 	
 	public static String generateInchiForMolecule(IAtomContainer molecule) throws CDKException {
 		
-		igfactory = InChIGeneratorFactory.getInstance();
-		inChIGenerator = igfactory.getInChIGenerator(molecule);
+		InChIGenerator inChIGenerator = InChIGeneratorFactory.getInChIGenerator(molecule);
 		InchiStatus ret = inChIGenerator.getStatus();
 		if (ret == InchiStatus.SUCCESS || ret == InchiStatus.WARNING)
 			return inChIGenerator.getInchi();
 		else
 			return null;
-	}	
+	}
 	
 	public static String switchInchiKeyVersion(String inchiKey) {
 		
@@ -219,19 +205,13 @@ public class ChemInfoUtils {
 	public static boolean isInchiKeyValid(String inchiKey) {
 		
 		Matcher regexMatcher = completeInchiKeyPattern.matcher(inchiKey);
-		if(regexMatcher.find() && regexMatcher.group(0) != null)
-			return true;
-		else
-			return false;
+		return(regexMatcher.find() && regexMatcher.group(0) != null);
 	}
 	
 	public static boolean isInchiKey2DValid(String inchiKey2D) {
 		
 		Matcher regexMatcher = inchiKey2DPattern.matcher(inchiKey2D);
-		if(regexMatcher.find() && regexMatcher.group(0) != null)
-			return true;
-		else
-			return false;
+		return(regexMatcher.find() && regexMatcher.group(0) != null);
 	}
 	
 	public static boolean isSMARTSstringValid(String smartsString) {
@@ -240,13 +220,9 @@ public class ChemInfoUtils {
 		try {
 			pattern = SmartsPattern.create(smartsString, builder);
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
-			//	e.printStackTrace();
+			logger.error(String.format("Unable to validate SMARTS string %s", smartsString), e);
 		}
-		if(pattern == null)
-			return false;
-		else
-			return true;
+		return(pattern != null);
 	}
 	
 	public static boolean doSMILESmatchSMATRSpattern(String smilesString, String smartsString) {
@@ -255,8 +231,7 @@ public class ChemInfoUtils {
 		try {
 			atomContainer = smilesParser.parseSmiles(smilesString);
 		} catch (InvalidSmilesException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			logger.error(String.format("Unable to generate molecule from SMILES %s", smilesString), e);
 		}
 		if(atomContainer == null)
 			return false;
@@ -265,8 +240,7 @@ public class ChemInfoUtils {
 		try {
 			pattern = SmartsPattern.create(smartsString, builder);
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
-			//	e.printStackTrace();
+			logger.error(String.format("Unable parse SMARTS %s", smartsString), e);
 		}
 		if(pattern == null)
 			return false;
@@ -276,9 +250,9 @@ public class ChemInfoUtils {
 	
 	public static boolean containsFormula(String parent, String sub) {
 		
-	    if (parent == null || sub == null || parent.isBlank() || sub.isBlank()) {
+	    if (parent == null || sub == null || parent.isBlank() || sub.isBlank())
 	        return false;
-	    }
+	    
 		IMolecularFormula parentFormula = 
 				MolecularFormulaManipulator.getMolecularFormula(parent, builder);
 		IMolecularFormula subFormula = 
@@ -287,9 +261,10 @@ public class ChemInfoUtils {
 	}
 
 	public static boolean containsFormula(IMolecularFormula parent, IMolecularFormula sub) {
-	    if (parent == null || sub == null) {
+		
+	    if (parent == null || sub == null)
 	        return false;
-	    }
+	    
 	    for (IIsotope isotope : sub.isotopes()) {
 	        int requiredCount = sub.getIsotopeCount(isotope);
 	        int availableCount = parent.getIsotopeCount(isotope);
@@ -318,7 +293,7 @@ public class ChemInfoUtils {
 		try {
 			factory = Isotopes.getInstance();
 		} catch (IOException e) {
-			e.printStackTrace();
+			logger.error("Failed to get Isotopes instance", e);
 		}
 		for (IIsotope iso : formula.isotopes()) {
 		    if (iso.getExactMass() == null) {
@@ -331,7 +306,6 @@ public class ChemInfoUtils {
 		        }
 		    }
 		}
-
 	}
 }
 

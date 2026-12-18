@@ -509,13 +509,7 @@ public class LipidMapsUpdater {
 			
 			String lmid = rs.getString(1);
 			String smiles = rs.getString(2);
-			IAtomContainer mol = null;
-			try {
-				mol = ChemInfoUtils.generateMoleculeFromSMILES(smiles);
-			} catch (CDKException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
+			IAtomContainer mol = ChemInfoUtils.generateMoleculeFromSMILES(smiles);
 			String inchi = null; 
 			if(mol != null) {
 				inchi = ChemInfoUtils.generateInchiForMolecule(mol);

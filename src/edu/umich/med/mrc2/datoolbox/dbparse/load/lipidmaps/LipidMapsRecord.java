@@ -33,10 +33,10 @@ public class LipidMapsRecord implements Comparable<LipidMapsRecord>{
 	private String lmid;
 	private String commonName;
 	private String sysName;
-	private String abbreviation;
-	private Collection<String>synonyms;
+	private String abbreviation;	
 	private CompoundIdentity compoundIdentity;
-	private Set<LipidMapsClassificationObject>lmTaxonomy;
+	private final Collection<String>synonyms;
+	private final Set<LipidMapsClassificationObject>lmTaxonomy;
 		
 	public LipidMapsRecord(String lmid, String commonName) {
 		super();
